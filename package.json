@@ -1,0 +1,20 @@
+{
+  "name": "thien-co",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lunar Almanac: lunar calendar and astrology website (static, SEO-friendly).",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build-app": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@nhatnguyet/am-lich": "0.4.0",
+    "@nhatnguyet/bat-tu": "0.4.0",
+    "@nhatnguyet/iching": "0.4.0",
+    "@nhatnguyet/than-so-hoc": "0.4.0",
+    "@nhatnguyet/tu-vi": "0.4.0",
+    "astronomy-engine": "2.1.19",
+    "esbuild": "^0.25.0"
+  }
+}

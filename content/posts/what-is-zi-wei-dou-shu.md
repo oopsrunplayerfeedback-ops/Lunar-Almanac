@@ -1,0 +1,38 @@
+---
+title: "What Is Zi Wei Dou Shu (Purple Star Astrology)?"
+slug: "what-is-zi-wei-dou-shu"
+publishedAt: "2026-12-04T09:00:00+09:00"
+description: "A beginner's guide to Zi Wei Dou Shu, or Purple Star Astrology: the 12 palaces, the 14 major stars, what you need to cast a chart and how to read it."
+image: "what-is-zi-wei-dou-shu.jpg"
+imageAlt: "A chart of twelve palaces around a purple star"
+tool: "zi-wei-dou-shu"
+draft: true
+---
+
+Zi Wei Dou Shu, usually translated as Purple Star Astrology, is a Chinese system of astrology that maps a person's life onto 12 "palaces" and places more than a hundred stars among them according to the lunar birth date and birth hour. The stars in each palace describe how that area of life — career, wealth, marriage, health and so on — tends to unfold.
+
+## Where it comes from
+
+The system is traditionally attributed to Chen Tuan, a Daoist scholar of the 10th century, and was set down in the *Zi Wei Dou Shu Quan Shu* (Complete Book of Zi Wei Dou Shu) in later centuries. It is named after Zi Wei, the Purple Star, the "emperor" star around which the chart is organized. Unlike Western astrology, its stars are not real points in the sky: they are positions calculated from the calendar.
+
+## What you need to cast a chart
+
+- **Your birth date**, which is converted to the lunar calendar.
+- **Your birth hour**, which decides where the Life palace and the Body palace fall. Without it, a Zi Wei chart cannot be cast.
+- **Your gender**, which sets the direction in which the 10-year luck periods move.
+
+## The 12 palaces
+
+Each palace stands for one area of life. The most important is the Life palace, which describes your basic nature and direction. The others include the Siblings, Spouse, Children, Wealth, Health, Travel, Friends, Career, Property, Fortune and Parents palaces. Each palace is read together with the palace opposite it and two others that form a triangle with it.
+
+## The 14 major stars
+
+The heart of a chart is 14 major stars, such as the Purple Star (authority), the Celestial Mechanism (strategy), the Military Song (money and willpower), the Greedy Wolf (desire and social life) and the Seven Killings (boldness and risk). Each star has a brightness, from exalted to weak, that shows whether its good or difficult side comes through more. Dozens of minor stars and the Four Transformations (prosperity, power, fame and obstacle) add detail.
+
+## Luck periods and yearly readings
+
+A chart is not only a portrait. It also moves through 10-year luck periods, each tied to one palace, and every year activates another palace and a new set of the Four Transformations. That is how practitioners talk about "your 2027".
+
+## Try it
+
+Create a birth profile and cast your chart with our free [Zi Wei Dou Shu calculator](/zi-wei-dou-shu/). Tap any palace to read its stars, then browse the [14 major stars and 12 palaces](/zi-wei-dou-shu/guide/). As with any astrology, use it for reflection rather than for medical, financial or legal decisions.

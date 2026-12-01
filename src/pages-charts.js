@@ -1,0 +1,204 @@
+import * as TV from "@nhatnguyet/tu-vi";
+import * as BT from "@nhatnguyet/bat-tu";
+import * as NS from "@nhatnguyet/than-so-hoc";
+import { PALACES, MAJOR_STARS, BRIGHTNESS, TRANSFORMATIONS, MINOR_STARS } from "./data/ziwei.js";
+import { DAY_MASTER, TEN_GODS, ELEMENTS } from "./data/bazi.js";
+import { NUMBERS, PERSONAL_YEAR, SIGNS, HOUSES } from "./data/astro.js";
+import { esc, $, $$, store, activeProfile, needProfile, profileBar, mountProfileBar, placeOf, fmtDate, tzOf, fmtTz } from "./ui.js";
+import { natalChart, toUtc, fmtDeg, signOf, todayIso } from "./core.js";
+
+const rerender = () => window.dispatchEvent(new HashChangeEvent("hashchange"));
+const GRID = [[5, 6, 7, 8], [4, null, null, 9], [3, null, null, 10], [2, 1, 0, 11]];
+const BR_ABBR = { Exalted: "E", Prosperous: "P", Favorable: "F", Neutral: "N", Weak: "W" };
+const TR_ABBR = (t) => t.replace("Hua ", "");
+
+// ---------- Zi Wei Dou Shu ----------
+export function pageZiWei() {
+  const miss = needProfile("a Zi Wei Dou Shu chart", true);
+  if (miss) return { html: `<h1>Zi Wei Dou Shu chart</h1>${profileBar()}${miss}`, mount: (r) => mountProfileBar(r, rerender) };
+  const p = activeProfile(), tz = tzOf(p);
+  const viewYear = store.get("zwYear", new Date().getFullYear());
+  const ch = TV.castZiWei({ name: p.name, date: p.date, time: p.time, gender: p.gender, viewYear, lang: "en", timeZone: tz });
+  const decades = TV.decadeLuck(ch), yl = TV.yearlyLuck(ch), pats = TV.findPatterns(ch);
+  const decByPal = Object.fromEntries(decades.map((d) => [d.palaceIndex, d]));
+  const sel = ch.lifePalace;
+  const short = (n) => n.replace(" Palace", "").replace("Friends/Subordinates", "Friends").replace("Fortune/Virtue", "Fortune");
+
+  const cell = (i) => {
+    const P = ch.palaces[i], d = decByPal[i];
+    const major = P.stars.filter((s) => s.kind === "major"), minor = P.stars.filter((s) => s.kind === "minor"), ring = P.stars.filter((s) => s.kind === "growth");
+    const isYear = yl.yearPalace.index === i, isDec = yl.decade && d && d.fromAge === yl.decade.fromAge;
+    return `<button class="tv-cell ${P.isLife ? "life" : ""} ${isYear ? "year" : ""} ${isDec ? "dec" : ""}" data-p="${i}">
+      <div class="tv-h"><span class="tv-name">${short(P.name)}${P.isBody ? " · <i>Body</i>" : ""}</span><span class="tv-cc">${P.stemBranch}</span></div>
+      <div class="tv-major">${major.length ? major.map((s) => `<span class="st-major">${s.name}<sub>${s.brightness ? BR_ABBR[s.brightness] || "" : ""}</sub>${s.transformation ? `<em class="hoa">${TR_ABBR(s.transformation)}</em>` : ""}</span>`).join("") : `<span class="muted small">No major star</span>`}</div>
+      <div class="tv-minor">${minor.slice(0, 8).map((s) => `<span class="${s.group === "auspicious" ? "cat" : s.group === "malefic" ? "sat" : ""}">${s.name}${s.transformation ? " · " + TR_ABBR(s.transformation) : ""}</span>`).join("")}${minor.length > 8 ? `<span class="muted">+${minor.length - 8}</span>` : ""}</div>
+      <div class="tv-f"><span>${ring[0]?.name || ""}</span>${P.tuan ? `<b class="tt">Tuan</b>` : ""}${P.triet ? `<b class="tt">Triet</b>` : ""}<span>${d ? d.fromAge : ""}</span></div>
+    </button>`;
+  };
+  const center = `<div class="tv-center">
+      <div class="tv-title">ZI WEI DOU SHU</div>
+      <div><b>${esc(p.name || "—")}</b></div>
+      <div>${ch.yinYang}</div>
+      <div>Born ${fmtDate(p.date)} at ${p.time} (${fmtTz(tz)})</div>
+      <div>Lunar ${ch.lunar.year}, month ${ch.lunar.month}${ch.lunar.leap ? " (leap)" : ""}, day ${ch.lunar.day} · ${ch.hour.name} hour</div>
+      <div>Year ${ch.yearPillar} · ${ch.naYin}</div>
+      <div><b>${ch.bureau.name} bureau</b></div>
+      <div class="muted small">${viewYear}: age ${yl.age} (Chinese count), yearly palace ${short(yl.yearPalace.palace)}</div>
+    </div>`;
+  const detail = (i) => {
+    const P = ch.palaces[i], d = decByPal[i], info = PALACES[P.nameVi] || {};
+    const major = P.stars.filter((s) => s.kind === "major"), minor = P.stars.filter((s) => s.kind === "minor"), pp = pats.filter((x) => x.palaceIndex === i);
+    return `<h3>${P.name} <span class="muted">(${P.stemBranch})</span></h3>
+      <p>${info.text || ""}</p>
+      ${d ? `<p class="muted small">10-year period: ages ${d.fromAge}–${d.toAge} (${d.fromYear}–${d.toYear}).</p>` : ""}
+      ${P.tuan || P.triet ? `<p class="small">This palace holds ${[P.tuan && "Tuan (Void)", P.triet && "Triet (Cut-off)"].filter(Boolean).join(" and ")}: the books say it weakens the stars here, softening both good and bad.</p>` : ""}
+      ${major.length ? major.map((s) => `<div class="star"><b>${s.name}</b> ${s.brightness ? `<span class="pill">${s.brightness}</span>` : ""}${s.transformation ? ` <span class="pill hoa">${s.transformation}</span>` : ""}
+        <p>${MAJOR_STARS[s.nameVi]?.text || ""}</p>${s.brightness ? `<p class="muted small">${BRIGHTNESS[s.brightness] || ""}</p>` : ""}${s.transformation ? `<p class="muted small">${TRANSFORMATIONS[s.transformation] || ""}</p>` : ""}</div>`).join("")
+        : `<p><b>No major star:</b> the books borrow the major stars of the opposite palace (${ch.palaces[(i + 6) % 12].name}) to read this one.</p>`}
+      ${minor.length ? `<h4>Minor stars</h4><ul class="minor-list">${minor.map((s) => `<li><b class="${s.group === "auspicious" ? "cat" : s.group === "malefic" ? "sat" : ""}">${s.name}</b>${s.transformation ? ` (${s.transformation})` : ""}: ${MINOR_STARS[s.nameVi] || "—"}</li>`).join("")}</ul>` : ""}
+      ${pp.length ? `<h4>Chart patterns</h4>${pp.map((x) => `<div class="star"><b>${x.name}</b> <span class="muted">${x.nameHan}</span><p>${esc(x.description)}</p><p class="muted small">Condition: ${esc(x.condition)}</p></div>`).join("")}` : ""}`;
+  };
+  const html = `
+    <h1>Zi Wei Dou Shu chart</h1>${profileBar()}
+    <div class="tv-tools"><label>Year to read <input type="number" id="zw-year" value="${viewYear}" min="1901" max="2099"></label>
+      <button class="btn ghost" id="zw-svg">Show the chart drawing</button></div>
+    <div class="tv-wrap">
+      <div class="tv-scroll"><div class="tv-grid">${GRID.map((row, r) => row.map((i, c) => i == null ? (r === 1 && c === 1 ? center : "") : cell(i)).join("")).join("")}</div></div>
+      <aside class="card tv-detail" id="zw-detail" aria-live="polite">${detail(sel)}</aside>
+    </div>
+    <p class="muted small">Brightness: E Exalted, P Prosperous, F Favorable, N Neutral, W Weak. Green stars are auspicious, red stars are malefic. Gold border: Life palace; shaded: the palace of ${viewYear}; dashed border: the current 10-year period. The number at the bottom right is the age at which each 10-year period begins. Tap a palace to read it.</p>
+    <div class="two">
+      <div class="card"><h3>10-year periods</h3><div class="tscroll"><table class="tbl"><tr><th>Ages</th><th>Years</th><th>Palace</th><th>Major stars</th></tr>${decades.map((d) => `<tr class="${yl.decade && d.fromAge === yl.decade.fromAge ? "hl" : ""}"><td>${d.fromAge}–${d.toAge}</td><td>${d.fromYear}–${d.toYear}</td><td>${short(d.palace)}</td><td>${d.majorStars.join(", ") || "—"}</td></tr>`).join("")}</table></div></div>
+      <div class="card"><h3>The year ${viewYear} (${yl.yearPillar})</h3>
+        <p>Age ${yl.age} by the Chinese count. The year falls in the <b>${short(yl.yearPalace.palace)}</b> palace, the minor period in <b>${short(yl.minorLimit.palace)}</b> and the 10-year period in <b>${yl.decade ? short(yl.decade.palace) : "—"}</b>.</p>
+        <h4>Yearly Four Transformations</h4><ul>${yl.transformations.map((t) => `<li><b>${t.type}</b>: ${t.star} in ${short(t.palace)}. <span class="muted small">${TRANSFORMATIONS[t.type] || ""}</span></li>`).join("")}</ul>
+        <h4>Monthly palaces</h4><div class="months">${yl.months.map((m) => `<span>M${m.month}: ${short(m.palace)}</span>`).join("")}</div></div>
+    </div>
+    ${pats.length ? `<div class="card"><h3>Patterns in this chart</h3>${pats.map((x) => `<div class="star"><b>${x.name}</b> <span class="muted">${x.nameHan} · ${short(x.palace)}</span><p>${esc(x.description)}</p></div>`).join("")}</div>` : ""}
+    <p class="disclaimer">Zi Wei Dou Shu is a traditional system, not a proven science. Do not use it for health, financial or legal decisions. Stars are placed by the Zi Wei Dou Shu Quan Shu with the common modern conventions; the lunar date follows the birth time zone (${fmtTz(tz)}).</p>`;
+  return { html, mount(root) {
+    mountProfileBar(root, rerender);
+    $$(".tv-cell", root).forEach((b) => b.onclick = () => { $$(".tv-cell.sel", root).forEach((x) => x.classList.remove("sel")); b.classList.add("sel"); $("#zw-detail", root).innerHTML = detail(+b.dataset.p); if (innerWidth < 900) $("#zw-detail", root).scrollIntoView({ behavior: "smooth" }); });
+    $(`.tv-cell[data-p="${sel}"]`, root)?.classList.add("sel");
+    $("#zw-year", root).onchange = (e) => { const v = +e.target.value; if (v >= 1901 && v <= 2099) { store.set("zwYear", v); rerender(); } };
+    $("#zw-svg", root).onclick = () => { const dark = document.documentElement.dataset.theme === "dark"; const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog"); m.innerHTML = `<div class="modal-in"><button class="btn ghost modal-x">Close</button><div class="svgbox">${ch.toSvg(dark ? { theme: "dark" } : {})}</div><p class="muted small">Take a screenshot to keep it.</p></div>`; m.onclick = (e) => { if (e.target === m || e.target.classList.contains("modal-x")) m.remove(); }; document.body.appendChild(m); };
+  } };
+}
+
+// ---------- BaZi ----------
+export function pageBaZi() {
+  const miss = needProfile("a BaZi chart");
+  if (miss) return { html: `<h1>BaZi (Four Pillars of Destiny)</h1>${profileBar()}${miss}`, mount: (r) => mountProfileBar(r, rerender) };
+  const p = activeProfile();
+  const bz = BT.castBaZi({ date: p.date, time: p.time || undefined, gender: p.gender, lang: "en" });
+  const keys = [["hour", "Hour"], ["day", "Day"], ["month", "Month"], ["year", "Year"]];
+  const count = { Wood: 0, Fire: 0, Earth: 0, Metal: 0, Water: 0 };
+  for (const [k] of keys) { const P = bz.pillars[k]; if (!P) continue; count[P.stemElement]++; count[P.branchElement]++; }
+  const total = Object.values(count).reduce((a, b) => a + b, 0);
+  const year = new Date().getFullYear(), ml = BT.minorLuck(bz, year);
+  const tgs = new Set(); for (const [k] of keys) { const P = bz.pillars[k]; if (!P) continue; if (P.tenGod && P.tenGod !== "Day Master") tgs.add(P.tenGod); P.hiddenStems.forEach((h) => h.tenGod && tgs.add(h.tenGod)); }
+  const notes = bz.notes.filter((n) => !/Vietnam|UTC\+7/i.test(n));
+  const html = `
+    <h1>BaZi (Four Pillars of Destiny)</h1>${profileBar()}
+    <div class="card"><div class="tscroll"><table class="bz">
+      <tr><th></th>${keys.map(([, n]) => `<th>${n} pillar</th>`).join("")}</tr>
+      <tr><td class="lbl">Ten God</td>${keys.map(([k]) => `<td>${bz.pillars[k] ? (k === "day" ? "<b>Day Master</b>" : bz.pillars[k].tenGod || "") : ""}</td>`).join("")}</tr>
+      <tr class="big"><td class="lbl">Stem</td>${keys.map(([k]) => { const P = bz.pillars[k]; return `<td>${P ? `<span class="hanh" style="--c:${ELEMENTS[P.stemElement].color}">${P.stem}</span><small>${P.stemElement}</small>` : "<span class='muted'>?</span>"}</td>`; }).join("")}</tr>
+      <tr class="big"><td class="lbl">Branch</td>${keys.map(([k]) => { const P = bz.pillars[k]; return `<td>${P ? `<span class="hanh" style="--c:${ELEMENTS[P.branchElement].color}">${P.branch}</span><small>${P.branchElement}</small>` : "<span class='muted'>?</span>"}</td>`; }).join("")}</tr>
+      <tr><td class="lbl">Hidden stems</td>${keys.map(([k]) => `<td class="small">${bz.pillars[k]?.hiddenStems.map((h) => `${h.stem} (${h.tenGod || ""})`).join("<br>") || ""}</td>`).join("")}</tr>
+      <tr><td class="lbl">Na Yin</td>${keys.map(([k]) => `<td class="small">${bz.pillars[k]?.naYin || ""}</td>`).join("")}</tr>
+      <tr><td class="lbl">Life stage</td>${keys.map(([k]) => `<td class="small">${bz.pillars[k]?.stage || ""}</td>`).join("")}</tr>
+      <tr><td class="lbl">Symbolic stars</td>${keys.map(([k]) => `<td class="small">${bz.pillars[k]?.stars?.join(", ") || ""}</td>`).join("")}</tr>
+    </table></div>${!p.time ? `<p class="warn small">No birth time, so only three pillars are shown.</p>` : ""}</div>
+    <div class="two">
+      <div class="card"><h3>Day Master: ${bz.dayMaster.stem} (${bz.dayMaster.yinYang} ${bz.dayMaster.element})</h3><p>${DAY_MASTER[bz.dayMaster.stem] || ""}</p>
+        <h4>Five elements in the ${p.time ? "8" : "6"} characters</h4>
+        ${Object.entries(count).map(([h, n]) => `<div class="bar"><span>${h}</span><div><i style="width:${(n / total) * 100}%;background:${ELEMENTS[h].color}"></i></div><b>${n}</b></div>`).join("")}
+        <p class="muted small">A simple count of the visible stems and branches; hidden stems and the season of birth are not weighted. An element with 0 is often seen as the one to strengthen.</p></div>
+      <div class="card"><h3>Ten Gods in this chart</h3><ul>${[...tgs].map((t) => `<li><b>${t}</b>: ${TEN_GODS[t] || ""}</li>`).join("")}</ul></div>
+    </div>
+    <div class="card"><h3>10-year luck pillars</h3><p class="small">${esc(bz.luck.explanation)}</p>
+      <div class="luck">${bz.luck.pillars.map((L) => `<div class="lk ${year >= L.fromYear && year <= L.toYear ? "hl" : ""}"><b>${L.label}</b><small>${L.fromYear ?? ""}–${L.toYear ?? ""}</small><small>${L.fromAge != null ? "from age " + L.fromAge : ""}</small></div>`).join("")}</div>
+      ${ml ? `<p>Minor luck for ${year}: <b>${ml.label}</b></p>` : ""}</div>
+    <p class="disclaimer">The birth time is read as the local clock time at the birthplace. The year pillar changes at Start of Spring (around February 4) and the month pillar at each sectional solar term. ${notes.map(esc).join(" ")} BaZi is a traditional system, for reflection and cultural interest only.</p>`;
+  return { html, mount: (r) => mountProfileBar(r, rerender) };
+}
+
+// ---------- Numerology ----------
+export function pageNumerology() {
+  const p = activeProfile();
+  const st = store.get("num", { name: p?.name || "", date: p?.date || "1990-01-01" });
+  const html = `<h1>Numerology</h1>
+    <div class="card form-inline"><label>Full birth name<input id="nm-name" value="${esc(st.name)}" placeholder="Alex Chen" autocomplete="name"></label><label>Birth date<input type="date" id="nm-date" value="${st.date}"></label>${p ? `<button class="btn ghost" id="nm-fill">Use my profile</button>` : ""}</div>
+    <div id="nm-out" aria-live="polite"></div>
+    <p class="disclaimer">Pythagorean system: letters A–Z are counted (accents are ignored) and the master numbers 11, 22 and 33 are kept. Numerology is a tradition, not a science.</p>`;
+  return { html, mount(root) {
+    const run = () => {
+      const name = $("#nm-name", root).value.trim(), date = $("#nm-date", root).value; store.set("num", { name, date });
+      if (!date) return; let n;
+      try { n = NS.numerology({ name: name || "A", birthDate: date, today: todayIso(), lang: "en" }); } catch (e) { $("#nm-out", root).innerHTML = `<p class="warn">${esc(e.message)}</p>`; return; }
+      const box = (k, v) => `<div class="nbox"><div class="nnum">${v}</div><div class="nlbl">${n.labels[k]}</div></div>`;
+      const core = name ? ["lifePath", "expression", "soulUrge", "personality", "birthday", "attitude", "maturity"] : ["lifePath", "birthday", "attitude"];
+      $("#nm-out", root).innerHTML = `
+        <div class="nboxes">${core.map((k) => box(k, n[k])).join("")}</div>
+        <div class="card"><h3>Life Path ${n.lifePath}: ${NUMBERS[n.lifePath]?.title || ""}</h3><p>${NUMBERS[n.lifePath]?.text || ""}</p>
+        ${name ? `<h4>Expression ${n.expression}: ${NUMBERS[n.expression]?.title || ""}</h4><p>${NUMBERS[n.expression]?.text || ""}</p><h4>Soul Urge ${n.soulUrge}</h4><p>What you long for inside: ${NUMBERS[n.soulUrge]?.text || ""}</p>` : `<p class="muted">Enter your full birth name to see your Expression, Soul Urge and Personality numbers.</p>`}</div>
+        <div class="two">
+          <div class="card"><h3>Your current cycle</h3><p><b>Personal Year ${n.personalYear}:</b> ${PERSONAL_YEAR[n.personalYear] || ""}</p><p>Personal Month ${n.personalMonth} · Personal Day ${n.personalDay}</p>
+            <h4>Pinnacles & challenges</h4><div class="tscroll"><table class="tbl"><tr><th>Period</th><th>Pinnacle</th><th>Challenge</th></tr>${n.pinnacles.map((x, i) => `<tr><td>${x.toAge ? "Until age " + x.toAge : "Rest of life"}</td><td>${x.number}</td><td>${n.challenges[i]}</td></tr>`).join("")}</table></div>
+            ${n.karmicDebt ? `<p>Karmic debt: <b>${n.karmicDebt}</b></p>` : ""}</div>
+          <div class="card"><h3>Birth date grid</h3><div class="pgrid">${[3, 6, 9, 2, 5, 8, 1, 4, 7].map((d) => `<div class="${n.grid[d] ? "on" : ""}">${n.grid[d] ? String(d).repeat(n.grid[d]) : ""}</div>`).join("")}</div><p class="muted small">Empty squares are digits missing from your birth date.</p></div>
+        </div>`;
+    };
+    $("#nm-name", root).oninput = run; $("#nm-date", root).onchange = run;
+    const fb = $("#nm-fill", root); if (fb) fb.onclick = () => { $("#nm-name", root).value = p.name; $("#nm-date", root).value = p.date; run(); };
+    run();
+  } };
+}
+
+// ---------- Birth chart ----------
+function wheelSvg(c) {
+  const R = 190, cx = 210, cy = 210, rot = c.asc != null ? 180 - c.asc : 180; // Ascendant on the left
+  const pt = (lon, r) => { const a = (lon + rot) * Math.PI / 180; return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
+  let s = `<svg viewBox="0 0 420 420" class="wheel" role="img" aria-label="Birth chart wheel"><circle cx="${cx}" cy="${cy}" r="${R}" class="w-o"/><circle cx="${cx}" cy="${cy}" r="${R - 32}" class="w-i"/><circle cx="${cx}" cy="${cy}" r="${R - 110}" class="w-c"/>`;
+  for (let i = 0; i < 12; i++) {
+    const [x1, y1] = pt(i * 30, R), [x2, y2] = pt(i * 30, R - 32); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="w-l"/>`;
+    const [tx, ty] = pt(i * 30 + 15, R - 16); s += `<text x="${tx}" y="${ty}" class="w-sign" text-anchor="middle" dominant-baseline="central">${SIGNS[i].sym}</text>`;
+  }
+  if (c.cusps) c.cusps.forEach((L, i) => { const [x1, y1] = pt(L, R - 32), [x2, y2] = pt(L, R - 110); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="w-h ${i % 3 === 0 ? "ang" : ""}"/>`; const [tx, ty] = pt(L + 15, R - 100); s += `<text x="${tx}" y="${ty}" class="w-hn" text-anchor="middle" dominant-baseline="central">${i + 1}</text>`; });
+  for (const a of c.aspects) { const [x1, y1] = pt(a.a.lon, R - 110), [x2, y2] = pt(a.b.lon, R - 110); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="w-a ${a.type.kind === "good" ? "tot" : a.type.kind === "bad" ? "xau" : "trung"}"/>`; }
+  const placed = [...c.planets].sort((a, b) => a.lon - b.lon); let last = -99, lvl = 0;
+  for (const p of placed) { lvl = p.lon - last < 7 ? lvl + 1 : 0; last = p.lon; const r = R - 52 - (lvl % 3) * 18; const [x, y] = pt(p.lon, r); const [x0, y0] = pt(p.lon, R - 32);
+    s += `<line x1="${x0}" y1="${y0}" x2="${pt(p.lon, R - 40)[0]}" y2="${pt(p.lon, R - 40)[1]}" class="w-tick"/><text x="${x}" y="${y}" class="w-pl" text-anchor="middle" dominant-baseline="central"><title>${p.name} ${fmtDeg(p.lon)}</title>${p.sym}</text>`; }
+  if (c.asc != null) { const [x, y] = pt(c.asc, R + 12); s += `<text x="${x}" y="${y}" class="w-ax" text-anchor="middle" dominant-baseline="central">AC</text>`; const [mx, my] = pt(c.mc, R + 12); s += `<text x="${mx}" y="${my}" class="w-ax" text-anchor="middle" dominant-baseline="central">MC</text>`; }
+  return s + `</svg>`;
+}
+export function pageBirthChart() {
+  const p = activeProfile();
+  const st = store.get("chart", { houses: "whole" });
+  if (!p) return { html: `<h1>Birth chart</h1>${needProfile("your birth chart")}<h2>The 12 zodiac signs</h2>${signsGrid()}` };
+  const place = placeOf(p), hasTime = !!p.time, tz = tzOf(p);
+  const utc = toUtc(p.date, p.time || "12:00", tz);
+  const c = natalChart(utc, place && hasTime ? place.lat : null, place && hasTime ? place.lon : null, st.houses);
+  const sun = c.planets[0], moon = c.planets[1], sS = signOf(sun.lon);
+  const cusp = sS.deg < 1.2 || sS.deg > 28.8;
+  const html = `<h1>Birth chart</h1>${profileBar()}
+    <div class="two">
+      <div class="card sun-card"><div class="sign-ico">${sS.sym}</div><h3>Sun in ${sS.name}</h3><p>${sS.text}</p><p class="muted small">${sS.element} sign · ruled by ${sS.ruler} · ${sS.from} – ${sS.to}</p>
+        ${cusp ? `<p class="warn small">You were born close to a sign change, so the result depends on your exact birth time and time zone.</p>` : ""}
+        <p><b>Moon:</b> ${fmtDeg(moon.lon)}${!hasTime ? " <span class='muted small'>(estimated at noon; the Moon moves about 13° a day)</span>" : ""}</p>
+        ${c.asc != null ? `<p><b>Ascendant (rising sign):</b> ${fmtDeg(c.asc)} · <b>Midheaven (MC):</b> ${fmtDeg(c.mc)}</p>` : `<p class="muted small">The Ascendant and the 12 houses need a birth time and a birth place. ${!place ? "This profile has no birth place yet." : ""}</p>`}
+        ${c.asc != null ? `<label>House system <select id="bc-h"><option value="whole" ${st.houses === "whole" ? "selected" : ""}>Whole sign</option><option value="equal" ${st.houses === "equal" ? "selected" : ""}>Equal houses</option></select></label>` : ""}
+      </div>
+      <div class="card center">${wheelSvg(c)}<p class="muted xs">Tropical zodiac · ${place && hasTime ? esc(place.name) : "no birth place/time"} · ${fmtTz(tz)}</p></div>
+    </div>
+    <div class="card"><h3>Planet positions</h3><div class="tscroll"><table class="tbl"><tr><th>Planet</th><th>Position</th>${c.cusps ? "<th>House</th>" : ""}<th>Meaning</th></tr>
+      ${c.planets.map((pl) => `<tr><td><span class="pl-ky">${pl.sym}</span> ${pl.name}${pl.retro ? ' <span class="pill">retrograde</span>' : ""}</td><td>${fmtDeg(pl.lon)}</td>${c.cusps ? `<td title="${HOUSES[pl.house - 1]}">${pl.house}</td>` : ""}<td class="small">${pl.text}${c.cusps ? ` In house ${pl.house}: ${HOUSES[pl.house - 1].toLowerCase()}.` : ""}</td></tr>`).join("")}</table></div></div>
+    <div class="card"><h3>Major aspects</h3>${c.aspects.length ? `<ul class="asp">${c.aspects.sort((a, b) => a.orb - b.orb).map((a) => `<li class="${a.type.kind === "good" ? "tot" : a.type.kind === "bad" ? "xau" : ""}"><b>${a.a.name} ${a.type.sym} ${a.b.name}</b> – ${a.type.name} (orb ${a.orb.toFixed(1)}°): ${a.type.text}</li>`).join("")}</ul>` : "<p>No major aspects.</p>"}</div>
+    <h2>The 12 zodiac signs</h2>${signsGrid()}
+    <p class="disclaimer">Planet positions are computed with Astronomy Engine (accurate to under one arcminute). Astrology is a traditional system, for reflection only.</p>`;
+  return { html, mount(root) { mountProfileBar(root, rerender); const h = $("#bc-h", root); if (h) h.onchange = () => { store.set("chart", { houses: h.value }); rerender(); }; } };
+}
+function signsGrid() {
+  return `<div class="zgrid">${SIGNS.map((s) => `<div class="zc"><b>${s.sym} ${s.name}</b><span>${s.from} – ${s.to}</span><small>${s.element} · ${s.text}</small></div>`).join("")}</div>`;
+}

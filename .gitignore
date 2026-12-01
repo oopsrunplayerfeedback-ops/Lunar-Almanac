@@ -1,0 +1,6 @@
+# Thư mục do bộ sinh trang tạo ra (GitHub Actions tự tạo lại, không cần đẩy lên)
+dist/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

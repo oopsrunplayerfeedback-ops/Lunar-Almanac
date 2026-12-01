@@ -1,0 +1,19 @@
+{
+  "name": "Lunar Almanac",
+  "tagline": "Lunar Calendar & Astrology",
+  "contact": "",
+  "googleSiteVerification": "",
+  "adsenseClient": "",
+  "stats": { "firebaseDatabaseURL": "", "firebaseApiKey": "" },
+  "calendar": "CN",
+  "calendarFrom": 2000,
+  "calendarTo": 2035,
+  "indexDaysFrom": 2024,
+  "indexDaysTo": 2030,
+  "ageFrom": 1940,
+  "ageTo": 2030,
+  "luckyDaysFrom": "2026-01",
+  "luckyDaysTo": "2028-12",
+  "newYearFrom": 2024,
+  "newYearTo": 2035
+}

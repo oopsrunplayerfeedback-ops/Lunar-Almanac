@@ -1,0 +1,23 @@
+# Nhờ Cloudflare Pages dựng lại website mỗi ngày một lần.
+# Cần cho: bài viết hẹn giờ (publishedAt trong tương lai) tự hiện ra, và các liên kết "năm nay" luôn đúng.
+# Cloudflare chỉ tự dựng khi bạn đẩy mã, nên tệp này gọi "Deploy hook" của Cloudflare hằng ngày.
+# Cách bật: Cloudflare → Workers & Pages → dự án → Settings → Builds → Deploy hooks → tạo hook (nhánh main), sao chép địa chỉ.
+# Rồi GitHub → Settings → Secrets and variables → Actions → New repository secret: tên CF_DEPLOY_HOOK, giá trị là địa chỉ vừa chép.
+# Chưa có secret thì tệp này không làm gì cả.
+name: Cloudflare rebuild
+
+on:
+  schedule:
+    - cron: "7 0 * * *"   # 00:07 UTC = 09:07 giờ Hàn Quốc
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gọi Cloudflare deploy hook
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Chưa có secret CF_DEPLOY_HOOK, bỏ qua."; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Đã nhờ Cloudflare dựng lại."
