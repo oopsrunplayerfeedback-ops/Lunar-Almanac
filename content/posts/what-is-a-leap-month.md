@@ -6,7 +6,7 @@ description: "Why the Chinese calendar adds a 13th month about every three years
 image: "what-is-a-leap-month.jpg"
 imageAlt: "Thirteen moons arranged in a circle"
 tool: "lunar-date-converter"
-draft: true
+draft: false
 ---
 
 A leap month is an extra month that the Chinese calendar adds about every three years, giving that lunar year 13 months instead of 12. It exists because twelve lunar months last only about 354 days, eleven days less than a solar year. Without leap months, Chinese New Year would drift through the seasons and arrive in summer within a few decades.
