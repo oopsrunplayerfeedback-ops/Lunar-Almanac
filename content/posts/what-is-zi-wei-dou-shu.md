@@ -1,12 +1,12 @@
 ---
 title: "What Is Zi Wei Dou Shu (Purple Star Astrology)?"
 slug: "what-is-zi-wei-dou-shu"
-publishedAt: "2026-12-04T09:00:00+09:00"
+publishedAt: "2026-11-03T09:00:00+09:00"
 description: "A beginner's guide to Zi Wei Dou Shu, or Purple Star Astrology: the 12 palaces, the 14 major stars, what you need to cast a chart and how to read it."
 image: "what-is-zi-wei-dou-shu.jpg"
 imageAlt: "A chart of twelve palaces around a purple star"
 tool: "zi-wei-dou-shu"
-draft: true
+draft: false
 ---
 
 Zi Wei Dou Shu, usually translated as Purple Star Astrology, is a Chinese system of astrology that maps a person's life onto 12 "palaces" and places more than a hundred stars among them according to the lunar birth date and birth hour. The stars in each palace describe how that area of life — career, wealth, marriage, health and so on — tends to unfold.

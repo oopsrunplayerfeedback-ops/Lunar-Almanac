@@ -1,12 +1,12 @@
 ---
 title: "What Are Auspicious Hours in the Chinese Calendar?"
 slug: "what-are-auspicious-hours"
-publishedAt: "2026-12-02T15:00:00+09:00"
+publishedAt: "2026-11-03T15:00:00+09:00"
 description: "The Chinese day has 12 double hours, and six of them are lucky Yellow Path hours. Here is how they work and how to use them."
 image: "what-are-auspicious-hours.jpg"
 imageAlt: "A clock face with the twelve zodiac animals"
 tool: "today"
-draft: true
+draft: false
 ---
 
 Auspicious hours are the lucky two-hour periods of a day in the traditional Chinese almanac. The day is split into 12 "double hours", each named after a zodiac animal, and on any given day six of them are considered lucky Yellow Path hours. They change every day, following the day's earthly branch.

@@ -1,12 +1,12 @@
 ---
 title: "Chinese and Korean Lunar Calendars: Why Dates Can Differ"
 slug: "chinese-and-korean-lunar-calendars"
-publishedAt: "2026-12-03T09:00:00+09:00"
+publishedAt: "2026-11-02T09:00:00+09:00"
 description: "Korean Seollal 2027 falls a day after Chinese New Year. Learn why Chinese, Korean and Vietnamese lunar dates sometimes differ, with real examples."
 image: "chinese-and-korean-lunar-calendars.jpg"
 imageAlt: "Two moons over a map of East Asia"
 tool: "chinese-calendar"
-draft: true
+draft: false
 ---
 
 The Chinese, Korean and Vietnamese lunar calendars follow the same rules, but each one counts days in its own time zone. When a new moon happens close to midnight, it can fall on one date in Beijing and on the next date in Seoul, so the lunar month — and sometimes the New Year — starts a day apart. In 2027, Chinese New Year is on February 6, while Korean Seollal is on February 7.

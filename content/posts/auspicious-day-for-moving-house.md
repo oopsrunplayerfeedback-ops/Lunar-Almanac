@@ -1,12 +1,12 @@
 ---
 title: "How to Find an Auspicious Day for Moving House"
 slug: "auspicious-day-for-moving-house"
-publishedAt: "2026-12-03T15:00:00+09:00"
+publishedAt: "2026-11-01T15:00:00+09:00"
 description: "How the Chinese almanac picks a lucky day to move house: Yellow Path days, the day officers, zodiac clashes and a step-by-step method."
 image: "auspicious-day-for-moving-house.jpg"
 imageAlt: "A house under a rising moon"
 tool: "auspicious-days"
-draft: true
+draft: false
 ---
 
 To find an auspicious day for moving house with the Chinese almanac, look for a Yellow Path day whose day officer favors moving, avoid days that clash with your zodiac sign, and then start the move in a lucky hour. In January 2027, for example, ten days pass these basic rules for moving, including January 5, 6, 12 and 14.
