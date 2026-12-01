@@ -1,7 +1,7 @@
 ---
 title: "Chinese and Korean Lunar Calendars: Why Dates Can Differ"
 slug: "chinese-and-korean-lunar-calendars"
-publishedAt: "2026-11-02T09:00:00+09:00"
+publishedAt: "2026-12-08T09:00:00+09:00"
 description: "Korean Seollal 2027 falls a day after Chinese New Year. Learn why Chinese, Korean and Vietnamese lunar dates sometimes differ, with real examples."
 image: "chinese-and-korean-lunar-calendars.jpg"
 imageAlt: "Two moons over a map of East Asia"
@@ -32,6 +32,19 @@ If the new moon happens at 11:30 pm in Beijing, it is already 12:30 am the next 
 
 The 1985 case is the most striking. Vietnam celebrated Tet a whole month before China: a new moon that fell on different calendar days in UTC+7 and UTC+8 changed how the winter months of 1984–85 were numbered, so the New Year itself moved by a month.
 
+## Leap months can differ too
+
+A difference of one day at a new moon can also move a **leap month**. Leap months are placed by the solar terms: the first lunar month without a major solar term becomes the leap month. If a new moon and a solar term fall within an hour of each other, one country can end up with the leap month in a different place. This is rare, but it is exactly what happened in 1984–85: China and Korea had a leap 10th month in 1984, while Vietnam's leap month came later, as a leap 2nd month in 1985. Our article on [what a leap month is](/blog/what-is-a-leap-month/) explains the rule in more detail.
+
+## What changes when the calendars disagree
+
+When China and Korea start a month on different days, every date in that month shifts by one:
+
+- **Seollal and Chuseok.** Korea's two biggest holidays follow the Korean lunar calendar. In 2027, Seollal is February 7 while Chinese New Year is February 6. Chuseok and the Mid-Autumn Festival both fall on September 15, 2027, because the calendars agree that month.
+- **Lunar birthdays.** Many Korean families, especially older generations, celebrate birthdays on the lunar date. Converting with the Chinese calendar can put the celebration a day off.
+- **Ancestral rites (jesa).** Memorial days are usually kept on the lunar date of death, so the right calendar matters.
+- **Almanac readings.** The day's stem and branch never change between countries, because they follow an unbroken 60-day cycle. Lunar dates, and anything tied to them such as the moon taboo days, can shift.
+
 ## Does it matter which calendar I use?
 
 For most days the three calendars agree. Differences appear only on a few dates around a new moon, but those dates can include New Year and family anniversaries. Use the calendar your family follows: a lunar birthday recorded in Korea should be converted with the Korean calendar.
@@ -41,3 +54,11 @@ For most days the three calendars agree. Differences appear only on a few dates 
 Every calendar tool here has a calendar choice at the top: Chinese (UTC+8), Vietnamese (UTC+7) or Korean (UTC+9). Your choice is remembered, and the lunar date, lucky days, festivals and countdowns all follow it. Try it on February 6, 2027 in the [monthly calendar](/chinese-calendar/?d=2027-02-06): the Chinese calendar shows the 1st day of the 1st month, the Korean calendar the 30th day of the 12th month.
 
 You can also convert dates in any of the three calendars with the [lunar date converter](/lunar-date-converter/).
+
+## Frequently asked questions
+
+**Is the Korean lunar calendar the same as the Chinese one?** It uses the same astronomical rules. The only difference is the time zone (UTC+9 instead of UTC+8), so on most days the dates are identical.
+
+**Why is Seollal on February 7, 2027?** The new moon that starts the year falls just before midnight on February 6 in China time (around 23:56), which is already after midnight on February 7 in Korea.
+
+**Does my Chinese zodiac animal change?** Only if you were born between two different New Year dates, as in early 1985 for Vietnam. Our guide to the [12 zodiac animals](/blog/chinese-zodiac-animals-in-order/) explains how the years are counted.

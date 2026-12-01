@@ -1,7 +1,7 @@
 ---
 title: "What Is a Leap Month in the Chinese Calendar?"
 slug: "what-is-a-leap-month"
-publishedAt: "2026-12-01T09:00:00+09:00"
+publishedAt: "2026-12-01T20:30:00+09:00"
 description: "Why the Chinese calendar adds a 13th month about every three years, how the leap month is chosen, and the leap months from 2023 to 2033."
 image: "what-is-a-leap-month.jpg"
 imageAlt: "Thirteen moons arranged in a circle"

@@ -1,7 +1,7 @@
 ---
 title: "What Is Zi Wei Dou Shu (Purple Star Astrology)?"
 slug: "what-is-zi-wei-dou-shu"
-publishedAt: "2026-11-03T09:00:00+09:00"
+publishedAt: "2026-12-17T09:00:00+09:00"
 description: "A beginner's guide to Zi Wei Dou Shu, or Purple Star Astrology: the 12 palaces, the 14 major stars, what you need to cast a chart and how to read it."
 image: "what-is-zi-wei-dou-shu.jpg"
 imageAlt: "A chart of twelve palaces around a purple star"
@@ -29,10 +29,29 @@ Each palace stands for one area of life. The most important is the Life palace, 
 
 The heart of a chart is 14 major stars, such as the Purple Star (authority), the Celestial Mechanism (strategy), the Military Song (money and willpower), the Greedy Wolf (desire and social life) and the Seven Killings (boldness and risk). Each star has a brightness, from exalted to weak, that shows whether its good or difficult side comes through more. Dozens of minor stars and the Four Transformations (prosperity, power, fame and obstacle) add detail.
 
+## How to read your Life palace in three steps
+
+1. **Find the Life palace** (命宫). Its major stars describe your core temperament. For example, the Sun suggests generosity and visibility, and the Moon gentleness and care.
+2. **Look at its three partners.** The palace opposite (Travel) and the two in a triangle with it (Career and Wealth) together form the "three directions and four positions" (三方四正), which color everything in the Life palace.
+3. **Check brightness and transformations.** An exalted star expresses its best side. A weak star, or one with the obstacle transformation, points to an area that needs patience.
+
+If the Life palace has no major star, it is called "empty". Practitioners then borrow the stars from the opposite palace. That's not a bad sign, just a more flexible personality.
+
+## Zi Wei Dou Shu or BaZi?
+
+| | Zi Wei Dou Shu | BaZi (Four Pillars) |
+| --- | --- | --- |
+| Based on | Lunar calendar date and hour | Solar terms and the 60-day cycle |
+| Main tool | 12 palaces with 100+ stars | 8 characters and the five elements |
+| Strength | Detailed picture of each life area | Elemental balance and timing |
+| Birth time | Essential | Recommended (6 characters without it) |
+
+Many practitioners use both: BaZi to understand the elemental balance, and Zi Wei to see how it plays out in career, relationships and wealth. You can read about the other system in [What is BaZi?](/blog/what-is-bazi/). For the elements both systems share, see [the five elements in Chinese astrology](/blog/five-elements-chinese-astrology/).
+
 ## Luck periods and yearly readings
 
 A chart is not only a portrait. It also moves through 10-year luck periods, each tied to one palace, and every year activates another palace and a new set of the Four Transformations. That is how practitioners talk about "your 2027".
 
 ## Try it
 
-Create a birth profile and cast your chart with our free [Zi Wei Dou Shu calculator](/zi-wei-dou-shu/). Tap any palace to read its stars, then browse the [14 major stars and 12 palaces](/zi-wei-dou-shu/guide/). As with any astrology, use it for reflection rather than for medical, financial or legal decisions.
+Create a birth profile and cast your chart with our free [Zi Wei Dou Shu calculator](/zi-wei-dou-shu/). Tap any palace to read its stars, then browse the [14 major stars and 12 palaces](/zi-wei-dou-shu/guide/). Good places to start are the [Life palace](/zi-wei-dou-shu/palaces/life/) and the [Purple Star](/zi-wei-dou-shu/stars/purple-star/) itself. As with any astrology, use it for reflection rather than for medical, financial or legal decisions.
