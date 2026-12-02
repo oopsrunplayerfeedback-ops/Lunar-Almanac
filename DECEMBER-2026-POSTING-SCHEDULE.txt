@@ -1,0 +1,74 @@
+DECEMBER 2026 POSTING SCHEDULE – LUCKY ALMANAC
+
+December 1 has three posts (09:00, 15:00 and 20:30 Korea time); from December 2 to 31 there is one post a day at 09:00.
+A post appears on the site in the next automatic build after its time: builds run at 09:23, 11:23 and 14:23 Korea time,
+so a 09:00 post usually appears around 09:25–09:30 (if GitHub skips the 09:23 run, it appears in the next one), and a post
+set after 14:23 appears the next morning. Daily rebuilds must be turned on (Cloudflare deploy hook, see README.md).
+To hold back a post: open its file, change  draft: false  to  draft: true , then Commit and Push.
+
+ 1. Tue, Dec  1, 2026  09:00  How to Read a Lunar Calendar
+    File: content/posts/how-to-read-a-lunar-calendar.md
+ 2. Tue, Dec  1, 2026  15:00  How to Convert a Lunar Date to the Gregorian Calendar
+    File: content/posts/how-to-convert-a-lunar-date.md
+ 3. Tue, Dec  1, 2026  20:30  What Is a Leap Month in the Chinese Calendar?
+    File: content/posts/what-is-a-leap-month.md
+ 4. Wed, Dec  2, 2026  09:00  December 2026 Lunar Calendar: Key Dates and Lucky Days
+    File: content/posts/2026-12-02-december-2026-lunar-calendar.md
+ 5. Thu, Dec  3, 2026  09:00  What Are Auspicious Hours in the Chinese Calendar?
+    File: content/posts/what-are-auspicious-hours.md
+ 6. Fri, Dec  4, 2026  09:00  The 12 Chinese Zodiac Animals in Order (and the Great Race)
+    File: content/posts/2026-12-04-chinese-zodiac-animals-in-order.md
+ 7. Sat, Dec  5, 2026  09:00  Major Snow Solar Term 2026: Dates, Meaning and Customs
+    File: content/posts/2026-12-05-major-snow-solar-term.md
+ 8. Sun, Dec  6, 2026  09:00  The 24 Solar Terms of the Chinese Calendar, Explained
+    File: content/posts/2026-12-06-the-24-solar-terms.md
+ 9. Mon, Dec  7, 2026  09:00  Yellow Path and Black Path Days: What They Mean
+    File: content/posts/2026-12-07-yellow-path-and-black-path-days.md
+10. Tue, Dec  8, 2026  09:00  Chinese and Korean Lunar Calendars: Why Dates Can Differ
+    File: content/posts/chinese-and-korean-lunar-calendars.md
+11. Wed, Dec  9, 2026  09:00  Chinese Zodiac 2027: Year of the Fire Goat
+    File: content/posts/2026-12-09-year-of-the-fire-goat-2027.md
+12. Thu, Dec 10, 2026  09:00  Heavenly Stems and Earthly Branches: A Beginner's Guide
+    File: content/posts/2026-12-10-heavenly-stems-and-earthly-branches.md
+13. Fri, Dec 11, 2026  09:00  Tai Sui 2027: Which Zodiac Signs Clash With the Goat Year
+    File: content/posts/2026-12-11-tai-sui-2027.md
+14. Sat, Dec 12, 2026  09:00  The Five Elements in Chinese Astrology (Wu Xing)
+    File: content/posts/2026-12-12-five-elements-chinese-astrology.md
+15. Sun, Dec 13, 2026  09:00  The 12 Day Officers (Jian Chu) in the Chinese Almanac
+    File: content/posts/2026-12-13-the-12-day-officers.md
+16. Mon, Dec 14, 2026  09:00  When Does the Year of the Horse End? (February 5, 2027)
+    File: content/posts/2026-12-14-when-does-the-year-of-the-horse-end.md
+17. Tue, Dec 15, 2026  09:00  Dongzhi Festival 2026: Winter Solstice Traditions
+    File: content/posts/2026-12-15-dongzhi-festival-2026.md
+18. Wed, Dec 16, 2026  09:00  What Is BaZi? The Four Pillars of Destiny Explained
+    File: content/posts/2026-12-16-what-is-bazi.md
+19. Thu, Dec 17, 2026  09:00  What Is Zi Wei Dou Shu (Purple Star Astrology)?
+    File: content/posts/what-is-zi-wei-dou-shu.md
+20. Fri, Dec 18, 2026  09:00  Born in January or February? How to Find Your Chinese Zodiac
+    File: content/posts/2026-12-18-chinese-zodiac-born-in-january-or-february.md
+21. Sat, Dec 19, 2026  09:00  Capricorn Season 2026–27: Dates, Traits and What to Focus On
+    File: content/posts/2026-12-19-capricorn-season.md
+22. Sun, Dec 20, 2026  09:00  Zodiac Clash Days: Why a Day 'Clashes' With Your Sign
+    File: content/posts/2026-12-20-zodiac-clash-days.md
+23. Mon, Dec 21, 2026  09:00  Chinese Zodiac Compatibility: Trines, Harmonies and Clashes
+    File: content/posts/2026-12-21-chinese-zodiac-compatibility-trines.md
+24. Tue, Dec 22, 2026  09:00  How to Choose a Wedding Date With the Chinese Almanac
+    File: content/posts/2026-12-22-how-to-choose-a-wedding-date.md
+25. Wed, Dec 23, 2026  09:00  How to Find an Auspicious Day for Moving House
+    File: content/posts/auspicious-day-for-moving-house.md
+26. Thu, Dec 24, 2026  09:00  How to Cast an I Ching Reading With Three Coins
+    File: content/posts/2026-12-24-i-ching-three-coin-method.md
+27. Fri, Dec 25, 2026  09:00  The 28 Lunar Mansions: China's Ancient Star Calendar
+    File: content/posts/2026-12-25-the-28-lunar-mansions.md
+28. Sat, Dec 26, 2026  09:00  Laba Festival 2027: Date, Laba Congee and Laba Garlic
+    File: content/posts/2026-12-26-laba-festival-2027.md
+29. Sun, Dec 27, 2026  09:00  Life Path Number: How to Calculate It and What It Means
+    File: content/posts/2026-12-27-life-path-number.md
+30. Mon, Dec 28, 2026  09:00  January 2027 Lunar Calendar: Key Dates and Lucky Days
+    File: content/posts/2026-12-28-january-2027-lunar-calendar.md
+31. Tue, Dec 29, 2026  09:00  Lucky Days in January 2027 for Weddings, Moving and Business
+    File: content/posts/2026-12-29-lucky-days-january-2027.md
+32. Wed, Dec 30, 2026  09:00  Chinese New Year 2027: Date, Traditions and the 15 Days
+    File: content/posts/2026-12-30-chinese-new-year-2027.md
+33. Thu, Dec 31, 2026  09:00  Chinese New Year 2027 Preparation: A Day-by-Day Timeline
+    File: content/posts/2026-12-31-chinese-new-year-preparation-timeline.md

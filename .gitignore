@@ -1,4 +1,4 @@
-# Thư mục do bộ sinh trang tạo ra (GitHub Actions tự tạo lại, không cần đẩy lên)
+# Folders created by the build (the host rebuilds them; do not push them)
 dist/
 node_modules/
 .DS_Store
