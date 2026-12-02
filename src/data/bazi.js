@@ -28,7 +28,7 @@ export const TEN_GODS = {
   "Indirect Wealth": "The element you control, same polarity: windfalls, business, generosity and opportunity.",
   "Direct Wealth": "The element you control, opposite polarity: steady income, thrift and careful planning; for men, traditionally the wife.",
   "Seven Killings": "The element that controls you, same polarity: pressure, challenge, authority and courage.",
-  "Direct Officer": "The element that controls you, opposite polarity: discipline, honour, rank and order; for women, traditionally the husband.",
+  "Direct Officer": "The element that controls you, opposite polarity: discipline, honor, rank and order; for women, traditionally the husband.",
   "Indirect Resource": "The element that produces you, same polarity: unusual learning, intuition, spirituality and solitude.",
   "Direct Resource": "The element that produces you, opposite polarity: education, the mother, protection and kindness.",
 };

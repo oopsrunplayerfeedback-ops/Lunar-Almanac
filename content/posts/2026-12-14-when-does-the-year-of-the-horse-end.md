@@ -21,19 +21,21 @@ So everything from January 1 to February 5, 2027 is still the Year of the Horse.
 
 ## The astrological answer: February 4, 2027
 
-BaZi (Four Pillars) astrology does not use Chinese New Year. It starts the year at the solar term **Start of Spring (立春)**. In 2027, Start of Spring begins on **February 4 at 09:46 China time**, which is February 4 at 01:46 UTC, or the evening of February 3 in the Americas.
+BaZi (Four Pillars) astrology does not use Chinese New Year. It starts the year at the solar term **Start of Spring (立春)**. In 2027, Start of Spring begins on **February 4 at 09:46:24 China time**, which is February 4 at 01:46 UTC, or the evening of February 3 in the Americas.
 
 | System | Horse year ends | Goat year begins |
 | --- | --- | --- |
 | Chinese zodiac (lunar calendar) | February 5, 2027 | February 6, 2027 |
-| BaZi (solar terms) | February 4, 2027, 09:45 China time | February 4, 2027, 09:46 China time |
+| BaZi (solar terms) | February 4, 2027, 09:46 China time | February 4, 2027, 09:47 China time |
 
-In 2027 the gap is only two days. In some years it is several weeks.
+Birth times are entered to the minute, and the switch happens 24 seconds into 09:46, so our BaZi calculator counts a birth at 09:46 China time as Horse and one at 09:47 as Goat. Elsewhere, use the same moment in local time: for example 20:46 (Horse) and 20:47 (Goat) on February 3 in New York.
+
+In 2027 the gap between the two systems is only two days. In some years it is several weeks.
 
 ## Which sign is a baby born in early 2027?
 
 - **January 1 – February 3, 2027:** Horse in both systems.
-- **February 4, 2027 (after 09:46 China time) and February 5, 2027:** Horse by the lunar calendar, Goat in BaZi.
+- **February 4, 2027 (from 09:47 China time) and February 5, 2027:** Horse by the lunar calendar, Goat in BaZi.
 - **February 6, 2027 onward:** Goat in both systems.
 
 Popular astrology uses the lunar answer. A BaZi reading uses the solar answer. Both are traditional, and our tools show which one they use.

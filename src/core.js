@@ -2,7 +2,7 @@ import * as AL from "@nhatnguyet/am-lich";
 import * as BT from "@nhatnguyet/bat-tu";
 import * as IC from "@nhatnguyet/iching";
 import * as AE from "astronomy-engine";
-import { SPIRITS, SPIRIT_BY_PINYIN, AZURE_DRAGON_START, OFFICERS, LUCKY_MANSIONS, SAN_NIANG, YUE_JI, FESTIVALS, TERM_MEANING, ACTIVITIES } from "./data/almanac.js";
+import { SPIRITS, SPIRIT_BY_PINYIN, AZURE_DRAGON_START, OFFICERS, LUCKY_MANSIONS, SAN_NIANG, YUE_JI, FESTIVALS, TERM_MEANING, ACTIVITIES, lunarFestivalName } from "./data/almanac.js";
 import { STEMS, BRANCHES, STEM_ELEMENT, ANIMALS } from "./data/bazi.js";
 import { SIGNS, PLANETS, ASPECTS } from "./data/astro.js";
 
@@ -16,6 +16,12 @@ export const MONTHS = ["January", "February", "March", "April", "May", "June", "
 /** Today's date on the visitor's own clock. */
 export function todayIso() { const t = new Date(); return iso(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
 export function inRange(s) { const y = parseIso(s).y; return y >= 1901 && y <= 2099; }
+/** A real Gregorian date "YYYY-MM-DD" (rejects 2026-02-30, month 13 and so on). */
+export function isValidIso(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); if (!m) return false;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  return mo >= 1 && mo <= 12 && d >= 1 && d <= new Date(Date.UTC(y, mo, 0)).getUTCDate();
+}
 export const daysIn = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 
 export function ordinal(n) { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
@@ -51,8 +57,8 @@ function termFestivals(y, country) {
 export function festivalsOf(s, lunar, country = "CN") {
   const { y, m, d } = parseIso(s), out = [];
   const lk = `${lunar.day}/${lunar.month}`;
-  if (!lunar.leap && FESTIVALS.lunar[lk]) out.push(FESTIVALS.lunar[lk]);
-  if (lunar.month === 12 && lunar.day >= 29 && !lunar.leap) { const n = AL.toLunar(addDays(s, 1), { country }); if (n.month === 1 && n.day === 1 && !n.leap) out.push("Chinese New Year's Eve"); }
+  if (!lunar.leap && FESTIVALS.lunar[lk]) out.push(lunarFestivalName(lk, country));
+  if (lunar.month === 12 && lunar.day >= 29 && !lunar.leap) { const n = AL.toLunar(addDays(s, 1), { country }); if (n.month === 1 && n.day === 1 && !n.leap) out.push(lunarFestivalName("eve", country)); }
   const tf = termFestivals(y, country)[s]; if (tf) out.push(tf);
   if (FESTIVALS.solar[`${d}/${m}`]) out.push(FESTIVALS.solar[`${d}/${m}`]);
   return out;
@@ -72,7 +78,7 @@ export function dayInfo(s, country = "CN") {
   const info = {
     date: s, y, m, d, wd: weekday(s), lunar, dp, spirit,
     officer: { idx: officerIdx, ...OFFICERS[officerIdx] },
-    mansion: { name: mn.tenEn, group: mn.chomEn, lucky: LUCKY_MANSIONS.has(mn.ten) },
+    mansion: { name: mn.tenEn, group: mn.chomEn, lucky: LUCKY_MANSIONS.has(mn.tenEn) },
     sanNiang: SAN_NIANG.has(lunar.day), yueJi: YUE_JI.has(lunar.day),
     clash: ANIMALS[(dp.branchIndex + 6) % 12],
     fest: festivalsOf(s, lunar, country),
@@ -166,16 +172,41 @@ export function toUtc(dateIso, time, tz) {
   const { y, m, d } = parseIso(dateIso); const [hh, mm] = (time || "12:00").split(":").map(Number);
   return new Date(Date.UTC(y, m - 1, d, hh, mm) - tz * 3600e3);
 }
-/** UTC offset in hours of an IANA time zone at a given local date and time (handles DST and history). */
-export function zoneOffset(zone, dateIso, time = "12:00") {
+/**
+ * A local clock time in an IANA time zone. Returns the UTC offset in hours, rounded to the minute (historical
+ * local mean times such as Kolkata's +5:53:28 in 1901 are therefore within 30 seconds), and a status:
+ *   "ok"        the clock time happened once;
+ *   "gap"       it never happened (clocks jumped forward, e.g. 02:30 on a spring daylight-saving day);
+ *   "ambiguous" it happened twice (clocks went back); `offsets` lists both, earlier moment first.
+ * For a gap, `offset` reads the time with the offset in force just before the jump, which equals the same
+ * clock reading moved forward by the size of the jump (see gapClock); for an ambiguous time it picks the first occurrence.
+ */
+export function zoneTimeInfo(zone, dateIso, time = "12:00") {
   try {
     const { y, m, d } = parseIso(dateIso); const [hh, mm] = (time || "12:00").split(":").map(Number);
     const local = Date.UTC(y, m - 1, d, hh, mm);
     const fmt = new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
-    const offAt = (ms) => { const p = Object.fromEntries(fmt.formatToParts(new Date(ms)).map((x) => [x.type, x.value])); return (Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - ms) / 3600e3; };
-    let off = offAt(local); off = offAt(local - off * 3600e3);
-    return Math.round(off * 4) / 4;
+    const offAt = (ms) => { const p = Object.fromEntries(fmt.formatToParts(new Date(ms)).map((x) => [x.type, x.value])); return Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - Math.floor(ms / 60000) * 60000) / 60000) / 60; };
+    const before = offAt(local - 864e5), after = offAt(local + 864e5);
+    const valid = [...new Set([before, after])].filter((o) => offAt(local - o * 3600e3) === o).sort((a, b) => b - a);
+    if (valid.length === 1) return { offset: valid[0], status: "ok", offsets: valid };
+    if (valid.length === 2) return { offset: valid[0], status: "ambiguous", offsets: valid };
+    return { offset: before, status: "gap", offsets: [], before, after };
   } catch { return null; }
+}
+/**
+ * For a clock time inside a gap: the date and time the clocks actually showed at that moment, i.e. the entered time
+ * moved forward by the size of the jump (30 minutes at Lord Howe Island, a whole day in Samoa on December 30, 2011).
+ */
+export function gapClock(dateIso, time, info) {
+  const { y, m, d } = parseIso(dateIso); const [hh, mm] = (time || "12:00").split(":").map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d, hh, mm) + Math.round((info.after - info.before) * 60) * 60000);
+  return { date: t.toISOString().slice(0, 10), time: t.toISOString().slice(11, 16), offset: info.after, jump: info.after - info.before };
+}
+/** UTC offset in hours of an IANA time zone at a given local date and time (handles DST and history). */
+export function zoneOffset(zone, dateIso, time = "12:00") {
+  const r = zoneTimeInfo(zone, dateIso, time);
+  return r ? r.offset : null;
 }
 
 /** Month grid, Sunday first. */

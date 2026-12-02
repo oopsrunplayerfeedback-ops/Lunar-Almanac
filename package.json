@@ -1,8 +1,8 @@
 {
-  "name": "thien-co",
+  "name": "lucky-almanac",
   "version": "1.0.0",
   "private": true,
-  "description": "Lunar Almanac: lunar calendar and astrology website (static, SEO-friendly).",
+  "description": "Lucky Almanac: Chinese lunar calendar, lucky days and astrology website (static, SEO-friendly).",
   "type": "module",
   "scripts": {
     "generate": "node scripts/generate.mjs",

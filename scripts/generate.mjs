@@ -6,7 +6,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import * as L from "./lib.mjs";
 import { TOOLS, STATIC_PAGES } from "./content.mjs";
-import { OLD_HEX, OLD_SIGNS, OLD_ANIMALS, OLD_TOOLS, OLD_ACTIVITIES } from "./redirects.mjs";
+import { OLD_HEX, OLD_SIGNS, OLD_ANIMALS, OLD_STARS, OLD_PALACES, OLD_TOOLS, OLD_ACTIVITIES } from "./redirects.mjs";
 import { loadPosts, markdown, TOOL_PATHS } from "./blog.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -14,7 +14,7 @@ const OUT = path.join(ROOT, "dist");
 
 // ---------- Settings (site.config.json is optional: defaults are used when it is missing) ----------
 const DEFAULTS = {
-  name: "Lunar Almanac", tagline: "Lunar Calendar & Astrology", siteUrl: "", contact: "", googleSiteVerification: "", adsenseClient: "",
+  name: "Lucky Almanac", tagline: "Lunar Calendar & Astrology", siteUrl: "", contact: "", googleSiteVerification: "", adsenseClient: "",
   stats: { firebaseDatabaseURL: "", firebaseApiKey: "" }, calendar: "CN", preview: null,
   calendarFrom: 2000, calendarTo: 2035, indexDaysFrom: 2024, indexDaysTo: 2030, ageFrom: 1940, ageTo: 2030,
   luckyDaysFrom: "2026-01", luckyDaysTo: "2028-12", newYearFrom: 2024, newYearTo: 2035,
@@ -29,8 +29,11 @@ const HOST = new URL(SITE).hostname;
 // Preview builds (github.io, pages.dev, "preview": true or the PREVIEW=true variable) are hidden from search engines,
 // so only the final domain gets indexed.
 const ENV_PREVIEW = String(process.env.PREVIEW || "").toLowerCase();
-const PREVIEW = ENV_PREVIEW === "true" || (ENV_PREVIEW !== "false" && (cfg.preview === true || (cfg.preview !== false && /\.(github\.io|pages\.dev)$/i.test(HOST))));
-const NAME = cfg.name || "Lunar Almanac", TAGLINE = cfg.tagline || DEFAULTS.tagline, CAL = cfg.calendar || "CN";
+// Cloudflare Pages tells the build which branch it is building. Anything other than the production branch
+// (default "main"; set PRODUCTION_BRANCH to change it) is a preview, even if SITE_URL was copied from production.
+const CF_PREVIEW = process.env.CF_PAGES === "1" && !!process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== (process.env.PRODUCTION_BRANCH || "main");
+const PREVIEW = ENV_PREVIEW === "true" || (ENV_PREVIEW !== "false" && (CF_PREVIEW || cfg.preview === true || (cfg.preview !== false && /\.(github\.io|pages\.dev)$/i.test(HOST))));
+const NAME = cfg.name || "Lucky Almanac", TAGLINE = cfg.tagline || DEFAULTS.tagline, CAL = cfg.calendar || "CN";
 const Y0 = cfg.calendarFrom, Y1 = cfg.calendarTo, IX0 = cfg.indexDaysFrom, IX1 = cfg.indexDaysTo;
 const AGE0 = cfg.ageFrom, AGE1 = cfg.ageTo, NY0 = cfg.newYearFrom, NY1 = cfg.newYearTo;
 const [LD0, LD1] = [cfg.luckyDaysFrom || cfg.goodDaysFrom || DEFAULTS.luckyDaysFrom, cfg.luckyDaysTo || cfg.goodDaysTo || DEFAULTS.luckyDaysTo];
@@ -44,15 +47,20 @@ const u = (p = "") => BASE + p;
 const abs = (p = "") => SITE + "/" + p;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pad = (n) => String(n).padStart(2, "0");
-const slug = (s) => String(s).replace(/đ/gi, "d").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slug = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const clip = (s, n = 158) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const tcase = (s) => s.replace(/\b(?!and\b|of\b|&)([a-z])/g, (m) => m.toUpperCase());
+// Plain-text fields (titles, descriptions, headings) only need the site name; render() escapes them.
+const nm = (t) => String(t || "").replaceAll("{name}", NAME);
 const fill = (html) => String(html || "").replaceAll("{name}", esc(NAME)).replaceAll("{base}", BASE).replaceAll("{contact}", cfg.contact ? `<a href="mailto:${esc(cfg.contact)}">${esc(cfg.contact)}</a>` : "contact details will be published here soon")
   .replaceAll("{ads}", ADS ? `<h2>Advertising</h2><p>This site shows ads served by Google AdSense. Google and its partners may use cookies to show ads based on your visits to this and other websites. You can opt out of personalized advertising in <a href="https://adssettings.google.com" rel="nofollow">Google's Ad Settings</a>. Visitors in the European Economic Area, the UK and Switzerland are asked for consent first.</p>` : "");
 const { fmtLong, fmtShort, ordinal, lunarMonthName, yearInfo, WEEKDAYS, MONTHS, daysIn: dim } = L;
 const hash = (f) => crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
-const V_CSS = hash("assets/site.css"), V_JS = hash("assets/app.js"), V_CAL = hash("assets/cal.js"), V_ST = hash("assets/stats.js");
+// Required files: say clearly which one is missing instead of failing with a stack trace.
+for (const f of ["assets/site.css", "assets/app.js", "assets/cal.js", "scripts/lib.mjs"]) if (!fs.existsSync(path.join(ROOT, f))) { console.error(`Missing required file: ${f}. Run "node scripts/build.mjs" (needs esbuild) or restore it from the full project.`); process.exit(1); }
+if (STATS && !fs.existsSync(path.join(ROOT, "assets/stats.js"))) { console.error('Missing assets/stats.js, needed because the visitor counter is enabled in site.config.json ("stats").'); process.exit(1); }
+const V_CSS = hash("assets/site.css"), V_JS = hash("assets/app.js"), V_CAL = hash("assets/cal.js"), V_ST = STATS ? hash("assets/stats.js") : "";
 
 // Tools that only need the light calendar bundle.
 const CAL_KEYS = new Set(["today", "calendar", "convert", "lucky-days", "zodiac", "profile"]);
@@ -65,7 +73,7 @@ const FOOT = [
   ["Calendar", [["", "Chinese calendar today"], ["chinese-calendar/", "Monthly calendar"], ["calendar/", "Calendar by year"], ["lunar-date-converter/", "Lunar date converter"], ["auspicious-days/", "Auspicious days finder"], ["lucky-days/", "Lucky days by month"], ["chinese-new-year/", "Chinese New Year dates"]]],
   ["Chinese astrology", [["chinese-zodiac/", "Chinese zodiac"], ["chinese-zodiac-compatibility/", "Zodiac compatibility"], ["zi-wei-dou-shu/", "Zi Wei Dou Shu chart"], ["zi-wei-dou-shu/guide/", "Zi Wei stars & palaces"], ["bazi/", "BaZi calculator"]]],
   ["Divination", [["i-ching/", "I Ching reading"], ["i-ching/hexagrams/", "64 hexagrams"], ["tarot/", "Tarot reading"], ["tarot/cards/", "78 tarot cards"], ["palm-reading/", "Palm reading"], ["face-reading/", "Face reading"]]],
-  ["Astrology & more", [["birth-chart/", "Birth chart"], ["zodiac-signs/", "12 zodiac signs"], ["numerology/", "Numerology"], ["blog/", "Articles"], ["about/", "About"], ["privacy/", "Privacy"], ["terms/", "Terms"]]],
+  ["Astrology & more", [["birth-chart/", "Birth chart"], ["zodiac-signs/", "12 zodiac signs"], ["numerology/", "Numerology"], ["blog/", "Articles"], ["about/", "About"], ["methodology/", "How we calculate"], ["contact/", "Contact"], ["privacy/", "Privacy"], ["terms/", "Terms"]]],
 ];
 const BR_H = L.BRANCHES_HAN, BR_E = L.ANIMALS.map((a) => a.name);
 const WHEEL = (() => {
@@ -76,15 +84,50 @@ const WHEEL = (() => {
   for (let i = 0; i < 12; i++) t += `<g transform="rotate(${i * 30} ${c} ${c})"><text x="${c}" y="${c - 222}" class="wh">${BR_H[i]}</text><text x="${c}" y="${c - 170}" class="wv">${BR_E[i]}</text></g>`;
   return `<svg class="wheel-bg" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none"><circle cx="${c}" cy="${c}" r="290"/><circle cx="${c}" cy="${c}" r="262"/><circle cx="${c}" cy="${c}" r="205"/><circle cx="${c}" cy="${c}" r="150"/><circle cx="${c}" cy="${c}" r="70"/></g><g class="ticks">${g}</g>${t}<text x="${c}" y="${c + 18}" class="wc">☯</text></svg>`;
 })();
-const HERO_WIDGET = () => `<div class="today" id="tc-hero" aria-live="polite">
-<div class="t-top"><div class="moonbox" data-h="moon"></div><div><div class="t-label">Lunar date today</div><div class="t-lday" data-h="lday">·</div><div class="t-lmonth" data-h="lmonth">Calculating…</div></div></div>
-<div class="t-verdict" data-h="verdict"></div>
-<div class="t-hours" data-h="hours"></div>
-<div class="t-solar" data-h="solar"></div><div class="t-canchi" data-h="canchi"></div><div class="t-tags" data-h="than"></div>
-<div class="t-clock"><span class="t-time" data-h="clock"></span><span class="t-hour" data-h="hour"></span></div>
-<div class="t-next" data-h="next"></div>
-<a class="btn gold block" data-h="link" href="${u("calendar/")}">See today in detail →</a>
-<div class="t-cal" data-h="cal"></div></div>`;
+// The home page "Today" card is pre-filled at build time (Chinese calendar, China date) so it has its final size
+// before the script runs: no layout shift, and search engines see real content. The script then refreshes every
+// field for the visitor's own date and calendar region. The site rebuilds several times a day.
+function heroPrefill() {
+  const CAL_LABEL = { CN: "Chinese lunar calendar (UTC+8)", VN: "Vietnamese lunar calendar (UTC+7)", KR: "Korean lunar calendar (UTC+9)" };
+  const off = { CN: 8, VN: 7, KR: 9 }[CAL] ?? 8;
+  const s = new Date(Date.now() + off * 3600e3).toISOString().slice(0, 10), [y, m, d] = s.split("-").map(Number);
+  if (y < Y0 || y > Y1) return null;
+  const D = L.dayDetail(s, CAL), Lu = D.lunar, Y = L.yearInfo(Lu.year);
+  const solar = new Intl.DateTimeFormat("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+  let next = "";
+  const fests = [];
+  for (const ly of [y - 1, y, y + 1]) for (const [k, name] of Object.entries(L.FESTIVALS.lunar)) {
+    const [fd, fm] = k.split("/").map(Number);
+    try { const r = L.AL.toSolar({ year: ly, month: fm, day: fd, leap: false }, { country: CAL }); if (r.date >= s) fests.push({ name: L.lunarFestivalName(k, CAL), date: r.date }); } catch { /* skip */ }
+  }
+  fests.sort((a, b) => a.date.localeCompare(b.date));
+  if (fests[0]) {
+    const f = fests[0], n = Math.round((Date.parse(f.date + "T00:00:00Z") - Date.parse(s + "T00:00:00Z")) / 864e5);
+    const fd = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(f.date + "T00:00:00Z"));
+    next = n === 0 ? `Today is <b>${esc(f.name)}</b>` : `<b>${n} day${n === 1 ? "" : "s"}</b> to ${esc(f.name)} <span>(${fd})</span>`;
+  }
+  return {
+    s, verdictClass: D.spirit.good ? "good" : "bad",
+    moon: L.moonSvg(Lu.day), lday: String(Lu.day), lmonth: esc(`${L.lunarMonthName(Lu)} · Year of the ${Y.title}`),
+    verdict: `<b>${D.spirit.good ? "Auspicious day" : "Inauspicious day"}</b> · ${D.spirit.good ? "Yellow Path" : "Black Path"} (${esc(D.spirit.name)})`,
+    hours: `<b>Lucky hours:</b> ${D.hours.filter((h) => h.auspicious).map((h) => `${esc(h.animal)} ${h.range.replace("-", "–")}`).join(" · ")}`,
+    solar, canchi: esc(`${D.dp.label} day · ${Lu.monthName} month · ${Lu.yearName} year`),
+    than: `<span class="tag">${esc(D.officer.name)} officer</span><span class="tag">Clashes with ${esc(D.clash.name)}</span><span class="tag">${esc(D.term.current.name)}</span>`,
+    next, link: `calendar/${s.slice(0, 4)}/${s.slice(5, 7)}/${s.slice(8, 10)}/`, cal: `Date follows your device's local time · ${CAL_LABEL[CAL] || CAL_LABEL.CN}`,
+  };
+}
+const HERO_WIDGET = () => {
+  const H = heroPrefill() || { verdictClass: "", moon: "", lday: "·", lmonth: "Calculating…", verdict: "", hours: "", solar: "", canchi: "", than: "", next: "", link: "calendar/", cal: "" };
+  return `<div class="today" id="tc-hero" aria-live="polite">
+<div class="t-top"><div class="moonbox" data-h="moon">${H.moon}</div><div><div class="t-label">Lunar date today</div><div class="t-lday" data-h="lday">${H.lday}</div><div class="t-lmonth" data-h="lmonth">${H.lmonth}</div></div></div>
+<div class="t-verdict ${H.verdictClass}" data-h="verdict">${H.verdict}</div>
+<div class="t-hours" data-h="hours">${H.hours}</div>
+<div class="t-solar" data-h="solar">${H.solar}</div><div class="t-canchi" data-h="canchi">${H.canchi}</div><div class="t-tags" data-h="than">${H.than}</div>
+<div class="t-clock"><span class="t-time" data-h="clock"><i class="td">-</i><i class="td">-</i><i class="tc">:</i><i class="td">-</i><i class="td">-</i><small><i class="tc">:</i><i class="td">-</i><i class="td">-</i></small></span><span class="t-hour" data-h="hour">&nbsp;</span></div>
+<div class="t-next" data-h="next">${H.next}</div>
+<a class="btn gold block" data-h="link" href="${u(H.link)}">See today in detail →</a>
+<div class="t-cal" data-h="cal">${H.cal}</div></div>`;
+};
 const ldJson = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 
 function render({ p, title, desc, h1, lead = "", body = "", crumbs = [], schema = [], noindex = false, app = null, home = false, ogImage = "", ogType = "website", extraHead = "" }) {
@@ -94,6 +137,9 @@ function render({ p, title, desc, h1, lead = "", body = "", crumbs = [], schema 
   const ld = [...schema];
   if (bc.length) ld.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...bc, [p, h1]].map(([cp, nm], i) => ({ "@type": "ListItem", position: i + 1, name: nm, item: abs(cp) })) });
   if (home) ld.push({ "@context": "https://schema.org", "@type": "WebSite", name: NAME, alternateName: `${NAME} – ${TAGLINE}`, url: abs(""), inLanguage: "en" });
+  // Who publishes the site (home, About and Contact pages): helps search engines connect the brand, logo and contact.
+  if (home || p === "about/" || p === "contact/") ld.push({ "@context": "https://schema.org", "@type": "Organization", name: NAME, url: abs(""), logo: abs("assets/icon-512.png"),
+    ...(cfg.contact ? { email: String(cfg.contact), contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: String(cfg.contact), availableLanguage: ["English"] } } : {}) });
   const robots = PREVIEW || noindex ? "noindex,follow" : "index,follow,max-image-preview:large";
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -109,7 +155,7 @@ function render({ p, title, desc, h1, lead = "", body = "", crumbs = [], schema 
 <link rel="manifest" href="${u("manifest.webmanifest")}"><meta name="theme-color" content="#0e1330">
 ${home && cfg.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(cfg.googleSiteVerification)}">\n` : ""}<link rel="preload" href="${u("assets/fonts/dm-sans.woff")}" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="${u("assets/site.css")}?v=${V_CSS}">
-<script>try{var t=localStorage.getItem("thienco:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
+<script>try{var S=localStorage,O="thienco:",N="luckyalmanac:",K=[],i,k;for(i=0;i<S.length;i++){k=S.key(i);if(k&&k.indexOf(O)===0)K.push(k)}for(i=0;i<K.length;i++){k=N+K[i].slice(O.length);if(S.getItem(k)==null)S.setItem(k,S.getItem(K[i]));S.removeItem(K[i])}var t=S.getItem("luckyalmanac:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
 ${ADS ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ADS)}" crossorigin="anonymous"></script>\n` : ""}${ld.map(ldJson).join("\n")}
 </head><body>
 <a class="skip" href="#main-content">Skip to content</a>
@@ -117,7 +163,7 @@ ${ADS ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsb
 <a class="brand" href="${u()}"><span class="logo" aria-hidden="true">☯</span> ${esc(NAME)}</a>
 <nav class="nav" aria-label="Main menu">${NAV.map(([h, t]) => `<a href="${u(h)}">${t}</a>`).join("")}</nav>
 <details class="mnav"><summary aria-label="Open menu">☰</summary><div class="mnav-in">${FOOT.map(([g, items]) => `<div><b>${g}</b>${items.map(([h, t]) => `<a href="${u(h)}">${t}</a>`).join("")}</div>`).join("")}</div></details>
-<button class="theme-btn" type="button" aria-label="Switch light or dark theme" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('thienco:theme',JSON.stringify(t))}catch(e){}">☾</button>
+<button class="theme-btn" type="button" aria-label="Switch light or dark theme" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('luckyalmanac:theme',JSON.stringify(t))}catch(e){}">☾</button>
 </div></header>
 ${STATS ? `<div class="statbar" id="tc-stats" hidden><div class="wrap"><span class="live" aria-hidden="true"></span><b data-s="online">—</b> online now <span class="sep">·</span> Today <b data-s="today">—</b> visits <span class="sep">·</span> Total <b data-s="total">—</b> visits</div></div>` : ""}
 <div class="hero${home ? " hero-home" : ""}"><div class="stars" aria-hidden="true"></div>${WHEEL}
@@ -128,7 +174,7 @@ ${lead ? `<p class="lead">${lead}</p>` : ""}
 </div>${home ? HERO_WIDGET() : ""}</div></div>
 <main id="main-content" class="wrap">
 ${home ? `<h2 class="sec-h">Today in detail</h2>` : ""}
-${app ? `<div id="tc-app" class="tc-app"><noscript><p class="card">This tool needs JavaScript.</p></noscript><p class="muted">Loading the tool…</p></div>` : ""}
+${app ? `<div id="tc-app" class="tc-app" data-app="${esc(app)}"><noscript><p class="card">This tool needs JavaScript.</p></noscript><p class="muted">Loading the tool…</p></div>` : ""}
 ${body}
 </main>
 <footer class="site-f"><div class="wrap">
@@ -136,7 +182,7 @@ ${body}
 <p class="small">Calendar, astrology and divination content is for cultural interest and reflection only. It is not medical, financial or legal advice.</p>
 <p class="small">© ${NOW_Y} ${esc(NAME)} · <a href="${u("THIRD-PARTY-LICENSES.txt")}">Open-source licenses</a></p>
 </div></footer>
-<script>(function(){var t=new Date(),y=t.getFullYear();if(y<${Y0}||y>${Y1})return;var M=${JSON.stringify(MONTHS)},p=function(n){return(n<10?"0":"")+n};var c=null;try{c=JSON.parse(localStorage.getItem("thienco:calendar"))}catch(e){}var ds=y+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());document.querySelectorAll("[data-today-link]").forEach(function(a){a.href=c&&c!==${JSON.stringify(CAL)}?"${u("chinese-calendar/")}?d="+ds:"${u("calendar/")}"+ds.replace(/-/g,"/")+"/";a.textContent=a.getAttribute("data-today-link").replace("{d}",M[t.getMonth()]+" "+t.getDate()+", "+y)});document.querySelectorAll("[data-countdown]").forEach(function(el){var d=Math.ceil((Date.parse(el.getAttribute("data-countdown")+"T00:00:00")-t)/864e5);el.textContent=d>1?d+" days to go":d===1?"Tomorrow!":d===0?"It's today!":"This date has passed."})})();</script>
+<script>(function(){var t=new Date(),y=t.getFullYear();if(y<${Y0}||y>${Y1})return;var M=${JSON.stringify(MONTHS)},p=function(n){return(n<10?"0":"")+n};var c=null;try{c=JSON.parse(localStorage.getItem("luckyalmanac:calendar"))}catch(e){}var ds=y+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());document.querySelectorAll("[data-today-link]").forEach(function(a){a.href=c&&c!==${JSON.stringify(CAL)}?"${u("chinese-calendar/")}?d="+ds:"${u("calendar/")}"+ds.replace(/-/g,"/")+"/";a.textContent=a.getAttribute("data-today-link").replace("{d}",M[t.getMonth()]+" "+t.getDate()+", "+y)});document.querySelectorAll("[data-countdown]").forEach(function(el){var d=Math.ceil((Date.parse(el.getAttribute("data-countdown")+"T00:00:00")-t)/864e5);el.textContent=d>1?d+" days to go":d===1?"Tomorrow!":d===0?"It's today!":"This date has passed."})})();</script>
 ${STATS ? `<script>window.TC_STATS=${JSON.stringify(STATS).replace(/</g, "\\u003c")};</script>\n<script type="module" src="${u("assets/stats.js")}?v=${V_ST}"></script>` : ""}
 ${app ? `<script>window.TC={name:${JSON.stringify(NAME)},base:${JSON.stringify(BASE)},page:${JSON.stringify(app)},y0:${Y0},y1:${Y1},cal:${JSON.stringify(CAL)}};</script>\n${CAL_KEYS.has(app) ? `<script src="${u("assets/cal.js")}?v=${V_CAL}" defer></script>` : `<script src="${u("assets/app.js")}?v=${V_JS}" defer></script>`}` : ""}
 </body></html>`;
@@ -151,7 +197,8 @@ function write(p, html, opts = {}) {
 function page(o) { write(o.p, render(o), { noindex: o.noindex, map: o.map }); }
 
 // ---------- Blog ----------
-const BLOG = loadPosts(ROOT);
+// BLOG_NOW lets you preview the blog as it will look on a later date, e.g. BLOG_NOW=2027-01-01T00:00:00+09:00
+const BLOG = loadPosts(ROOT, process.env.BLOG_NOW ? new Date(process.env.BLOG_NOW) : new Date());
 
 // ---------- Content helpers ----------
 const ACT = Object.fromEntries(L.ACTIVITIES.map((a) => [a.id, a]));
@@ -247,7 +294,7 @@ function monthPage(y, m) {
 }
 
 // ---------- Year pages ----------
-const lunarFestivalsOf = (ly, c = CAL) => Object.entries(L.FESTIVALS.lunar).map(([k, name]) => { const [d, m] = k.split("/").map(Number); try { return { name, lunar: `${m}/${d}`, date: L.AL.toSolar({ year: ly, month: m, day: d, leap: false }, { country: c }).date }; } catch { return null; } }).filter(Boolean);
+const lunarFestivalsOf = (ly, c = CAL) => Object.entries(L.FESTIVALS.lunar).map(([k]) => { const name = L.lunarFestivalName(k, c); const [d, m] = k.split("/").map(Number); try { return { name, lunar: `${m}/${d}`, date: L.AL.toSolar({ year: ly, month: m, day: d, leap: false }, { country: c }).date }; } catch { return null; } }).filter(Boolean);
 function yearPage(y) {
   const F = yearInfo(y), ny = newYear(y), leap = L.leapMonthOf(y, CAL), terms = L.AL.solarTerms(y, { lang: "en", country: CAL });
   const fests = lunarFestivalsOf(y);
@@ -355,7 +402,7 @@ function hexSvg(lines, w = 96) {
   return s + "</svg>";
 }
 function hexPage(n) {
-  const H = HEX[n - 1], T = L.IC.text(n), mu = L.IC.mutual(n, { lang: "en" }), op = L.IC.opposite(n, { lang: "en" }), re = L.IC.reverse(n, { lang: "en" });
+  const H = HEX[n - 1], T = L.hexagramText(n), mu = L.IC.mutual(n, { lang: "en" }), op = L.IC.opposite(n, { lang: "en" }), re = L.IC.reverse(n, { lang: "en" });
   const body = `
 <div class="hexhead">${hexSvg(H.lines)}<div><div class="hexbig">${H.symbol}</div><p><b>${H.nameHan}</b> · ${esc(H.pinyin)}</p><p>${H.upper.symbol} ${H.upper.image} (${H.upper.name}) above, ${H.lower.symbol} ${H.lower.image} (${H.lower.name}) below.</p><p class="small muted">Palace of ${H.palace.name} (${H.palace.element}); world line ${H.world}, response line ${H.response}.</p></div></div>
 <section class="card"><h2>The gist</h2><p>${esc(L.HEX_GIST[n])}</p></section>
@@ -397,7 +444,7 @@ function starPage(S) {
 }
 function palacePage(P) {
   const body = `<section class="card"><p>${esc(P.text)}</p></section>
-<section class="card"><h2>How to read the ${P.name}</h2><p>Look at the major stars in the palace and their brightness, then the auspicious and malefic minor stars, the Four Transformations and the Tuan and Triet voids. Then add the opposite palace and the two palaces in its triangle. A palace with no major star borrows the stars of the opposite palace.</p>
+<section class="card"><h2>How to read the ${P.name}</h2><p>Look at the major stars in the palace and their brightness, then the auspicious and malefic minor stars, the Four Transformations and the Xun Kong and Jie Kong voids. Then add the opposite palace and the two palaces in its triangle. A palace with no major star borrows the stars of the opposite palace.</p>
 <p>The 14 major stars: ${STARS.map((S) => `<a href="${u(`zi-wei-dou-shu/stars/${S.slug}/`)}">${S.name}</a>`).join(", ")}.</p><p><a class="btn" href="${u("zi-wei-dou-shu/")}">See your ${P.name}</a></p></section>`;
   page({ p: `zi-wei-dou-shu/palaces/${P.slug}/`, title: `The ${P.name} in Zi Wei Dou Shu: Meaning & How to Read It`, h1: `The ${P.name}`,
     desc: `The ${P.name} of a Zi Wei Dou Shu chart: ${P.text}`, body, crumbs: [["zi-wei-dou-shu/guide/", "Zi Wei guide"]] });
@@ -443,11 +490,11 @@ function indexPages() {
     desc: `The 12 Chinese zodiac animals: personality, compatibility and every birth year from ${AGE0} to ${AGE1} with its element and New Year date.`,
     body: `<div class="zgrid">${L.ANIMALS.map((a, i) => `<a class="zc" href="${u(`chinese-zodiac/${a.slug}/`)}"><b>${a.name}</b><span>${L.BRANCHES[i]} · ${a.element}</span><small>${esc(a.trait)}</small></a>`).join("")}</div>
 <h2>Find your sign by birth year</h2><div class="mgrid">${Array.from({ length: AGE1 - AGE0 + 1 }, (_, i) => { const F = yearInfo(AGE0 + i); return `<a href="${u(`chinese-zodiac/${F.y}/`)}">${F.y}<small>${F.title}</small></a>`; }).join("")}</div>
-<p>Check two signs together with the <a href="${u("chinese-zodiac-compatibility/")}">compatibility calculator</a>.</p>` });
+<p>Check two signs together with the <a href="${u("chinese-zodiac-compatibility/")}">compatibility calculator</a>.</p>${relatedFor("chinese-zodiac/")}` });
   page({ p: "chinese-new-year/", title: `Chinese New Year Dates ${Y0}–${Y1} & Zodiac Animals`, h1: "Chinese New Year Dates",
     desc: `Dates of Chinese New Year from ${Y0} to ${Y1} with the zodiac animal and element of each year, plus Vietnamese Tet and Korean Seollal where they differ.`,
-    lead: "Chinese New Year falls on the second new moon after the winter solstice, between January 21 and February 20.",
-    body: `<table class="tbl"><thead><tr><th>Year</th><th>Chinese New Year</th><th>Zodiac</th><th>Notes</th></tr></thead><tbody>${Array.from({ length: Y1 - Y0 + 1 }, (_, i) => { const y = Y0 + i, F = yearInfo(y), d = newYear(y), vn = newYear(y, "VN"), kr = newYear(y, "KR"); const notes = [vn !== d && `Tet: ${fmtShort(vn)}`, kr !== d && `Seollal: ${fmtShort(kr)}`].filter(Boolean).join("; "); return `<tr><td>${nyLink(y, String(y))}</td><td>${WEEKDAYS[L.weekday(d)].slice(0, 3)}, ${isoLink(d, fmtShort(d))}</td><td>${F.title}</td><td class="small">${notes}</td></tr>`; }).join("")}</tbody></table>` });
+    lead: "Chinese New Year usually falls on the second new moon after the winter solstice (the third when a leap month comes in between, as in 2034), always between January 21 and February 20.",
+    body: `<table class="tbl"><thead><tr><th>Year</th><th>Chinese New Year</th><th>Zodiac</th><th>Notes</th></tr></thead><tbody>${Array.from({ length: Y1 - Y0 + 1 }, (_, i) => { const y = Y0 + i, F = yearInfo(y), d = newYear(y), vn = newYear(y, "VN"), kr = newYear(y, "KR"); const notes = [vn !== d && `Tet: ${fmtShort(vn)}`, kr !== d && `Seollal: ${fmtShort(kr)}`].filter(Boolean).join("; "); return `<tr><td>${nyLink(y, String(y))}</td><td>${WEEKDAYS[L.weekday(d)].slice(0, 3)}, ${isoLink(d, fmtShort(d))}</td><td>${F.title}</td><td class="small">${notes}</td></tr>`; }).join("")}</tbody></table>${relatedFor("chinese-new-year/")}` });
   page({ p: "i-ching/hexagrams/", title: "The 64 Hexagrams of the I Ching: Meanings", h1: "The 64 Hexagrams of the I Ching",
     desc: "All 64 hexagrams of the I Ching in the King Wen order, with the gist of each, the classical Judgment, the six lines and the James Legge translation.",
     body: `<div class="hexgrid static">${HEX.map((H) => `<a href="${u(hexPath(H.number))}"><span>${H.symbol}</span><small>${H.number}. ${esc(H.name)}</small></a>`).join("")}</div><p><a class="btn" href="${u("i-ching/")}">Cast a hexagram</a></p>` });
@@ -471,13 +518,18 @@ const postDate = (P) => fmtLong(P.publishedAt.slice(0, 10));
 const imgFile = (f) => `blog/images/${String(f).replace(/^\/?(blog\/)?images\//, "")}`;
 const imgUrl = (f) => u(imgFile(f));
 const siteLink = (href) => (href.startsWith("/") && !href.startsWith("//") ? u(href.slice(1)) : href);
-const TOOL_NAME = Object.fromEntries(TOOLS.map((t) => [t.path, t.h1]));
-function postCard(P) {
-  return `<a class="post-card${P.image ? "" : " noimg"}" href="${u(postPath(P))}">${P.image ? `<img src="${imgUrl(P.image)}" alt="" loading="lazy" width="1200" height="630">` : ""}<span class="pc-body"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time><b>${esc(P.title)}</b><span>${esc(P.description)}</span></span></a>`;
+const TOOL_NAME = Object.fromEntries(TOOLS.map((t) => [t.path, nm(t.h1)]));
+function postCard(P, eager = false) {
+  return `<a class="post-card${P.image ? "" : " noimg"}" href="${u(postPath(P))}">${P.image ? `<img src="${imgUrl(P.image)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="630">` : ""}<span class="pc-body"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time><b>${esc(P.title)}</b><span>${esc(P.description)}</span></span></a>`;
 }
 function latestArticles() {
   if (!BLOG.published.length) return "";
-  return `<section class="latest" aria-labelledby="latest-h"><h2 id="latest-h">Latest Articles</h2><div class="posts">${BLOG.published.slice(0, 4).map(postCard).join("")}</div><p><a class="btn ghost" href="${u("blog/")}">View all articles</a></p></section>`;
+  return `<section class="latest" aria-labelledby="latest-h"><h2 id="latest-h">Latest Articles</h2><div class="posts">${BLOG.published.slice(0, 4).map((P) => postCard(P)).join("")}</div><p><a class="btn ghost" href="${u("blog/")}">View all articles</a></p></section>`;
+}
+// Related articles: published posts whose "tool" points to this page (drafts and scheduled posts never appear).
+function relatedFor(path) {
+  const rel = BLOG.published.filter((P) => P.tool && TOOL_PATHS[P.tool] === path).slice(0, 3);
+  return rel.length ? `<section class="latest related" aria-labelledby="rel-h"><h2 id="rel-h">Related articles</h2><div class="posts">${rel.map((P) => postCard(P)).join("")}</div></section>` : "";
 }
 function blogPages() {
   const all = BLOG.published, pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
@@ -486,7 +538,7 @@ function blogPages() {
     page({ p, map: "blog", title: n === 1 ? "Articles: Lunar Calendar, Lucky Days & Chinese Astrology" : `Articles – Page ${n}`, h1: n === 1 ? "Articles" : `Articles – Page ${n}`,
       desc: "Guides to the lunar calendar, auspicious days and hours, Chinese New Year, the zodiac, Zi Wei Dou Shu, BaZi and the I Ching, in plain English.",
       lead: n === 1 ? "Plain-English guides to the lunar calendar and Chinese astrology, with links to the tools that put them into practice." : "",
-      body: (list.length ? `<div class="posts">${list.map(postCard).join("")}</div>` : `<p class="card">No articles yet.</p>`) +
+      body: (list.length ? `<div class="posts">${list.map((P, i) => postCard(P, i === 0)).join("")}</div>` : `<p class="card">No articles yet.</p>`) +
         (pages > 1 ? `<nav class="pager"><span>${n > 1 ? `<a href="${u(n === 2 ? "blog/" : `blog/page/${n - 1}/`)}">← Newer</a>` : ""}</span><span>Page ${n} of ${pages}</span><span>${n < pages ? `<a href="${u(`blog/page/${n + 1}/`)}">Older →</a>` : ""}</span></nav>` : ""),
       crumbs: n === 1 ? [] : [["blog/", "Articles"]] });
   }
@@ -496,11 +548,12 @@ function blogPages() {
     const mins = Math.max(1, Math.round(P.words / 220));
     const body = `<article class="card prose post">
 <p class="post-meta"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time> · ${mins} min read${P.updatedAt ? ` · Updated ${fmtLong(String(P.updatedAt).slice(0, 10))}` : ""}</p>
-${P.image ? `<figure class="post-cover"><img src="${imgUrl(P.image)}" alt="${esc(P.imageAlt)}" width="1200" height="630"></figure>` : ""}
+${P.image ? `<figure class="post-cover"><img src="${imgUrl(P.image)}" alt="${esc(P.imageAlt)}" width="1200" height="630" fetchpriority="high" decoding="async"></figure>` : ""}
 ${html}
+<p class="post-method">Dates, lucky days and hours in this article come from the same almanac calculations used across ${esc(NAME)}. <a href="${u("methodology/")}">How we calculate</a></p>
 ${tp != null ? `<aside class="post-cta"><b>Try it yourself</b><a class="btn gold" href="${u(tp)}">Open ${esc(TOOL_NAME[tp] || "the tool")} →</a></aside>` : ""}
 </article>
-${more.length ? `<section class="latest"><h2>More articles</h2><div class="posts">${more.map(postCard).join("")}</div></section>` : ""}
+${more.length ? `<section class="latest"><h2>More articles</h2><div class="posts">${more.map((P) => postCard(P)).join("")}</div></section>` : ""}
 <nav class="pager"><span>${older ? `<a href="${u(postPath(older))}">← ${esc(older.title)}</a>` : ""}</span><a href="${u("blog/")}">All articles</a><span>${newer ? `<a href="${u(postPath(newer))}">${esc(newer.title)} →</a>` : ""}</span></nav>`;
     page({ p: postPath(P), map: "blog", title: P.title, h1: P.title, desc: P.description, body, crumbs: [["blog/", "Articles"]], ogType: "article",
       ogImage: P.image ? abs(imgFile(P.image)) : "",
@@ -514,12 +567,13 @@ ${more.length ? `<section class="latest"><h2>More articles</h2><div class="posts
 // ---------- Tool and static pages ----------
 function toolPages() {
   for (const t of TOOLS) {
-    const schema = t.noindex ? [] : [{ "@context": "https://schema.org", "@type": "WebApplication", name: t.h1, url: abs(t.path), applicationCategory: "LifestyleApplication", operatingSystem: "Any", inLanguage: "en", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }];
+    const schema = t.noindex ? [] : [{ "@context": "https://schema.org", "@type": "WebApplication", name: nm(t.h1), url: abs(t.path), applicationCategory: "LifestyleApplication", operatingSystem: "Any", inLanguage: "en", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }];
     let body = t.article ? `<article class="card prose">${fill(t.article)}</article>` : "";
     if (t.key === "today") body = homeExtras() + body;
-    page({ p: t.path, title: t.title, desc: t.desc, h1: t.h1, lead: fill(t.lead), body, app: t.key, noindex: t.noindex, home: t.key === "today", schema });
+    else if (!t.noindex) body += relatedFor(t.path);
+    page({ p: t.path, title: nm(t.title), desc: nm(t.desc), h1: nm(t.h1), lead: fill(t.lead), body, app: t.key, noindex: t.noindex, home: t.key === "today", schema });
   }
-  for (const [p, s] of Object.entries(STATIC_PAGES)) page({ p, title: s.title, h1: s.h1, desc: s.desc, body: `<article class="card prose">${fill(s.body)}</article>` });
+  for (const [p, s] of Object.entries(STATIC_PAGES)) page({ p, title: nm(s.title), h1: nm(s.h1), desc: nm(s.desc), body: `<article class="card prose">${fill(s.body)}</article>` });
 }
 function homeExtras() {
   const groups = [
@@ -539,13 +593,13 @@ function page404() {
     body: `${js}<p>This page does not exist or has moved.</p><p><a class="btn" href="${u()}">Home</a> <a class="btn ghost" href="${u("calendar/")}">Chinese calendar</a></p>` }), { noindex: true });
 }
 
-// ---------- Old Vietnamese addresses ----------
+// ---------- Old addresses from the site's first (Vietnamese) version, kept as 301 redirects ----------
 function redirectRules() {
   const r = [];
   OLD_HEX.forEach((o, i) => r.push([`kinh-dich/${o}/`, hexPath(i + 1)]));
   L.TAROT.forEach((c) => r.push([`tarot/${slug(c.name)}/`, cardPath(c)]));
-  Object.entries(L.MAJOR_STARS).forEach(([vi, S]) => r.push([`tu-vi/sao/${slug(vi)}/`, `zi-wei-dou-shu/stars/${S.slug}/`]));
-  Object.entries(L.PALACES).forEach(([vi, P]) => r.push([`tu-vi/cung/${slug(vi)}/`, `zi-wei-dou-shu/palaces/${P.slug}/`]));
+  STARS.forEach((S, i) => r.push([`tu-vi/sao/${OLD_STARS[i]}/`, `zi-wei-dou-shu/stars/${S.slug}/`]));
+  PAL.forEach((P, i) => r.push([`tu-vi/cung/${OLD_PALACES[i]}/`, `zi-wei-dou-shu/palaces/${P.slug}/`]));
   OLD_SIGNS.forEach((o, i) => r.push([`cung-hoang-dao/${o}/`, `zodiac-signs/${L.SIGNS[i].slug}/`]));
   OLD_ANIMALS.forEach((o, i) => r.push([`con-giap/${o}/`, `chinese-zodiac/${L.ANIMALS[i].slug}/`]));
   NUMS.forEach((n) => r.push([`than-so-hoc/so-${n}/`, `numerology/number-${n}/`]));

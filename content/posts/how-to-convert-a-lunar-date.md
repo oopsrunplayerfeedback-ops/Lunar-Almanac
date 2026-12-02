@@ -17,7 +17,7 @@ A lunar date is written as day, month and year, for example the 10th day of the 
 
 ## Step 2: Pick the right lunar year
 
-The lunar year does not start on January 1. It starts on Chinese New Year, between January 21 and February 20. A date in the 11th or 12th lunar month of 2026 therefore falls in early 2027 on the Gregorian calendar. For example, the 1st day of the 12th lunar month of 2026 is January 8, 2027.
+The lunar year does not start on January 1. It starts on Chinese New Year, between January 21 and February 20. So the end of a lunar year falls in the next Gregorian year. In the Chinese calendar, the 11th lunar month of 2026 runs from December 9, 2026 to January 7, 2027, and the 12th lunar month from January 8 to February 5, 2027. A date in the 12th month, or late in the 11th, therefore falls in early 2027: for example, the 1st day of the 12th lunar month of 2026 is January 8, 2027. When you enter such a date, choose the lunar year 2026.
 
 ## Step 3: Convert it
 
@@ -46,6 +46,6 @@ A good converter tells you which of the two happened instead of returning a wron
 
 ## Which calendar should you use?
 
-The Chinese, Vietnamese and Korean lunar calendars use the same rules but different time zones, so on rare days their dates differ. Choose the calendar your family follows. The difference matters most around New Year: in 2027, Chinese New Year falls on February 6, but Korean Seollal falls on February 7.
+The Chinese, Vietnamese and Korean lunar calendars use the same rules but different time zones. Usually they agree, but when two regions start a lunar month on different days, their dates can differ throughout that month. Choose the calendar your family follows. The difference matters most around New Year: in 2027, Chinese New Year falls on February 6, but Korean Seollal falls on February 7, and the two calendars stay one day apart through March 7.
 
 Supported range on this site: January 1, 1901 to December 31, 2099.

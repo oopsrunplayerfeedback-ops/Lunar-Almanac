@@ -1,23 +1,44 @@
-# Nhờ Cloudflare Pages dựng lại website mỗi ngày một lần.
-# Cần cho: bài viết hẹn giờ (publishedAt trong tương lai) tự hiện ra, và các liên kết "năm nay" luôn đúng.
-# Cloudflare chỉ tự dựng khi bạn đẩy mã, nên tệp này gọi "Deploy hook" của Cloudflare hằng ngày.
-# Cách bật: Cloudflare → Workers & Pages → dự án → Settings → Builds → Deploy hooks → tạo hook (nhánh main), sao chép địa chỉ.
-# Rồi GitHub → Settings → Secrets and variables → Actions → New repository secret: tên CF_DEPLOY_HOOK, giá trị là địa chỉ vừa chép.
-# Chưa có secret thì tệp này không làm gì cả.
+# Asks Cloudflare Pages to rebuild the website three times a day.
+# Needed so that scheduled posts (publishedAt in the future) appear on their own, and "this year" links stay correct.
+# Cloudflare only rebuilds by itself when you push code, so this file calls Cloudflare's "Deploy hook" on a schedule.
+#
+# Why three runs: GitHub's scheduled runs are not guaranteed to be on time; sometimes they are late or skipped
+# entirely (on December 2, 2026 the 09:07 run never started). With three runs, a later run makes up for a missed one.
+# That is about 90 builds a month, far below the 500-build limit of Cloudflare's free plan.
+# The runs avoid minute 00 because that is GitHub's busiest time.
+#
+# To turn it on: Cloudflare → Workers & Pages → your project → Settings → Builds → Deploy hooks → create a hook
+# (branch main) and copy its URL. Then GitHub → Settings → Secrets and variables → Actions → New repository secret:
+# name CF_DEPLOY_HOOK, value = the URL you copied.
+# Until the secret exists this file does nothing.
+# To rebuild right away: GitHub → Actions → Cloudflare rebuild → Run workflow.
 name: Cloudflare rebuild
 
 on:
   schedule:
-    - cron: "7 0 * * *"   # 00:07 UTC = 09:07 giờ Hàn Quốc
+    - cron: "23 0 * * *"   # 00:23 UTC = 09:23 Korea time (posts scheduled for 09:00 appear in this run)
+    - cron: "23 2 * * *"   # 02:23 UTC = 11:23 Korea time (backup)
+    - cron: "23 5 * * *"   # 05:23 UTC = 14:23 Korea time (backup)
   workflow_dispatch:
+
+# If two runs overlap, keep only one.
+concurrency:
+  group: cloudflare-rebuild
+  cancel-in-progress: false
 
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Gọi Cloudflare deploy hook
+      - name: Call the Cloudflare deploy hook
         env:
           HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
         run: |
-          if [ -z "$HOOK" ]; then echo "Chưa có secret CF_DEPLOY_HOOK, bỏ qua."; exit 0; fi
-          curl -fsS -X POST "$HOOK" > /dev/null && echo "Đã nhờ Cloudflare dựng lại."
+          if [ -z "$HOOK" ]; then echo "::warning title=Website not rebuilt::The CF_DEPLOY_HOOK secret is missing, so Cloudflare was NOT asked to rebuild. Scheduled posts will not appear on their own."; exit 0; fi
+          # Retry up to three times if the network is unreliable.
+          for n in 1 2 3; do
+            if curl -fsS -X POST "$HOOK" > /dev/null; then echo "Cloudflare has been asked to rebuild. See the build result (success or error) in Cloudflare → Workers & Pages → your project → Deployments."; exit 0; fi
+            echo "Attempt $n failed, retrying in 20 seconds..."; sleep 20
+          done
+          echo "Could not reach the Cloudflare deploy hook."; exit 1

@@ -34,7 +34,7 @@ The 1985 case is the most striking. Vietnam celebrated Tet a whole month before 
 
 ## Leap months can differ too
 
-A difference of one day at a new moon can also move a **leap month**. Leap months are placed by the solar terms: the first lunar month without a major solar term becomes the leap month. If a new moon and a solar term fall within an hour of each other, one country can end up with the leap month in a different place. This is rare, but it is exactly what happened in 1984–85: China and Korea had a leap 10th month in 1984, while Vietnam's leap month came later, as a leap 2nd month in 1985. Our article on [what a leap month is](/blog/what-is-a-leap-month/) explains the rule in more detail.
+A difference of one day at a new moon can also move a **leap month**. Leap months are placed by the solar terms: the first lunar month without a principal solar term (zhongqi) becomes the leap month. If a new moon and a solar term fall within an hour of each other, one country can end up with the leap month in a different place. This is rare, but it is exactly what happened in 1984–85: China and Korea had a leap 10th month in 1984, while Vietnam's leap month came later, as a leap 2nd month in 1985. Our article on [what a leap month is](/blog/what-is-a-leap-month/) explains the rule in more detail.
 
 ## What changes when the calendars disagree
 
@@ -47,11 +47,11 @@ When China and Korea start a month on different days, every date in that month s
 
 ## Does it matter which calendar I use?
 
-For most days the three calendars agree. Differences appear only on a few dates around a new moon, but those dates can include New Year and family anniversaries. Use the calendar your family follows: a lunar birthday recorded in Korea should be converted with the Korean calendar.
+Most months the three calendars agree. But when two of them start a month on different days, every date in that month is one day apart, until the next month starts on the same day again. In 2027, for example, the Chinese and Korean calendars are one day apart from February 6 to March 7, and agree again from March 8. Those months can include New Year and family anniversaries. Use the calendar your family follows: a lunar birthday recorded in Korea should be converted with the Korean calendar.
 
 ## How to switch calendars on this site
 
-Every calendar tool here has a calendar choice at the top: Chinese (UTC+8), Vietnamese (UTC+7) or Korean (UTC+9). Your choice is remembered, and the lunar date, lucky days, festivals and countdowns all follow it. Try it on February 6, 2027 in the [monthly calendar](/chinese-calendar/?d=2027-02-06): the Chinese calendar shows the 1st day of the 1st month, the Korean calendar the 30th day of the 12th month.
+The Today page, the monthly calendar and the auspicious days finder each have a calendar choice: Chinese (UTC+8), Vietnamese (UTC+7) or Korean (UTC+9). Your choice is remembered on this device and is also used by the home page card and its countdown. The lunar date converter has its own calendar choice for each direction of conversion. Try it on February 6, 2027 in the [monthly calendar](/chinese-calendar/?d=2027-02-06): the Chinese calendar shows the 1st day of the 1st month, the Korean calendar the 30th day of the 12th month.
 
 You can also convert dates in any of the three calendars with the [lunar date converter](/lunar-date-converter/).
 

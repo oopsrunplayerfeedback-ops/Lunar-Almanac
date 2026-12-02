@@ -2,7 +2,7 @@
 title: "Dongzhi Festival 2026: Winter Solstice Traditions"
 slug: "dongzhi-festival-2026"
 publishedAt: "2026-12-15T09:00:00+09:00"
-description: "Dongzhi, the Winter Solstice Festival, falls on December 22, 2026. Its meaning, tangyuan and dumplings, counting the nines, and how Korea and Japan mark it."
+description: "Dongzhi, the Winter Solstice Festival, is on December 22, 2026: its meaning, tangyuan and dumplings, counting the nines, and how Korea and Japan mark it."
 image: "dongzhi-festival-2026.jpg"
 imageAlt: "Bowls of sweet rice balls under a winter moon"
 tool: "chinese-calendar"

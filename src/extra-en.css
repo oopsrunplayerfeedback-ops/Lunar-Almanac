@@ -50,3 +50,31 @@
 .post-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--gold-soft)}
 .shortcuts{margin:8px 0 24px}
 @media (max-width:700px){.posts{grid-template-columns:1fr}}
+
+/* Method note under articles, contact email, related articles on tool pages */
+.post-method{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line,rgba(0,0,0,.1));font-size:.9rem;opacity:.85}
+.contact-mail{font-size:1.15rem;word-break:break-all}
+.related{margin-top:28px}
+
+/* Reserve each tool's space before its script runs, so the content below does not jump (CLS).
+ Heights are 90% of the smallest measured first render in each screen group; regenerate if a tool's layout changes. */
+.tc-app[data-app="today"]{min-height:2076px}
+.tc-app[data-app="calendar"]{min-height:1360px}
+.tc-app[data-app="convert"]{min-height:802px}
+.tc-app[data-app="lucky-days"]{min-height:2862px}
+.tc-app[data-app="zi-wei"]{min-height:197px}
+.tc-app[data-app="bazi"]{min-height:197px}
+.tc-app[data-app="zodiac"]{min-height:1894px}
+.tc-app[data-app="birth-chart"]{min-height:1076px}
+.tc-app[data-app="numerology"]{min-height:1146px}
+.tc-app[data-app="i-ching"]{min-height:420px}
+.tc-app[data-app="tarot"]{min-height:384px}
+.tc-app[data-app="palm"]{min-height:955px}
+.tc-app[data-app="face"]{min-height:879px}
+.tc-app[data-app="profile"]{min-height:967px}
+.tc-app[data-app="about"]{min-height:2029px}
+@media (min-width:700px){.tc-app[data-app="today"]{min-height:1345px}.tc-app[data-app="calendar"]{min-height:1070px}.tc-app[data-app="convert"]{min-height:375px}.tc-app[data-app="lucky-days"]{min-height:2325px}.tc-app[data-app="zi-wei"]{min-height:151px}.tc-app[data-app="bazi"]{min-height:151px}.tc-app[data-app="zodiac"]{min-height:1125px}.tc-app[data-app="birth-chart"]{min-height:580px}.tc-app[data-app="numerology"]{min-height:773px}.tc-app[data-app="i-ching"]{min-height:312px}.tc-app[data-app="tarot"]{min-height:244px}.tc-app[data-app="palm"]{min-height:531px}.tc-app[data-app="face"]{min-height:555px}.tc-app[data-app="profile"]{min-height:621px}.tc-app[data-app="about"]{min-height:1407px}}
+@media (min-width:1100px){.tc-app[data-app="today"]{min-height:1302px}.tc-app[data-app="calendar"]{min-height:1027px}.tc-app[data-app="convert"]{min-height:375px}.tc-app[data-app="lucky-days"]{min-height:2326px}.tc-app[data-app="zi-wei"]{min-height:151px}.tc-app[data-app="bazi"]{min-height:151px}.tc-app[data-app="zodiac"]{min-height:1087px}.tc-app[data-app="birth-chart"]{min-height:561px}.tc-app[data-app="numerology"]{min-height:773px}.tc-app[data-app="i-ching"]{min-height:312px}.tc-app[data-app="tarot"]{min-height:244px}.tc-app[data-app="palm"]{min-height:508px}.tc-app[data-app="face"]{min-height:513px}.tc-app[data-app="profile"]{min-height:621px}.tc-app[data-app="about"]{min-height:1384px}}
+
+/* Elements with the hidden attribute stay hidden even when a rule gives them display:flex or grid */
+[hidden]{display:none!important}

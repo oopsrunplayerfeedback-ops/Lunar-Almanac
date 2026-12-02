@@ -11,7 +11,7 @@ const errorBox = (e) => `<div class="card warn">Something went wrong: ${esc(e.me
 // Stand-alone app shell (used only when app.js is opened outside the generated site).
 function shell() {
   document.body.innerHTML = `
-  <header class="top"><button class="menu-btn" id="menu-btn" aria-label="Open menu">☰</button><a href="#today" class="brand"><span class="logo">☯</span> ${esc((TC && TC.name) || "Lunar Almanac")}</a><span class="sub">Chinese calendar · Astrology</span>
+  <header class="top"><button class="menu-btn" id="menu-btn" aria-label="Open menu">☰</button><a href="#today" class="brand"><span class="logo">☯</span> ${esc((TC && TC.name) || "Lucky Almanac")}</a><span class="sub">Chinese calendar · Astrology</span>
     <button class="theme-btn" id="theme-btn" title="Light or dark theme">◐</button></header>
   <nav class="side" id="side">${NAV.map(([g, items]) => `<div class="ng"><div class="ng-t">${g}</div>${items.map(([k, t, i]) => `<a href="#${k}" data-r="${k}"><span class="ni">${i}</span>${t}</a>`).join("")}</div>`).join("")}
     <div class="side-foot">For cultural reference only.</div></nav>
@@ -27,7 +27,7 @@ function route() {
   const f = ROUTES[key] || ROUTES.today, main = $("#main");
   document.body.classList.remove("nav-open");
   $$("[data-r]").forEach((a) => a.classList.toggle("on", a.dataset.r === key));
-  document.title = `${TITLES[key] || "Today"} · ${(TC && TC.name) || "Lunar Almanac"}`;
+  document.title = `${TITLES[key] || "Today"} · ${(TC && TC.name) || "Lucky Almanac"}`;
   try { const page = f(new URLSearchParams(qs || "")); main.innerHTML = `<div class="page">${page.html}</div>`; if (page.mount) page.mount(main.firstElementChild); }
   catch (e) { console.error(e); main.innerHTML = `<div class="page">${errorBox(e)}</div>`; }
   window.scrollTo(0, 0);

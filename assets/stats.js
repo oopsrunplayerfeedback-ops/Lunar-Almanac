@@ -29,11 +29,11 @@ try {
   // 2. Visits: each browser adds one visit per day.
   const day = utcDay();
   let counted = null;
-  try { counted = localStorage.getItem("thienco:visit"); } catch { /* ignore */ }
+  try { counted = localStorage.getItem("luckyalmanac:visit"); } catch { /* ignore */ }
   if (counted !== day) {
     runTransaction(ref(db, "stats/days/" + day), (v) => (v || 0) + 1).catch(() => {});
     runTransaction(ref(db, "stats/total"), (v) => (v || 0) + 1).catch(() => {});
-    try { localStorage.setItem("thienco:visit", day); } catch { /* ignore */ }
+    try { localStorage.setItem("luckyalmanac:visit", day); } catch { /* ignore */ }
   }
   onValue(ref(db, "stats/days/" + day), (s) => show("today", s.val() || 0), () => {});
   onValue(ref(db, "stats/total"), (s) => show("total", s.val() || 0), () => {});

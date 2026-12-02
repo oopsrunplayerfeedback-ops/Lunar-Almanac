@@ -50,13 +50,22 @@ export const OFFICERS = [
   { name: "Close", pinyin: "Bi", han: "閉", meaning: "a day of closing down", good: ["funeral"], bad: ["opening", "travel", "contract", "wedding"] },
 ];
 
-// Lucky lunar mansions (二十八宿), keyed by the library's internal name.
-export const LUCKY_MANSIONS = new Set(["Giác", "Phòng", "Vĩ", "Cơ", "Đẩu", "Thất", "Bích", "Lâu", "Vị", "Tất", "Sâm", "Tỉnh", "Trương", "Chẩn"]);
+// Lucky lunar mansions (二十八宿), by the English name the calendar library returns (tenEn).
+export const LUCKY_MANSIONS = new Set(["Horn", "Room", "Tail", "Winnowing Basket", "Dipper", "Encampment", "Wall", "Bond", "Stomach", "Net", "Three Stars", "Well", "Extended Net", "Chariot"]);
 
 export const SAN_NIANG = new Set([3, 7, 13, 18, 22, 27]); // 三娘煞
 export const YUE_JI = new Set([5, 14, 23]); // 月忌
 
 // Festivals. Lunar keys are "day/month".
+// Names used in the Vietnamese and Korean calendars where they differ from the Chinese name.
+export const REGIONAL_FESTIVALS = {
+  VN: { "1/1": "Tet (Lunar New Year)", "15/8": "Mid-Autumn Festival (Children's Festival)", eve: "Tet Eve (Lunar New Year's Eve)" },
+  KR: { "1/1": "Seollal (Lunar New Year)", "15/8": "Chuseok (Korean Thanksgiving)", eve: "Seollal Eve (Lunar New Year's Eve)" },
+};
+/** Name of a lunar festival ("day/month" key, or "eve") in the chosen calendar region. */
+export function lunarFestivalName(key, country = "CN") {
+  return (REGIONAL_FESTIVALS[country] && REGIONAL_FESTIVALS[country][key]) || (key === "eve" ? "Chinese New Year's Eve" : FESTIVALS.lunar[key]);
+}
 export const FESTIVALS = {
   lunar: {
     "1/1": "Chinese New Year (Spring Festival)", "15/1": "Lantern Festival", "2/2": "Dragon Head Raising Day",

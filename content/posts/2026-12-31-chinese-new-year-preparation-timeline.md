@@ -2,7 +2,7 @@
 title: "Chinese New Year 2027 Preparation: A Day-by-Day Timeline"
 slug: "chinese-new-year-preparation-timeline"
 publishedAt: "2026-12-31T09:00:00+09:00"
-description: "Get ready for Chinese New Year on February 6, 2027 with this timeline: from Laba on January 15 and Little New Year to spring cleaning and the reunion dinner."
+description: "Get ready for Chinese New Year on February 6, 2027: a timeline from Laba on January 15 and Little New Year to spring cleaning and the reunion dinner."
 image: "chinese-new-year-preparation-timeline.jpg"
 imageAlt: "A checklist beside red lanterns and a winter moon"
 tool: "chinese-new-year"

@@ -13,21 +13,28 @@ In numerology, the **Life Path number** is the most important number in your cha
 
 ## How to calculate it
 
-The most common method reduces each part of the date first, then adds them together:
-
-1. **Reduce the month** to a single digit, unless it's 11.
-2. **Reduce the day**, keeping 11 and 22 whole.
-3. **Reduce the year** by adding its digits, keeping 11, 22 or 33 if they appear.
-4. **Add the three results** and reduce again, stopping at 11, 22 or 33.
+Our calculator uses the simplest and most widely taught method: **add every digit of your full birth date, then keep adding the digits of the result until you reach a single digit.** If the total passes through 11, 22 or 33 on the way, stop there: those are master numbers.
 
 **Example: December 26, 1990**
 
-- Month: 12 → 1 + 2 = **3**
-- Day: 26 → 2 + 6 = **8**
-- Year: 1990 → 1 + 9 + 9 + 0 = 19 → 1 + 9 = 10 → 1 + 0 = **1**
-- Total: 3 + 8 + 1 = 12 → 1 + 2 = **Life Path 3**
+- Digits: 1 + 2 + 2 + 6 + 1 + 9 + 9 + 0 = **30**
+- 3 + 0 = **3**, so this is **Life Path 3**.
 
-You can also add every digit at once (1 + 2 + 2 + 6 + 1 + 9 + 9 + 0 = 30 → 3). Usually you get the same answer. When the two methods disagree, it's almost always over a master number, which is why many numerologists prefer the step-by-step version.
+**Example with a master number: February 8, 1999**
+
+- Digits: 0 + 2 + 0 + 8 + 1 + 9 + 9 + 9 = **38**
+- 3 + 8 = **11**, a master number, so we stop: **Life Path 11**.
+
+### A second method you may see
+
+Some numerologists reduce the month, the day and the year separately first, keep 11 and 22 inside the parts, and only then add them up. Most of the time both methods give the same answer, but not always:
+
+| Birth date | Add every digit (our calculator) | Reduce each part first |
+| --- | --- | --- |
+| December 26, 1990 | 30 → **3** | 3 + 8 + 1 = 12 → **3** |
+| November 9, 2000 | 13 → **4** | 11 + 9 + 2 = **22** |
+
+Neither method is "wrong"; they are two traditions. If your result differs from another website, this is usually the reason. On Lucky Almanac every Life Path is calculated with the first method, so the article and the calculator always agree.
 
 ## Master numbers: 11, 22 and 33
 

@@ -40,7 +40,7 @@ a{color:var(--red);text-underline-offset:3px}a:hover{color:var(--red2)}
 .hero-home h1{font-size:clamp(2.1rem,4.6vw,3.5rem)}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 
-/* ---------- Nút ---------- */
+/* ---------- Buttons ---------- */
 .btn{border-radius:12px;padding:11px 18px;font-weight:600;transition:transform .15s,box-shadow .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn.gold{background:linear-gradient(135deg,#f0d896,#c8a04a);color:#1d1a2b;border:0;box-shadow:0 8px 24px rgba(200,160,74,.35)}.btn.gold:hover{box-shadow:0 12px 30px rgba(200,160,74,.45);color:#1d1a2b}
@@ -58,7 +58,7 @@ a{color:var(--red);text-underline-offset:3px}a:hover{color:var(--red2)}
 .t-lmonth{color:rgba(243,238,227,.9);font-weight:500}
 .t-solar{margin-top:16px;font-weight:600;font-size:1.05rem}.t-canchi{color:rgba(243,238,227,.75);font-size:.94rem}
 .t-tags{margin:10px 0 4px}.today .tag{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--on-night)}.today .tag.good{background:rgba(44,122,102,.38);color:#c4f1e1;border-color:transparent}.today .tag.bad{background:rgba(179,38,30,.38);color:#ffd5cd;border-color:transparent}
-.t-clock{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:12px 0}.t-time{font-family:var(--serif);font-size:2.2rem;font-variant-numeric:tabular-nums;color:#fff}.t-time small{font-size:.55em;opacity:.55}
+.t-clock{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:12px 0}.t-time{font-family:var(--serif);font-size:2.2rem;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap;flex:none}.t-time small{font-size:.55em;opacity:.55}.t-time i{font-style:normal;display:inline-block;text-align:center}.t-time .td{width:.63em}.t-time .tc{width:.26em}
 .t-hour{color:rgba(243,238,227,.85);font-size:.92rem}.t-hour b{color:var(--gold2)}.t-hour .ok{color:#93e6c8}.t-hour .no{color:#ffb4a6}
 .t-next{border-top:1px dashed rgba(230,200,122,.32);padding:12px 0 14px;font-size:.95rem}.t-next b{color:var(--gold2)}.t-next span{color:rgba(243,238,227,.6);font-size:.86rem}
 .today:not(.ready) .t-lmonth{opacity:.6}

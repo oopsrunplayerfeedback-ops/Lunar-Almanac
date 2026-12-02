@@ -20,11 +20,13 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&a
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-// Browser storage; falls back to memory when storage is blocked.
+// Browser storage; falls back to memory when storage is blocked. Keys start with "luckyalmanac:".
+// (Data saved under the site's original "thienco:" prefix is moved over by the first script in every page's <head>.)
+const PREFIX = "luckyalmanac:";
 const mem = {};
 export const store = {
-  get(k, def) { try { const v = localStorage.getItem("thienco:" + k); return v == null ? (k in mem ? mem[k] : def) : JSON.parse(v); } catch { return k in mem ? mem[k] : def; } },
-  set(k, v) { mem[k] = v; try { localStorage.setItem("thienco:" + k, JSON.stringify(v)); } catch { /* ignore */ } },
+  get(k, def) { try { const v = localStorage.getItem(PREFIX + k); return v == null ? (k in mem ? mem[k] : def) : JSON.parse(v); } catch { return k in mem ? mem[k] : def; } },
+  set(k, v) { mem[k] = v; try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); } catch { /* ignore */ } },
 };
 /** Calendar region: the visitor's saved choice, else the site default from site.config.json, else China. */
 export const defaultCountry = () => (TC && TC.cal) || "CN";
@@ -39,9 +41,9 @@ export function dayHref(s, country = calendarCountry()) {
   return country === defaultCountry() && y >= TC.y0 && y <= TC.y1 ? `${TC.base}calendar/${s.slice(0, 4)}/${s.slice(5, 7)}/${s.slice(8, 10)}/` : `${TC.base}chinese-calendar/?d=${s}`;
 }
 
-// Dates in the visitor's own format (day/month order follows their browser locale).
+// Dates are always written in US English ("Jan 15, 2027"), whatever language the visitor's device uses.
 export function fmtDate(s, opts = { year: "numeric", month: "short", day: "numeric" }) {
-  try { const { y, m, d } = parseIso(s); return new Intl.DateTimeFormat(undefined, { ...opts, timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d))); } catch { return fmtShort(s); }
+  try { const { y, m, d } = parseIso(s); return new Intl.DateTimeFormat("en-US", { ...opts, timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d))); } catch { return fmtShort(s); }
 }
 
 export function profiles() { return store.get("profiles", []); }

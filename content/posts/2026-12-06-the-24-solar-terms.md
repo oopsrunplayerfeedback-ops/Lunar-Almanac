@@ -64,7 +64,7 @@ Two well-known festivals are set by solar terms rather than lunar dates:
 
 ## Solar terms in astrology
 
-BaZi astrology uses the solar terms, not lunar months, to set the year and month pillars. The year changes at **Start of Spring**, which is February 4, 2027 at 09:46 China time. Each month starts at one of the 12 "major" terms: Start of Spring, Awakening of Insects, Clear and Bright and so on, every other term.
+BaZi astrology uses the solar terms, not lunar months, to set the year and month pillars. The year changes at **Start of Spring**, which is February 4, 2027 at 09:46 China time. Each month starts at one of the 12 **sectional terms** (jie): Start of Spring, Awakening of Insects, Clear and Bright and so on, every other term. The other 12, the **principal terms** (zhongqi) such as the Winter Solstice, are the ones that decide where a leap month goes.
 
 That is why your BaZi chart can differ from your lunar birth date. A baby born on February 5, 2027 is still in the lunar Year of the Horse, but its BaZi year pillar is already the Goat. Our [BaZi calculator](/bazi/) applies the exact solar term times.
 

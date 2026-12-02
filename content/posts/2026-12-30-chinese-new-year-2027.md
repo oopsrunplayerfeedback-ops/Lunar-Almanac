@@ -2,7 +2,7 @@
 title: "Chinese New Year 2027: Date, Traditions and the 15 Days"
 slug: "chinese-new-year-2027"
 publishedAt: "2026-12-30T09:00:00+09:00"
-description: "Chinese New Year 2027 falls on Saturday, February 6, starting the Year of the Fire Goat. The date in every country, key traditions, greetings and all 15 days."
+description: "Chinese New Year 2027 falls on Saturday, February 6, starting the Year of the Fire Goat. The date in every country, key traditions and all 15 days."
 image: "chinese-new-year-2027.jpg"
 imageAlt: "Red lanterns and fireworks under a full moon"
 tool: "chinese-new-year"

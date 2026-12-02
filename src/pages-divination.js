@@ -4,6 +4,7 @@ import * as TV from "@nhatnguyet/tu-vi";
 import * as NS from "@nhatnguyet/than-so-hoc";
 import * as AE from "astronomy-engine";
 import { HEX_GIST } from "./data/iching.js";
+import { hexagramText } from "./legge.js";
 import { TAROT, SPREADS } from "./data/tarot.js";
 import { PALM_LINES, MOUNTS, FACE_ZONES } from "./data/reading.js";
 import { esc, $, $$, randInt, toast, TC } from "./ui.js";
@@ -28,7 +29,7 @@ function hexBlock(h, moving, label) {
 const hexLink = (h) => (TC ? `<p><a href="${TC.base}i-ching/hexagrams/${h.number}-${h.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}/">Read the full page for hexagram ${h.number} →</a></p>` : "");
 function castResult(cast) {
   const P = cast.primary, C = cast.changed, mv = cast.moving || [];
-  const T = IC.text(P.number);
+  const T = hexagramText(P.number);
   const useAll = mv.length === 6 && T.lines.length === 7;
   const mvLines = useAll ? [T.lines[6]] : T.lines.filter((l) => mv.includes(l.line));
   const mut = IC.mutual(P.number, { lang: "en" });
@@ -70,9 +71,14 @@ export function pageIChing() {
       num() {
         const t = new Date();
         pane.innerHTML = `<div class="card"><p class="small">Plum Blossom numerology (Mei Hua Yi Shu): the first number gives the upper trigram (remainder after dividing by 8), the second gives the lower trigram, and the third gives the changing line (remainder after dividing by 6). Use the year, month and day, or any three numbers that come to mind.</p>
-          <div class="row3"><label>Number 1<input type="number" id="mh-a" value="${t.getFullYear()}"></label><label>Number 2<input type="number" id="mh-b" value="${t.getMonth() + 1}"></label><label>Number 3<input type="number" id="mh-c" value="${t.getDate() + t.getHours()}"></label></div>
+          <div class="row3"><label>Number 1<input type="number" min="1" step="1" id="mh-a" value="${t.getFullYear()}"></label><label>Number 2<input type="number" min="1" step="1" id="mh-b" value="${t.getMonth() + 1}"></label><label>Number 3<input type="number" min="1" step="1" id="mh-c" value="${t.getDate() + t.getHours()}"></label></div>
           <button class="btn" id="mh-go">Cast the hexagram</button></div>`;
-        $("#mh-go", root).onclick = () => { const a = +$("#mh-a", root).value, b = +$("#mh-b", root).value, c = +$("#mh-c", root).value; if (!(a > 0 && b > 0 && c > 0)) { toast("Enter three positive whole numbers"); return; } out.innerHTML = castResult(IC.castFromNumbers(a, b, c, { lang: "en" })); };
+        $("#mh-go", root).onclick = () => {
+          const vals = ["#mh-a", "#mh-b", "#mh-c"].map((id) => { const raw = $(id, root).value.trim(), n = Number(raw); return raw !== "" && Number.isSafeInteger(n) && n > 0 && n <= 1e9 ? n : null; });
+          if (vals.includes(null)) { out.innerHTML = `<p class="warn" role="alert">Enter three whole numbers from 1 to 1,000,000,000 (no decimals).</p>`; return; }
+          try { out.innerHTML = castResult(IC.castFromNumbers(vals[0], vals[1], vals[2], { lang: "en" })); }
+          catch (e) { out.innerHTML = `<p class="warn" role="alert">These numbers could not be used: ${esc(e.message)}</p>`; }
+        };
       },
       list() {
         const all = IC.allHexagrams({ lang: "en" });
@@ -219,7 +225,7 @@ export function runTests() {
 export function pageAbout() {
   const rows = runTests(), pass = rows.filter((r) => r[3]).length;
   const html = `<h1>About & sources</h1>
-    <div class="card"><p><b>${esc((TC && TC.name) || "Lunar Almanac")}</b> is a lunar calendar and astrology site that runs entirely in your browser: nothing you type is sent to a server, and birth profiles are stored only on your own device.</p>
+    <div class="card"><p><b>${esc((TC && TC.name) || "Lucky Almanac")}</b> is a lunar calendar and astrology site that runs entirely in your browser: nothing you type is sent to a server, and birth profiles are stored only on your own device.</p>
     <p>Everything here is for cultural interest and reflection. It is not a substitute for professional advice on health, money or legal matters.</p></div>
     <div class="card"><h3>Automatic self-test: ${pass}/${rows.length} passed</h3><table class="tbl"><tr><th>Check</th><th>Expected</th><th>Result</th><th></th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3] ? "✅" : "❌"}</td></tr>`).join("")}</table>
     <p class="muted small">These checks run again every time this page opens.</p></div>

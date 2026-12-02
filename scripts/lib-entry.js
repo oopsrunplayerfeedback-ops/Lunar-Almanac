@@ -9,3 +9,5 @@ export * from "../src/data/iching.js";
 export * from "../src/data/astro.js";
 export * from "../src/data/tarot.js";
 export * from "../src/data/reading.js";
+export { moonSvg } from "../src/moon.js";
+export { hexagramText } from "../src/legge.js";

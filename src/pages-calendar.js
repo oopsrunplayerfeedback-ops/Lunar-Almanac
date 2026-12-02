@@ -1,5 +1,5 @@
 import * as AL from "@nhatnguyet/am-lich";
-import { pad, dayDetail, dayInfo, monthGrid, todayIso, WEEKDAYS, MONTHS, iso, parseIso, scoreDay, verdict, findDays, inRange, daysIn, ordinal, lunarMonthName, yearInfo, newYearOf, zoneOffset } from "./core.js";
+import { pad, dayDetail, dayInfo, monthGrid, todayIso, WEEKDAYS, MONTHS, iso, parseIso, scoreDay, verdict, findDays, inRange, daysIn, ordinal, lunarMonthName, yearInfo, newYearOf, zoneOffset, zoneTimeInfo, gapClock, isValidIso } from "./core.js";
 import { ACTIVITIES, MAIN_ACTIVITIES, CALENDARS } from "./data/almanac.js";
 import { ANIMALS, TRINES, TRINE_NAMES, SIX_HARMONY, SIX_HARM, FOUR_CLASHES, GENERATES, CONTROLS, ELEMENTS } from "./data/bazi.js";
 import { HEX_GIST } from "./data/iching.js";
@@ -87,13 +87,18 @@ export function pageToday() {
 let calState = null;
 export function pageCalendar(params = new URLSearchParams()) {
   const want = params.get("d");
-  if (want && /^\d{4}-\d{2}-\d{2}$/.test(want) && inRange(want) && (!calState || calState.from !== want)) { const t = parseIso(want); calState = { y: t.y, m: t.m, sel: want, from: want }; }
+  if (want && isValidIso(want) && inRange(want) && (!calState || calState.from !== want)) { const t = parseIso(want); calState = { y: t.y, m: t.m, sel: want, from: want }; }
+  else if (want && (!calState || calState.from !== want)) {
+    // A link with an impossible or out-of-range date: explain it and show today instead of failing.
+    const t = parseIso(todayIso());
+    calState = { y: t.y, m: t.m, sel: todayIso(), from: want, note: isValidIso(want) ? `${want} is outside the supported range (1901–2099), so today is shown instead.` : `“${want}” is not a valid date, so today is shown instead.` };
+  }
   if (!calState) { const t = parseIso(todayIso()); calState = { y: t.y, m: t.m, sel: todayIso() }; }
   const render = () => {
     const { y, m, sel } = calState, c = calendarCountry(), today = todayIso();
     const cells = monthGrid(y, m);
     return `
-    <h1>Chinese calendar</h1>
+    <h1>Chinese calendar</h1>${calState.note ? `<div class="card warn" role="status">${esc(calState.note)}</div>` : ""}
     <div class="calbar">
       <button class="btn ghost" data-nav="-1" aria-label="Previous month">‹</button>
       <select id="cal-m" aria-label="Month">${MONTHS.map((n, i) => `<option ${i + 1 === m ? "selected" : ""} value="${i + 1}">${n}</option>`).join("")}</select>
@@ -118,11 +123,11 @@ export function pageCalendar(params = new URLSearchParams()) {
   const mount = (root) => {
     const rer = () => { root.innerHTML = render(); mount(root); };
     // Keep the selected day inside the month on screen (same day number, clamped to the month length).
-    const setMonth = (y, m) => { if (y < 1901 || y > 2099) return; const d = Math.min(parseIso(calState.sel).d, daysIn(y, m)); calState = { ...calState, y, m, sel: iso(y, m, d) }; rer(); };
+    const setMonth = (y, m) => { if (y < 1901 || y > 2099) return; const d = Math.min(parseIso(calState.sel).d, daysIn(y, m)); calState = { ...calState, note: "", y, m, sel: iso(y, m, d) }; rer(); };
     $$("[data-nav]", root).forEach((b) => b.onclick = () => { let { y, m } = calState; m += +b.dataset.nav; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } setMonth(y, m); });
     $("#cal-m", root).onchange = (e) => setMonth(calState.y, +e.target.value);
     $("#cal-y", root).onchange = (e) => { const v = +e.target.value; if (v >= 1901 && v <= 2099) setMonth(v, calState.m); };
-    $("#cal-today", root).onclick = () => { const t = parseIso(todayIso()); calState = { ...calState, y: t.y, m: t.m, sel: todayIso() }; rer(); };
+    $("#cal-today", root).onclick = () => { const t = parseIso(todayIso()); calState = { ...calState, note: "", y: t.y, m: t.m, sel: todayIso() }; rer(); };
     $("#cal-country", root).onchange = (e) => setCalendar(e.target.value);
     $$(".cal-c[data-d]", root).forEach((b) => b.onclick = () => { calState.sel = b.dataset.d; $$(".cal-c.sel", root).forEach((x) => x.classList.remove("sel")); b.classList.add("sel"); $("#cal-detail", root).innerHTML = dayCard(b.dataset.d, true); $("#cal-detail", root).scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   };
@@ -182,6 +187,7 @@ export function pageLuckyDays(params = new URLSearchParams()) {
       <label>Activity<select id="ld-act">${ACTIVITIES.map((a) => `<option value="${a.id}" ${a.id === st.act ? "selected" : ""}>${a.name}</option>`).join("")}</select></label>
       <label>From<input type="date" id="ld-from" value="${st.from < todayIso() ? todayIso() : st.from}"></label>
       <label>Within<select id="ld-n">${[30, 60, 90, 180].map((n) => `<option ${n === st.n ? "selected" : ""} value="${n}">${n} days</option>`).join("")}</select></label>
+      <label>Calendar ${calSelect("cal-country", calendarCountry())}</label>
       <label class="chk"><input type="checkbox" id="ld-age" ${st.age ? "checked" : ""}> Exclude zodiac clashes from recommendations</label>
     </div>
     <div id="ld-out" aria-live="polite"></div>
@@ -190,7 +196,7 @@ export function pageLuckyDays(params = new URLSearchParams()) {
       <p>Classical books such as the <i>Xie Ji Bian Fang Shu</i> add many more rules and sometimes disagree, so treat the result as cultural guidance.</p></details>`,
   mount(root) {
     mountProfileBar(root, () => location.reload());
-    const c = calendarCountry();
+    const c = calendarCountry(), csel = $("#cal-country", root); if (csel) csel.onchange = () => setCalendar(csel.value);
     const run = () => {
       const act = $("#ld-act", root).value, from = $("#ld-from", root).value || todayIso(), n = +$("#ld-n", root).value, age = $("#ld-age", root).checked;
       store.set("luckydays", { act, from, n, age });
@@ -242,15 +248,19 @@ export function pageZodiac() {
     <h1>Chinese zodiac & compatibility</h1>
     <div class="card"><label>Lunar birth year<input type="number" id="cg-y" min="1901" max="2099" value="${y0}"></label><div id="cg-o" aria-live="polite"></div>
     <p class="muted small">The zodiac year starts on Chinese New Year, not January 1. If you were born in January or early February, check the date of that year's New Year below.</p></div>
-    <div class="card"><h3>Compare two people</h3><div class="row2"><label>First person's lunar birth year<input type="number" id="cg-a" value="${y0}"></label><label>Second person's lunar birth year<input type="number" id="cg-b" value="${y0 + 2}"></label></div><div id="cg-r" aria-live="polite"></div></div>
+    <div class="card"><h3>Compare two people</h3><div class="row2"><label>First person's lunar birth year<input type="number" id="cg-a" min="1900" max="2099" step="1" value="${y0}"></label><label>Second person's lunar birth year<input type="number" id="cg-b" min="1900" max="2099" step="1" value="${y0 + 2}"></label></div><div id="cg-r" aria-live="polite"></div></div>
     <h2>The 12 animals</h2><div class="zgrid">${ANIMALS.map((a, i) => `<div class="zc"><b>${a.name}</b><span>${["Zi", "Chou", "Yin", "Mao", "Chen", "Si", "Wu", "Wei", "Shen", "You", "Xu", "Hai"][i]} · ${a.element}</span><small>${a.trait}</small></div>`).join("")}</div>`,
   mount(root) {
-    const f = () => { const y = +$("#cg-y", root).value; if (y < 1901 || y > 2099) return; const F = yearInfo(y), nY = newYearOf(y, calendarCountry());
+    // Only whole years in range are calculated; anything else clears the old result and explains why.
+    const yearOf = (id, lo) => { const raw = $(id, root).value.trim(), y = Number(raw); return raw !== "" && Number.isInteger(y) && y >= lo && y <= 2099 ? y : null; };
+    const f = () => { const y = yearOf("#cg-y", 1901); if (y == null) { $("#cg-o", root).innerHTML = `<p class="muted">Enter a whole year between 1901 and 2099.</p>`; return; } const F = yearInfo(y), nY = newYearOf(y, calendarCountry());
       const th = TRINES.find((g) => g.includes(F.bi)), cl = (F.bi + 6) % 12;
       $("#cg-o", root).innerHTML = `<div class="result"><div class="big">${y}: ${F.label}, Year of the ${F.title}</div><p>${F.animal.trait}</p>
-      <p><b>New Year that year:</b> ${fmtDate(nY, { month: "long", day: "numeric", year: "numeric" })} · <b>Na Yin element:</b> ${F.naYin} (<span class="hanh" style="--c:${ELEMENTS[F.naYinElement].color}">${F.naYinElement}</span>)</p>
+      <p><b>New Year that year:</b> ${fmtDate(nY, { month: "long", day: "numeric", year: "numeric" })} · <b>Na Yin element:</b> ${F.naYin} (<span class="elem" style="--c:${ELEMENTS[F.naYinElement].color}">${F.naYinElement}</span>)</p>
       <p><b>Best matches:</b> ${th.filter((i) => i !== F.bi).map((i) => ANIMALS[i].name).join(", ")} (trine) and ${ANIMALS[SIX_HARMONY[F.bi]].name} (six harmony) · <b>Clash:</b> ${ANIMALS[cl].name}</p></div>`; };
-    const g = () => { const a = yearInfo(+$("#cg-a", root).value), b = yearInfo(+$("#cg-b", root).value);
+    const g = () => { const ya = yearOf("#cg-a", 1900), yb = yearOf("#cg-b", 1900);
+      if (ya == null || yb == null) { $("#cg-r", root).innerHTML = `<p class="muted">Enter both lunar birth years as whole numbers between 1900 and 2099. (Someone born in January or early February 1901 belongs to the lunar year 1900.)</p>`; return; }
+      const a = yearInfo(ya), b = yearInfo(yb);
       $("#cg-r", root).innerHTML = `<p>${a.label} (${a.animal.name}, ${a.naYin}) and ${b.label} (${b.animal.name}, ${b.naYin})</p><div class="dc-tags">${relation(a, b).map(([cl, t]) => `<span class="tag ${cl}">${t}</span>`).join("")}</div><p class="muted small">Compared by earthly branch and Na Yin element, the popular way of matching signs. For cultural reference only.</p>`; };
     $("#cg-y", root).oninput = f; $("#cg-a", root).oninput = g; $("#cg-b", root).oninput = g; f(); g();
   } };
@@ -274,10 +284,12 @@ export function pageProfile(params) {
       <div class="row2"><label>Birth time (local clock)<input type="time" name="time" value="${p?.time || ""}"></label>
       <label class="chk" style="align-self:end"><input type="checkbox" name="notime" ${p && !p.time ? "checked" : ""}> I don't know my birth time</label></div>
       <div class="row2"><label>Birth place<select name="place">${cityOptions(p?.place ?? "")}</select></label>
-      <label>UTC offset at birth<span class="tzrow"><select name="tzmode" aria-label="How the UTC offset is set"><option value="auto">Automatic</option><option value="manual">Manual</option></select><input type="number" step="0.25" min="-12" max="14" name="tz" value="${Number.isFinite(p?.tz) ? p.tz : ""}" aria-label="UTC offset in hours"></span></label></div>
+      <label>UTC offset at birth<span class="tzrow"><select name="tzmode" aria-label="How the UTC offset is set"><option value="auto">Automatic</option><option value="manual">Manual</option></select><input type="number" step="any" min="-12" max="14" name="tz" value="${Number.isFinite(p?.tz) ? p.tz : ""}" aria-label="UTC offset in hours"></span></label></div>
       <div id="pf-ll" ${p?.place === "custom" ? "" : "hidden"}><div class="row3"><label>Latitude<input type="number" step="0.0001" name="lat" value="${p?.lat ?? ""}"></label><label>Longitude<input type="number" step="0.0001" name="lon" value="${p?.lon ?? ""}"></label>
       <label>Time zone<select name="zone"><option value="">— choose —</option>${ZONES.map((z) => `<option ${p?.zone === z ? "selected" : ""}>${z}</option>`).join("")}</select></label></div></div>
-      <p class="muted small" id="pf-tzinfo"></p>
+      <p class="muted small" id="pf-tzinfo"></p><button type="button" class="btn ghost" id="pf-usedev" hidden></button>
+      <div id="pf-fold" class="warn" hidden><label>This clock time happened twice that night, because the clocks went back. Which one was it?<select name="tzfold"></select></label></div>
+      <div id="pf-gap" class="warn" hidden role="status"><p id="pf-gap-msg"></p><label id="pf-gap-ok"><input type="checkbox" name="gapok"> <span></span></label></div>
       <p class="muted small"><b>Automatic</b> works out the offset from the birth place, date and time, including daylight saving time and historical changes, and updates when you change them. Choose <b>Manual</b> to type your own value (0 means UTC+0).</p>
       <div id="pf-err" class="warn" hidden role="alert"></div>
       <div class="btns"><button class="btn" type="submit">Save profile</button>${p ? `<button class="btn ghost danger" type="button" id="pf-del">Delete profile</button>` : ""}<a class="btn ghost" href="#${backKey || "profile"}">Cancel</a></div>
@@ -289,27 +301,60 @@ export function pageProfile(params) {
     $$("[data-use]", root).forEach((b) => b.onclick = () => { store.set("active", b.dataset.use); toast("Profile selected"); go(backKey || "today"); });
     const f = $("#pf", root); if (!f) return;
     const zoneNow = () => (f.place.value === "custom" ? f.zone.value : f.place.value === "" ? "" : (CITIES[f.place.value] || [])[3]) || "";
-    const zoneFor = () => zoneNow() || Intl.DateTimeFormat().resolvedOptions().timeZone;
+    // A profile saved in Automatic mode without a birth place keeps the zone it was saved with, even when it is edited
+    // on a device set to another zone; switching to this device's zone is an explicit choice (#pf-usedev).
+    const deviceZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+    let savedZone = p && (p.place ?? "") === "" && p.tzMode !== "manual" && p.zoneUsed ? p.zoneUsed : null;
+    const zoneFor = () => zoneNow() || savedZone || deviceZone();
     const date = () => { if (f.cal.value !== "lunar") return f.date.value; const r = lunarToSolar(+f.ly.value, +f.lm.value, +f.ld.value, f.leap.checked, calendarCountry()); return r.date || ""; };
     const timeNow = () => (f.notime.checked ? "12:00" : f.time.value || "12:00");
-    const computed = () => { const d = date(); return d ? zoneOffset(zoneFor(), d, timeNow()) : null; };
+    const tzInfo = () => { const d = date(); return d ? zoneTimeInfo(zoneFor(), d, timeNow()) : null; };
+    // Offset for the entered clock time; for a time that happened twice, the occurrence chosen in the form (or saved earlier).
+    const computed = () => { const r = tzInfo(); if (!r) return null; if (r.status === "ambiguous") { const i = +(f.tzfold.value || 0); return r.offsets[i] ?? r.offset; } return r.offset; };
     // Old profiles have no saved mode: treat them as automatic only if the saved value matches the automatic one.
     let mode = p?.tzMode;
-    if (!mode) mode = !p || !Number.isFinite(p.tz) ? "auto" : zoneOffset(zoneFor(), p.date, p.time || "12:00") === p.tz ? "auto" : "manual";
+    if (!mode) mode = !p || !Number.isFinite(p.tz) ? "auto" : Math.abs(zoneOffset(zoneFor(), p.date, p.time || "12:00") - p.tz) < 0.13 ? "auto" : "manual";
+    // Older Automatic profiles with no birth place and no saved zone: if this device's zone gives a different offset,
+    // keep the saved offset (as Manual) instead of silently moving the moment of birth.
+    if (p && mode === "auto" && !savedZone && (p.place ?? "") === "" && Number.isFinite(p.tz) && Math.abs((zoneOffset(deviceZone(), p.date, p.time || "12:00") ?? p.tz) - p.tz) > 0.01) mode = "manual";
     f.tzmode.value = mode;
     const autoTz = () => {
-      const auto = f.tzmode.value === "auto", off = computed(), info = $("#pf-tzinfo", root);
+      const r = tzInfo(), auto = f.tzmode.value === "auto", fold = $("#pf-fold", root), gap = $("#pf-gap", root);
+      // Daylight-saving edge cases: a time that happened twice gets a choice; a time that never existed gets a warning.
+      if (r && r.status === "ambiguous" && !f.notime.checked) {
+        const keep = f.tzfold.value || (p && p.tzFold != null ? String(p.tzFold) : "0");
+        f.tzfold.innerHTML = r.offsets.map((o, i) => `<option value="${i}">${i ? "The second time" : "The first time"} (${fmtTz(o)})</option>`).join("");
+        f.tzfold.value = keep; fold.hidden = false;
+      } else { fold.hidden = true; f.tzfold.innerHTML = ""; }
+      if (r && r.status === "gap" && !f.notime.checked) {
+        // A clock time that never existed: say how far the clocks jumped and which real time would be used.
+        const g = gapClock(date(), timeNow(), r), mins = Math.round(g.jump * 60);
+        const size = mins % 1440 === 0 ? `${mins / 1440} day${mins === 1440 ? "" : "s"}` : mins % 60 === 0 ? `${mins / 60} hour${mins === 60 ? "" : "s"}` : `${mins} minutes`;
+        const used = `${g.time} on ${fmtDate(g.date, { month: "long", day: "numeric", year: "numeric" })} (${fmtTz(g.offset)})`;
+        $("#pf-gap-msg", root).textContent = `${f.time.value} on ${fmtDate(date(), { month: "long", day: "numeric", year: "numeric" })} did not exist in ${zoneFor()}: the clocks jumped forward ${size}, from ${fmtTz(r.before)} to ${fmtTz(r.after)}. Please check the birth time.`;
+        // The confirmation belongs to this exact date, time, zone and mode; any change clears it.
+        const key = `${date()} ${f.time.value} ${zoneFor()} ${f.tzmode.value}`;
+        if (f.gapok.dataset.key !== key) { f.gapok.checked = false; f.gapok.dataset.key = key; }
+        $("#pf-gap-ok span", root).textContent = `Keep it and use the time the clocks showed at that moment: ${used}.`;
+        $("#pf-gap-ok", root).hidden = !auto;
+        gap.hidden = false;
+      } else { gap.hidden = true; f.gapok.checked = false; f.gapok.dataset.key = ""; }
+      const off = computed(), info = $("#pf-tzinfo", root);
       f.tz.readOnly = auto;
       if (auto && off != null) f.tz.value = off;
       if (off == null) { info.textContent = ""; return; }
-      const where = zoneNow() ? zoneFor() : `${zoneFor()} (your device; choose a birth place for accuracy)`;
+      const where = zoneNow() ? zoneFor() : savedZone ? `${savedZone} (saved with this profile; choose a birth place to change it)` : `${zoneFor()} (your device; choose a birth place for accuracy)`;
+      const useDev = $("#pf-usedev", root);
+      useDev.hidden = !(auto && !zoneNow() && savedZone && savedZone !== deviceZone());
+      useDev.textContent = `Use this device's time zone instead (${deviceZone()})`;
       info.textContent = `${where} on that date: ${fmtTz(off)}.${!auto && f.tz.value !== "" && Number(f.tz.value) !== off ? " Your manual value is used instead." : ""}`;
     };
     const sync = () => { const lunar = f.cal.value === "lunar"; $("#pf-lunar", root).hidden = !lunar; $("#pf-greg", root).hidden = lunar; $("#pf-ll", root).hidden = f.place.value !== "custom"; f.time.disabled = f.notime.checked; autoTz(); };
     $$("input[name=cal]", f).forEach((r) => r.onchange = sync);
-    ["notime", "place", "zone", "date", "time", "ld", "lm", "ly", "leap", "tzmode"].forEach((n) => f[n].addEventListener("change", sync));
+    ["notime", "place", "zone", "date", "time", "ld", "lm", "ly", "leap", "tzmode", "tzfold"].forEach((n) => f[n].addEventListener("change", sync));
     ["date", "time", "ld", "lm", "ly"].forEach((n) => f[n].addEventListener("input", sync));
     f.tz.addEventListener("input", autoTz);
+    $("#pf-usedev", root).onclick = () => { savedZone = null; sync(); };
     sync();
     const del = $("#pf-del", root); if (del) del.onclick = () => { if (!del.dataset.sure) { del.dataset.sure = "1"; del.textContent = "Click again to delete for good"; return; } deleteProfile(editId); toast("Profile deleted"); go("profile", backKey ? "back=" + backKey : ""); };
     f.onsubmit = (e) => {
@@ -322,8 +367,15 @@ export function pageProfile(params) {
       if (!auto && !(Number.isFinite(tz) && tz >= -12 && tz <= 14)) { err.textContent = "Enter a manual UTC offset between −12 and 14 (0 means UTC+0), or choose Automatic."; err.hidden = false; return; }
       const lat = f.lat.value === "" ? null : +f.lat.value, lon = f.lon.value === "" ? null : +f.lon.value;
       if (f.place.value === "custom" && (lat == null || lon == null || Math.abs(lat) > 90 || Math.abs(lon) > 180)) { err.textContent = "Enter a valid latitude (−90 to 90) and longitude (−180 to 180)."; err.hidden = false; return; }
-      const prof = { id: editId || "p" + Date.now().toString(36), name: f.name.value.trim(), gender: f.gender.value, date: d, time: f.notime.checked ? "" : f.time.value,
-        place: f.place.value, lat, lon, zone: f.place.value === "custom" ? f.zone.value || null : null, tz, tzMode: auto ? "auto" : "manual" };
+      // Automatic mode and a clock time that never existed: ask for a real time, or save the time the clocks showed.
+      let saveDate = d, saveTime = f.notime.checked ? "" : f.time.value, saveTz = tz;
+      const gi = auto && !f.notime.checked ? zoneTimeInfo(zoneFor(), d, f.time.value) : null;
+      if (gi && gi.status === "gap") {
+        if (!f.gapok.checked) { err.textContent = "This birth time did not exist in that place (the clocks jumped forward). Change the time, or tick the box above to use the time the clocks showed."; err.hidden = false; return; }
+        const g = gapClock(d, f.time.value, gi); saveDate = g.date; saveTime = g.time; saveTz = g.offset;
+      }
+      const prof = { id: editId || "p" + Date.now().toString(36), name: f.name.value.trim(), gender: f.gender.value, date: saveDate, time: saveTime,
+        place: f.place.value, lat, lon, zone: f.place.value === "custom" ? f.zone.value || null : null, tz: saveTz, tzMode: auto ? "auto" : "manual", zoneUsed: auto ? zoneFor() : null, tzFold: $("#pf-fold", root).hidden ? null : +(f.tzfold.value || 0) };
       saveProfile(prof); toast("Profile saved"); go(backKey || "zi-wei");
     };
   } };

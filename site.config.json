@@ -1,10 +1,14 @@
 {
-  "name": "Lunar Almanac",
+  "name": "Lucky Almanac",
   "tagline": "Lunar Calendar & Astrology",
-  "contact": "",
+  "siteUrl": "https://luckyalmanac.com",
+  "contact": "contact@luckyalmanac.com",
   "googleSiteVerification": "",
   "adsenseClient": "",
-  "stats": { "firebaseDatabaseURL": "", "firebaseApiKey": "" },
+  "stats": {
+    "firebaseDatabaseURL": "",
+    "firebaseApiKey": ""
+  },
   "calendar": "CN",
   "calendarFrom": 2000,
   "calendarTo": 2035,

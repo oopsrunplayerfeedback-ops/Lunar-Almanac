@@ -1,108 +1,183 @@
-# Lunar Almanac – Lunar Calendar & Astrology
+# Lucky Almanac – Lunar Calendar & Astrology
 
-Website tĩnh bằng tiếng Anh, tên hiển thị **Lunar Almanac** (đổi ở một chỗ duy nhất: `name` trong `site.config.json`; logo, chân trang, tiêu đề, dữ liệu cho Google, thẻ chia sẻ, manifest và trang 404 đều tự theo). Nội dung: lịch âm Trung Quốc hôm nay, xem ngày tốt, 12 con giáp, Tử Vi (Zi Wei Dou Shu), Bát Tự (BaZi), Kinh Dịch (I Ching), Tarot, bản đồ sao, thần số học, chỉ tay và tướng mặt. Mọi phép tính chạy trên trình duyệt của khách, không cần máy chủ.
+A static English-language website, displayed as **Lucky Almanac**, for the domain **luckyalmanac.com**. (Change the name in `name` in `site.config.json`; the logo, footer, titles, structured data for Google, share cards, manifest and 404 page all follow it.) It covers today's Chinese lunar calendar, auspicious days, the 12 Chinese zodiac signs, Zi Wei Dou Shu, BaZi, the I Ching, tarot, birth charts, numerology, palm reading and face reading. Every calculation runs in the visitor's browser; no server is needed.
 
-## Website có gì
+## What the website includes
 
-- **Trang chủ "Chinese Calendar Today"**, thứ tự trên điện thoại: ngày âm/dương, vùng lịch và ngày tốt hay xấu → **giờ tốt ngay dưới ngày âm** → việc nên làm và nên cân nhắc → chi tiết (12 khung giờ, bảng 7 việc) → **Latest Articles** (4 bài mới nhất) → 4 lối tắt.
-- **Blog** tại `/blog/` (12 bài mỗi trang, mới nhất trước), mỗi bài ở `/blog/<slug>/` và có nút dẫn tới công cụ liên quan. Xem mục "Viết bài" bên dưới.
-- **Khoảng 14.200 trang chuẩn SEO**: lịch từng ngày 2000–2035, lịch tháng, lịch năm, ngày tốt theo việc (12/2026 trở đi), con giáp theo năm sinh 1940–2030, 12 con giáp, Tết Nguyên Đán 2024–2035, 64 quẻ, 78 lá Tarot, sao và cung Tử Vi, 12 cung hoàng đạo, các con số thần số học.
-- **"Hôm nay" theo giờ trên máy của khách**, ngày âm theo lịch đặt trong `calendar` của `site.config.json` (mặc định Trung Quốc, UTC+8). Khách có thể đổi sang lịch Việt Nam hoặc Hàn Quốc; mọi phần trên trang (thẻ đầu trang, chi tiết, đếm ngược, liên kết "Today's calendar page") đổi theo cùng lúc. Ví dụ 6/2/2027: lịch Trung Quốc là mùng 1 Tết, lịch Hàn Quốc vẫn là 30 tháng Chạp, và liên kết dẫn đúng ngày của vùng đã chọn.
-- **Hồ sơ sinh có hai chế độ múi giờ**: Automatic tự tính lại mỗi khi sửa nơi sinh, ngày hoặc giờ sinh (kể cả giờ mùa hè, ví dụ Seoul tháng 7/1988 là UTC+10); Manual giữ nguyên số bạn nhập, kể cả UTC+0.
-- **Phông chữ nằm sẵn trong web** (không gọi Google Fonts), nên trang tải được ở mọi nước, kể cả Trung Quốc.
-- **Trang chủ tải nhẹ**: các trang lịch dùng gói `cal.js` khoảng 61 KB (nén), các công cụ khác dùng `app.js` đầy đủ.
+- **Home page "Chinese Calendar Today"**, in this order on phones: lunar and solar date, calendar region and day verdict → **lucky hours right below the lunar date** → things to do and to avoid → details (12 double hours, 7-activity table) → **Latest Articles** (the 4 newest posts) → 4 shortcuts.
+- **Blog** at `/blog/` (12 posts per page, newest first). Each post lives at `/blog/<slug>/` and has a button to the related tool. See "Writing posts" below.
+- **About 14,200 SEO-ready pages**: a page for every day from 2000 to 2035, monthly and yearly calendars, lucky days by activity (December 2026 onward), zodiac pages by birth year 1940–2030, the 12 zodiac animals, Chinese New Year 2024–2035, 64 hexagrams, 78 tarot cards, Zi Wei stars and palaces, 12 Western zodiac signs and the numerology numbers.
+- **"Today" follows the visitor's device clock**; the lunar date follows the calendar set in `calendar` in `site.config.json` (China, UTC+8, by default). Visitors can switch to the Vietnamese or Korean calendar, and every part of the page (top card, details, countdown, the "Today's calendar page" link) changes together. Example, February 6, 2027: the Chinese calendar shows Lunar New Year's Day, the Korean calendar still shows the 30th of the 12th month, and the link opens the right day for the chosen region.
+- **Birth profiles have two time-zone modes**: Automatic recalculates whenever the birthplace, date or time changes (including daylight saving time, e.g. Seoul in July 1988 was UTC+10); Manual keeps exactly the number you enter, including UTC+0.
+- **Fonts are served by the site itself** (no Google Fonts), so pages load in every country, including China.
+- **Light home page**: calendar pages use the `cal.js` bundle (about 61 KB compressed); the other tools use the full `app.js`.
+- **Dates are always written in US English** ("Jan 15, 2027"), whatever language the visitor's device uses.
 
-## Đưa lên GitHub bằng GitHub Desktop
+## Publishing with GitHub Desktop
 
-1. Giải nén gói này **đè lên** thư mục dự án `tu-vi` trên máy (thư mục đang liên kết với GitHub Desktop).
-2. Nếu GitHub Desktop vẫn thấy tệp `assets/fonts/thienco-serif.woff`, xóa nó (đã đổi tên thành `almanac-serif.woff`). Các tệp cũ có tên tiếng Việt trong `src/` cũng xóa được nếu còn.
-3. Mở GitHub Desktop → ghi một dòng mô tả (ví dụ "Lunar Almanac + blog") → **Commit to main** → **Push origin**.
-4. Cloudflare Pages tự dựng lại sau mỗi lần đẩy (khoảng 2–3 phút). GitHub Actions cũng dựng bản github.io như trước.
+1. Extract this package **over** your project folder (`D:\Lunar-Almanac`, the folder linked to GitHub Desktop), replacing existing files.
+2. Delete any file that this package no longer contains (GitHub Desktop lists the changes; for example `LICH-DANG-BAI-THANG-12.txt` was replaced by `DECEMBER-2026-POSTING-SCHEDULE.txt`).
+3. In GitHub Desktop, type a one-line summary (for example "English-only source") → **Commit to main** → **Push origin**.
+4. Cloudflare Pages rebuilds automatically after every push (about 2–3 minutes).
 
-Hồ sơ, vùng lịch và giao diện sáng/tối khách đã lưu trên trình duyệt vẫn giữ nguyên sau khi đổi tên; mọi đường dẫn cũ cũng giữ nguyên.
+Profiles, the calendar region and the light/dark theme that visitors saved in their browser are kept; all old addresses keep working.
 
-## Kết nối Cloudflare Pages
+## Connecting Cloudflare Pages
 
-1. Cloudflare → **Workers & Pages** → **Create** → tab **Pages** → **Connect to Git** → chọn kho `tu-vi`.
+1. Cloudflare → **Workers & Pages** → **Create** → **Pages** tab → **Connect to Git** → choose the repository.
 2. Framework preset: **None**. Build command: `node scripts/generate.mjs`. Build output directory: `dist`.
-3. **Environment variables** (Production): `SITE_URL` = địa chỉ thật (lúc chưa có tên miền thì dùng `https://ten-du-an.pages.dev`), `BASE_PATH` = `/`.
-4. Bấm **Save and Deploy**.
+3. **Environment variables** (Production): `SITE_URL` = the real address (before you have a domain, use `https://your-project.pages.dev`), `BASE_PATH` = `/`, `NODE_VERSION` = `22`.
+   Note: on Cloudflare's "create application" screen, click the **Continue to Pages** line at the very bottom (not "Connect GitHub" in the middle, which creates a Worker).
+4. Click **Save and Deploy**.
 
-Địa chỉ `...pages.dev` và các bản preview của từng lần đẩy đều tự gắn `noindex`, nên không tranh chỗ trên Google với tên miền chính. Khi gắn tên miền riêng, đổi `SITE_URL` thành tên miền đó rồi dựng lại.
+The `...pages.dev` address and the preview build of every push are marked `noindex` automatically, so they never compete with the main domain on Google. When you attach your own domain, change `SITE_URL` to that domain and rebuild.
 
-**Dựng lại hằng ngày (nên bật):** Cloudflare chỉ dựng khi bạn đẩy mã. Để bài hẹn giờ tự hiện ra và các liên kết "năm nay" luôn đúng, làm theo hướng dẫn ở đầu tệp `.github/workflows/cloudflare-rebuild.yml` (tạo Deploy hook trong Cloudflare, dán vào secret `CF_DEPLOY_HOOK` trên GitHub). Mỗi ngày dựng một lần, khoảng 30 lần/tháng, thấp hơn nhiều so với giới hạn 500 lần/tháng của gói miễn phí.
+**Daily rebuilds (recommended):** Cloudflare only builds when you push code. For scheduled posts to appear on their own and "this year" links to stay correct, follow the instructions at the top of `.github/workflows/cloudflare-rebuild.yml` (create a Deploy hook in Cloudflare and paste it into the GitHub secret `CF_DEPLOY_HOOK`). It runs three times a day: 09:23, 11:23 and 14:23 Korea time. GitHub's scheduled runs are sometimes late or skipped, so the second and third runs are backups. That is about 90 builds a month, far below the free plan's limit of 500. To rebuild right away: GitHub → **Actions** → **Cloudflare rebuild** → **Run workflow**.
 
-## Viết bài (blog)
+Keep the deploy hook URL private: anyone who has it can trigger builds.
 
-Mỗi bài là một tệp Markdown trong `content/posts/`, ảnh bìa đặt trong `content/images/`.
+## Writing posts (blog)
 
-1. Sao chép `content/posts/_template.md` thành tệp mới, ví dụ `what-is-a-solar-term.md` (tệp bắt đầu bằng `_` không bao giờ được đăng).
-2. Điền phần đầu tệp:
-   - `title`: tiêu đề, nên dưới 60 ký tự.
-   - `slug`: địa chỉ bài, chữ thường và dấu gạch ngang. **Đã đăng thì đừng đổi slug.**
-   - `publishedAt`: ngày giờ **kèm múi giờ**, ví dụ `"2026-12-05T09:00:00+09:00"` (giờ Hàn Quốc). Bài cùng ngày được xếp theo giờ này, mới nhất trước.
-   - `description`: 1–2 câu, dưới 160 ký tự (hiện trên Google và khi chia sẻ).
-   - `image`: tên tệp ảnh trong `content/images/` (nên 1200×630), `imageAlt`: mô tả ảnh.
-   - `tool`: công cụ liên quan, một trong `today`, `chinese-calendar`, `lunar-date-converter`, `auspicious-days`, `zi-wei-dou-shu`, `bazi`, `chinese-zodiac`, `chinese-zodiac-compatibility`, `chinese-new-year`, `birth-chart`, `numerology`, `i-ching`, `tarot`.
-   - `draft`: `true` là bản nháp (không hiện ở đâu cả), `false` là đăng.
-3. Viết nội dung bên dưới: `## Tiêu đề phụ`, đoạn văn, danh sách `- `, liên kết `[chữ](/lunar-date-converter/)`, ảnh `![mô tả](ten-anh.jpg)`, bảng `| a | b |`.
-4. Đẩy lên bằng GitHub Desktop.
+Each post is a Markdown file in `content/posts/`; cover images go in `content/images/`.
 
-- **Gỡ bài**: đổi `draft: true` rồi đẩy lên. Bài biến mất khỏi trang chủ, `/blog/` và sitemap.
-- **Hẹn giờ**: đặt `publishedAt` trong tương lai và `draft: false`. Bài sẽ hiện ở lần dựng đầu tiên sau giờ đó (cần bật dựng lại hằng ngày ở trên).
-- **Nếu bài bị lỗi** (thiếu tiêu đề, mô tả trống, trùng slug, sai ngày giờ, không thấy ảnh, tên công cụ sai), lần dựng sẽ dừng và ghi rõ tên tệp cùng lỗi trong nhật ký dựng của Cloudflare; website đang chạy vẫn giữ bản cũ. Bản nháp bị lỗi chỉ cảnh báo, không chặn.
-- Ảnh của bản nháp không được đưa lên web cho tới khi bài được đăng.
+1. Copy `content/posts/_template.md` to a new file, for example `what-is-a-solar-term.md` (files starting with `_` are never published).
+2. Fill in the header:
+   - `title`: the title, ideally under 60 characters.
+   - `slug`: the post address, lowercase with hyphens. **Never change the slug after publishing.**
+   - `publishedAt`: date and time **with the time zone**, for example `"2026-12-05T09:00:00+09:00"` (Korea time). Posts on the same day are ordered by this time, newest first.
+   - `description`: 1–2 sentences, under 160 characters (shown on Google and when shared). Over 155 characters gives a warning; over 200 stops the build.
+   - `image`: the image file name in `content/images/` (1200×630 recommended); `imageAlt`: a description of the image.
+   - `tool`: the related tool, one of `today`, `chinese-calendar`, `lunar-date-converter`, `auspicious-days`, `zi-wei-dou-shu`, `bazi`, `chinese-zodiac`, `chinese-zodiac-compatibility`, `chinese-new-year`, `birth-chart`, `numerology`, `i-ching`, `tarot`.
+   - `draft`: `true` for a draft (shown nowhere), `false` to publish.
+3. Write the body below: `## Subheading`, paragraphs, `- ` lists, links `[text](/lunar-date-converter/)`, images `![description](image-name.jpg)`, tables `| a | b |`.
+4. Push with GitHub Desktop.
 
-Có sẵn 7 bài: 2 bài đã đăng (1/12/2026, 9:00 và 15:00) và 5 bản nháp. Muốn đăng bài nháp nào thì đổi `draft: false` và cập nhật `publishedAt`.
+- **Unpublish a post**: set `draft: true` and push. The post disappears from the home page, `/blog/` and the sitemap.
+- **Schedule a post**: set `publishedAt` in the future and `draft: false`. The post appears in the first build after that time, usually 09:23 for a post set to 09:00 (daily rebuilds must be on, see above). Builds run at 09:23, 11:23 and 14:23 Korea time, so a post set after 14:23 appears the next morning.
+- **Draft versus scheduled**: a `draft: true` post never appears, even after its date. A `draft: false` post with a future date is **scheduled**: hidden now, shown automatically when its time comes. The build log counts each kind, for example "Blog: 4 published, 0 draft(s), 29 scheduled".
+- **Preview the blog as of another date** (on a computer with Node.js): `BLOG_NOW=2027-01-01T00:00:00+09:00 node scripts/generate.mjs` builds as if today were that date.
+- **Tables**: every table row starts with `|`. A row missing its closing `|` still displays correctly, and the build log warns you so you can fix it.
+- **If a post has an error** (missing title, empty description, duplicate slug, invalid date, missing image, unknown tool name), the build stops and the Cloudflare build log names the file and the problem; the live website keeps the previous version. Errors in drafts only give a warning.
+- Images used only by drafts are not uploaded until the post is published.
 
-## Đường dẫn cũ của bản tiếng Việt
+All December 2026 posts are set to `draft: false`. December 1 has three posts (09:00, 15:00 and 20:30 Korea time); from December 2 to 31 there is one post a day at 09:00. The last daily build runs at 14:23, so a post scheduled later in the day would appear with the next scheduled build, the following morning, if that build completes successfully (for example, the 15:00 and 20:30 posts of December 1 are due with the 09:23 build on December 2). The full schedule is in `DECEMBER-2026-POSTING-SCHEDULE.txt`. Post file names start with the publishing date (for example `2026-12-24-...md`) so they are easy to find. The file name does not affect the post address; the address comes from `slug`.
 
-Các đường dẫn cũ (ví dụ `/lich-am/2026/12/01/`, `/la-so-tu-vi/`, `/kinh-dich/que-1-thuan-can/`) tự chuyển sang trang tiếng Anh tương ứng. Toàn bộ 14.232 địa chỉ cũ đã được kiểm tra, đều tới đúng trang có thật.
+## Old addresses from the first (Vietnamese) version
 
-- Trên **Cloudflare Pages**: tệp `_redirects` tạo chuyển hướng vĩnh viễn (301), đúng chuẩn Google khi đổi địa chỉ.
-- Trên **GitHub Pages**: trang 404 tự chuyển khách sang địa chỉ mới (GitHub Pages không hỗ trợ 301).
+Old addresses (for example `/lich-am/2026/12/01/`, `/la-so-tu-vi/`, `/kinh-dich/que-1-thuan-can/`) redirect to the matching English pages. Every old address has been checked and leads to a page that exists.
 
-Bảng đối chiếu nằm trong `scripts/redirects.mjs`.
+- On **Cloudflare Pages**: the `_redirects` file creates permanent (301) redirects, which is what Google recommends when addresses change.
+- On **GitHub Pages**: the 404 page sends visitors to the new address (GitHub Pages does not support 301 redirects).
 
-## Bản xem trước bị ẩn khỏi Google
+The mapping lives in `scripts/redirects.mjs`. Those old Vietnamese slugs are the only Vietnamese words the site still serves, and only as redirect addresses that visitors never see.
 
-Khi `SITE_URL` là địa chỉ `...github.io` hoặc `...pages.dev`, mọi trang tự gắn `noindex` và không có sitemap. Như vậy Google không lập chỉ mục bản xem trước, tránh trùng lặp với tên miền chính. Khi `SITE_URL` là tên miền riêng, chế độ này tự tắt.
+## Preview builds are hidden from Google
 
-## Cấu hình (`site.config.json`)
+A build is marked `noindex` and gets no sitemap when any of these is true:
+- `SITE_URL` is a `...github.io` or `...pages.dev` address;
+- Cloudflare is building a **branch other than `main`** (a branch preview). The generator reads the `CF_PAGES_BRANCH` variable that Cloudflare provides, so the build stays hidden even when `SITE_URL` is already the real domain. If your production branch is not called `main`, add a `PRODUCTION_BRANCH` variable with its name;
+- the variable `PREVIEW=true` is set.
 
-Thiếu tệp này web vẫn dựng được bằng giá trị mặc định.
+To force indexing (rarely needed), set `PREVIEW=false`.
 
-| Mục | Ý nghĩa |
+## Configuration (`site.config.json`)
+
+The site still builds with default values if this file is missing.
+
+| Key | Meaning |
 | --- | --- |
-| `name`, `tagline` | Tên hiển thị và dòng giới thiệu |
-| `contact` | Email liên hệ, nên điền trước khi xin AdSense |
-| `googleSiteVerification` | Mã xác minh Google Search Console |
-| `adsenseClient` | Mã AdSense dạng `ca-pub-1234567890123456`. Điền vào thì web tự gắn mã quảng cáo, tạo `ads.txt` và thêm đoạn quảng cáo vào trang Privacy |
-| `calendar` | Lịch mặc định: `CN` (Trung Quốc), `VN` hoặc `KR` |
-| `calendarFrom`, `calendarTo` | Khoảng năm có trang lịch từng ngày |
-| `indexDaysFrom`, `indexDaysTo` | Chỉ các năm này được đưa lên Google; các năm khác vẫn xem được nhưng gắn `noindex` (tránh nội dung mỏng) |
-| `ageFrom`, `ageTo` | Khoảng năm sinh có trang con giáp |
-| `luckyDaysFrom`, `luckyDaysTo` | Khoảng tháng có trang ngày tốt theo việc |
-| `newYearFrom`, `newYearTo` | Khoảng năm có trang Tết Nguyên Đán riêng |
-| `preview` | `true` để luôn ẩn khỏi Google, `false` để luôn hiện |
-| `stats` | Firebase cho thanh người online (tùy chọn, xem `firebase-rules.json`) |
+| `name`, `tagline` | Display name and tagline |
+| `contact` | Contact email; fill it in before applying for AdSense |
+| `googleSiteVerification` | Google Search Console verification code |
+| `adsenseClient` | AdSense ID such as `ca-pub-1234567890123456`. When set, the site adds the ad code, creates `ads.txt` and adds an advertising section to the Privacy page |
+| `calendar` | Default calendar: `CN` (China), `VN` (Vietnam) or `KR` (Korea) |
+| `calendarFrom`, `calendarTo` | Range of years with a page for every day |
+| `indexDaysFrom`, `indexDaysTo` | Only these years are offered to Google; other years can still be viewed but are marked `noindex` (to avoid thin content) |
+| `ageFrom`, `ageTo` | Range of birth years with zodiac pages |
+| `luckyDaysFrom`, `luckyDaysTo` | Range of months with lucky-day pages by activity |
+| `newYearFrom`, `newYearTo` | Range of years with their own Chinese New Year page |
+| `preview` | `true` to always hide from Google, `false` to always show |
+| `stats` | Firebase settings for the "visitors online" bar (optional, see `firebase-rules.json`) |
 
-## Khi có tên miền riêng
+## Connecting the domain luckyalmanac.com
 
-1. Gắn tên miền trong Cloudflare Pages → **Custom domains**.
-2. Đổi biến `SITE_URL` thành `https://ten-mien-cua-ban.com`, rồi bấm **Retry deployment** (hoặc đẩy mã mới).
-3. Đăng ký tên miền trong Google Search Console, gửi `sitemap.xml`.
-4. Xin AdSense: điền `adsenseClient`, rồi bật thông báo đồng ý cookie (Privacy & messaging) ngay trong tài khoản AdSense cho khách châu Âu và Anh.
+The source already sets `siteUrl: "https://luckyalmanac.com"` and the email `contact@luckyalmanac.com` in `site.config.json`. After buying the domain in Cloudflare, follow these steps in order:
 
-Số tệp hiện khoảng 14.240, dưới giới hạn 20.000 tệp của Cloudflare Pages miễn phí. Mỗi bài viết thêm 1–2 tệp (trang bài và ảnh), mỗi 12 bài thêm 1 trang danh sách, nên còn chỗ cho hàng nghìn bài. Bộ sinh trang sẽ cảnh báo nếu gần vượt.
+1. **Attach the domain to the site:** Cloudflare → **Workers & Pages** → **lunar-almanac** → **Custom domains** → **Set up a custom domain** → type `luckyalmanac.com` → **Activate domain**. Repeat for `www.luckyalmanac.com`.
+2. **Change the main address:** same project → **Settings** → **Variables and Secrets** (Production) → change `SITE_URL` to `https://luckyalmanac.com` → **Save**. Then **Deployments** → latest deployment → **Retry deployment**.
+   - **This step is required.** If `SITE_URL` stays a `.pages.dev` address, every page keeps `noindex` and Google will not index the site, even with the domain attached.
+3. **Check:** open `https://luckyalmanac.com/robots.txt`; it must contain `Sitemap: https://luckyalmanac.com/sitemap.xml`. Opening `https://luckyalmanac.com/sitemap.xml` must show a list.
+4. **Contact email:** Cloudflare → the `luckyalmanac.com` domain → **Email** → **Email Routing** → turn it on → create the address `contact` forwarding to your Gmail → confirm the email Cloudflare sends to your Gmail. Until this is done, mail sent to `contact@luckyalmanac.com` will not arrive.
+5. **Google Search Console:** search.google.com/search-console → **Add property** → **Domain** → type `luckyalmanac.com`. Google gives you a TXT record; because the domain is on Cloudflare there is usually an automatic verification button. Then go to **Sitemaps** and submit `sitemap.xml`.
+6. **Bing Webmaster Tools** (for Bing, Yahoo and DuckDuckGo): bing.com/webmasters → **Import from Google Search Console**.
+7. **AdSense** (once the site has run steadily for a few weeks): fill in `adsenseClient` in `site.config.json`, then turn on the cookie consent message (Privacy & messaging) in your AdSense account for visitors in Europe and the UK.
 
-## Sửa nội dung
+To change the display name or domain later, edit `name` and `siteUrl` in `site.config.json` (and the `SITE_URL` variable on Cloudflare). The logo, footer, titles, structured data, share cards, manifest and 404 page all follow. Post cover images and `assets/og.png` contain the site name as text, so they must be redrawn.
 
-- Tên và dòng giới thiệu: `name`, `tagline` trong `site.config.json`.
-- Chữ ở các trang công cụ và trang Privacy, Terms: `scripts/content.mjs`.
-- Bài viết: `content/posts/` (xem mục "Viết bài").
-- Lời giải (sao Tử Vi, 64 quẻ, Tarot, con giáp...): các tệp trong `src/data/`. Sau khi sửa `src/`, cần chạy `node scripts/build.mjs` (cần `npm install`) để dựng lại `assets/app.js`, `assets/cal.js` và `scripts/lib.mjs`.
+## Trust pages
 
-## Giấy phép
+- **About** (`/about/`): who runs the site, what it offers, how it works, contact.
+- **How we calculate** (`/methodology/`): how the lunar date, solar terms, lucky hours and the day score are worked out. The scoring table matches the code in `src/core.js` (function `scoreDay`); if you change the scoring, update this page in `scripts/content.mjs` too.
+- **Contact** (`/contact/`): uses the email in `contact` in `site.config.json`.
+- Every post ends with a link to "How we calculate". Tool pages and the Chinese New Year and Chinese Zodiac pages show up to 3 related posts (by the post's `tool` field).
 
-Các thư viện tính toán dùng giấy phép MIT, phông chữ dùng giấy phép SIL OFL. Phông chữ tiêu đề là Lora, đổi tên nội bộ thành "Almanac Serif" (khách không thấy tên này). Toàn văn nằm trong `THIRD-PARTY-LICENSES.md`, được đăng lên web thành `THIRD-PARTY-LICENSES.txt` và có liên kết "Open-source licenses" ở chân trang. Trang I Ching ghi nguồn bộ dữ liệu CC BY 4.0 như giấy phép yêu cầu. Không xóa các phần này.
+## Chart and birth-time accuracy
+
+- **BaZi:** the underlying library reads birth times as UTC+7. The module `src/bazi-tz.js` rebuilds the chart with the library's own steps but takes the year pillar, month pillar and luck pillars from the **real moment of birth** compared with the solar terms, and the day and hour pillars from the **birthplace's clock**. For births in UTC+7 the result matches the library exactly (checked against thousands of charts).
+- **Birth time and daylight saving time:** time zones are calculated to the minute (including historical local mean time). A time that never existed (the clock jumped forward) gives a warning; a time that happened twice (the clock went back) lets the visitor choose the first or second occurrence.
+- **Life Path number:** add every digit of the birth date, keeping 11, 22 and 33 in the final result. The Life Path article uses the same method.
+- **Regional festival names:** the Vietnamese calendar shows "Tet"; the Korean calendar shows "Seollal" and "Chuseok".
+
+## Speed and layout stability
+
+- The home page's "today" card is pre-rendered when the page is built (Chinese calendar), then the script updates it for the visitor's date and calendar region, so nothing jumps.
+- The live clock gives every digit a fixed-width box, because the heading font has proportional digits; without this, the clock and the text beside it would shift every second.
+- Every tool box reserves its space with a minimum height in `src/extra-en.css` (the `.tc-app[data-app=...]` rules). If you later change a tool so that it becomes much shorter, lower the matching number and run `node scripts/build.mjs`.
+
+## Moving to another host
+
+This source package is enough to rebuild the whole website anywhere. No database, no always-on server and no `npm install` are needed: only Node.js 20 or newer.
+
+**The latest backup is always on GitHub.** Open the repository on GitHub → green **Code** button → **Download ZIP**. That copy includes every post you add later.
+
+**Option A: hosts that build from GitHub** (Cloudflare Pages, Netlify, Vercel, Render Static Site...)
+Connect the GitHub repository and fill in the same settings as Cloudflare:
+- Build command: `node scripts/generate.mjs`
+- Output / publish directory: `dist`
+- Environment variables: `SITE_URL` = the site's address on that host, `BASE_PATH` = `/`, `NODE_VERSION` = `22`
+
+**Option B: hosts that only accept uploaded files** (cPanel hosting, FTP, Firebase Hosting...)
+1. Install Node.js (the LTS version) from nodejs.org on your computer.
+2. Open the project folder, click File Explorer's address bar, type `cmd` and press Enter.
+3. Run these commands (with your own domain):
+   ```
+   set SITE_URL=https://your-domain.com
+   set BASE_PATH=/
+   node scripts/generate.mjs
+   ```
+4. Upload **everything inside the `dist` folder** to the host's root folder (usually `public_html`).
+
+Notes for Option B:
+- The 301 redirects from old addresses are in the `_redirects` file, which only Cloudflare and Netlify read. On other hosts, the 404 page still sends visitors to the new page.
+- To publish a new post, run the commands in step 3 again and upload `dist` again.
+- There are about 14,200 files; uploading by FTP is slow, so zip `dist`, upload the zip and extract it with the host's File Manager.
+
+**If the site lives in a subfolder** (for example `your-domain.com/calendar/`): set `BASE_PATH=/calendar/` and `SITE_URL=https://your-domain.com/calendar`.
+
+## Editing content
+
+- Name and tagline: `name` and `tagline` in `site.config.json`.
+- Text on the tool pages and on the Privacy and Terms pages: `scripts/content.mjs`.
+- Posts: `content/posts/` (see "Writing posts").
+- Readings (Zi Wei stars, 64 hexagrams, tarot, zodiac animals...): the files in `src/data/`. After editing anything in `src/`, run `node scripts/build.mjs` (requires `npm install`) to rebuild `assets/app.js`, `assets/cal.js` and `scripts/lib.mjs`.
+
+## A note on language
+
+All of the site's own code, comments, data and visible text are in English. Two things come from outside and keep their original names:
+
+- **The calculation libraries** (`@nhatnguyet/am-lich`, `bat-tu`, `tu-vi`, `iching`, `than-so-hoc`) were written in Vietnamese and name some internal functions and data fields in Vietnamese. Their public functions and results are in English. Where this site has to call an internal function, it does so through English aliases in one place (the top of `src/bazi-tz.js`).
+- **Chinese terms** appear with their characters and pinyin (for example 冬至, Dōngzhì), as is standard in English writing about Chinese culture.
+
+## Licenses
+
+The calculation libraries use the MIT license; the fonts use the SIL Open Font License. The heading font is Lora, renamed internally to "Almanac Serif" (visitors never see this name). The full texts are in `THIRD-PARTY-LICENSES.md`, which is published as `THIRD-PARTY-LICENSES.txt` and linked as "Open-source licenses" in the footer. The I Ching pages credit the CC BY 4.0 dataset as its license requires. Do not remove these parts.

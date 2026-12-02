@@ -2,7 +2,7 @@
 title: "Born in January or February? How to Find Your Chinese Zodiac"
 slug: "chinese-zodiac-born-in-january-or-february"
 publishedAt: "2026-12-18T09:00:00+09:00"
-description: "If you were born in January or early February, your Chinese zodiac sign may belong to the previous year. How to check, with New Year dates for common years."
+description: "Born in January or early February? Your Chinese zodiac sign may belong to the previous year. How to check, with New Year dates for common years."
 image: "chinese-zodiac-born-in-january-or-february.jpg"
 imageAlt: "A calendar page for January and February beside two zodiac animals"
 tool: "chinese-zodiac"
@@ -46,7 +46,7 @@ Most of the time they give the same answer. They differ only for birthdays betwe
 
 ## Does the time of birth matter?
 
-Only if you were born on the boundary day itself. Chinese New Year starts at midnight, China time. Start of Spring starts at an exact minute: in 2027 that is 09:46 China time on February 4. If you were born close to either moment in another time zone, convert your birth time first.
+Only if you were born on the boundary day itself. Chinese New Year starts at midnight, China time. Start of Spring starts at an exact moment: in 2027 that is 09:46:24 China time on February 4, so our calculator counts a birth at 09:46 as the old year and 09:47 as the new one. If you were born close to either moment in another time zone, convert your birth time first.
 
 ## Chinese, Korean or Vietnamese?
 

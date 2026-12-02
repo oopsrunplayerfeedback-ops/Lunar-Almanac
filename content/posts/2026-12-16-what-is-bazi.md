@@ -26,7 +26,7 @@ Four stems plus four branches make the eight characters. Without a birth time, y
 
 ## Why BaZi uses solar terms
 
-BaZi follows the Sun, not the Moon. The year starts at Start of Spring (around February 4), and each month starts at a major solar term. For example, the Zi (Rat) month runs from Major Snow on December 7, 2026 to Minor Cold on January 5, 2027. That is why a BaZi chart can show a different year or month from your lunar birthday. We explain the solar terms in [the 24 solar terms](/blog/the-24-solar-terms/), and the year boundary in [when does the Year of the Horse end?](/blog/when-does-the-year-of-the-horse-end/)
+BaZi follows the Sun, not the Moon. The year starts at Start of Spring (around February 4), and each month starts at one of the 12 sectional solar terms (jie). For example, the Zi (Rat) month runs from Major Snow on December 7, 2026 to Minor Cold on January 5, 2027. That is why a BaZi chart can show a different year or month from your lunar birthday. We explain the solar terms in [the 24 solar terms](/blog/the-24-solar-terms/), and the year boundary in [when does the Year of the Horse end?](/blog/when-does-the-year-of-the-horse-end/)
 
 ## The Day Master
 

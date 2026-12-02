@@ -1,6 +1,6 @@
-// Nội dung chữ cho các trang công cụ và trang thông tin (tiếng Anh).
-// Bạn có thể sửa chữ trong tệp này rồi đẩy lên GitHub: website tự dựng lại.
-// {name} = tên website (site.config.json), {base} = đường dẫn gốc của website, {contact} = email liên hệ trong site.config.json.
+// Text for the tool pages and the information pages.
+// Edit the text in this file and push it to GitHub: the website rebuilds itself.
+// {name} = site name (site.config.json), {base} = the site's base path, {contact} = contact email from site.config.json.
 
 export const TOOLS = [
   {
@@ -27,7 +27,7 @@ export const TOOLS = [
     article: `<h2>How to read the calendar</h2>
 <p>The large number is the Gregorian date and the small number is the lunar day. On the first day of each lunar month the small label shows month/day, and “L” marks a leap month. A red dot marks an auspicious Yellow Path day and a star marks a festival.</p>
 <h2>Why do the Chinese and Vietnamese calendars sometimes differ?</h2>
-<p>Both use the same astronomical rules but different time zones (UTC+8 and UTC+7). When a new moon falls between 11 pm and midnight in Vietnam, the first day of the month differs by one day. Lunar New Year in 1985 and 2007 came a day earlier in Vietnam, and in 2027 Korea celebrates one day after China.</p>
+<p>Both use the same astronomical rules but different time zones (UTC+8 and UTC+7). When a new moon falls between 11 pm and midnight in Vietnam, the first day of the month differs by one day. In 2007 Vietnamese Tet came one day before Chinese New Year; in 1985 the gap was a whole month (January 21 against February 20), because the leap month fell in a different place. In 2027 Korea celebrates one day after China.</p>
 <p>Browse the calendar year by year in the <a href="{base}calendar/">calendar archive</a>.</p>`,
   },
   {
@@ -164,11 +164,106 @@ export const TOOLS = [
     desc: "About {name}: how the Chinese calendar, Zi Wei, BaZi and birth charts are calculated, the classical sources behind them and a live self-test.",
     h1: "About {name}",
     lead: "How this site works, the classical sources behind the explanations and an automatic self-test of the calculations.",
-    article: `<h2>Contact</h2><p>Questions or corrections: {contact}</p>`,
+    article: `<h2>Who we are</h2>
+<p>{name} is an independent website about the Chinese lunar calendar, auspicious days and Chinese astrology, written in plain English for readers around the world. We are not affiliated with any temple, religious organization or fortune-telling business, and we do not sell readings.</p>
+<h2>What you will find here</h2>
+<ul>
+<li>A daily <a href="{base}">Chinese calendar</a> with the lunar date, Yellow and Black Path days, lucky hours and what the almanac favors.</li>
+<li>Tools to <a href="{base}lunar-date-converter/">convert lunar dates</a>, <a href="{base}auspicious-days/">find auspicious days</a> by activity, and look up <a href="{base}chinese-new-year/">Chinese New Year</a> dates.</li>
+<li>Chinese astrology charts: <a href="{base}zi-wei-dou-shu/">Zi Wei Dou Shu</a>, <a href="{base}bazi/">BaZi</a> and the <a href="{base}chinese-zodiac/">Chinese zodiac</a>, plus the <a href="{base}i-ching/">I Ching</a>, tarot, numerology and Western birth charts.</li>
+<li><a href="{base}blog/">Articles</a> that explain the traditions behind the calendar in everyday language.</li>
+</ul>
+<h2>How we work</h2>
+<ul>
+<li><b>Calculated, not copied.</b> Every date, lucky day and chart is computed in your browser from astronomical data and published rules. The same calculations power both the tools and the articles, so a date in an article always matches the calendar.</li>
+<li><b>Checked before publishing.</b> Articles are researched and checked against our calculations before they go live. When we find a mistake, we correct it.</li>
+<li><b>Tradition, not promises.</b> We explain what the almanac and the classical texts say. We do not claim that any day, sign or chart can guarantee an outcome.</li>
+<li><b>Your data stays with you.</b> Birth details you enter are stored only on your own device. See our <a href="{base}privacy/">privacy policy</a>.</li>
+</ul>
+<h2>Methods and sources</h2>
+<p>Read exactly how lunar dates, solar terms, lucky days and charts are calculated, and which classical sources we draw on, on our <a href="{base}methodology/">How we calculate</a> page.</p>
+<h2>Contact</h2>
+<p>Questions, corrections or ideas for new articles: {contact}. More details are on the <a href="{base}contact/">contact page</a>.</p>`,
   },
 ];
 
 export const STATIC_PAGES = {
+  "contact/": {
+    title: "Contact Us", h1: "Contact us",
+    desc: "Contact {name} with corrections, questions about a calculation, article ideas or partnership enquiries.",
+    body: `<p>We would love to hear from you. The quickest way to reach us is by email:</p>
+<p class="contact-mail"><b>{contact}</b></p>
+<h2>What to write to us about</h2>
+<ul>
+<li><b>Corrections.</b> If a date, lucky day or explanation looks wrong, send the page address and what you expected. We check every report against our calculations.</li>
+<li><b>Questions about a calculation.</b> For example, why a day is rated "Good" for moving house, or why the Korean calendar shows a different date.</li>
+<li><b>Ideas for articles or tools.</b> Tell us what you would like to understand better.</li>
+<li><b>Partnerships and advertising.</b> Please include your website and a short description.</li>
+</ul>
+<h2>Before you write</h2>
+<ul>
+<li>We do not offer personal readings, predictions or advice about health, money or legal matters.</li>
+<li>Please do not send sensitive personal information. If your question is about a chart, the birth date and time are enough; there is no need to include your full name.</li>
+<li>We read every message and try to reply within a few days.</li>
+</ul>
+<p>To learn how the site works first, see <a href="{base}about/">About {name}</a> and <a href="{base}methodology/">How we calculate</a>.</p>`,
+  },
+  "methodology/": {
+    title: "How We Calculate: Lunar Dates, Lucky Days & Charts", h1: "How we calculate",
+    desc: "How {name} calculates lunar dates, solar terms, Yellow Path days, lucky hours and auspicious-day scores, and the classical sources behind them.",
+    body: `<p>Everything on {name} is calculated, not copied from other calendars. This page explains the rules we use, so you can see exactly where each date and rating comes from.</p>
+<h2>1. Lunar dates and solar terms</h2>
+<ul>
+<li><b>Astronomy first.</b> Each lunar month begins on the day that contains the exact moment of the new moon. The 24 solar terms begin when the Sun reaches each 15&deg; step along the ecliptic. Both are computed from astronomical models, not from printed tables.</li>
+<li><b>Leap months.</b> When a lunar year has 13 months, the first month that contains no principal solar term (zhongqi, such as the Winter Solstice or the Spring Equinox) becomes the leap month, the rule of the modern Chinese calendar.</li>
+<li><b>Three calendars.</b> The Chinese calendar uses China Standard Time (UTC+8), the Vietnamese calendar UTC+7 and the Korean calendar UTC+9. Because a new moon can fall on different dates in different time zones, the three calendars occasionally start a month one day apart. You can switch between them on every calendar tool.</li>
+<li><b>Range.</b> Conversions cover January 1, 1901 to December 31, 2099.</li>
+<li><b>"Today".</b> The current date follows the clock on your own device.</li>
+</ul>
+<h2>2. Day pillars and the zodiac year</h2>
+<ul>
+<li>Days follow the unbroken 60-day cycle of heavenly stems and earthly branches.</li>
+<li>The <b>Chinese zodiac</b> year starts at Chinese New Year, the first day of the first lunar month.</li>
+<li><b>BaZi</b> (Four Pillars) starts the year at the solar term Start of Spring, around February 4, and each month at one of the 12 sectional solar terms (jie), such as Major Snow or Minor Cold, as in the classical texts.</li>
+</ul>
+<h2>3. How auspicious days are rated</h2>
+<p>For each activity (wedding, moving house, business opening, groundbreaking, travel, signing contracts and funerals) every day receives points from the traditional almanac factors:</p>
+<div class="tscroll"><table class="tbl">
+<thead><tr><th>Factor</th><th>Points</th></tr></thead>
+<tbody>
+<tr><td>Yellow Path day (one of six auspicious spirits)</td><td>+2</td></tr>
+<tr><td>Black Path day (one of six inauspicious spirits)</td><td>&minus;2</td></tr>
+<tr><td>Day officer that favors the activity</td><td>+2</td></tr>
+<tr><td>Day officer that is unfavorable for the activity</td><td>&minus;3</td></tr>
+<tr><td>Lucky lunar mansion / unlucky lunar mansion</td><td>+1 / &minus;1</td></tr>
+<tr><td>San Niang Sha day (lunar 3, 7, 13, 18, 22, 27)</td><td>&minus;3 for weddings, groundbreaking and travel; &minus;1 otherwise</td></tr>
+<tr><td>Moon taboo day (lunar 5, 14, 23)</td><td>&minus;2</td></tr>
+<tr><td>Day clashes with your zodiac sign (only when you add a birth profile)</td><td>&minus;3</td></tr>
+</tbody></table></div>
+<p>The total gives the rating: <b>4 or more</b> is "Very good", <b>2&ndash;3</b> "Good", <b>0&ndash;1</b> "Neutral", <b>&minus;1 to &minus;3</b> "Poor", and <b>&minus;4 or less</b> "Avoid". Every rating on the site lists the reasons behind it, so you can see which factors counted. If you choose "Exclude zodiac clashes from recommendations", clash days are removed from the best-day list and marked in the full calendar.</p>
+<h2>4. Lucky hours</h2>
+<p>A day has 12 double hours, starting with the Rat hour at 11 pm. Twelve spirits are placed on the hours in the same sequence as the day spirits; the six Yellow Path spirits mark the six lucky hours. The starting point depends on the day's earthly branch, so the pattern repeats every six days. Hours follow your local clock.</p>
+<h2>5. Charts and readings</h2>
+<ul>
+<li><b>Zi Wei Dou Shu</b> and <b>BaZi</b> charts are computed with open-source libraries that implement the classical rules. For <b>BaZi</b>, the year pillar, the month pillar and the luck pillars use the exact moment of birth compared with the solar terms, while the day and hour pillars follow the local clock of the birth place. <b>Zi Wei Dou Shu</b> uses the lunar birth date and the birth hour.</li>
+<li><b>Birth times</b> are converted with the full history of each time zone, including daylight saving time and old local mean times, to the minute. A clock time that never existed (when clocks jumped forward) is flagged with the size of the jump: you either correct it or save the time the clocks actually showed. A time that happened twice (when clocks went back) lets you choose which one.</li>
+<li><b>Solar-term times</b> are given to the minute. From 1901 to 2099 they agree with a precise astronomical calculation (Astronomy Engine) to within about one minute, so for a birth within a minute or two of a solar term, either side of the boundary is possible.</li>
+<li><b>Western birth charts</b> use Astronomy Engine for planet positions, with a choice of whole-sign or equal houses.</li>
+<li><b>Numerology</b> uses the Pythagorean system and keeps the master numbers 11, 22 and 33. The Life Path adds every digit of the full birth date.</li>
+<li><b>I Ching</b> readings use the three-coin method; <b>tarot</b> readings draw cards at random from the 78-card deck.</li>
+</ul>
+<h2>6. Classical sources</h2>
+<ul>
+<li>Xie Ji Bian Fang Shu (欽定協紀辨方書), the Qing imperial treatise on date selection</li>
+<li>San Ming Tong Hui (三命通會) and Di Tian Sui (滴天髓) for BaZi</li>
+<li>Zi Wei Dou Shu Quan Shu (紫微斗數全書)</li>
+<li>The Zhou Yi (周易), translated by James Legge (1882)</li>
+<li>Ptolemy, Tetrabiblos; A. E. Waite, The Pictorial Key to the Tarot (1910)</li>
+</ul>
+<p>All explanations on this site are original summaries in our own words. Calculation libraries are listed in the <a href="{base}THIRD-PARTY-LICENSES.txt">open-source licenses</a>.</p>
+<h2>7. Limits</h2>
+<p>Almanacs differ slightly between schools and regions, and we follow one consistent set of rules. Calendar and astrology content is offered for cultural interest and reflection. It is not medical, financial, legal or psychological advice. If you spot something that looks wrong, please <a href="{base}contact/">tell us</a>.</p>`,
+  },
   "privacy/": {
     title: "Privacy Policy", h1: "Privacy Policy",
     desc: "How {name} handles your data: birth profiles stay in your browser, no account is needed, and what cookies or counters the site may use.",
