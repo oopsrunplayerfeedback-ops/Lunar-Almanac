@@ -70,7 +70,7 @@ let pageCount = 0;
 // ---------- Page frame ----------
 const NAV = [["chinese-calendar/", "Calendar"], ["auspicious-days/", "Auspicious Days"], ["chinese-zodiac/", "Chinese Zodiac"], ["zi-wei-dou-shu/", "Zi Wei"], ["bazi/", "BaZi"], ["i-ching/", "I Ching"], ["tarot/", "Tarot"], ["blog/", "Blog"]];
 const FOOT = [
-  ["Calendar", [["", "Chinese calendar today"], ["chinese-calendar/", "Monthly calendar"], ["calendar/", "Calendar by year"], ["lunar-date-converter/", "Lunar date converter"], ["auspicious-days/", "Auspicious days finder"], ["lucky-days/", "Lucky days by month"], ["chinese-new-year/", "Chinese New Year dates"]]],
+  ["Calendar", [["", "Lunar calendar today"], ["chinese-calendar/", "Monthly calendar"], ["calendar/", "Calendar by year"], ["lunar-date-converter/", "Lunar date converter"], ["auspicious-days/", "Auspicious days finder"], ["lucky-days/", "Lucky days by month"], ["chinese-new-year/", "Chinese New Year dates"]]],
   ["Chinese astrology", [["chinese-zodiac/", "Chinese zodiac"], ["chinese-zodiac-compatibility/", "Zodiac compatibility"], ["zi-wei-dou-shu/", "Zi Wei Dou Shu chart"], ["zi-wei-dou-shu/guide/", "Zi Wei stars & palaces"], ["bazi/", "BaZi calculator"]]],
   ["Divination", [["i-ching/", "I Ching reading"], ["i-ching/hexagrams/", "64 hexagrams"], ["tarot/", "Tarot reading"], ["tarot/cards/", "78 tarot cards"], ["palm-reading/", "Palm reading"], ["face-reading/", "Face reading"]]],
   ["Astrology & more", [["birth-chart/", "Birth chart"], ["zodiac-signs/", "12 zodiac signs"], ["numerology/", "Numerology"], ["blog/", "Articles"], ["about/", "About"], ["methodology/", "How we calculate"], ["contact/", "Contact"], ["privacy/", "Privacy"], ["terms/", "Terms"]]],
@@ -169,7 +169,7 @@ ${STATS ? `<div class="statbar" id="tc-stats" hidden><div class="wrap"><span cla
 <div class="hero${home ? " hero-home" : ""}"><div class="stars" aria-hidden="true"></div>${WHEEL}
 <div class="wrap hero-in"><div class="hero-text">
 ${bc.length ? `<nav class="crumbs" aria-label="Breadcrumb">${bc.map(([cp, nm]) => `<a href="${u(cp)}">${esc(nm)}</a>`).join(" › ")} › <span>${esc(h1)}</span></nav>` : ""}
-<h1>${esc(h1)}</h1>
+<h1>${home && h1.includes(": ") ? `${esc(h1.split(": ")[0])}: <span class="h1-tail">${esc(h1.split(": ").slice(1).join(": "))}</span>` : esc(h1)}</h1>
 ${lead ? `<p class="lead">${lead}</p>` : ""}
 </div>${home ? HERO_WIDGET() : ""}</div></div>
 <main id="main-content" class="wrap">

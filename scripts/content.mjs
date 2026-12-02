@@ -5,12 +5,12 @@
 export const TOOLS = [
   {
     key: "today", path: "",
-    title: "Chinese Calendar Today: Lucky Days, Hours & Zodiac",
-    desc: "Today's Chinese calendar: lunar date, auspicious or inauspicious day, lucky hours, what to do and avoid, plus free Zi Wei, BaZi, I Ching and tarot tools.",
-    h1: "Chinese Calendar Today",
-    lead: "Today's lunar date, lucky hours and what to do or avoid.",
-    article: `<h2>What is the Chinese calendar?</h2>
-<p>The Chinese calendar is a lunisolar calendar: each month begins on the day of the new moon, and a leap month is added about every three years so that the year stays in step with the seasons. Alongside the months it tracks the 24 solar terms, the 60-day cycle of heavenly stems and earthly branches, and the 12 zodiac animals. It is still used across East Asia to set the dates of Chinese New Year, the Mid-Autumn Festival and family events.</p>
+    title: "Chinese Lunar Calendar Today: Lucky Hours",
+    desc: "Today's Chinese lunar calendar: your lunar date, lucky or unlucky day, lucky hours and what to do or avoid, plus free Zi Wei, BaZi and I Ching.",
+    h1: "Lunar Calendar Today: Lucky Days & Hours",
+    lead: "Your date in the Chinese, Vietnamese and Korean lunar calendars, with lucky hours and what to do or avoid.",
+    article: `<h2>What is the Chinese lunar calendar?</h2>
+<p>The Chinese lunar calendar, also followed in Vietnam and Korea, is a lunisolar calendar: each month begins on the day of the new moon, and a leap month is added about every three years so that the year stays in step with the seasons. Alongside the months it tracks the 24 solar terms, the 60-day cycle of heavenly stems and earthly branches, and the 12 zodiac animals. It is still used across East Asia to set the dates of Chinese New Year, the Mid-Autumn Festival and family events.</p>
 <h2>Yellow Path and Black Path days</h2>
 <p>The traditional almanac (Tong Shu, or Huang Li) assigns each day to one of 12 spirits. Six of them, such as the Azure Dragon and the Golden Coffer, make a <b>Yellow Path (Huang Dao)</b> day, considered auspicious. The other six, such as the White Tiger and the Black Tortoise, make a <b>Black Path (Hei Dao)</b> day. The almanac then adds the 12 day officers, the 28 lunar mansions and a few taboo days to judge each activity separately.</p>
 <h2>The 12 double hours</h2>

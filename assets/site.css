@@ -387,3 +387,8 @@ input,select{border-radius:12px}input:focus,select:focus{outline:2px solid var(-
 
 /* Confirmation under a "time did not exist" warning: box and text side by side, text aligned with the box top */
 #pf-gap-ok.gap-ok{align-items:flex-start;margin-top:6px;color:inherit}.gap-ok input{flex:none;min-height:0;margin-top:4px}.gap-ok span{font-size:.95rem}
+
+/* Home heading: the part after the colon starts its own line ("Lunar Calendar Today:" / "Lucky Days & Hours") */
+.hero-home .h1-tail{display:block}
+@media (min-width:900px){.hero-home h1{font-size:clamp(2rem,3vw,2.35rem)}}
+@media (max-width:380px){.hero-home h1{font-size:1.75rem}}
