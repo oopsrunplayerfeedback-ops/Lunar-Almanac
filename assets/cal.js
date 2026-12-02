@@ -116,7 +116,7 @@
       <label>Time zone<select name="zone"><option value="">— choose —</option>${ni.map(l=>`<option ${h?.zone===l?"selected":""}>${l}</option>`).join("")}</select></label></div></div>
       <p class="muted small" id="pf-tzinfo"></p><button type="button" class="btn ghost" id="pf-usedev" hidden></button>
       <div id="pf-fold" class="warn" hidden><label>This clock time happened twice that night, because the clocks went back. Which one was it?<select name="tzfold"></select></label></div>
-      <div id="pf-gap" class="warn" hidden role="status"><p id="pf-gap-msg"></p><label id="pf-gap-ok"><input type="checkbox" name="gapok"> <span></span></label></div>
+      <div id="pf-gap" class="warn" hidden role="status"><p id="pf-gap-msg"></p><label id="pf-gap-ok" class="chk gap-ok"><input type="checkbox" name="gapok"> <span></span></label></div>
       <p class="muted small"><b>Automatic</b> works out the offset from the birth place, date and time, including daylight saving time and historical changes, and updates when you change them. Choose <b>Manual</b> to type your own value (0 means UTC+0).</p>
       <div id="pf-err" class="warn" hidden role="alert"></div>
       <div class="btns"><button class="btn" type="submit">Save profile</button>${h?'<button class="btn ghost danger" type="button" id="pf-del">Delete profile</button>':""}<a class="btn ghost" href="#${o||"profile"}">Cancel</a></div>
