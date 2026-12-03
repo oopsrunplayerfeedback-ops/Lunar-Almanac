@@ -7,6 +7,7 @@ image: ""
 imageAlt: ""
 tool: "lunar-date-converter"
 draft: true
+# updatedAt: "2027-01-10T09:00:00+09:00"   (only after a real change to a published post: remove the # to use it)
 ---
 
 Start with a short, direct answer to the question in the title.

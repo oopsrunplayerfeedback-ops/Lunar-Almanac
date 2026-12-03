@@ -192,13 +192,18 @@ function write(p, html, opts = {}) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
   pageCount++;
-  if (!opts.noindex && !p.endsWith(".html")) sitemaps[opts.map || "pages"].push(abs(p));
+  if (!opts.noindex && !p.endsWith(".html")) sitemaps[opts.map || "pages"].push({ loc: abs(p), lastmod: opts.lastmod || "" });
 }
-function page(o) { write(o.p, render(o), { noindex: o.noindex, map: o.map }); }
+function page(o) { write(o.p, render(o), { noindex: o.noindex, map: o.map, lastmod: o.lastmod }); }
 
 // ---------- Blog ----------
 // BLOG_NOW lets you preview the blog as it will look on a later date, e.g. BLOG_NOW=2027-01-01T00:00:00+09:00
-const BLOG = loadPosts(ROOT, process.env.BLOG_NOW ? new Date(process.env.BLOG_NOW) : new Date());
+const BLOG_TIME = process.env.BLOG_NOW ? new Date(process.env.BLOG_NOW) : new Date();
+const BLOG = loadPosts(ROOT, BLOG_TIME);
+// When a post last changed: its updatedAt if that is after publishedAt and not in the future, otherwise publishedAt.
+// Used for the sitemap <lastmod>, the "Updated" line, article:modified_time and dateModified, so all four always agree.
+const postModified = (P) => { const t = P.updatedAt ? Date.parse(P.updatedAt) : NaN; return t > P.time && t <= BLOG_TIME.getTime() ? String(P.updatedAt) : P.publishedAt; };
+const newestModified = (list) => list.reduce((best, P) => { const m = postModified(P); return !best || Date.parse(m) > Date.parse(best) ? m : best; }, "");
 
 // ---------- Content helpers ----------
 const ACT = Object.fromEntries(L.ACTIVITIES.map((a) => [a.id, a]));
@@ -535,7 +540,7 @@ function blogPages() {
   const all = BLOG.published, pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
   for (let n = 1; n <= pages; n++) {
     const list = all.slice((n - 1) * PER_PAGE, n * PER_PAGE), p = n === 1 ? "blog/" : `blog/page/${n}/`;
-    page({ p, map: "blog", title: n === 1 ? "Articles: Lunar Calendar, Lucky Days & Chinese Astrology" : `Articles – Page ${n}`, h1: n === 1 ? "Articles" : `Articles – Page ${n}`,
+    page({ p, map: "blog", lastmod: newestModified(list), title: n === 1 ? "Articles: Lunar Calendar, Lucky Days & Chinese Astrology" : `Articles – Page ${n}`, h1: n === 1 ? "Articles" : `Articles – Page ${n}`,
       desc: "Guides to the lunar calendar, auspicious days and hours, Chinese New Year, the zodiac, Zi Wei Dou Shu, BaZi and the I Ching, in plain English.",
       lead: n === 1 ? "Plain-English guides to the lunar calendar and Chinese astrology, with links to the tools that put them into practice." : "",
       body: (list.length ? `<div class="posts">${list.map((P, i) => postCard(P, i === 0)).join("")}</div>` : `<p class="card">No articles yet.</p>`) +
@@ -545,9 +550,9 @@ function blogPages() {
   all.forEach((P, i) => {
     const html = markdown(P.body, { link: siteLink, img: imgUrl }), tp = P.tool ? TOOL_PATHS[P.tool] : null;
     const newer = all[i - 1], older = all[i + 1], more = all.filter((x) => x !== P).slice(0, 3);
-    const mins = Math.max(1, Math.round(P.words / 220));
+    const mins = Math.max(1, Math.round(P.words / 220)), mod = postModified(P), updated = mod !== P.publishedAt;
     const body = `<article class="card prose post">
-<p class="post-meta"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time> · ${mins} min read${P.updatedAt ? ` · Updated ${fmtLong(String(P.updatedAt).slice(0, 10))}` : ""}</p>
+<p class="post-meta"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time> · ${mins} min read${updated ? ` · Updated <time datetime="${esc(mod)}">${fmtLong(mod.slice(0, 10))}</time>` : ""}</p>
 ${P.image ? `<figure class="post-cover"><img src="${imgUrl(P.image)}" alt="${esc(P.imageAlt)}" width="1200" height="630" fetchpriority="high" decoding="async"></figure>` : ""}
 ${html}
 <p class="post-method">Dates, lucky days and hours in this article come from the same almanac calculations used across ${esc(NAME)}. <a href="${u("methodology/")}">How we calculate</a></p>
@@ -555,10 +560,10 @@ ${tp != null ? `<aside class="post-cta"><b>Try it yourself</b><a class="btn gold
 </article>
 ${more.length ? `<section class="latest"><h2>More articles</h2><div class="posts">${more.map((P) => postCard(P)).join("")}</div></section>` : ""}
 <nav class="pager"><span>${older ? `<a href="${u(postPath(older))}">← ${esc(older.title)}</a>` : ""}</span><a href="${u("blog/")}">All articles</a><span>${newer ? `<a href="${u(postPath(newer))}">${esc(newer.title)} →</a>` : ""}</span></nav>`;
-    page({ p: postPath(P), map: "blog", title: P.title, h1: P.title, desc: P.description, body, crumbs: [["blog/", "Articles"]], ogType: "article",
+    page({ p: postPath(P), map: "blog", lastmod: mod, title: P.title, h1: P.title, desc: P.description, body, crumbs: [["blog/", "Articles"]], ogType: "article",
       ogImage: P.image ? abs(imgFile(P.image)) : "",
-      extraHead: `<meta property="article:published_time" content="${esc(P.publishedAt)}">${P.updatedAt ? `<meta property="article:modified_time" content="${esc(P.updatedAt)}">` : ""}`,
-      schema: [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: P.title, description: P.description, datePublished: P.publishedAt, dateModified: P.updatedAt || P.publishedAt, inLanguage: "en",
+      extraHead: `<meta property="article:published_time" content="${esc(P.publishedAt)}">${updated ? `<meta property="article:modified_time" content="${esc(mod)}">` : ""}`,
+      schema: [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: P.title, description: P.description, datePublished: P.publishedAt, dateModified: mod, inLanguage: "en",
         mainEntityOfPage: abs(postPath(P)), image: P.image ? abs(imgFile(P.image)) : abs("assets/og.png"),
         author: { "@type": "Organization", name: NAME, url: abs("") }, publisher: { "@type": "Organization", name: NAME, logo: { "@type": "ImageObject", url: abs("assets/icon-512.png") } } }] });
   });
@@ -571,7 +576,9 @@ function toolPages() {
     let body = t.article ? `<article class="card prose">${fill(t.article)}</article>` : "";
     if (t.key === "today") body = homeExtras() + body;
     else if (!t.noindex) body += relatedFor(t.path);
-    page({ p: t.path, title: nm(t.title), desc: nm(t.desc), h1: nm(t.h1), lead: fill(t.lead), body, app: t.key, noindex: t.noindex, home: t.key === "today", schema });
+    page({ p: t.path, title: nm(t.title), desc: nm(t.desc), h1: nm(t.h1), lead: fill(t.lead), body, app: t.key, noindex: t.noindex, home: t.key === "today", schema,
+      // The home page lists the newest articles, so it changes whenever a post is published or updated.
+      lastmod: t.key === "today" ? newestModified(BLOG.published.slice(0, 4)) : "" });
   }
   for (const [p, s] of Object.entries(STATIC_PAGES)) page({ p, title: nm(s.title), h1: nm(s.h1), desc: nm(s.desc), body: `<article class="card prose">${fill(s.body)}</article>` });
 }
@@ -613,11 +620,14 @@ const REDIRECTS = [];
 function siteFiles() {
   // Cloudflare Pages: permanent (301) redirects. GitHub Pages ignores this file; the 404 page redirects there instead.
   fs.writeFileSync(path.join(OUT, "_redirects"), REDIRECTS.map(([a, b]) => `${BASE}${a} ${BASE}${b} 301`).join("\n") + "\n");
-  const xml = (urls) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((x) => `<url><loc>${esc(x)}</loc></url>`).join("\n")}\n</urlset>\n`;
+  const xml = (urls) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((x) => `<url><loc>${esc(x.loc)}</loc>${x.lastmod ? `<lastmod>${esc(x.lastmod)}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
+  // A sitemap file's own <lastmod> is the newest <lastmod> inside it (left out when none of its pages has one).
+  const fileMod = {};
+  const newest = (urls) => urls.reduce((b, x) => (x.lastmod && (!b || Date.parse(x.lastmod) > Date.parse(b)) ? x.lastmod : b), "");
   const names = [];
   // Preview builds are hidden from search engines, so they get no sitemap.
-  if (!PREVIEW) for (const [k, urls] of Object.entries(sitemaps)) { for (let i = 0; i * 40000 < urls.length; i++) { const n = `sitemap-${k}${i ? "-" + (i + 1) : ""}.xml`; fs.writeFileSync(path.join(OUT, n), xml(urls.slice(i * 40000, (i + 1) * 40000))); names.push(n); } }
-  if (!PREVIEW) fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${names.map((n) => `<sitemap><loc>${esc(abs(n))}</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);
+  if (!PREVIEW) for (const [k, urls] of Object.entries(sitemaps)) { for (let i = 0; i * 40000 < urls.length; i++) { const n = `sitemap-${k}${i ? "-" + (i + 1) : ""}.xml`; const part = urls.slice(i * 40000, (i + 1) * 40000); fs.writeFileSync(path.join(OUT, n), xml(part)); fileMod[n] = newest(part); names.push(n); } }
+  if (!PREVIEW) fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${names.map((n) => `<sitemap><loc>${esc(abs(n))}</loc>${fileMod[n] ? `<lastmod>${esc(fileMod[n])}</lastmod>` : ""}</sitemap>`).join("\n")}\n</sitemapindex>\n`);
   fs.writeFileSync(path.join(OUT, "robots.txt"), PREVIEW ? `# Preview build: pages carry "noindex" so only the final domain gets indexed.\nUser-agent: *\nAllow: /\n` : `User-agent: *\nAllow: /\n\nSitemap: ${abs("sitemap.xml")}\n`);
   fs.writeFileSync(path.join(OUT, "manifest.webmanifest"), JSON.stringify({ name: `${NAME} – ${TAGLINE}`, short_name: NAME, lang: "en", start_url: u(), scope: u(), display: "standalone", background_color: "#f7f2e8", theme_color: "#0e1330", icons: [{ src: u("assets/icon-192.png"), sizes: "192x192", type: "image/png" }, { src: u("assets/icon-512.png"), sizes: "512x512", type: "image/png" }] }, null, 2));
   if (ADS) fs.writeFileSync(path.join(OUT, "ads.txt"), `google.com, ${ADS.replace(/^ca-/, "")}, DIRECT, f08c47fec0942fa0\n`);
