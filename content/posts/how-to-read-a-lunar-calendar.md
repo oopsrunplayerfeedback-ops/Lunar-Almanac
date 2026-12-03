@@ -41,7 +41,7 @@ On our [Chinese calendar](/chinese-calendar/), each day shows:
 | --- | --- |
 | Large number | The Gregorian date |
 | Small number | The lunar day; on the 1st it shows month/day |
-| Red dot | An auspicious Yellow Path day |
+| Gold dot | An auspicious Yellow Path day |
 | Star | A festival |
 
 Tap any day to see its pillars, lucky hours, day officer and what the almanac suggests doing or avoiding. If your family follows the Vietnamese or Korean calendar, switch the calendar at the top of the page: the rules are the same, but the dates can occasionally differ by a day.

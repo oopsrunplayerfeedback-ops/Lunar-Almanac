@@ -117,7 +117,7 @@ export function pageCalendar(params = new URLSearchParams()) {
           ${I.spirit.good ? `<i class="dot"></i>` : ""}${I.fest.length ? `<i class="le" title="${esc(I.fest.join(", "))}">★</i>` : ""}
         </button>`; }).join("")}
     </div>
-    <p class="muted small">Red dot: auspicious (Yellow Path) day. ★: festival. Small number: lunar day; on the 1st it shows month/day (“L” = leap month). ${calName(c)}.</p>
+    <p class="muted small">Gold dot: auspicious (Yellow Path) day. ★: festival. Small number: lunar day; on the 1st it shows month/day (“L” = leap month). ${calName(c)}.</p>
     <div id="cal-detail">${dayCard(sel, true)}</div>`;
   };
   const mount = (root) => {

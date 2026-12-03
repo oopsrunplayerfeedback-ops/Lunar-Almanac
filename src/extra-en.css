@@ -86,3 +86,17 @@
 .hero-home .h1-tail{display:block}
 @media (min-width:900px){.hero-home h1{font-size:clamp(2rem,3vw,2.35rem)}}
 @media (max-width:380px){.hero-home h1{font-size:1.75rem}}
+
+/* ---------- Text contrast (WCAG AA: 4.5:1 for normal text) ---------- */
+/* Days the finder skips: marked with a dashed border instead of fading, so their text stays readable */
+.dayrow.skipped{opacity:1;border-style:dashed;border-left-style:solid;background:var(--bg)}
+/* Full-moon lunar day and festival star on the month calendar: a darker gold in the light theme */
+:root{--gold-ink:#7d6018}[data-theme=dark]{--gold-ink:var(--gold)}
+.cl.full,.cal-c .le{color:var(--gold-ink)}
+/* Five-element names: the element color darkened (light theme) or lightened (dark theme) for text */
+.elem{color:color-mix(in srgb,var(--c) 72%,#000)}
+[data-theme=dark] .elem{color:color-mix(in srgb,var(--c) 62%,#fff)}
+/* Red buttons and Four Transformation badges in the dark theme: dark text on the lighter red */
+[data-theme=dark] .btn:not(.ghost):not(.gold):not(.danger),[data-theme=dark] .transf{color:#0e1330}
+/* Article footer note: muted color instead of transparency */
+.post-method{opacity:1;color:var(--muted)}

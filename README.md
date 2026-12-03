@@ -82,6 +82,8 @@ A build is marked `noindex` and gets no sitemap when any of these is true:
 
 To force indexing (rarely needed), set `PREVIEW=false`.
 
+On Cloudflare Pages every deployment is also reachable at `lunar-almanac.pages.dev` and at a per-deployment address such as `f33190f9.lunar-almanac.pages.dev`. Those are copies of the real site, so the build writes a `_headers` file that sends `X-Robots-Tag: noindex` on every `*.pages.dev` address (the pattern Cloudflare documents for this). The real domain, luckyalmanac.com, is not affected.
+
 ## Configuration (`site.config.json`)
 
 The site still builds with default values if this file is missing.

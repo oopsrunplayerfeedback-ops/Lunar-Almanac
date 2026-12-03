@@ -283,7 +283,7 @@ function monthPage(y, m) {
  ${Array.from({ length: cells.length / 7 }, (_, r) => `<div class="cs-row" role="row">${cells.slice(r * 7, r * 7 + 7).map((s) => { if (!s) return `<div class="cs-c empty" role="cell"></div>`; const I = L.dayInfo(s, CAL), f = I.lunar.day === 1;
    return `<a role="cell" class="cs-c ${I.wd === 0 ? "sun" : ""} ${I.spirit.good ? "hd" : ""}" href="${u(dayPath(y, m, I.d))}"><b>${I.d}</b><span class="${f ? "first" : I.lunar.day === 15 ? "full" : ""}">${f ? lunarShort(I.lunar) : I.lunar.day}</span>${I.fest.length ? `<i title="${esc(I.fest.join(", "))}">★</i>` : ""}</a>`; }).join("")}</div>`).join("")}
 </div>
-<p class="small muted">Red dot: Yellow Path (auspicious) day. ★: festival. Small number: lunar day; on the 1st it shows month/day (“L” = leap month). ${CAL_NAME}.</p>
+<p class="small muted">Gold dot: Yellow Path (auspicious) day. ★: festival. Small number: lunar day; on the 1st it shows month/day (“L” = leap month). ${CAL_NAME}.</p>
 <div class="two">
  <section class="card"><h2>Auspicious days in ${mn} ${y}</h2><p>${yellow.map((I) => dayLink(y, m, I.d, `${mn.slice(0, 3)} ${I.d}`)).join(", ")}</p>
  <h3>New moons and full moons</h3><ul>${moons.map((I) => `<li>${dayLink(y, m, I.d, `${WEEKDAYS[I.wd]}, ${mn} ${I.d}`)}: ${I.lunar.day === 1 ? "1st day (new moon)" : "15th day (full moon)"} of the ${lunarMonthName(I.lunar)}</li>`).join("")}</ul></section>
@@ -620,6 +620,13 @@ const REDIRECTS = [];
 function siteFiles() {
   // Cloudflare Pages: permanent (301) redirects. GitHub Pages ignores this file; the 404 page redirects there instead.
   fs.writeFileSync(path.join(OUT, "_redirects"), REDIRECTS.map(([a, b]) => `${BASE}${a} ${BASE}${b} 301`).join("\n") + "\n");
+  // Cloudflare Pages: every deployment also answers on <project>.pages.dev and <hash>.<project>.pages.dev.
+  // Those copies are kept out of search results; the real domain is unaffected (pattern from Cloudflare's docs).
+  fs.writeFileSync(path.join(OUT, "_headers"), [
+    "# Keep pages.dev deployment and preview addresses out of search results.",
+    "https://:project.pages.dev/*", "  X-Robots-Tag: noindex", "",
+    "https://:version.:project.pages.dev/*", "  X-Robots-Tag: noindex", "",
+  ].join("\n"));
   const xml = (urls) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((x) => `<url><loc>${esc(x.loc)}</loc>${x.lastmod ? `<lastmod>${esc(x.lastmod)}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
   // A sitemap file's own <lastmod> is the newest <lastmod> inside it (left out when none of its pages has one).
   const fileMod = {};

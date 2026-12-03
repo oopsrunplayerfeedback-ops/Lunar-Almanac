@@ -25,7 +25,7 @@ export const TOOLS = [
     h1: "Chinese Calendar",
     lead: "Pick a month and year to see the lunar calendar. Tap any day for its pillars, lucky hours, day officer, lunar mansion and what to do.",
     article: `<h2>How to read the calendar</h2>
-<p>The large number is the Gregorian date and the small number is the lunar day. On the first day of each lunar month the small label shows month/day, and “L” marks a leap month. A red dot marks an auspicious Yellow Path day and a star marks a festival.</p>
+<p>The large number is the Gregorian date and the small number is the lunar day. On the first day of each lunar month the small label shows month/day, and “L” marks a leap month. A gold dot marks an auspicious Yellow Path day and a star marks a festival.</p>
 <h2>Why do the Chinese and Vietnamese calendars sometimes differ?</h2>
 <p>Both use the same astronomical rules but different time zones (UTC+8 and UTC+7). When a new moon falls between 11 pm and midnight in Vietnam, the first day of the month differs by one day. In 2007 Vietnamese Tet came one day before Chinese New Year; in 1985 the gap was a whole month (January 21 against February 20), because the leap month fell in a different place. In 2027 Korea celebrates one day after China.</p>
 <p>Browse the calendar year by year in the <a href="{base}calendar/">calendar archive</a>.</p>`,

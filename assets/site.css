@@ -177,7 +177,7 @@ a.tdk{text-decoration:none}a.zc{text-decoration:none;color:var(--ink)}a.zc:hover
 @media print{.site-h,.site-f,.statbar,.pager{display:none}}
 
 /* Theme */
-:root{--bg:#f7f2e8;--paper:#fffdf9;--ink:#1d1a2b;--muted:#6f6577;--line:#e8dfcf;--red:#b3261e;--red2:#d0412f;--gold:#c8a04a;--gold2:#e6c87a;--gold-soft:#f6ecd2;--jade:#2c7a66;--jade-soft:#dff0e8;--bad-soft:#f8e1dc;
+:root{--bg:#f7f2e8;--paper:#fffdf9;--ink:#1d1a2b;--muted:#6f6577;--line:#e8dfcf;--red:#b3261e;--red2:#d0412f;--gold:#c8a04a;--gold2:#e6c87a;--gold-soft:#f6ecd2;--jade:#266f5c;--jade-soft:#dff0e8;--bad-soft:#f8e1dc;
   --night:#0e1330;--night2:#1b2253;--night3:#2a2f6b;--on-night:#f3eee3;
   --serif:"Almanac Serif",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:18px;
   --shadow:0 1px 2px rgba(29,26,43,.04),0 10px 30px rgba(29,26,43,.07);--shadow-lg:0 4px 10px rgba(29,26,43,.06),0 24px 50px rgba(29,26,43,.12)}
@@ -392,3 +392,17 @@ input,select{border-radius:12px}input:focus,select:focus{outline:2px solid var(-
 .hero-home .h1-tail{display:block}
 @media (min-width:900px){.hero-home h1{font-size:clamp(2rem,3vw,2.35rem)}}
 @media (max-width:380px){.hero-home h1{font-size:1.75rem}}
+
+/* ---------- Text contrast (WCAG AA: 4.5:1 for normal text) ---------- */
+/* Days the finder skips: marked with a dashed border instead of fading, so their text stays readable */
+.dayrow.skipped{opacity:1;border-style:dashed;border-left-style:solid;background:var(--bg)}
+/* Full-moon lunar day and festival star on the month calendar: a darker gold in the light theme */
+:root{--gold-ink:#7d6018}[data-theme=dark]{--gold-ink:var(--gold)}
+.cl.full,.cal-c .le{color:var(--gold-ink)}
+/* Five-element names: the element color darkened (light theme) or lightened (dark theme) for text */
+.elem{color:color-mix(in srgb,var(--c) 72%,#000)}
+[data-theme=dark] .elem{color:color-mix(in srgb,var(--c) 62%,#fff)}
+/* Red buttons and Four Transformation badges in the dark theme: dark text on the lighter red */
+[data-theme=dark] .btn:not(.ghost):not(.gold):not(.danger),[data-theme=dark] .transf{color:#0e1330}
+/* Article footer note: muted color instead of transparency */
+.post-method{opacity:1;color:var(--muted)}
