@@ -3,6 +3,7 @@ import { pad, dayDetail, dayInfo, monthGrid, todayIso, WEEKDAYS, MONTHS, iso, pa
 import { ACTIVITIES, MAIN_ACTIVITIES, CALENDARS } from "./data/almanac.js";
 import { ANIMALS, TRINES, TRINE_NAMES, SIX_HARMONY, SIX_HARM, FOUR_CLASHES, GENERATES, CONTROLS, ELEMENTS } from "./data/bazi.js";
 import { HEX_GIST } from "./data/iching.js";
+import { googleCalendarUrl, icsDataUrl } from "./ics.js";
 import { CITIES, ZONES } from "./data/astro.js";
 import { TC, go, PATHS, esc, $, $$, store, activeProfile, saveProfile, deleteProfile, profiles, profileSummary, cityOptions, fmtDate, toast, profileBar, mountProfileBar, calendarCountry, fmtTz, setCalendar, dayHref, CAL_NAMES, defaultCountry } from "./ui.js";
 
@@ -198,8 +199,13 @@ export function pageLuckyDays(params = new URLSearchParams()) {
     mountProfileBar(root, () => location.reload());
     const c = calendarCountry(), csel = $("#cal-country", root); if (csel) csel.onchange = () => setCalendar(csel.value);
     const run = () => {
-      const act = $("#ld-act", root).value, from = $("#ld-from", root).value || todayIso(), n = +$("#ld-n", root).value, age = $("#ld-age", root).checked;
+      const act = $("#ld-act", root).value, from = $("#ld-from", root).value || todayIso(), age = $("#ld-age", root).checked;
+      let n = +$("#ld-n", root).value;
       store.set("luckydays", { act, from, n, age });
+      // The almanac covers 1901–2099: refuse other start dates and stop the list at December 31, 2099.
+      if (!isValidIso(from) || !inRange(from)) { $("#ld-out", root).innerHTML = `<div class="warn">${RANGE_MSG}</div>`; return; }
+      const room = Math.round((Date.parse("2099-12-31T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / 864e5) + 1, cut = room < n;
+      if (cut) n = room;
       $$(".qp", root).forEach((b) => b.classList.toggle("on", b.dataset.act === act));
       const yb = age ? yearBranchOfProfile() : null;
       const all = findDays(from, n, act, yb, c);
@@ -210,8 +216,8 @@ export function pageLuckyDays(params = new URLSearchParams()) {
         : age ? `<p class="muted small">${nClash} day${nClash === 1 ? "" : "s"} that clash with the ${ANIMALS[yb].name} (your sign) ${nClash === 1 ? "is" : "are"} left out of the best days and marked below (−3 points, the same as on the Today page).</p>`
         : `<p class="muted small">Your zodiac sign is not taken into account.</p>`;
       $("#ld-out", root).innerHTML = `
-        <h2>Best days for ${ACT[act].short.toLowerCase()}</h2>${ageNote}
-        ${best.length ? `<div class="daylist">${best.map((x) => dayRow(x, true)).join("")}</div>` : `<p>No day reaches “Good” in this range. Try a longer range.</p>`}
+        <h2>Best days for ${ACT[act].short.toLowerCase()}</h2>${ageNote}${cut ? `<p class="note small">The almanac on this site ends on December 31, 2099, so the list stops there (${n} day${n === 1 ? "" : "s"}).</p>` : ""}
+        ${best.length ? `<div class="daylist">${best.map((x) => dayRow(x, true, false, act, c)).join("")}</div>` : `<p>No day reaches “Good” in this range. Try a longer range.</p>`}
         <details><summary>Show all ${all.length} days</summary><div class="daylist compact">${all.map((x) => dayRow(x, false, clashes(x))).join("")}</div></details>`;
     };
     $$("#ld-act,#ld-from,#ld-n,#ld-age", root).forEach((e) => e.onchange = run);
@@ -219,10 +225,19 @@ export function pageLuckyDays(params = new URLSearchParams()) {
     run();
   } };
 }
-function dayRow(x, withHours, skipped = false) {
+/** "Add to calendar" links for one lucky day: Google Calendar and an .ics file (Apple Calendar, Outlook). */
+export function addToCalendar(I, act, hours, url, country = calendarCountry()) {
+  const cal = (CALENDARS.find(([k]) => k === country) || CALENDARS[0])[1];
+  const ev = { date: I.date, title: `Auspicious day: ${ACT[act].short} (Chinese almanac)`, uid: `${I.date}-${act}-${country}@luckyalmanac.com`,
+    details: `A good day for ${ACT[act].name.toLowerCase()} by the Chinese almanac (${I.spirit.good ? "Yellow Path" : "Black Path"} day, lunar ${lunarShort(I.lunar)} in the ${cal}, ${I.dp.label} day, clashes with ${I.clash.name}).${hours ? ` Lucky hours: ${hours}.` : ""}`, url };
+  const what = `${fmtDate(I.date, { weekday: "long", month: "long", day: "numeric", year: "numeric" })} (${ACT[act].short.toLowerCase()})`;
+  return `<span class="addcal"><a href="${esc(googleCalendarUrl(ev))}" target="_blank" rel="noopener nofollow" aria-label="Add ${esc(what)} to Google Calendar">Add to Google Calendar</a> · <a href="${esc(icsDataUrl(ev))}" download="lucky-day-${I.date}.ics" rel="nofollow" aria-label="Download ${esc(what)} as an .ics file for Apple Calendar or Outlook">Download .ics</a></span>`;
+}
+function dayRow(x, withHours, skipped = false, act = null, country = calendarCountry()) {
   const v = verdict(x.s), I = x.info;
   const hours = withHours ? AL.auspiciousHours(I.date, { lang: "en" }).hours.filter((h) => h.auspicious).map((h) => h.range.replace("-", "–")).join(", ") : "";
-  return `<div class="dayrow ${v.c} ${skipped ? "skipped" : ""}"><div class="dr-date"><b>${fmtDate(I.date, { weekday: "short", month: "short", day: "numeric", year: "numeric" })}</b>${skipped ? `<span class="tag bad">Skipped: clashes with your sign</span>` : ""}<span>Lunar ${lunarShort(I.lunar)} · ${I.dp.label} · clashes with ${I.clash.name}</span>${hours ? `<span class="small">Lucky hours: ${hours}</span>` : ""}</div>
+  const link = act ? new URL(dayHref(I.date, country), location.href).href : "";
+  return `<div class="dayrow ${v.c} ${skipped ? "skipped" : ""}"><div class="dr-date"><b>${fmtDate(I.date, { weekday: "short", month: "short", day: "numeric", year: "numeric" })}</b>${skipped ? `<span class="tag bad">Skipped: clashes with your sign</span>` : ""}<span>Lunar ${lunarShort(I.lunar)} · ${I.dp.label} · clashes with ${I.clash.name}</span>${hours ? `<span class="small">Lucky hours: ${hours}</span>` : ""}${act ? addToCalendar(I, act, hours, link, country) : ""}</div>
     <div class="dr-score"><span class="pill ${v.c}">${v.t}</span><small>${x.s > 0 ? "+" : ""}${x.s} pts</small></div>
     <ul class="dr-why">${x.why.map((w) => `<li class="${w.n > 0 ? "p" : w.n < 0 ? "n" : ""}">${w.n > 0 ? "+" : w.n < 0 ? "−" : "·"} ${esc(w.t)}</li>`).join("")}</ul></div>`;
 }
@@ -261,7 +276,7 @@ export function pageZodiac() {
     const g = () => { const ya = yearOf("#cg-a", 1900), yb = yearOf("#cg-b", 1900);
       if (ya == null || yb == null) { $("#cg-r", root).innerHTML = `<p class="muted">Enter both lunar birth years as whole numbers between 1900 and 2099. (Someone born in January or early February 1901 belongs to the lunar year 1900.)</p>`; return; }
       const a = yearInfo(ya), b = yearInfo(yb);
-      $("#cg-r", root).innerHTML = `<p>${a.label} (${a.animal.name}, ${a.naYin}) and ${b.label} (${b.animal.name}, ${b.naYin})</p><div class="dc-tags">${relation(a, b).map(([cl, t]) => `<span class="tag ${cl}">${t}</span>`).join("")}</div><p class="muted small">Compared by earthly branch and Na Yin element, the popular way of matching signs. For cultural reference only.</p>`; };
+      $("#cg-r", root).innerHTML = `<p>${a.label} (${a.animal.name}, ${a.naYin}) and ${b.label} (${b.animal.name}, ${b.naYin})</p><div class="dc-tags">${relation(a, b).map(([cl, t]) => `<span class="tag ${cl}">${t}</span>`).join("")}</div>${TC ? `<p><a href="${TC.base}chinese-zodiac-compatibility/${[a.bi, b.bi].sort((x, y) => x - y).map((i) => ANIMALS[i].slug).join("-and-")}/">Read the full ${ANIMALS[Math.min(a.bi, b.bi)].name} and ${ANIMALS[Math.max(a.bi, b.bi)].name} compatibility →</a></p>` : ""}<p class="muted small">Compared by the earthly branches of the two signs and the Na Yin elements of the two exact birth years, the popular way of matching people. The pair pages compare the signs only. For cultural reference only.</p>`; };
     $("#cg-y", root).oninput = f; $("#cg-a", root).oninput = g; $("#cg-b", root).oninput = g; f(); g();
   } };
 }

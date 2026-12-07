@@ -406,3 +406,51 @@ input,select{border-radius:12px}input:focus,select:focus{outline:2px solid var(-
 [data-theme=dark] .btn:not(.ghost):not(.gold):not(.danger),[data-theme=dark] .transf{color:#0e1330}
 /* Article footer note: muted color instead of transparency */
 .post-method{opacity:1;color:var(--muted)}
+
+/* ---------- Visitor counter button (fixed, so it never shifts the layout) ---------- */
+.vc{position:fixed;left:12px;bottom:12px;z-index:40;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 .8rem var(--sans);box-shadow:var(--shadow);cursor:pointer;min-height:32px}
+.vc[hidden]{display:none}.vc b{font-variant-numeric:tabular-nums}.vc .vc-sep{color:var(--muted)}.vc .vc-more{display:none;gap:6px}.vc[aria-expanded=true] .vc-more{display:inline-flex}
+.vc .live{flex:none}.vc{bottom:max(12px,env(safe-area-inset-bottom))}@media (max-width:600px){.vc{left:8px;font-size:.74rem;padding:4px 10px;min-height:28px;gap:5px}}@media (prefers-reduced-motion:reduce){.vc .live{animation:none}}@media print{.vc{display:none}}
+.result-card .facts b{font:700 1.7rem var(--serif);line-height:1.1}
+
+/* ---------- Add to calendar ---------- */
+.addcal{font-size:.82rem;color:var(--muted);margin-top:2px}.addcal a{font-weight:600;white-space:nowrap}.addall{margin:12px 0 4px}.addall .small{display:block;margin-top:6px}
+
+/* ---------- Zodiac compatibility pairs ---------- */
+.pairs details{border-bottom:1px solid var(--line);padding:2px 0}.pairs summary{padding:6px 0}
+.pairlist{list-style:none;margin:6px 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 16px}.pairlist li{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:3px 0}.pairlist .pill{margin:0;min-width:2.6em;text-align:center}
+.compat-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.compat-head .big{margin:0 0 6px}
+.ch-score{display:flex;align-items:baseline;gap:4px;padding:12px 18px;border-radius:16px;background:var(--gold-soft)}.ch-score b{font:700 2.4rem var(--serif);line-height:1}.ch-score span{color:var(--muted)}
+.ch-score.good{background:var(--jade-soft)}.ch-score.good b{color:var(--jade)}.ch-score.bad{background:var(--bad-soft)}.ch-score.bad b{color:var(--red)}
+
+/* ---------- Moon calendar ---------- */
+.moonlist{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:10px}
+.moon-item{display:grid;grid-template-columns:170px 1fr;gap:14px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:12px 16px}
+.moon-item.super{border-left-color:var(--red)}.mi-date{display:flex;flex-direction:column}.mi-date b{font:700 1.15rem var(--serif)}.mi-date span{color:var(--muted);font-weight:600}
+.mi-body p{margin:0 0 4px}.mi-times{display:flex;flex-wrap:wrap;gap:4px 16px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.tblwrap.tall{max-height:440px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}
+.tblwrap.tall thead th{position:sticky;top:0;background:var(--paper)}
+.moon-tbl td{white-space:nowrap;font-size:.86rem}
+@media (max-width:600px){.moon-item{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- Chinese gender calendar ---------- */
+.gchart{text-align:center;min-width:520px}.gchart th,.gchart td{text-align:center;padding:4px 2px}.gchart caption{caption-side:top;text-align:left;padding-bottom:6px}
+.gchart td.gb{background:#e3eefb;color:#1d4f86}.gchart td.gg{background:#fbe6ee;color:#8c2148}
+[data-theme=dark] .gchart td.gb{background:#1d3150;color:#cfe2fb}[data-theme=dark] .gchart td.gg{background:#46202f;color:#fbd7e4}
+.gchart td.hl{outline:3px solid var(--gold);outline-offset:-3px;font-weight:700}
+.gc-res{border-left:6px solid var(--gold)}.gc-res.gc-b{border-left-color:#3a78c2}.gc-res.gc-g{border-left-color:#c2477a}
+.gc-word{font:700 2rem var(--serif);margin-bottom:4px}
+/* Secondary text on tinted panels (red "inauspicious" banner, score box): a little stronger than --muted for 4.5:1. */
+.dc-verdict.bad span,.dc-verdict.good span,.ch-score span{color:color-mix(in srgb,var(--muted) 75%,var(--ink))}
+
+/* ---------- Round 7 fixes: accessibility helpers, visitor panel, notes ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.tblwrap:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#page-title:focus{outline:none}
+.vc-panel{position:fixed;left:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 44px);z-index:41;max-width:min(320px,calc(100vw - 24px));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg,var(--shadow));padding:10px 14px;font-size:.86rem}
+.vc-panel[hidden]{display:none}.vc-panel p{margin:4px 0}.vc:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media print{.vc-panel{display:none}}
+.fun-note{margin:0 0 10px;padding:6px 10px;border-radius:10px;background:var(--gold-soft);font-size:.88rem}
+.gc-label{margin:0;text-transform:uppercase;letter-spacing:.06em}
+.score-why{margin:0 0 14px}.score-why summary{font-weight:600}.score-why .dr-why{margin:6px 0}
+.gchart td.hl{outline-width:4px;box-shadow:inset 0 0 0 2px var(--paper)}

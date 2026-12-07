@@ -8,6 +8,8 @@ import * as L from "./lib.mjs";
 import { TOOLS, STATIC_PAGES } from "./content.mjs";
 import { OLD_HEX, OLD_SIGNS, OLD_ANIMALS, OLD_STARS, OLD_PALACES, OLD_TOOLS, OLD_ACTIVITIES } from "./redirects.mjs";
 import { loadPosts, markdown, TOOL_PATHS } from "./blog.mjs";
+import { pairSlug, pairPath, relations, pairText, plural, factLine } from "./compat.mjs";
+import { PAIR_NOTES } from "./compat-notes/index.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "dist");
@@ -15,9 +17,9 @@ const OUT = path.join(ROOT, "dist");
 // ---------- Settings (site.config.json is optional: defaults are used when it is missing) ----------
 const DEFAULTS = {
   name: "Lucky Almanac", tagline: "Lunar Calendar & Astrology", siteUrl: "", contact: "", googleSiteVerification: "", adsenseClient: "",
-  stats: { firebaseDatabaseURL: "", firebaseApiKey: "" }, calendar: "CN", preview: null,
+  visitorCounter: false, calendar: "CN", preview: null,
   calendarFrom: 2000, calendarTo: 2035, indexDaysFrom: 2024, indexDaysTo: 2030, ageFrom: 1940, ageTo: 2030,
-  luckyDaysFrom: "2026-01", luckyDaysTo: "2028-12", newYearFrom: 2024, newYearTo: 2035,
+  luckyDaysFrom: "2026-01", luckyDaysTo: "2028-12", newYearFrom: 2024, newYearTo: 2035, moonFrom: 2025, moonTo: 2030,
 };
 let cfg = { ...DEFAULTS };
 try { cfg = { ...DEFAULTS, ...JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8")) }; }
@@ -38,7 +40,11 @@ const Y0 = cfg.calendarFrom, Y1 = cfg.calendarTo, IX0 = cfg.indexDaysFrom, IX1 =
 const AGE0 = cfg.ageFrom, AGE1 = cfg.ageTo, NY0 = cfg.newYearFrom, NY1 = cfg.newYearTo;
 const [LD0, LD1] = [cfg.luckyDaysFrom || cfg.goodDaysFrom || DEFAULTS.luckyDaysFrom, cfg.luckyDaysTo || cfg.goodDaysTo || DEFAULTS.luckyDaysTo];
 const NOW_Y = new Date().getFullYear();
-const STATS = cfg.stats && cfg.stats.firebaseDatabaseURL ? { databaseURL: String(cfg.stats.firebaseDatabaseURL).trim(), apiKey: String(cfg.stats.firebaseApiKey || "").trim() } : null;
+// Visitor counter ("online now" and "today"): needs the Cloudflare Pages Function in functions/api/visit.js and a D1 database (README).
+const VC = cfg.visitorCounter === true && !PREVIEW;
+const MOON0 = cfg.moonFrom, MOON1 = cfg.moonTo;
+// Seasonal tools name the coming year from October on (people search "2027" in late 2026).
+const TARGET_Y = new Date().getMonth() >= 9 ? NOW_Y + 1 : NOW_Y;
 const ADS = /^ca-pub-\d{10,20}$/.test(String(cfg.adsenseClient || "").trim()) ? String(cfg.adsenseClient).trim() : "";
 const CAL_NAME = { CN: "Chinese calendar (UTC+8)", VN: "Vietnamese calendar (UTC+7)", KR: "Korean calendar (UTC+9)" }[CAL] || "Chinese calendar (UTC+8)";
 const CAL_TZ = { CN: 8, VN: 7, KR: 9 }[CAL] || 8;
@@ -52,26 +58,25 @@ const clip = (s, n = 158) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const tcase = (s) => s.replace(/\b(?!and\b|of\b|&)([a-z])/g, (m) => m.toUpperCase());
 // Plain-text fields (titles, descriptions, headings) only need the site name; render() escapes them.
-const nm = (t) => String(t || "").replaceAll("{name}", NAME);
-const fill = (html) => String(html || "").replaceAll("{name}", esc(NAME)).replaceAll("{base}", BASE).replaceAll("{contact}", cfg.contact ? `<a href="mailto:${esc(cfg.contact)}">${esc(cfg.contact)}</a>` : "contact details will be published here soon")
+const nm = (t) => String(t || "").replaceAll("{name}", NAME).replaceAll("{year}", String(TARGET_Y));
+const fill = (html) => String(html || "").replaceAll("{name}", esc(NAME)).replaceAll("{year}", String(TARGET_Y)).replaceAll("{base}", BASE).replaceAll("{contact}", cfg.contact ? `<a href="mailto:${esc(cfg.contact)}">${esc(cfg.contact)}</a>` : "contact details will be published here soon")
   .replaceAll("{ads}", ADS ? `<h2>Advertising</h2><p>This site shows ads served by Google AdSense. Google and its partners may use cookies to show ads based on your visits to this and other websites. You can opt out of personalized advertising in <a href="https://adssettings.google.com" rel="nofollow">Google's Ad Settings</a>. Visitors in the European Economic Area, the UK and Switzerland are asked for consent first.</p>` : "");
 const { fmtLong, fmtShort, ordinal, lunarMonthName, yearInfo, WEEKDAYS, MONTHS, daysIn: dim } = L;
 const hash = (f) => crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
 // Required files: say clearly which one is missing instead of failing with a stack trace.
 for (const f of ["assets/site.css", "assets/app.js", "assets/cal.js", "scripts/lib.mjs"]) if (!fs.existsSync(path.join(ROOT, f))) { console.error(`Missing required file: ${f}. Run "node scripts/build.mjs" (needs esbuild) or restore it from the full project.`); process.exit(1); }
-if (STATS && !fs.existsSync(path.join(ROOT, "assets/stats.js"))) { console.error('Missing assets/stats.js, needed because the visitor counter is enabled in site.config.json ("stats").'); process.exit(1); }
-const V_CSS = hash("assets/site.css"), V_JS = hash("assets/app.js"), V_CAL = hash("assets/cal.js"), V_ST = STATS ? hash("assets/stats.js") : "";
+const V_CSS = hash("assets/site.css"), V_JS = hash("assets/app.js"), V_CAL = hash("assets/cal.js");
 
 // Tools that only need the light calendar bundle.
-const CAL_KEYS = new Set(["today", "calendar", "convert", "lucky-days", "zodiac", "profile"]);
+const CAL_KEYS = new Set(["today", "calendar", "convert", "lucky-days", "zodiac", "profile", "lunar-age", "gender"]);
 const sitemaps = { "calendar-days": [], pages: [], blog: [] };
 let pageCount = 0;
 
 // ---------- Page frame ----------
 const NAV = [["chinese-calendar/", "Calendar"], ["auspicious-days/", "Auspicious Days"], ["chinese-zodiac/", "Chinese Zodiac"], ["zi-wei-dou-shu/", "Zi Wei"], ["bazi/", "BaZi"], ["i-ching/", "I Ching"], ["tarot/", "Tarot"], ["blog/", "Blog"]];
 const FOOT = [
-  ["Calendar", [["", "Lunar calendar today"], ["chinese-calendar/", "Monthly calendar"], ["calendar/", "Calendar by year"], ["lunar-date-converter/", "Lunar date converter"], ["auspicious-days/", "Auspicious days finder"], ["lucky-days/", "Lucky days by month"], ["chinese-new-year/", "Chinese New Year dates"]]],
-  ["Chinese astrology", [["chinese-zodiac/", "Chinese zodiac"], ["chinese-zodiac-compatibility/", "Zodiac compatibility"], ["zi-wei-dou-shu/", "Zi Wei Dou Shu chart"], ["zi-wei-dou-shu/guide/", "Zi Wei stars & palaces"], ["bazi/", "BaZi calculator"]]],
+  ["Calendar", [["", "Lunar calendar today"], ["chinese-calendar/", "Monthly calendar"], ["calendar/", "Calendar by year"], ["lunar-date-converter/", "Lunar date converter"], ["auspicious-days/", "Auspicious days finder"], ["lucky-days/", "Lucky days by month"], ["chinese-new-year/", "Chinese New Year dates"], ["moon-calendar/", "Full moon calendar"], ["lunar-age-calculator/", "Lunar age calculator"]]],
+  ["Chinese astrology", [["chinese-zodiac/", "Chinese zodiac"], ["chinese-zodiac-compatibility/", "Zodiac compatibility"], ["zi-wei-dou-shu/", "Zi Wei Dou Shu chart"], ["zi-wei-dou-shu/guide/", "Zi Wei stars & palaces"], ["bazi/", "BaZi calculator"], ["chinese-gender-calendar/", "Chinese gender calendar"]]],
   ["Divination", [["i-ching/", "I Ching reading"], ["i-ching/hexagrams/", "64 hexagrams"], ["tarot/", "Tarot reading"], ["tarot/cards/", "78 tarot cards"], ["palm-reading/", "Palm reading"], ["face-reading/", "Face reading"]]],
   ["Astrology & more", [["birth-chart/", "Birth chart"], ["zodiac-signs/", "12 zodiac signs"], ["numerology/", "Numerology"], ["blog/", "Articles"], ["about/", "About"], ["methodology/", "How we calculate"], ["contact/", "Contact"], ["privacy/", "Privacy"], ["terms/", "Terms"]]],
 ];
@@ -129,7 +134,21 @@ const HERO_WIDGET = () => {
 <div class="t-cal" data-h="cal">${H.cal}</div></div>`;
 };
 const ldJson = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
-
+// Visitor counter: a small fixed button (no layout shift) that appears once the counter answers; tapping it opens
+// a short explanation. Each browser keeps one random ID in localStorage; the server stores no name, IP address or
+// birth data. A ping goes out every 2 minutes while the tab is visible ("online" = active in the last 5 minutes).
+// Several tabs share one answer for a minute (localStorage), requests time out after 8 seconds, and the button
+// hides itself when the numbers are more than 6 minutes old, so it never shows stale figures.
+const VISITORS = `<button class="vc" id="tc-visitors" type="button" hidden aria-expanded="false" aria-controls="tc-visitors-more"><span class="live" aria-hidden="true"></span><span><b data-v="online">0</b> online</span><span class="vc-sep" aria-hidden="true">·</span><span><b data-v="today">0</b> today</span></button>
+<div class="vc-panel" id="tc-visitors-more" role="region" aria-label="Visitor counter" hidden><p><b data-v="online">0</b> people active in the last 5 minutes</p><p><b data-v="today">0</b> visitors today (the day runs from midnight UTC)</p><p><b data-v="total">0</b> visits in total (each browser counts once a day)</p><p class="small"><a href="${u("privacy/")}#visitor-counter">How the counter works</a></p></div>
+<script>(function(){var b=document.getElementById("tc-visitors"),pn=document.getElementById("tc-visitors-more");if(!b||!pn||!window.fetch||navigator.webdriver)return;var S=localStorage,id,K="luckyalmanac:vid",C="luckyalmanac:vstat";try{id=S.getItem(K);if(!/^[0-9a-f]{32}$/.test(id||"")){id=Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)),function(x){return(x<16?"0":"")+x.toString(16)}).join("");S.setItem(K,id)}}catch(e){return}
+var f=function(n){return Number(n).toLocaleString("en-US")},busy=!1,last=0;
+function show(d,t){if(!d||typeof d.online!=="number")return;last=t;document.querySelectorAll("[data-v]").forEach(function(e){e.textContent=f(d[e.getAttribute("data-v")])});b.setAttribute("aria-label",f(d.online)+" online, "+f(d.today)+" visitors today. Show details");b.hidden=!1}
+function stale(){if(last&&Date.now()-last>36e4){b.hidden=!0;pn.hidden=!0;b.setAttribute("aria-expanded","false")}}
+function ping(){if(busy||document.visibilityState==="hidden")return;var c=null;try{c=JSON.parse(S.getItem(C))}catch(e){}if(c&&Date.now()-c.t<6e4){show(c.d,c.t);return}busy=!0;var ac=window.AbortController?new AbortController:null,tm=setTimeout(function(){ac&&ac.abort()},8e3);
+fetch(${JSON.stringify(u("api/visit"))},{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id}),credentials:"omit",signal:ac?ac.signal:void 0}).then(function(r){return r.ok?r.json():null}).then(function(d){clearTimeout(tm);busy=!1;if(d&&typeof d.online==="number"){var t=Date.now();try{S.setItem(C,JSON.stringify({t:t,d:d}))}catch(e){}show(d,t)}else stale()}).catch(function(){clearTimeout(tm);busy=!1;stale()})}
+setTimeout(ping,1200);setInterval(function(){ping();stale()},12e4);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ping()});
+b.onclick=function(){var o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o?"true":"false");pn.hidden=!o};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pn.hidden){pn.hidden=!0;b.setAttribute("aria-expanded","false");b.focus()}})})();</script>`;
 function render({ p, title, desc, h1, lead = "", body = "", crumbs = [], schema = [], noindex = false, app = null, home = false, ogImage = "", ogType = "website", extraHead = "" }) {
   // Keep titles short for search results: drop the brand suffix when it would push the title past 70 characters.
   const fullTitle = (title + " | " + NAME).length <= 70 || home ? `${title} | ${NAME}` : title;
@@ -158,18 +177,17 @@ ${home && cfg.googleSiteVerification ? `<meta name="google-site-verification" co
 <script>try{var S=localStorage,O="thienco:",N="luckyalmanac:",K=[],i,k;for(i=0;i<S.length;i++){k=S.key(i);if(k&&k.indexOf(O)===0)K.push(k)}for(i=0;i<K.length;i++){k=N+K[i].slice(O.length);if(S.getItem(k)==null)S.setItem(k,S.getItem(K[i]));S.removeItem(K[i])}var t=S.getItem("luckyalmanac:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
 ${ADS ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ADS)}" crossorigin="anonymous"></script>\n` : ""}${ld.map(ldJson).join("\n")}
 </head><body>
-<a class="skip" href="#main-content">Skip to content</a>
+<a class="skip" href="#page-title">Skip to content</a>
 <header class="site-h"><div class="wrap hb">
 <a class="brand" href="${u()}"><span class="logo" aria-hidden="true">☯</span> ${esc(NAME)}</a>
 <nav class="nav" aria-label="Main menu">${NAV.map(([h, t]) => `<a href="${u(h)}">${t}</a>`).join("")}</nav>
 <details class="mnav"><summary aria-label="Open menu">☰</summary><div class="mnav-in">${FOOT.map(([g, items]) => `<div><b>${g}</b>${items.map(([h, t]) => `<a href="${u(h)}">${t}</a>`).join("")}</div>`).join("")}</div></details>
 <button class="theme-btn" type="button" aria-label="Switch light or dark theme" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('luckyalmanac:theme',JSON.stringify(t))}catch(e){}">☾</button>
 </div></header>
-${STATS ? `<div class="statbar" id="tc-stats" hidden><div class="wrap"><span class="live" aria-hidden="true"></span><b data-s="online">—</b> online now <span class="sep">·</span> Today <b data-s="today">—</b> visits <span class="sep">·</span> Total <b data-s="total">—</b> visits</div></div>` : ""}
 <div class="hero${home ? " hero-home" : ""}"><div class="stars" aria-hidden="true"></div>${WHEEL}
 <div class="wrap hero-in"><div class="hero-text">
 ${bc.length ? `<nav class="crumbs" aria-label="Breadcrumb">${bc.map(([cp, nm]) => `<a href="${u(cp)}">${esc(nm)}</a>`).join(" › ")} › <span>${esc(h1)}</span></nav>` : ""}
-<h1>${home && h1.includes(": ") ? `${esc(h1.split(": ")[0])}: <span class="h1-tail">${esc(h1.split(": ").slice(1).join(": "))}</span>` : esc(h1)}</h1>
+<h1 id="page-title" tabindex="-1">${home && h1.includes(": ") ? `${esc(h1.split(": ")[0])}: <span class="h1-tail">${esc(h1.split(": ").slice(1).join(": "))}</span>` : esc(h1)}</h1>
 ${lead ? `<p class="lead">${lead}</p>` : ""}
 </div>${home ? HERO_WIDGET() : ""}</div></div>
 <main id="main-content" class="wrap">
@@ -183,7 +201,7 @@ ${body}
 <p class="small">© ${NOW_Y} ${esc(NAME)} · <a href="${u("THIRD-PARTY-LICENSES.txt")}">Open-source licenses</a></p>
 </div></footer>
 <script>(function(){var t=new Date(),y=t.getFullYear();if(y<${Y0}||y>${Y1})return;var M=${JSON.stringify(MONTHS)},p=function(n){return(n<10?"0":"")+n};var c=null;try{c=JSON.parse(localStorage.getItem("luckyalmanac:calendar"))}catch(e){}var ds=y+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());document.querySelectorAll("[data-today-link]").forEach(function(a){a.href=c&&c!==${JSON.stringify(CAL)}?"${u("chinese-calendar/")}?d="+ds:"${u("calendar/")}"+ds.replace(/-/g,"/")+"/";a.textContent=a.getAttribute("data-today-link").replace("{d}",M[t.getMonth()]+" "+t.getDate()+", "+y)});document.querySelectorAll("[data-countdown]").forEach(function(el){var d=Math.ceil((Date.parse(el.getAttribute("data-countdown")+"T00:00:00")-t)/864e5);el.textContent=d>1?d+" days to go":d===1?"Tomorrow!":d===0?"It's today!":"This date has passed."})})();</script>
-${STATS ? `<script>window.TC_STATS=${JSON.stringify(STATS).replace(/</g, "\\u003c")};</script>\n<script type="module" src="${u("assets/stats.js")}?v=${V_ST}"></script>` : ""}
+${VC ? VISITORS : ""}
 ${app ? `<script>window.TC={name:${JSON.stringify(NAME)},base:${JSON.stringify(BASE)},page:${JSON.stringify(app)},y0:${Y0},y1:${Y1},cal:${JSON.stringify(CAL)}};</script>\n${CAL_KEYS.has(app) ? `<script src="${u("assets/cal.js")}?v=${V_CAL}" defer></script>` : `<script src="${u("assets/app.js")}?v=${V_JS}" defer></script>`}` : ""}
 </body></html>`;
 }
@@ -321,13 +339,30 @@ function yearPage(y) {
 }
 
 // ---------- Lucky days by activity ----------
+// "Add to calendar": a Google Calendar link and a one-day .ics (data: link) per day, plus one .ics file per month.
+// The .ics files live in calendar-files/ so _headers can serve them as text/calendar (Apple Calendar opens them).
+const ICS_STAMP = new Date(Date.UTC(NOW_Y, new Date().getMonth(), new Date().getDate()));
+const luckyEvent = (A, I, hrs) => ({ date: I.date, uid: `${I.date}-${A.id}-${CAL}@${HOST}`, url: inCal(I.y) ? abs(dayPath(I.y, I.m, I.d)) : abs(`lucky-days/${A.slug}/`),
+  title: `Auspicious day: ${A.short} (Chinese almanac)`,
+  details: `A good day for ${A.name.toLowerCase()} by the Chinese almanac (${I.spirit.good ? "Yellow Path" : "Black Path"} day, lunar ${lunarShort(I.lunar)} in the ${CAL_NAME}, ${I.dp.label} day, clashes with ${I.clash.name}).${hrs ? ` Lucky hours: ${hrs}.` : ""}` });
+const addCal = (ev, A) => { const what = `${WEEKDAYS[L.weekday(ev.date)]}, ${fmtLong(ev.date)} (${A.short.toLowerCase()})`;
+  return `<span class="addcal"><a href="${esc(L.googleCalendarUrl(ev))}" target="_blank" rel="noopener nofollow" aria-label="Add ${esc(what)} to Google Calendar">Add to Google Calendar</a> · <a href="${esc(L.icsDataUrl(ev, { stamp: ICS_STAMP }))}" download="lucky-day-${ev.date}.ics" rel="nofollow" aria-label="Download ${esc(what)} as an .ics file for Apple Calendar or Outlook">Download .ics</a></span>`; };
+const ICS_LOG = []; // checked after the build: each file must hold exactly the days listed on its page
+function icsMonthFile(A, y, m, events) {
+  const f = `calendar-files/lucky-days-${A.slug}-${y}-${pad(m)}.ics`;
+  ICS_LOG.push({ f, dates: events.map((e) => e.date) });
+  fs.mkdirSync(path.join(OUT, "calendar-files"), { recursive: true });
+  fs.writeFileSync(path.join(OUT, f), L.icsCalendar(events, { name: `${NAME}: ${A.short} days, ${MONTHS[m - 1]} ${y}`, stamp: ICS_STAMP }));
+  return f;
+}
 function luckyPage(act, y, m) {
   const A = ACT[act], days = L.findDays(L.iso(y, m, 1), dim(y, m), act, null, CAL);
   const good = days.filter((x) => x.s >= 2), bad = days.filter((x) => x.s <= -3), mn = MONTHS[m - 1], low = A.short.toLowerCase();
   const pm = m === 1 ? [y - 1, 12] : [y, m - 1], nm = m === 12 ? [y + 1, 1] : [y, m + 1];
   const body = `
 <p>${mn} ${y} has <b>${good.length} good day${good.length === 1 ? "" : "s"}</b> for ${low} by the common almanac rules${good.length ? `; the best ${good.length > 1 ? "are" : "is"} ${[...good].sort((a, b) => b.s - a.s).slice(0, 3).sort((a, b) => a.info.d - b.info.d).map((x) => `${mn} ${x.info.d}`).join(", ")}` : ""}.</p>
-${good.length ? `<div class="daylist">${good.map((x) => { const I = x.info, v = L.verdict(x.s), hrs = L.AL.auspiciousHours(I.date, { lang: "en" }).hours.filter((h) => h.auspicious).map(range).join(", "); return `<div class="dayrow ${v.c}"><div class="dr-date"><b>${dayLink(y, m, I.d, `${WEEKDAYS[I.wd]}, ${mn} ${I.d}, ${y}`)}</b><span>Lunar ${lunarShort(I.lunar)} · ${I.dp.label} · clashes with ${I.clash.name}</span><span class="small">Lucky hours: ${hrs}</span></div><div class="dr-score">${pill(v)}<small>${x.s > 0 ? "+" : ""}${x.s} pts</small></div>${why(x)}</div>`; }).join("")}</div>` : `<p class="card">No day reaches “Good” this month. Try the month before or after.</p>`}
+${good.length ? `<div class="daylist">${good.map((x) => { const I = x.info, v = L.verdict(x.s), hrs = L.AL.auspiciousHours(I.date, { lang: "en" }).hours.filter((h) => h.auspicious).map(range).join(", "); return `<div class="dayrow ${v.c}"><div class="dr-date"><b>${dayLink(y, m, I.d, `${WEEKDAYS[I.wd]}, ${mn} ${I.d}, ${y}`)}</b><span>Lunar ${lunarShort(I.lunar)} · ${I.dp.label} · clashes with ${I.clash.name}</span><span class="small">Lucky hours: ${hrs}</span>${addCal(luckyEvent(A, I, hrs), A)}</div><div class="dr-score">${pill(v)}<small>${x.s > 0 ? "+" : ""}${x.s} pts</small></div>${why(x)}</div>`; }).join("")}</div>
+<p class="addall"><a class="btn ghost" href="${u(icsMonthFile(A, y, m, good.map((x) => luckyEvent(A, x.info, L.AL.auspiciousHours(x.info.date, { lang: "en" }).hours.filter((h) => h.auspicious).map(range).join(", ")))))}" rel="nofollow">Download all ${good.length} days (.ics)</a> <span class="small muted">One file for Apple Calendar or Outlook; Google Calendar can import it under Settings → Import. Dates follow the ${CAL_NAME}.</span></p>` : `<p class="card">No day reaches “Good” this month. Try the month before or after.</p>`}
 <section class="card"><h2>Days to avoid</h2><p>${bad.length ? bad.map((x) => dayLink(y, m, x.info.d, `${mn} ${x.info.d}`)).join(", ") : "No strongly unfavorable days."}</p></section>
 <section class="card"><h2>How these days were chosen</h2><p>Points are added for Yellow Path days, day officers that favor ${low} and lucky lunar mansions, and taken away for Black Path days, unfavorable officers, unlucky mansions, San Niang Sha and moon taboo days. The list <b>does not include your zodiac sign</b>: use the <a href="${u("auspicious-days/")}">auspicious days finder</a> to skip days that clash with the person the event is for.</p></section>
 <nav class="pager"><span>${ldInRange(...pm) ? `<a href="${u(`lucky-days/${A.slug}/${pm[0]}-${pad(pm[1])}/`)}">← ${MONTHS[pm[1] - 1]} ${pm[0]}</a>` : ""}</span><a href="${u(`lucky-days/${A.slug}/`)}">Other months</a><span>${ldInRange(...nm) ? `<a href="${u(`lucky-days/${A.slug}/${nm[0]}-${pad(nm[1])}/`)}">${MONTHS[nm[1] - 1]} ${nm[0]} →</a>` : ""}</span></nav>`;
@@ -347,14 +382,14 @@ function zodiacYearPage(y) {
 <section class="card"><h2>Born in January or February ${y}?</h2><p>The ${y} lunar year began on <b>${fmtLong(ny)}</b> and ended on ${fmtLong(end)}. If you were born between January 1 and ${fmtLong(L.addDays(ny, -1))}, your sign is the ${zyLink(y - 1, `${P.title} (${y - 1})`)} instead. For BaZi, the year changes at Start of Spring, around February 4.</p></section>
 <div class="two">
 <section class="card"><h2>Personality of the ${F.title}</h2><p>${esc(F.animal.trait)}</p><p><b>Strengths:</b> ${F.animal.strengths}. <b>Watch out for:</b> ${F.animal.watch}.</p><p>The ${F.element.toLowerCase()} element of ${y} adds ${elementGist(F.element)}</p></section>
-<section class="card"><h2>Compatibility</h2><ul><li><b>Best matches (trine):</b> ${tr.map(animalLink).join(", ")}</li><li><b>Secret friend (six harmony):</b> ${animalLink(L.SIX_HARMONY[F.bi])}</li><li><b>Clash:</b> ${animalLink(cl)}</li><li><b>Harm:</b> ${animalLink(L.SIX_HARM[F.bi])}</li></ul><p class="small">Compare two birth years with the <a href="${u("chinese-zodiac-compatibility/")}">compatibility calculator</a>.</p></section>
+<section class="card"><h2>Compatibility</h2><ul><li><b>Best matches (trine):</b> ${tr.map(animalLink).join(", ")}</li><li><b>Secret friend (six harmony):</b> ${animalLink(L.SIX_HARMONY[F.bi])}</li><li><b>Clash:</b> ${animalLink(cl)}</li><li><b>Harm:</b> ${animalLink(L.SIX_HARM[F.bi])}</li></ul><p class="small">Read the ${F.animal.name}'s match with ${[...tr, L.SIX_HARMONY[F.bi], cl].map((b) => pairLink(F.bi, b, L.ANIMALS[b].name)).join(", ")} or compare two birth years with the <a href="${u("chinese-zodiac-compatibility/")}">compatibility calculator</a>.</p></section>
 </div>
 <section class="card"><h2>Lucky colors for the ${F.element} ${F.animal.name}</h2><ul><li><b>Your element's colors:</b> ${E.colors}</li><li><b>Supporting colors (${gen} feeds ${F.element}):</b> ${L.ELEMENTS[gen].colors}</li><li><b>Colors to use sparingly (${ctl} controls ${F.element}):</b> ${L.ELEMENTS[ctl].colors}</li></ul>
 <p class="small muted">Based on the five elements cycle. The Na Yin element of the year (${F.naYinElement}) is used in some traditions instead.</p></section>
 <section class="card"><h2>How old is someone born in ${y}?</h2><p>In ${NOW_Y}, a person born in ${y} turns ${NOW_Y - y} (Western age) and is ${NOW_Y - y + 1} by the traditional Chinese count, which starts at one at birth. Want more detail? Try a <a href="${u("zi-wei-dou-shu/")}">Zi Wei Dou Shu chart</a> or a <a href="${u("bazi/")}">BaZi chart</a> from your exact birth time.</p></section>
 <nav class="pager"><span>${y > AGE0 ? `<a href="${u(`chinese-zodiac/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u("chinese-zodiac/")}">All years</a><span>${y < AGE1 ? `<a href="${u(`chinese-zodiac/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>`;
   page({ p: `chinese-zodiac/${y}/`, title: `${y} Chinese Zodiac: Year of the ${F.title} (${F.label})`, h1: `${y} Chinese Zodiac: Year of the ${F.title}`,
-    desc: `People born in ${y} (from ${fmtShort(ny)}) are ${F.polarity} ${F.element} ${F.animal.name}s, ${F.label}. Personality, compatibility, lucky colors and the exact New Year date.`,
+    desc: `People born in ${y} (from ${fmtShort(ny)}) are ${F.polarity} ${F.element} ${plural(F.animal.name)}, ${F.label}. Personality, compatibility, lucky colors and the exact New Year date.`,
     lead: `If you were born between ${fmtLong(ny)} and ${fmtLong(end)}, your Chinese zodiac sign is the <b>${F.title}</b>.`,
     body, crumbs: [["chinese-zodiac/", "Chinese zodiac"]] });
 }
@@ -364,10 +399,149 @@ function animalPage(bi) {
   const nextY = years.find((F) => F.y > NOW_Y)?.y;
   const body = `<section class="card"><p>${esc(A.trait)}</p><ul><li><b>Strengths:</b> ${A.strengths}</li><li><b>Watch out for:</b> ${A.watch}</li><li><b>Fixed element:</b> ${A.element} · ${A.yang ? "Yang" : "Yin"} · earthly branch ${L.BRANCHES[bi]} (${L.BRANCHES_HAN[bi]})</li><li><b>Hour of the ${A.name}:</b> ${A.hours}</li></ul></section>
 <section class="card"><h2>${A.name} compatibility</h2><ul><li><b>Best matches (trine):</b> ${tr.map(animalLink).join(", ")}</li><li><b>Secret friend (six harmony):</b> ${animalLink(L.SIX_HARMONY[bi])}</li><li><b>Clash:</b> ${animalLink(cl)}</li><li><b>Harm:</b> ${animalLink(L.SIX_HARM[bi])}</li></ul></section>
+<section class="card"><h2>The ${A.name} with every sign</h2><p class="small muted">Tap a pair for love, marriage, friendship and work. Scores summarize the traditional relations.</p><ul class="pairlist">${matchList(bi)}</ul></section>
 <section class="card"><h2>Years of the ${A.name}</h2><table class="tbl"><thead><tr><th>Birth year</th><th>Year</th><th>Lunar year begins</th></tr></thead><tbody>${years.map((F) => `<tr><td><a href="${u(`chinese-zodiac/${F.y}/`)}">${F.y}</a></td><td>${F.title} (${F.label})</td><td>${fmtShort(newYear(F.y))}</td></tr>`).join("")}</tbody></table>
 <p class="small muted">The zodiac year starts on Chinese New Year: people born before that date belong to the previous sign.${nextY ? ` The next Year of the ${A.name} begins in ${nextY}.` : ""}</p></section>`;
   page({ p: `chinese-zodiac/${A.slug}/`, title: `Year of the ${A.name}: Personality, Compatibility & Years`, h1: `Year of the ${A.name}`,
     desc: `Chinese zodiac ${A.name}: personality, strengths and weaknesses, best and worst matches, and every Year of the ${A.name} from ${years[0].y} to ${years.at(-1).y}.`, body, crumbs: [["chinese-zodiac/", "Chinese zodiac"]] });
+}
+
+// ---------- Zodiac compatibility: one page per pair of signs (78 pages) ----------
+const pairLink = (a, b, text) => `<a href="${u(pairPath(a, b))}">${text ?? `${L.ANIMALS[Math.min(a, b)].name} and ${L.ANIMALS[Math.max(a, b)].name}`}</a>`;
+// Every sign's matches, best first: used on the animal pages and the pair pages.
+function matchList(a) {
+  return L.ANIMALS.map((_, b) => ({ b, r: relations(a, b) })).sort((x, y) => y.r.score - x.r.score || x.b - y.b)
+    .map(({ b, r }) => `<li>${pairLink(a, b, `${L.ANIMALS[a].name} and ${L.ANIMALS[b].name}`)} <span class="pill ${r.cls}">${r.score}</span> <span class="small muted">${r.label}</span></li>`).join("");
+}
+function pairsIndex() {
+  return `<section class="card"><h2>Compatibility of every pair of signs</h2><p>Pick a sign to read its match with each of the 12 animals: love and marriage, friendship, work and the ${TARGET_Y} outlook.</p>
+<div class="pairs">${L.ANIMALS.map((A, a) => `<details${a === 0 ? " open" : ""}><summary>${A.name}</summary><ul class="pairlist">${matchList(a)}</ul></details>`).join("")}</div></section>`;
+}
+const TS_TEXT = [[/^Ben Ming/, "its own zodiac year (Ben Ming Nian)", "tradition advises steady steps and no big gambles"], [/^Clash/, "a clash with Tai Sui", "expect change and movement, so plan carefully"],
+  [/^Punishment/, "a punishment", "take care with legal matters and with words"], [/^Harm/, "a harm", "choose partners with care"], [/^Destruction/, "a destruction", "keep a backup plan and check details twice"]];
+function yearOutlook(bi, T) {
+  const yb = yearInfo(T).bi, ts = L.taiSui(yb).find((t) => t.bi === bi), A = L.ANIMALS[bi];
+  if (ts) { const k = ts.kinds.map((x) => TS_TEXT.find(([re]) => re.test(x))).filter(Boolean); return `the ${A.name} faces ${k.map((x) => x[1]).join(" and ")}: ${k.slice(0, 2).map((x) => x[2]).join("; ")}`; }
+  const r = relations(bi, yb);
+  if (r.trine >= 0 || r.harmony) return `the ${A.name} is in harmony with the year's sign (${r.trine >= 0 ? "same trine" : "six harmony"}), traditionally a supportive year`;
+  return `the ${A.name} has no special conflict with the year`;
+}
+function pairPage(a, b) {
+  const X = L.ANIMALS[a], Y = L.ANIMALS[b], t = pairText(a, b), r = t.r, T = TARGET_Y, F = yearInfo(T);
+  // Hand-written text for this pair (scripts/compat-notes/). Every pair must have one: the build stops otherwise.
+  const N = PAIR_NOTES[pairSlug(a, b)];
+  if (!N) { console.error(`Missing hand-written notes for ${pairSlug(a, b)} in scripts/compat-notes/.`); process.exit(1); }
+  // The element sentence is added only when the hand-written love text does not already discuss the elements.
+  const elLine = /\b(feeds|controls|element)\b/i.test(N.love) ? "" : `<p>${t.el}</p>`;
+  const pair = a === b ? `${X.name} and ${X.name}` : `${X.name} and ${Y.name}`;
+  const years = (bi) => { const ys = []; for (let y = AGE0; y <= AGE1; y++) if (yearInfo(y).bi === bi) ys.push(y); return ys.filter((y) => y <= NOW_Y + 1).slice(-6).map((y) => zyLink(y, String(y))).join(", "); };
+  const best = (i) => [...L.TRINES.find((g) => g.includes(i)).filter((j) => j !== i), L.SIX_HARMONY[i]].map((j) => L.ANIMALS[j].name), avoid = (i) => [(i + 6) % 12, L.SIX_HARM[i]].map((j) => L.ANIMALS[j].name);
+  const orList = (xs) => xs.length > 1 ? xs.slice(0, -1).join(", ") + " or " + xs.at(-1) : xs[0];
+  const body = `
+<div class="compat-head card"><div class="ch-score ${r.cls}"><b>${r.score}</b><span>/ 100</span></div><div><p class="big">${r.label}</p><div class="dc-tags">${r.tags.map(([c, x]) => `<span class="tag ${c}">${esc(x)}</span>`).join("")}</div></div></div>
+<p>${factLine(a, b)}</p>
+<details class="card score-why"><summary>How the score is worked out</summary><ul class="dr-why"><li>Starting point: 60</li>${r.points.map(([x, n]) => `<li class="${n > 0 ? "p" : "n"}">${n > 0 ? "+" : "−"}${Math.abs(n)} ${esc(x)}</li>`).join("")}</ul>
+<p class="small">Total: <b>${r.raw}</b>${r.raw !== r.score ? `, shown as <b>${r.score}</b>: scores are kept between 12 and 96, because the year sign alone never makes a match certain either way` : ""}.</p>
+<p class="small muted">This page compares the two zodiac signs only. The <a href="${u("chinese-zodiac-compatibility/")}">compatibility calculator</a> also compares the Na Yin elements of two exact birth years, so its result for two people can add more detail.</p></details>
+<table class="tbl"><thead><tr><th></th><th>${X.name}</th>${a === b ? "" : `<th>${Y.name}</th>`}</tr></thead><tbody>
+<tr><td>Earthly branch</td><td>${L.BRANCHES[a]} (${L.BRANCHES_HAN[a]})</td>${a === b ? "" : `<td>${L.BRANCHES[b]} (${L.BRANCHES_HAN[b]})</td>`}</tr>
+<tr><td>Fixed element</td><td>${X.element} · ${X.yang ? "Yang" : "Yin"}</td>${a === b ? "" : `<td>${Y.element} · ${Y.yang ? "Yang" : "Yin"}</td>`}</tr>
+<tr><td>Recent years</td><td>${years(a)}</td>${a === b ? "" : `<td>${years(b)}</td>`}</tr></tbody></table>
+<p class="small muted">The zodiac year starts on Chinese New Year, so people born in January or early February may belong to the previous sign. Check yours with the <a href="${u("lunar-date-converter/")}">lunar date converter</a>.</p>
+<div class="two">
+<section class="card"><h2>Love and marriage</h2><p>${esc(N.love)}</p>${elLine}</section>
+<section class="card"><h2>Friendship and work</h2><p>${esc(N.work)}</p><h3>What to watch out for</h3><p>${t.watch}</p></section>
+</div>
+<section class="card"><h2>How it often plays out</h2><p>${esc(N.scene)}</p></section>
+<section class="card"><h2>Tips for ${a === b ? `two ${plural(X.name)}` : `the ${X.name} and the ${Y.name}`}</h2><ul>${N.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
+<section class="card"><h2>${pair} in ${T}, the Year of the ${F.title}</h2><p>In ${T} (from ${fmtLong(newYear(T))}), ${yearOutlook(a, T)}.${a === b ? "" : ` Meanwhile, ${yearOutlook(b, T)}.`} ${nyLink(T, `More about Chinese New Year ${T}`)}.</p></section>
+<section class="card"><h2>Questions and answers</h2>
+<h3>${esc(N.faq.q)}</h3><p>${esc(N.faq.a)}</p>
+<h3>Who is the best match for the ${X.name}?</h3><p>The ${X.name}'s traditional best matches are the ${orList(best(a))}. Signs to approach with care: the ${orList(avoid(a))}.</p>
+${a === b ? "" : `<h3>Who is the best match for the ${Y.name}?</h3><p>The ${Y.name}'s traditional best matches are the ${orList(best(b))}. Signs to approach with care: the ${orList(avoid(b))}.</p>`}
+<p class="small muted">The score is ${esc(NAME)}'s summary of the traditional branch relations (trine, six harmony, clash, harm, punishment, destruction) and the fixed elements. It describes how tradition reads the pairing, not a probability or a prediction.</p></section>
+<div class="two">
+<section class="card"><h2>${X.name} with every sign</h2><ul class="pairlist">${matchList(a)}</ul></section>
+${a === b ? `<section class="card"><h2>More about the ${X.name}</h2><p>${esc(X.trait)}</p><p>${animalLink(a)} · <a href="${u("chinese-zodiac/")}">All 12 signs</a></p></section>` : `<section class="card"><h2>${Y.name} with every sign</h2><ul class="pairlist">${matchList(b)}</ul></section>`}
+</div>`;
+  page({ p: pairPath(a, b), title: `${pair} Compatibility: Love, Marriage & Friendship`, h1: `${pair} Compatibility`,
+    desc: N.gist,
+    lead: esc(N.gist),
+    body, crumbs: [["chinese-zodiac-compatibility/", "Zodiac compatibility"]] });
+}
+
+// ---------- Moon calendar (full moons, phases, eclipses) ----------
+const MOON_ZONES = [["America/New_York", "New York / Toronto"], ["America/Los_Angeles", "Los Angeles"], ["Europe/London", "London"], ["Australia/Sydney", "Sydney"]];
+// "Fri, Jan 22, 7:17 AM"; the year is added when the local date falls in another year than the page (e.g. Sydney on Jan 1).
+const fmtZ = (date, zone, { day = true, year = null } = {}) => {
+  const y = +new Intl.DateTimeFormat("en-US", { timeZone: zone, year: "numeric" }).format(date);
+  return new Intl.DateTimeFormat("en-US", { timeZone: zone, ...(day ? { weekday: "short", month: "short", day: "numeric", ...(year != null && y !== year ? { year: "numeric" } : {}) } : {}), hour: "numeric", minute: "2-digit" }).format(date);
+};
+// Zone abbreviations as people there write them: BST/GMT in the UK, AEDT/AEST in Australia.
+const fmtZoneName = (date, zone) => new Intl.DateTimeFormat({ "Europe/London": "en-GB", "Australia/Sydney": "en-AU" }[zone] || "en-US", { timeZone: zone, timeZoneName: "short" }).formatToParts(date).find((x) => x.type === "timeZoneName").value;
+const nyDay = (date) => new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric" }).format(date);
+const utcText = (date) => `${new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }).format(date)} UTC`;
+const moonInRange = (y) => y >= MOON0 && y <= MOON1;
+// Fills in "your time" for every [data-utc] element (the visitor's own time zone, with the year). Without
+// JavaScript the UTC time written in the page stays. [data-next] holds several upcoming times: the first one
+// still ahead is shown, so the box stays right between daily rebuilds; [data-next-text] does the same for a text (the distance).
+const LOCAL_TIMES = `<script>(function(){try{var now=Date.now();document.querySelectorAll("[data-next]").forEach(function(e){var l=e.getAttribute("data-next").split(" ");for(var i=0;i<l.length;i++)if(Date.parse(l[i])>now){e.setAttribute("data-utc",l[i]);break}});document.querySelectorAll("[data-next-text]").forEach(function(e){var l=e.getAttribute("data-next-text").split(";");for(var i=0;i<l.length;i++){var p=l[i].split("|");if(Date.parse(p[0])>now){e.textContent=p[1];break}}});document.querySelectorAll("[data-utc]").forEach(function(e){var z=e.getAttribute("data-zone"),o={weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"};if(z)o.timeZone=z;else o.timeZoneName="short";e.textContent=(e.getAttribute("data-pre")||"")+new Date(e.getAttribute("data-utc")).toLocaleString("en-US",o)+(e.getAttribute("data-suf")||"")})}catch(e){}})();</script>`;
+const kmMi = (km) => `${Math.round(km).toLocaleString("en-US")} km (${Math.round(km / 1.609344).toLocaleString("en-US")} mi)`;
+const NASA_SAFETY = "https://science.nasa.gov/eclipses/safety/", NASA_ECLIPSES = "https://science.nasa.gov/eclipses/future-eclipses/";
+const tblRegion = (label, html, cls = "") => `<div class="tblwrap${cls ? " " + cls : ""}" tabindex="0" role="region" aria-label="${esc(label)}">${html}</div>`;
+function moonYearPage(y) {
+  const M = L.moonYear(y), lantern = L.AL.toSolar({ year: y, month: 1, day: 15, leap: false }, { country: "CN" }).date, midAutumn = L.AL.toSolar({ year: y, month: 8, day: 15, leap: false }, { country: "CN" }).date;
+  const lunarOf = (date) => L.AL.toLunar(L.dateIn(date, "Asia/Shanghai"), { country: "CN" });
+  const card = (f) => { const ln = lunarOf(f.date);
+    return `<li class="moon-item${f.tags.some((x) => x.startsWith("Supermoon")) ? " super" : ""}"><div class="mi-date"><b>${nyDay(f.date)}</b><span>${esc(f.name)}</span></div>
+<div class="mi-body"><p class="mi-times">${MOON_ZONES.map(([z, n]) => `<span><b>${n}:</b> ${fmtZ(f.date, z, { day: z !== "America/New_York", year: y })} ${fmtZoneName(f.date, z)}</span>`).join("")}</p>
+<p class="small"><span data-utc="${f.date.toISOString()}" data-pre="Your time: ">${utcText(f.date)}</span></p>
+<p class="small muted">Chinese calendar: lunar ${ln.month}${ln.leap ? " (leap)" : ""}/${ln.day} · Distance ${kmMi(f.km)}${f.tags.length ? ` · <b>${f.tags.map(esc).join(" · ")}</b>` : ""}</p></div></li>`; };
+  const byMonth = MONTHS.map((mn, i) => ({ mn, list: M.phases.filter((p) => p.month === i + 1) }));
+  const cell = (list, q) => list.filter((p) => p.q === q).map((p) => fmtZ(p.date, "America/New_York")).join("<br>") || "–";
+  const eclipses = [...M.lunar.map((e) => ({ ...e, type: "lunar" })), ...M.solar.map((e) => ({ ...e, type: "solar" }))].sort((a, b) => a.date - b.date);
+  const eclipseText = (e) => e.type === "lunar"
+    ? `${e.kind === "penumbral" ? "Penumbral lunar eclipse (a subtle shading of the Moon)" : `${e.kind === "total" ? "Total" : "Partial"} lunar eclipse`}: greatest eclipse ${fmtZ(e.date, "America/New_York")} ET (${fmtZ(e.date, "Europe/London")} ${fmtZoneName(e.date, "Europe/London")}, ${utcText(e.date)})${e.totalMin ? `, totality about ${e.totalMin} minutes` : ""}. It can be seen from wherever the Moon is above the horizon at that moment.`
+    : e.kind === "partial" || !Number.isFinite(e.lat) ? `Partial solar eclipse: greatest eclipse ${utcText(e.date)}. The Moon covers only part of the Sun, seen from one region of the Earth (often near the poles).`
+    : `${e.kind === "annular" ? "Annular solar eclipse (a “ring of fire”)" : e.kind === "hybrid" ? "Hybrid solar eclipse" : "Total solar eclipse"}: greatest eclipse ${utcText(e.date)} near ${Math.abs(e.lat).toFixed(1)}° ${e.lat >= 0 ? "N" : "S"}, ${Math.abs(e.lon).toFixed(1)}° ${e.lon >= 0 ? "E" : "W"}. ${e.kind === "annular" ? "The ring" : e.kind === "total" ? "Totality" : "The central eclipse"} is seen only along a narrow path, with a partial eclipse over a wider region.`;
+  const closest = M.fulls.reduce((a, b) => (b.km < a.km ? b : a), M.fulls[0]), blue = M.fulls.find((f) => f.name === "Blue Moon");
+  const first = M.fulls[0];
+  const body = `
+<p>${y} has <b>${M.fulls.length} full moons</b>${blue ? `, including a Blue Moon on ${nyDay(blue.date)}` : ""}. ${closest === first ? `The first, the ${esc(first.name)} on ${nyDay(first.date)}, is also the closest to Earth (${kmMi(closest.km)})` : `The first is the ${esc(first.name)} on ${nyDay(first.date)}, and the closest to Earth is the ${esc(closest.name)} on ${nyDay(closest.date)} (${kmMi(closest.km)})`}.</p>
+<p class="small muted">All times are calculated and rounded to the nearest minute. Each full moon is dated and named by US and Canadian Eastern Time (New York, Toronto); its card also gives the local time in Los Angeles, London and Sydney (with the year when the local date is already in ${y + 1} or still in ${y - 1}) and in your own time zone.</p>
+<h2>Full moons in ${y}</h2>
+<ol class="moonlist">${M.fulls.map(card).join("")}</ol>
+<section class="card"><h2>All moon phases in ${y} (Eastern Time)</h2>${tblRegion(`Moon phases in ${y}, US Eastern Time`, `<table class="tbl moon-tbl"><thead><tr><th scope="col">Month</th><th scope="col">New Moon</th><th scope="col">First Quarter</th><th scope="col">Full Moon</th><th scope="col">Last Quarter</th></tr></thead><tbody>${byMonth.map((r) => `<tr><th scope="row">${r.mn}</th><td>${cell(r.list, 0)}</td><td>${cell(r.list, 1)}</td><td>${cell(r.list, 2)}</td><td>${cell(r.list, 3)}</td></tr>`).join("")}</tbody></table>`)}
+<p class="small muted">This table uses Eastern Time (EST/EDT: New York, Toronto) for every phase, so a phase late in the evening in New York may already fall on the next day in London or Sydney. The new moon starts each month of the Chinese lunar calendar${inCal(y) ? `: see the <a href="${u(`calendar/${y}/`)}">${y} Chinese calendar</a>` : ""}.</p></section>
+<section class="card"><h2>Eclipses in ${y}</h2>${eclipses.length ? `<ul>${eclipses.map((e) => `<li>${fmtLong(L.dateIn(e.date, e.type === "lunar" ? "America/New_York" : "UTC"))}: ${eclipseText(e)}</li>`).join("")}</ul>` : "<p>No eclipses.</p>"}
+<p class="small">Where exactly an eclipse can be seen: see the maps on <a href="${NASA_ECLIPSES}" rel="noopener">NASA's eclipse pages</a>. <b>Never look at the Sun without proper eclipse glasses</b>, even during a partial eclipse: read <a href="${NASA_SAFETY}" rel="noopener">NASA's eclipse safety guide</a>.</p></section>
+<div class="two">
+<section class="card"><h2>Full moon names</h2><p>The names come from traditional North American almanacs: the Wolf Moon in January, the Snow Moon in February, the Worm Moon in March, and so on through the Cold Moon in December. The <b>Harvest Moon</b> is the full moon closest to the September equinox (${fmtLong(L.dateIn(M.equinox, "America/New_York"))} in ${y}), and the full moon after it is the <b>Hunter's Moon</b>. A <b>Blue Moon</b> is the second full moon in one calendar month.</p></section>
+<section class="card"><h2>Supermoons and micromoons</h2><p>The Moon's distance changes through its orbit. This page calls a full moon a <b>supermoon</b> when it is closer than ${SUPERMOON_TEXT}, and marks the farthest full moon of the year as a <b>micromoon</b> when it is beyond 405,000 km. Definitions vary between sources, so other calendars may list slightly different supermoons.</p></section>
+</div>
+<section class="card"><h2>Full moons and the Chinese calendar</h2><p>A month of the Chinese lunar calendar starts on the day of the new moon, so the full moon usually falls on the 15th or 16th day, sometimes the 14th or 17th. The festivals themselves are fixed lunar dates, not the moment of the full moon: the <b>Lantern Festival</b> is always lunar 1/15 (${isoLink(lantern)} in ${y}) and the <b>Mid-Autumn Festival</b> is always lunar 8/15 (${isoLink(midAutumn)}), even when the exact full moon comes a day later. See the <a href="${u("lunar-date-converter/")}">lunar date converter</a> for any other date.</p></section>
+<p class="small muted">Moon phases, distances and eclipses are calculated with Astronomy Engine; published almanacs can differ by a minute because of rounding. <a href="${u("methodology/")}">How we calculate</a></p>
+<nav class="pager"><span>${moonInRange(y - 1) ? `<a href="${u(`moon-calendar/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u("moon-calendar/")}">All years</a><span>${moonInRange(y + 1) ? `<a href="${u(`moon-calendar/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>
+${LOCAL_TIMES}`;
+  page({ p: `moon-calendar/${y}/`, title: `Full Moon Calendar ${y}: Dates, Names & Moon Phases`, h1: `Full Moon Calendar ${y}`,
+    desc: `All ${M.fulls.length} full moons of ${y}${blue ? ", including a Blue Moon," : ""} with names, calculated times for the US, UK and Australia, every moon phase, supermoons and eclipses.`,
+    lead: `Every full moon, new moon and quarter moon of ${y}, with calculated times for your time zone.`,
+    body, crumbs: [["moon-calendar/", "Moon calendar"]] });
+}
+const SUPERMOON_TEXT = "360,000 km (223,694 mi)";
+function moonIndex() {
+  const N = L.nextPhases(new Date()), y = NOW_Y, nf = N.full[0];
+  // All three boxes read the same lists, so after a moon has passed they all move on to the next one together.
+  const next = (list, zone = "") => `<b data-next="${list.map((x) => x.date.toISOString()).join(" ")}" data-utc="${list[0].date.toISOString()}"${zone ? ` data-zone="${zone}" data-suf=" ET"` : ""}>${zone ? `${fmtZ(list[0].date, zone, { year: -1 })} ET` : utcText(list[0].date)}</b>`;
+  const body = `<div class="facts"><div><span>Next full moon (your time)</span>${next(N.full)}</div><div><span>Next new moon (your time)</span>${next(N.new)}</div><div><span>Next full moon, New York / Toronto</span>${next(N.full, "America/New_York")}</div></div>
+<p class="small muted">Calculated times, rounded to the nearest minute. This page is rebuilt every day; the "your time" boxes move on to the following moon as soon as one has passed. The next full moon will be <span data-next-text="${N.full.map((x) => `${x.date.toISOString()}|${kmMi(x.km)}`).join(";")}">${kmMi(nf.km)}</span> from Earth.</p>
+<h2>Moon calendar by year</h2><div class="mgrid">${Array.from({ length: MOON1 - MOON0 + 1 }, (_, i) => `<a href="${u(`moon-calendar/${MOON0 + i}/`)}">${MOON0 + i}<small>Full moons</small></a>`).join("")}</div>
+${moonInRange(y) ? `<section class="card"><h2>Full moons this year (${y})</h2><ul>${L.moonYear(y).fulls.map((f) => `<li>${fmtZ(f.date, "America/New_York")} ET: <b>${esc(f.name)}</b>${f.tags.length ? ` <span class="small muted">(${f.tags.map(esc).join("; ")})</span>` : ""}</li>`).join("")}</ul><p><a href="${u(`moon-calendar/${y}/`)}">Full moon calendar ${y} with all times →</a></p></section>` : ""}
+<section class="card"><h2>The lunar calendar and the Moon</h2><p>The Chinese, Vietnamese and Korean calendars start every month on the day of the new moon, which is why Chinese New Year moves between January 21 and February 20. Look up any day in the <a href="${u("chinese-calendar/")}">Chinese calendar</a>.</p></section>
+${LOCAL_TIMES}`;
+  page({ p: "moon-calendar/", title: "Moon Phase Calendar: Full Moon Dates, Names & Times", h1: "Moon Phase Calendar",
+    desc: `Full moon dates and names, new moons, supermoons and eclipses from ${MOON0} to ${MOON1}, with calculated times for the US, UK, Australia and your own time zone.`,
+    lead: "When is the next full moon? Dates, names and calculated times, year by year.", body });
 }
 
 // ---------- Chinese New Year ----------
@@ -574,6 +748,8 @@ function toolPages() {
   for (const t of TOOLS) {
     const schema = t.noindex ? [] : [{ "@context": "https://schema.org", "@type": "WebApplication", name: nm(t.h1), url: abs(t.path), applicationCategory: "LifestyleApplication", operatingSystem: "Any", inLanguage: "en", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }];
     let body = t.article ? `<article class="card prose">${fill(t.article)}</article>` : "";
+    const extra = { "lunar-age": lunarAgeExtras, gender: genderExtras, zodiac: pairsIndex }[t.key];
+    if (extra) body = extra() + body;
     if (t.key === "today") body = homeExtras() + body;
     else if (!t.noindex) body += relatedFor(t.path);
     page({ p: t.path, title: nm(t.title), desc: nm(t.desc), h1: nm(t.h1), lead: fill(t.lead), body, app: t.key, noindex: t.noindex, home: t.key === "today", schema,
@@ -582,13 +758,39 @@ function toolPages() {
   }
   for (const [p, s] of Object.entries(STATIC_PAGES)) page({ p, title: nm(s.title), h1: nm(s.h1), desc: nm(s.desc), body: `<article class="card prose">${fill(s.body)}</article>` });
 }
+// Lunar months of a lunar year: number, leap flag and Gregorian first and last day.
+function lunarMonthsOf(ly, c = "CN") {
+  const start = newYear(ly, c), end = L.addDays(newYear(ly + 1, c), -1), out = [];
+  for (let s = start; s <= end; s = L.addDays(s, 1)) { const x = L.AL.toLunar(s, { country: c }); if (x.day === 1) { if (out.length) out.at(-1).end = L.addDays(s, -1); out.push({ month: x.month, leap: x.leap, start: s, end }); } }
+  return out;
+}
+const lunarYearSpan = (y) => `${fmtShort(newYear(y))} – ${fmtShort(L.addDays(newYear(y + 1), -1))}`;
+function lunarAgeExtras() {
+  const T = TARGET_Y, rows = [];
+  for (let y = Math.min(T, AGE1); y >= AGE0; y--) { const F = yearInfo(y); rows.push(`<tr><td>${zyLink(y, String(y))}</td><td>${lunarYearSpan(y)}</td><td>${F.title}</td><td><b>${T - y + 1}</b></td></tr>`); }
+  return `<section class="card"><h2>Lunar age in ${T} by birth year</h2><p>During the ${T} lunar year (${lunarYearSpan(T)}), your lunar age is ${T} minus your lunar birth year, plus 1. The lunar birth year starts on Chinese New Year, so check the dates in the second column if you were born in January or February.</p>
+<p class="small muted">Chinese calendar (UTC+8), lunar birth years ${AGE0}–${Math.min(T, AGE1)}. The Vietnamese and Korean calendars occasionally start a year one day apart; use the calculator above for those.</p>
+${tblRegion(`Lunar age in ${T} by birth year`, `<table class="tbl"><thead><tr><th scope="col">Lunar birth year</th><th scope="col">Born between</th><th scope="col">Zodiac</th><th scope="col">Lunar age in ${T}</th></tr></thead><tbody>${rows.join("")}</tbody></table>`, "tall")}
+<p class="small muted">The traditional Korean age in ${T} is ${T} minus the Gregorian birth year, plus 1; it changes on January 1.</p></section>`;
+}
+function genderExtras() {
+  const T = TARGET_Y, ages = Object.keys(L.GENDER_CHART).map(Number);
+  const chart = `<div class="tblwrap" tabindex="0" role="region" aria-label="Chinese gender chart"><table class="tbl gchart" id="gchart"><caption class="small muted">Rows: mother's lunar age at conception. Columns: lunar month of conception. B = boy, G = girl.</caption><thead><tr><th scope="col">Age</th>${Array.from({ length: 12 }, (_, i) => `<th scope="col">${i + 1}</th>`).join("")}</tr></thead><tbody>${ages.map((a) => `<tr><th scope="row">${a}</th>${[...L.GENDER_CHART[a]].map((g, i) => `<td class="g${g.toLowerCase()}" data-k="${a}-${i + 1}" title="Age ${a}, month ${i + 1}: ${g === "B" ? "boy" : "girl"}">${g}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const months = (ly) => `<table class="tbl"><thead><tr><th scope="col">Lunar month</th><th scope="col">From</th><th scope="col">To</th></tr></thead><tbody>${lunarMonthsOf(ly).map((m) => `<tr><th scope="row">${m.month}${m.leap ? " (leap)" : ""}</th><td>${fmtShort(m.start)}</td><td>${fmtShort(m.end)}</td></tr>`).join("")}</tbody></table>`;
+  const ageRows = ages.map((a) => { const y = T - a + 1; return `<tr><th scope="row">${a}</th><td>${y}</td><td>${lunarYearSpan(y)}</td></tr>`; }).join("");
+  return `<section class="card"><h2>The Chinese gender chart</h2>${chart}<p class="small muted">After you enter your dates above, your cell is outlined and marked “your result” for screen readers.</p>
+<p class="small muted"><b>Which version?</b> Several versions of this chart circulate. This is the common Chinese version (清宮表), cell by cell the same as the copies published by prokerala.com and seo135.com (Chinese) and, except for one cell, theasianparent.com (all checked in December 2026). That one cell is lunar age 33, 3rd month: girl in most copies, boy in theasianparent's; we follow the majority. Some other English charts differ in more cells.</p></section>
+<section class="card"><h2>Lunar months of ${T - 1} and ${T}</h2><p>The chart needs the lunar month of conception. Find your conception date in these tables (Chinese calendar):</p><div class="two"><div><h3>Lunar year ${T - 1}</h3>${months(T - 1)}</div><div><h3>Lunar year ${T}</h3>${months(T)}</div></div><p class="small muted">A leap month is read as the month it repeats.</p></section>
+<section class="card"><h2>Mother's lunar age for a conception in the ${T} lunar year</h2><p>For a conception between ${lunarYearSpan(T)}, find the mother's birth date (Chinese calendar):</p>${tblRegion(`Mother's lunar age for a conception in ${T}`, `<table class="tbl"><thead><tr><th scope="col">Lunar age</th><th scope="col">Lunar birth year</th><th scope="col">Born between</th></tr></thead><tbody>${ageRows}</tbody></table>`, "tall")}</section>`;
+}
 function homeExtras() {
   const groups = [
     ["Calendar & lucky days", [["chinese-calendar/", "Chinese calendar", "Lunar dates month by month"], ["lunar-date-converter/", "Date converter", "Lunar ⇄ Gregorian, 1901–2099"], ["auspicious-days/", "Auspicious days", "By activity and zodiac sign"], ["chinese-new-year/", "Chinese New Year", "Dates, animals and Tai Sui"]]],
     ["Chinese astrology", [["zi-wei-dou-shu/", "Zi Wei Dou Shu", "Purple Star astrology: your chart in 12 palaces"], ["bazi/", "BaZi", "Four Pillars of Destiny: your birth in 8 characters"], ["chinese-zodiac/", "Chinese zodiac", "Your animal by birth year"], ["chinese-zodiac-compatibility/", "Compatibility", "Compare two signs"]]],
     ["Divination & astrology", [["i-ching/", "I Ching", "The Book of Changes: toss coins, read a hexagram"], ["tarot/", "Tarot", "1, 3 or 5 cards"], ["birth-chart/", "Birth chart", "Sun, Moon, rising, houses"], ["numerology/", "Numerology", "Life Path and more"]]],
+    ["More free tools", [["lunar-age-calculator/", "Lunar age", "Your age by the lunar count"], ["chinese-gender-calendar/", "Gender calendar", `The Chinese birth chart for ${TARGET_Y}`], ["moon-calendar/", "Moon calendar", "Full moon dates and names"], ["lucky-days/", "Lucky days by month", "Weddings, moving, openings"]]],
   ];
-  const ICON = { "chinese-calendar/": "曆", "lunar-date-converter/": "⇄", "auspicious-days/": "吉", "chinese-new-year/": "春", "zi-wei-dou-shu/": "紫", "bazi/": "柱", "chinese-zodiac/": "生", "chinese-zodiac-compatibility/": "合", "i-ching/": "☯", "tarot/": "✦", "birth-chart/": "☾", "numerology/": "№" };
+  const ICON = { "chinese-calendar/": "曆", "lunar-date-converter/": "⇄", "auspicious-days/": "吉", "chinese-new-year/": "春", "zi-wei-dou-shu/": "紫", "bazi/": "柱", "chinese-zodiac/": "生", "chinese-zodiac-compatibility/": "合", "i-ching/": "☯", "tarot/": "✦", "birth-chart/": "☾", "numerology/": "№", "lunar-age-calculator/": "歲", "chinese-gender-calendar/": "孕", "moon-calendar/": "月", "lucky-days/": "擇" };
   const nextNY = [NOW_Y, NOW_Y + 1].find((y) => newYear(y) >= `${NOW_Y}-${pad(new Date().getMonth() + 1)}-${pad(new Date().getDate())}`) ?? NOW_Y + 1;
   const shortcuts = `<section class="shortcuts" aria-label="Shortcuts"><div class="quick"><a href="${u("lunar-date-converter/")}" class="qbtn"><i>⇄</i>Convert a lunar date</a><a href="${u("chinese-calendar/")}" class="qbtn"><i>曆</i>Look up another date</a><a href="${u("auspicious-days/")}" class="qbtn"><i>吉</i>Lucky days by activity</a><a href="${u("zi-wei-dou-shu/")}" class="qbtn"><i>紫</i>Zi Wei Dou Shu chart</a></div></section>`;
   return `${latestArticles()}${shortcuts}<section class="home-links">${groups.map(([g, items]) => `<h2>${g}</h2><div class="feat">${items.map(([h, t, d]) => `<a href="${u(h)}"><span class="fi" aria-hidden="true">${ICON[h] || "✶"}</span><b>${t}</b><span>${d}</span></a>`).join("")}</div>`).join("")}
@@ -613,6 +815,9 @@ function redirectRules() {
   for (const [o, n] of Object.entries(OLD_TOOLS)) r.push([o, n]);
   for (const [o, n] of Object.entries(OLD_ACTIVITIES)) r.push([`ngay-tot/${o}/*`, n ? `lucky-days/${n}/:splat` : "lucky-days/"]);
   r.push(["lich-am/*", "calendar/:splat"], ["tuoi/*", "chinese-zodiac/:splat"]);
+  // Compatibility pages use the zodiac order (rat-and-dragon); the reverse order (dragon-and-rat) redirects there.
+  // Both with and without the final slash, because Cloudflare matches redirect paths exactly.
+  for (let a = 0; a < 12; a++) for (let b = 0; b < a; b++) { const from = `chinese-zodiac-compatibility/${L.ANIMALS[a].slug}-and-${L.ANIMALS[b].slug}`; r.push([`${from}/`, pairPath(a, b)], [from, pairPath(a, b)]); }
   return r;
 }
 const REDIRECTS = [];
@@ -626,6 +831,9 @@ function siteFiles() {
     "# Keep pages.dev deployment and preview addresses out of search results.",
     "https://:project.pages.dev/*", "  X-Robots-Tag: noindex", "",
     "https://:version.:project.pages.dev/*", "  X-Robots-Tag: noindex", "",
+    "# Calendar files: served as calendar data (Apple Calendar and Outlook open them), not shown in search results.",
+    "/calendar-files/*", "  Content-Type: text/calendar; charset=utf-8", "  X-Robots-Tag: noindex", "",
+    "/build.txt", "  X-Robots-Tag: noindex", "  Cache-Control: no-store", "",
   ].join("\n"));
   const xml = (urls) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((x) => `<url><loc>${esc(x.loc)}</loc>${x.lastmod ? `<lastmod>${esc(x.lastmod)}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
   // A sitemap file's own <lastmod> is the newest <lastmod> inside it (left out when none of its pages has one).
@@ -659,6 +867,9 @@ for (let y = Y0; y <= Y1; y++) { yearPage(y); for (let m = 1; m <= 12; m++) { mo
 for (const a of L.ACTIVITIES) for (const [y, m] of monthsLD()) luckyPage(a.id, y, m);
 for (let y = AGE0; y <= AGE1; y++) zodiacYearPage(y);
 L.ANIMALS.forEach((_, i) => animalPage(i));
+for (let a = 0; a < 12; a++) for (let b = a; b < 12; b++) pairPage(a, b);
+moonIndex();
+for (let y = MOON0; y <= MOON1; y++) moonYearPage(y);
 for (let y = NY0; y <= NY1; y++) newYearPage(y);
 for (let n = 1; n <= 64; n++) hexPage(n);
 L.TAROT.forEach(cardPage);
@@ -668,6 +879,34 @@ L.SIGNS.forEach(signPage);
 NUMS.forEach(numPage);
 blogPages();
 siteFiles();
+// ---------- Checks after the build ----------
+// Errors stop the build (Cloudflare then keeps the previous version online); warnings are only printed.
+function postBuildChecks() {
+  const errors = [], warnings = [];
+  const fileOf = (p) => path.join(OUT, p === "" || p.endsWith("/") ? p + "index.html" : p);
+  const exists = (p) => fs.existsSync(fileOf(p));
+  for (const t of TOOLS) if (!exists(t.path)) errors.push(`tool page missing: /${t.path}`);
+  for (const [from, to] of REDIRECTS) {
+    if (!to.includes(":splat") && !exists(to)) errors.push(`redirect /${from} → /${to}: the target page does not exist`);
+    if (!from.includes("*") && from.endsWith("/") && exists(from)) errors.push(`redirect /${from}: a real page has the same address, so the redirect would never run`);
+  }
+  for (const { f, dates } of ICS_LOG) {
+    const got = [...fs.readFileSync(path.join(OUT, f), "utf8").matchAll(/DTSTART;VALUE=DATE:(\d{8})/g)].map((m) => `${m[1].slice(0, 4)}-${m[1].slice(4, 6)}-${m[1].slice(6)}`);
+    if (got.join() !== dates.join()) errors.push(`${f}: the calendar file does not match the days on its page`);
+  }
+  for (const P of BLOG.published) for (const m of P.body.matchAll(/\]\((\/[^)\s#?]*)/g)) {
+    const h = m[1].slice(1); if (!exists(h === "" || h.endsWith("/") || /\.[a-z0-9]+$/i.test(h) ? h : h + "/")) warnings.push(`${P.file}: link ${m[1]} leads to no page`);
+  }
+  const home = fs.readFileSync(fileOf(""), "utf8");
+  if (PREVIEW && (!home.includes('content="noindex') || fs.existsSync(path.join(OUT, "sitemap.xml")))) errors.push("preview build is not hidden from search engines");
+  if (!PREVIEW && home.includes('content="noindex')) errors.push("production home page is marked noindex");
+  return { errors, warnings };
+}
+const CHECK = postBuildChecks();
+if (CHECK.warnings.length) console.warn("Check warnings:\n  " + CHECK.warnings.join("\n  "));
+if (CHECK.errors.length) { console.error("Build checks failed:\n  " + CHECK.errors.join("\n  ")); process.exit(1); }
+// Which version is online: open /build.txt on the live site (commit, branch and build time).
+fs.writeFileSync(path.join(OUT, "build.txt"), [`${NAME} build`, `Built: ${new Date().toISOString()}`, `Commit: ${process.env.CF_PAGES_COMMIT_SHA || "(local build)"}`, `Branch: ${process.env.CF_PAGES_BRANCH || "(local build)"}`, `Pages: ${pageCount}`, `Preview: ${PREVIEW ? "yes (noindex)" : "no"}`, ""].join("\n"));
 let files = 0; (function count(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) e.isDirectory() ? count(path.join(d, e.name)) : files++; })(OUT);
 console.log(`Blog: ${BLOG.published.length} published, ${BLOG.drafts} draft(s), ${BLOG.scheduled.length} scheduled${BLOG.scheduled[0] ? ` (next: ${BLOG.scheduled[0].file} at ${BLOG.scheduled[0].publishedAt})` : ""}.`);
 console.log(`Built ${pageCount} pages (${files} files) in ${((Date.now() - t0) / 1000).toFixed(1)} s · ${SITE} · base ${BASE}${PREVIEW ? " · PREVIEW (noindex)" : ""}`);

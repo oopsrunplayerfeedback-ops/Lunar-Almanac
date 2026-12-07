@@ -7,7 +7,7 @@ export const PATHS = {
   today: "", calendar: "chinese-calendar/", convert: "lunar-date-converter/", "lucky-days": "auspicious-days/",
   "zi-wei": "zi-wei-dou-shu/", bazi: "bazi/", zodiac: "chinese-zodiac-compatibility/", "birth-chart": "birth-chart/",
   numerology: "numerology/", "i-ching": "i-ching/", tarot: "tarot/", palm: "palm-reading/", face: "face-reading/",
-  profile: "profile/", about: "about/",
+  profile: "profile/", about: "about/", "lunar-age": "lunar-age-calculator/", gender: "chinese-gender-calendar/",
 };
 export function go(key, query = "") {
   if (TC) location.href = TC.base + (PATHS[key] ?? "") + (query ? "?" + query : "");
@@ -30,6 +30,8 @@ export const store = {
 };
 /** Calendar region: the visitor's saved choice, else the site default from site.config.json, else China. */
 export const defaultCountry = () => (TC && TC.cal) || "CN";
+// A link can carry the calendar region (?cal=VN), so a shared or calendar-event link opens in the same calendar.
+try { const q = typeof location !== "undefined" ? new URLSearchParams(location.search).get("cal") : null; if (q && ["CN", "VN", "KR"].includes(q)) localStorage.setItem(PREFIX + "calendar", JSON.stringify(q)); } catch { /* ignore */ }
 export const calendarCountry = () => store.get("calendar", defaultCountry());
 export const CAL_NAMES = { CN: "Chinese lunar calendar (UTC+8)", VN: "Vietnamese lunar calendar (UTC+7)", KR: "Korean lunar calendar (UTC+9)" };
 /** Save a new calendar region and tell every part of the page (hero, tools) to redraw. */
@@ -38,7 +40,7 @@ export function setCalendar(c) { store.set("calendar", c); window.dispatchEvent(
 export function dayHref(s, country = calendarCountry()) {
   if (!TC) return "#calendar?d=" + s;
   const y = +s.slice(0, 4);
-  return country === defaultCountry() && y >= TC.y0 && y <= TC.y1 ? `${TC.base}calendar/${s.slice(0, 4)}/${s.slice(5, 7)}/${s.slice(8, 10)}/` : `${TC.base}chinese-calendar/?d=${s}`;
+  return country === defaultCountry() && y >= TC.y0 && y <= TC.y1 ? `${TC.base}calendar/${s.slice(0, 4)}/${s.slice(5, 7)}/${s.slice(8, 10)}/` : `${TC.base}chinese-calendar/?d=${s}${country !== defaultCountry() ? `&cal=${country}` : ""}`;
 }
 
 // Dates are always written in US English ("Jan 15, 2027"), whatever language the visitor's device uses.

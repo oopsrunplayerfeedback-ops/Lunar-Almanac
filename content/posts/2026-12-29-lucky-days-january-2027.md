@@ -72,7 +72,7 @@ Good days: **January 5, 6, 8, 19, 20 and 23.**
 
 ## The star of the month: January 6
 
-Wednesday, January 6, 2027 is rated "Very good" for every activity above. It is a Yellow Path day of the Bright Hall, with the Success officer and the lucky Chariot mansion. The catch: it clashes with the **Rabbit**. If the main person was born in a Rabbit year (1975, 1987, 1999, 2011), choose January 5 or January 8 instead.
+Wednesday, January 6, 2027 is rated "Very good" for every activity above. It is a Yellow Path day of the Bright Hall, with the Success officer and the lucky Chariot mansion. The catch: it clashes with the **Rabbit**. If the main person was born in a Rabbit year (1975, 1987, 1999, 2011), choose January 5 instead. January 8 also works for a wedding, a business opening, groundbreaking, travel or a contract, but not for moving house, where it scores too low.
 
 ## Days to approach with caution
 
@@ -80,4 +80,4 @@ Black Path days with weak officers include **January 2, 4, 9, 10, 15, 16, 21, 28
 
 ## Get a personal list
 
-These tables apply to everyone. To remove the days that clash with **your** zodiac sign, open the [auspicious days finder](/auspicious-days/), choose an activity and month, add your birth profile and tick "Exclude zodiac clashes from recommendations". You can also browse the full monthly pages, for example [moving house in January 2027](/lucky-days/moving-house/2027-01/) or [business opening in January 2027](/lucky-days/business-opening/2027-01/).
+These tables apply to everyone. To remove the days that clash with **your** zodiac sign, open the [auspicious days finder](/auspicious-days/), choose an activity and a start date, add your birth profile and tick "Exclude zodiac clashes from recommendations". You can also browse the full monthly pages, for example [moving house in January 2027](/lucky-days/moving-house/2027-01/) or [business opening in January 2027](/lucky-days/business-opening/2027-01/).

@@ -17,7 +17,7 @@ January 2027 is the last full month of the Year of the Fire Horse and the busy c
 | --- | --- |
 | January 1–7 | 11th lunar month, days 24–30 |
 | January 8 | 12th lunar month begins (new moon) |
-| January 22 | 12th month, day 15 (around the full moon) |
+| January 22 | 12th month, day 15 (the [full moon](/moon-calendar/2027/), the Wolf Moon) |
 | January 31 | 12th month, day 24 |
 
 The 12th month has only **29 days** this time, so it ends on February 5. That makes February 5 New Year's Eve, and Chinese New Year falls on February 6.

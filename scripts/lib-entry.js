@@ -10,4 +10,8 @@ export * from "../src/data/astro.js";
 export * from "../src/data/tarot.js";
 export * from "../src/data/reading.js";
 export { moonSvg } from "../src/moon.js";
+export * from "../src/data/gender.js";
+export * from "../src/lunar-age.js";
+export * from "../src/ics.js";
+export * from "../src/moon-cal.js";
 export { hexagramText } from "../src/legge.js";

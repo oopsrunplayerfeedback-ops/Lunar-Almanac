@@ -2,6 +2,7 @@
 title: "How to Read a Lunar Calendar"
 slug: "how-to-read-a-lunar-calendar"
 publishedAt: "2026-12-01T09:00:00+09:00"
+updatedAt: "2026-12-07T09:00:00+09:00"
 description: "What lunar dates, leap months, solar terms and stem-branch names mean, and how to read them on a Chinese calendar page."
 image: "how-to-read-a-lunar-calendar.jpg"
 imageAlt: "A crescent moon inside a calendar wheel"
@@ -13,7 +14,7 @@ A lunar calendar counts months by the Moon: every month starts on the day of the
 
 ## Lunar months are 29 or 30 days long
 
-The Moon takes about 29.5 days to go from one new moon to the next, so lunar months alternate between 29 and 30 days. There is no fixed pattern: astronomers decide each month by the exact moment of the new moon. In the 2026 lunar year, for example, the 1st month has 30 days and the 2nd month has 29.
+The Moon takes about 29.5 days to go from one new moon to the next, so every lunar month has either 29 or 30 days. There is no fixed pattern, and two long or two short months can come in a row: the calendar sets each month by the exact moment of the new moon. In the 2026 lunar year, for example, the 1st month has 30 days and the 2nd month has 29.
 
 Lunar months are numbered, not named. "Day 23 of the 10th lunar month" is simply the 23rd day after the new moon that began the 10th month. December 1, 2026 is exactly that date in the Chinese calendar.
 

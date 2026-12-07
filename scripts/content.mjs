@@ -33,7 +33,7 @@ export const TOOLS = [
   {
     key: "convert", path: "lunar-date-converter/",
     title: "Lunar Date Converter: Chinese Lunar to Gregorian & Back",
-    desc: "Convert a Gregorian date to the Chinese lunar calendar or a lunar date to Gregorian, with leap months, from 1901 to 2099. Chinese, Vietnamese and Korean calendars.",
+    desc: "Convert a Gregorian date to the Chinese lunar calendar or a lunar date to Gregorian, with leap months, 1901–2099. Chinese, Vietnamese and Korean calendars.",
     h1: "Lunar Date Converter",
     lead: "Enter a Gregorian date to find the lunar date, or enter a lunar date (including leap months) to find the Gregorian date.",
     article: `<h2>Converting a lunar birthday</h2>
@@ -57,7 +57,7 @@ export const TOOLS = [
   {
     key: "zi-wei", path: "zi-wei-dou-shu/",
     title: "Free Zi Wei Dou Shu Chart (Purple Star Astrology) Calculator",
-    desc: "Free Zi Wei Dou Shu (Purple Star Astrology) chart: 12 palaces, 14 major stars, minor stars, Four Transformations, 10-year periods and yearly readings explained.",
+    desc: "Free Zi Wei Dou Shu (Purple Star Astrology) chart: 12 palaces, 14 major stars, minor stars, Four Transformations, 10-year periods and yearly readings.",
     h1: "Zi Wei Dou Shu Chart",
     lead: "Create a birth profile (date, time, gender and place) and see your full chart. Tap any palace to read its stars, their brightness and the Four Transformations.",
     article: `<h2>What is Zi Wei Dou Shu?</h2>
@@ -80,6 +80,42 @@ export const TOOLS = [
 <p>The calculator still builds the year, month and day pillars and shows what is missing.</p>`,
   },
   {
+    key: "lunar-age", path: "lunar-age-calculator/",
+    title: "Lunar Age Calculator: What Is My Chinese Age in {year}?",
+    desc: "Free lunar age calculator: your Chinese lunar age and Korean age from your date of birth, when it goes up at Lunar New Year, and your next lunar birthday.",
+    h1: "Lunar Age Calculator",
+    lead: "Enter your date of birth to see your lunar age, your Western and Korean ages, and the date of your next lunar birthday.",
+    article: `<h2>What is lunar age?</h2>
+<p>Lunar age (虛歲, xu sui) is the traditional way of counting age in China and Vietnam. A baby is <b>one year old at birth</b>, and everyone adds a year together at <b>Lunar New Year</b>, not on their own birthday. That is why your lunar age is usually one year more than your Western age, and two years more between Lunar New Year and your birthday. For someone born in January or early February, before that year's Lunar New Year, the gap can even reach three years for a few weeks.</p>
+<h2>An example</h2>
+<p>Someone born on <b>March 10, 1998</b> was born in the lunar year 1998. On <b>December 7, 2026</b> their Western age is 28, and their lunar age is 2026 − 1998 + 1 = <b>29</b>. At Chinese New Year on February 6, 2027 the lunar age becomes 30, while the Western age only turns 29 on March 10.</p>
+<h2>Born in January or February?</h2>
+<p>The lunar year starts on Chinese New Year, between January 21 and February 20. If you were born before that year's New Year, your lunar birth year is the previous one, and so is your <a href="{base}chinese-zodiac/">zodiac sign</a>. The calculator takes care of this for you.</p>
+<h2>Korean age</h2>
+<p>The traditional Korean count also starts at one, but everyone adds a year on January 1. Since June 28, 2023, South Korea uses Western age for legal and official purposes, though many people still mention the traditional count in daily life.</p>
+<h2>Lunar birthdays</h2>
+<p>Many families celebrate birthdays on the lunar date, so the Gregorian date moves every year. If you were born in a leap month, the birthday is usually kept in the regular month of the same number in years without that leap month; if you were born on the 30th, it moves to the 29th in a short month. Convert any lunar date with the <a href="{base}lunar-date-converter/">lunar date converter</a>.</p>
+<h2>Where lunar age is used</h2>
+<p>Lunar age appears in traditional customs and in the <a href="{base}chinese-gender-calendar/">Chinese gender calendar</a>, which reads the mother's lunar age at conception. BaZi and Zi Wei Dou Shu also count luck periods in lunar years.</p>`,
+  },
+  {
+    key: "gender", path: "chinese-gender-calendar/",
+    title: "Chinese Gender Calendar {year}: Boy or Girl Chart",
+    desc: "Free Chinese gender calendar {year}: enter the mother's birth date and the conception date, due date or last period to read the traditional boy or girl chart.",
+    h1: "Chinese Gender Calendar {year}",
+    lead: "The traditional Chinese birth chart guesses a boy or a girl from the mother's lunar age and the lunar month of conception. Enter your dates and the chart is read for you.",
+    article: `<h2>How the Chinese gender calendar works</h2>
+<p>The chart has two inputs, both in the Chinese lunar calendar: the <b>mother's lunar age at conception</b> (rows 18 to 45) and the <b>lunar month of conception</b> (columns 1 to 12). The cell where they meet reads B (boy) or G (girl). Because both numbers are lunar, using your Western age and the Gregorian month often gives the wrong cell; the calculator converts them for you.</p>
+<h2>How to use it</h2>
+<ol><li>Enter the mother's date of birth.</li><li>Enter the conception date. If you only know the due date, choose “the due date” and the conception date is estimated 38 weeks earlier; from the first day of the last period it is estimated 2 weeks later.</li><li>Read the result and see your cell highlighted in the chart. If conception was close to the start or end of a lunar month, the calculator also shows what the neighboring month would say.</li></ol>
+<h2>Where does the chart come from?</h2>
+<p>The chart is known in Chinese as the Qing palace chart (清宮表). A popular legend says it was found in a royal tomb near Beijing and kept by the imperial court for centuries. There is no historical evidence for this story, and several slightly different versions of the chart are in circulation. This page uses the common Chinese version.</p>
+<h2>Is it accurate?</h2>
+<p>No more than a coin toss. A study of 2,840,755 births in Sweden (Villamor and colleagues, <i>Paediatric and Perinatal Epidemiology</i>, 2010) compared the chart's predictions with real outcomes and found agreement no better than chance, roughly 50%. Enjoy it as a tradition and a bit of fun, not as a test.</p>
+<h2>Reliable ways to know</h2>
+<p>A blood test (NIPT) from around 10 weeks of pregnancy and the mid-pregnancy ultrasound scan, usually at 18 to 22 weeks, can show the baby's sex. Ask your doctor or midwife what is offered where you live.</p>`,
+  },
+  {
     key: "zodiac", path: "chinese-zodiac-compatibility/",
     title: "Chinese Zodiac Compatibility Calculator & Your Animal Sign",
     desc: "Find your Chinese zodiac animal and element by birth year, and check the compatibility of two signs: trines, six harmony, clashes and element balance.",
@@ -88,7 +124,8 @@ export const TOOLS = [
     article: `<h2>Born in January or February?</h2>
 <p>The zodiac year starts on Chinese New Year, which falls between January 21 and February 20. If you were born before that year's New Year, your animal is the one of the previous year. Check the date on the page for <a href="{base}chinese-zodiac/">each birth year</a>.</p>
 <h2>How compatibility is judged</h2>
-<p>Signs in the same trine (for example Rat, Dragon and Monkey) and the six harmony pairs (such as Rat and Ox) are traditionally good matches. Opposite signs, six apart, clash. The Na Yin elements of the two birth years add a second layer: elements that feed each other are favorable and elements that control each other bring friction.</p>`,
+<p>Signs in the same trine (for example Rat, Dragon and Monkey) and the six harmony pairs (such as Rat and Ox) are traditionally good matches. Opposite signs, six apart, clash. The Na Yin elements of the two birth years add a second layer: elements that feed each other are favorable and elements that control each other bring friction.</p>
+<p>Each pair of signs also has its own page, with a summary score, love and marriage, friendship and work, and the outlook for the coming year: open a sign in the list above.</p>`,
   },
   {
     key: "birth-chart", path: "birth-chart/",
@@ -105,7 +142,7 @@ export const TOOLS = [
   {
     key: "numerology", path: "numerology/",
     title: "Free Numerology Calculator: Life Path & Expression Numbers",
-    desc: "Free Pythagorean numerology calculator: Life Path, Expression, Soul Urge and Personality numbers, personal year, pinnacles, challenges and the birth date grid.",
+    desc: "Free Pythagorean numerology calculator: Life Path, Expression, Soul Urge and Personality numbers, personal year, pinnacles, challenges and birth date grid.",
     h1: "Numerology",
     lead: "Enter your full birth name and birth date to see your core numbers and where you are in your personal cycles.",
     article: `<h2>How is the Life Path number calculated?</h2>
@@ -252,7 +289,14 @@ export const STATIC_PAGES = {
 <li><b>Numerology</b> uses the Pythagorean system and keeps the master numbers 11, 22 and 33. The Life Path adds every digit of the full birth date.</li>
 <li><b>I Ching</b> readings use the three-coin method; <b>tarot</b> readings draw cards at random from the 78-card deck.</li>
 </ul>
-<h2>6. Classical sources</h2>
+<h2>6. Moon phases, lunar age and the gender chart</h2>
+<ul>
+<li><b>Moon phases, distances and eclipses</b> on the <a href="{base}moon-calendar/">moon calendar</a> are computed with Astronomy Engine and rounded to the nearest minute (published almanacs may differ by a minute). Full moon names follow the traditional North American almanac names, grouped by US Eastern Time; the Harvest Moon is the full moon closest to the September equinox.</li>
+<li><b>Lunar age</b> is the lunar year of the date minus the lunar year of birth, plus one. <b>Korean age</b> is the Gregorian year minus the birth year, plus one.</li>
+<li>The <b>Chinese gender calendar</b> uses the common Chinese version of the Qing palace chart, read with the mother's lunar age at conception and the lunar month of conception in the Chinese calendar (a leap month counts as the month it repeats). It is folklore with no predictive value.</li>
+<li><b>Zodiac compatibility scores</b> start at 60 and add or subtract points for the traditional relations of the two signs: trine and six harmony (+25 each), same sign (+8), clash (−35), six harm (−20), punishment (−15, or −10 for self-punishment), destruction (−10), and the fixed elements (+8 when one feeds the other, +4 when they match, −8 when one controls the other).</li>
+</ul>
+<h2>7. Classical sources</h2>
 <ul>
 <li>Xie Ji Bian Fang Shu (欽定協紀辨方書), the Qing imperial treatise on date selection</li>
 <li>San Ming Tong Hui (三命通會) and Di Tian Sui (滴天髓) for BaZi</li>
@@ -261,7 +305,7 @@ export const STATIC_PAGES = {
 <li>Ptolemy, Tetrabiblos; A. E. Waite, The Pictorial Key to the Tarot (1910)</li>
 </ul>
 <p>All explanations on this site are original summaries in our own words. Calculation libraries are listed in the <a href="{base}THIRD-PARTY-LICENSES.txt">open-source licenses</a>.</p>
-<h2>7. Limits</h2>
+<h2>8. Limits</h2>
 <p>Almanacs differ slightly between schools and regions, and we follow one consistent set of rules. Calendar and astrology content is offered for cultural interest and reflection. It is not medical, financial, legal or psychological advice. If you spot something that looks wrong, please <a href="{base}contact/">tell us</a>.</p>`,
   },
   "privacy/": {
@@ -269,7 +313,7 @@ export const STATIC_PAGES = {
     desc: "How {name} handles your data: birth profiles stay in your browser, no account is needed, and what cookies or counters the site may use.",
     body: `<p><b>Your birth data stays on your device.</b> Birth profiles, names and dates you enter are stored only in your browser's local storage. They are never sent to our servers, because all calculations run in your browser.</p>
 <h2>No account</h2><p>The site has no sign-up and no login.</p>
-<h2>Visitor counter</h2><p>If the visitor bar is shown, the site counts visits anonymously with Google Firebase: each browser tab creates a random ID that is deleted when you leave, and a daily counter is increased once per browser. No name, birth data or IP address is stored.</p>
+<h2 id="visitor-counter">Visitor counter</h2><p>The small “online · today” button counts visitors anonymously. Your browser keeps one random ID (letters and numbers, not linked to you) in its local storage and sends it to our counter on Cloudflare about every two minutes while a page is open and visible. The counter stores only that ID, when it was last seen and the day of the visit. “Online” means active in the last 5 minutes; “today” counts each browser once per day, from midnight UTC; the total adds up those daily counts. The IDs are deleted after at most two days; only the daily totals are kept. No name, birth data, IP address or page address is stored, and search-engine bots are not counted. Clearing the site data in your browser removes the ID.</p>
 {ads}
 <h2>Your choices</h2><p>You can delete your profiles at any time on the profile page, or clear the site data in your browser settings.</p>
 <h2>Contact</h2><p>{contact}</p>`,

@@ -9,7 +9,7 @@ tool: "chinese-new-year"
 draft: false
 ---
 
-**Chinese New Year 2027 falls on Saturday, February 6, 2027.** It begins the **Year of the Fire Goat** (Ding Wei) and closes the Year of the Fire Horse. Celebrations traditionally last 15 days, from New Year's Eve on February 5 to the Lantern Festival on February 20.
+**Chinese New Year 2027 falls on Saturday, February 6, 2027.** It begins the **Year of the Fire Goat** (Ding Wei) and closes the Year of the Fire Horse. The festival traditionally lasts 15 days, from New Year's Day on February 6 to the Lantern Festival on February 20, and it opens the evening before with the reunion dinner on New Year's Eve, February 5.
 
 ## The date around the world
 
@@ -57,7 +57,7 @@ These are folk customs, and many families keep only a few for fun.
 
 | Day | 2027 date | Tradition |
 | --- | --- | --- |
-| Eve | Fri, Feb 5 | Reunion dinner, staying up |
+| Eve (before day 1) | Fri, Feb 5 | Reunion dinner, staying up |
 | 1 | Sat, Feb 6 | New Year's Day: visiting elders, red envelopes |
 | 2 | Sun, Feb 7 | Married daughters visit their parents |
 | 3 | Mon, Feb 8 | "Red mouth" day: a quiet day at home |

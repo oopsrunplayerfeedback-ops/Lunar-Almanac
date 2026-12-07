@@ -54,4 +54,4 @@ The lunar calendars of China, Korea and Vietnam use the same rules but different
 
 ## Check yours in seconds
 
-Enter your full birth date in the [Chinese zodiac](/chinese-zodiac/) tool. It applies the exact New Year date for your year, so you don't have to look anything up. If you want the BaZi answer as well, the [BaZi calculator](/bazi/) uses Start of Spring.
+Enter your full birth date in the [lunar age calculator](/lunar-age-calculator/) or the [lunar date converter](/lunar-date-converter/). Both apply the exact New Year date for your year and show your lunar birth year and zodiac sign, so you don't have to look anything up. If you want the BaZi answer as well, the [BaZi calculator](/bazi/) uses Start of Spring.

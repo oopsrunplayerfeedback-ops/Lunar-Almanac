@@ -80,6 +80,7 @@ function realDateTime(v) {
   "today": "", "chinese-calendar": "chinese-calendar/", "lunar-date-converter": "lunar-date-converter/", "auspicious-days": "auspicious-days/",
   "zi-wei-dou-shu": "zi-wei-dou-shu/", "bazi": "bazi/", "chinese-zodiac": "chinese-zodiac/", "chinese-zodiac-compatibility": "chinese-zodiac-compatibility/",
   "chinese-new-year": "chinese-new-year/", "birth-chart": "birth-chart/", "numerology": "numerology/", "i-ching": "i-ching/", "tarot": "tarot/",
+  "lunar-age-calculator": "lunar-age-calculator/", "chinese-gender-calendar": "chinese-gender-calendar/", "moon-calendar": "moon-calendar/", "lucky-days": "lucky-days/",
 };
 
 /**

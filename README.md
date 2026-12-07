@@ -1,12 +1,14 @@
 # Lucky Almanac – Lunar Calendar & Astrology
 
-A static English-language website, displayed as **Lucky Almanac**, for the domain **luckyalmanac.com**. (Change the name in `name` in `site.config.json`; the logo, footer, titles, structured data for Google, share cards, manifest and 404 page all follow it.) It covers today's Chinese lunar calendar, auspicious days, the 12 Chinese zodiac signs, Zi Wei Dou Shu, BaZi, the I Ching, tarot, birth charts, numerology, palm reading and face reading. Every calculation runs in the visitor's browser; no server is needed.
+A static English-language website, displayed as **Lucky Almanac**, for the domain **luckyalmanac.com**. (Change the name in `name` in `site.config.json`; the logo, footer, titles, structured data for Google, share cards, manifest and 404 page all follow it.) It covers today's Chinese lunar calendar, auspicious days, the 12 Chinese zodiac signs, Zi Wei Dou Shu, BaZi, the I Ching, tarot, birth charts, numerology, palm reading and face reading. Every calculation runs in the visitor's browser; no server is needed (only the optional visitor counter uses a small Cloudflare function, see "Visitor counter").
 
 ## What the website includes
 
 - **Home page "Chinese Calendar Today"**, in this order on phones: lunar and solar date, calendar region and day verdict → **lucky hours right below the lunar date** → things to do and to avoid → details (12 double hours, 7-activity table) → **Latest Articles** (the 4 newest posts) → 4 shortcuts.
 - **Blog** at `/blog/` (12 posts per page, newest first). Each post lives at `/blog/<slug>/` and has a button to the related tool. See "Writing posts" below.
-- **About 14,200 SEO-ready pages**: a page for every day from 2000 to 2035, monthly and yearly calendars, lucky days by activity (December 2026 onward), zodiac pages by birth year 1940–2030, the 12 zodiac animals, Chinese New Year 2024–2035, 64 hexagrams, 78 tarot cards, Zi Wei stars and palaces, 12 Western zodiac signs and the numerology numbers.
+- **About 14,300 SEO-ready pages**: a page for every day from 2000 to 2035, monthly and yearly calendars, lucky days by activity (December 2026 onward), zodiac pages by birth year 1940–2030, the 12 zodiac animals, Chinese New Year 2024–2035, 64 hexagrams, 78 tarot cards, Zi Wei stars and palaces, 12 Western zodiac signs, the numerology numbers, 78 zodiac compatibility pages (one per pair of signs, such as `/chinese-zodiac-compatibility/rat-and-dragon/`; the reverse order redirects there) and a full moon calendar for each year 2025–2030.
+- **Seasonal tools**: the **Lunar age calculator** (`/lunar-age-calculator/`) and the **Chinese gender calendar** (`/chinese-gender-calendar/`). Their titles name the coming year from October on ("Chinese Gender Calendar 2027" from October 2026).
+- **Add to calendar**: every lucky day can be added to Google Calendar or downloaded as an .ics file (Apple Calendar, Outlook), and each lucky-days month page offers one .ics file with all its days (`dist/calendar-files/`).
 - **"Today" follows the visitor's device clock**; the lunar date follows the calendar set in `calendar` in `site.config.json` (China, UTC+8, by default). Visitors can switch to the Vietnamese or Korean calendar, and every part of the page (top card, details, countdown, the "Today's calendar page" link) changes together. Example, February 6, 2027: the Chinese calendar shows Lunar New Year's Day, the Korean calendar still shows the 30th of the 12th month, and the link opens the right day for the chosen region.
 - **Birth profiles have two time-zone modes**: Automatic recalculates whenever the birthplace, date or time changes (including daylight saving time, e.g. Seoul in July 1988 was UTC+10); Manual keeps exactly the number you enter, including UTC+0.
 - **Fonts are served by the site itself** (no Google Fonts), so pages load in every country, including China.
@@ -101,7 +103,30 @@ The site still builds with default values if this file is missing.
 | `luckyDaysFrom`, `luckyDaysTo` | Range of months with lucky-day pages by activity |
 | `newYearFrom`, `newYearTo` | Range of years with their own Chinese New Year page |
 | `preview` | `true` to always hide from Google, `false` to always show |
-| `stats` | Firebase settings for the "visitors online" bar (optional, see `firebase-rules.json`) |
+| `visitorCounter` | `true` shows the "online · today" button (needs the D1 database, see "Visitor counter"); `false` removes it |
+| `moonFrom`, `moonTo` | Range of years with a full moon calendar page |
+
+## Visitor counter ("online · today")
+
+A small button in the bottom-left corner shows how many people are on the site now and how many visited today; tapping it opens a short explanation with the total. If the counter cannot be reached for about 6 minutes, the button hides itself rather than show old numbers. It only appears once the counter answers, so it never shifts the page.
+
+How it works: `functions/api/visit.js` is a Cloudflare Pages Function. Each browser keeps one random ID in its local storage and sends it every 2 minutes while a page is open. The function stores the ID, the time it was last seen and the day, in a free Cloudflare **D1** database. "Online" means seen in the last 5 minutes; "today" counts each browser once per UTC day (9:00 Korea time is the daily reset); the total adds up those daily counts. Visitor IDs are deleted after at most two days (only the daily totals are kept). No IP address, name or birth data is stored, and search-engine bots are not counted. A visit is recorded in one database transaction, so a failed write is simply retried at the next ping and never counted twice; several open tabs share one request per minute.
+
+**One-time setup (about 3 minutes):**
+1. Cloudflare → **Storage & databases** → **D1 SQL database** → **Create database**. Name: `luckyalmanac-stats` (any name works) → **Create**. You do not need to create tables; the function does it on the first visit.
+2. Cloudflare → **Workers & Pages** → the `lunar-almanac` project → **Settings** → **Bindings** → **Add** → **D1 database**. Variable name: `DB` (exactly, in capitals). Database: `luckyalmanac-stats`. **Save**.
+3. Rebuild: **Deployments** → the latest deployment → **⋯** → **Retry deployment** (or push anything).
+4. Check: open `https://luckyalmanac.com/api/visit`. You should see something like `{"online":0,"today":0,"total":0}`. If it says the database is missing, check that the variable name is `DB`.
+
+Free-plan limits: 100,000 function requests and 100,000 database writes a day, which covers several thousand visitors a day. If a limit is ever reached, the button simply hides until the next day; the website itself is never affected. To remove the button, set `"visitorCounter": false` in `site.config.json`.
+
+(The site's first version used Firebase for this. The files `firebase-rules.json` and `assets/stats.js` are no longer used and can be deleted.)
+
+## Checks after every build
+
+At the end of every build, `scripts/generate.mjs` checks the result. It **stops the build** (so Cloudflare keeps the previous version online and shows the deployment as failed) when a tool page is missing, a redirect points to a page that does not exist, a calendar (.ics) file does not match the days on its page, a preview build is not hidden from search engines, or the real site is marked noindex. A link in a published post that leads nowhere is printed as a warning in the build log.
+
+**Which version is online?** Open `https://luckyalmanac.com/build.txt`: it shows the build time, the GitHub commit and the branch. Compare the commit with the newest one in GitHub Desktop (History tab).
 
 ## Connecting the domain luckyalmanac.com
 
@@ -163,8 +188,9 @@ Connect the GitHub repository and fill in the same settings as Cloudflare:
 
 Notes for Option B:
 - The 301 redirects from old addresses are in the `_redirects` file, which only Cloudflare and Netlify read. On other hosts, the 404 page still sends visitors to the new page.
+- The visitor counter needs Cloudflare Pages Functions; on other hosts the button stays hidden. Set `"visitorCounter": false` to remove it.
 - To publish a new post, run the commands in step 3 again and upload `dist` again.
-- There are about 14,200 files; uploading by FTP is slow, so zip `dist`, upload the zip and extract it with the host's File Manager.
+- There are about 14,600 files; uploading by FTP is slow, so zip `dist`, upload the zip and extract it with the host's File Manager.
 
 **If the site lives in a subfolder** (for example `your-domain.com/calendar/`): set `BASE_PATH=/calendar/` and `SITE_URL=https://your-domain.com/calendar`.
 
@@ -173,6 +199,7 @@ Notes for Option B:
 - Name and tagline: `name` and `tagline` in `site.config.json`.
 - Text on the tool pages and on the Privacy and Terms pages: `scripts/content.mjs`.
 - Posts: `content/posts/` (see "Writing posts").
+- The 78 zodiac compatibility pages: the hand-written text for each pair (summary, love, work, a typical situation, tips and one question) is in `scripts/compat-notes/`, one entry per pair such as `"rat-and-ox"`. The relations and scores come from `scripts/compat.mjs`. Every pair must have an entry, or the build stops with a message naming the missing pair. Keep each `gist` under 150 characters: it is also the page's description in Google.
 - Readings (Zi Wei stars, 64 hexagrams, tarot, zodiac animals...): the files in `src/data/`. After editing anything in `src/`, run `node scripts/build.mjs` (requires `npm install`) to rebuild `assets/app.js`, `assets/cal.js` and `scripts/lib.mjs`.
 
 ## A note on language
