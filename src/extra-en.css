@@ -58,7 +58,7 @@
 
 /* Reserve each tool's space before its script runs, so the content below does not jump (CLS).
  Heights are 90% of the smallest measured first render in each screen group; regenerate if a tool's layout changes. */
-.tc-app[data-app="today"]{min-height:2076px}
+.tc-app[data-app="today"]{min-height:1345px}
 .tc-app[data-app="calendar"]{min-height:1360px}
 .tc-app[data-app="convert"]{min-height:802px}
 .tc-app[data-app="lucky-days"]{min-height:2862px}
@@ -73,8 +73,8 @@
 .tc-app[data-app="face"]{min-height:879px}
 .tc-app[data-app="profile"]{min-height:967px}
 .tc-app[data-app="about"]{min-height:2029px}
-@media (min-width:700px){.tc-app[data-app="today"]{min-height:1345px}.tc-app[data-app="calendar"]{min-height:1070px}.tc-app[data-app="convert"]{min-height:375px}.tc-app[data-app="lucky-days"]{min-height:2325px}.tc-app[data-app="zi-wei"]{min-height:151px}.tc-app[data-app="bazi"]{min-height:151px}.tc-app[data-app="zodiac"]{min-height:1125px}.tc-app[data-app="birth-chart"]{min-height:580px}.tc-app[data-app="numerology"]{min-height:773px}.tc-app[data-app="i-ching"]{min-height:312px}.tc-app[data-app="tarot"]{min-height:244px}.tc-app[data-app="palm"]{min-height:531px}.tc-app[data-app="face"]{min-height:555px}.tc-app[data-app="profile"]{min-height:621px}.tc-app[data-app="about"]{min-height:1407px}}
-@media (min-width:1100px){.tc-app[data-app="today"]{min-height:1302px}.tc-app[data-app="calendar"]{min-height:1027px}.tc-app[data-app="convert"]{min-height:375px}.tc-app[data-app="lucky-days"]{min-height:2326px}.tc-app[data-app="zi-wei"]{min-height:151px}.tc-app[data-app="bazi"]{min-height:151px}.tc-app[data-app="zodiac"]{min-height:1087px}.tc-app[data-app="birth-chart"]{min-height:561px}.tc-app[data-app="numerology"]{min-height:773px}.tc-app[data-app="i-ching"]{min-height:312px}.tc-app[data-app="tarot"]{min-height:244px}.tc-app[data-app="palm"]{min-height:508px}.tc-app[data-app="face"]{min-height:513px}.tc-app[data-app="profile"]{min-height:621px}.tc-app[data-app="about"]{min-height:1384px}}
+@media (min-width:700px){.tc-app[data-app="today"]{min-height:822px}.tc-app[data-app="calendar"]{min-height:1070px}.tc-app[data-app="convert"]{min-height:375px}.tc-app[data-app="lucky-days"]{min-height:2325px}.tc-app[data-app="zi-wei"]{min-height:151px}.tc-app[data-app="bazi"]{min-height:151px}.tc-app[data-app="zodiac"]{min-height:1125px}.tc-app[data-app="birth-chart"]{min-height:580px}.tc-app[data-app="numerology"]{min-height:773px}.tc-app[data-app="i-ching"]{min-height:312px}.tc-app[data-app="tarot"]{min-height:244px}.tc-app[data-app="palm"]{min-height:531px}.tc-app[data-app="face"]{min-height:555px}.tc-app[data-app="profile"]{min-height:621px}.tc-app[data-app="about"]{min-height:1407px}}
+@media (min-width:1100px){.tc-app[data-app="today"]{min-height:804px}.tc-app[data-app="calendar"]{min-height:1027px}.tc-app[data-app="convert"]{min-height:375px}.tc-app[data-app="lucky-days"]{min-height:2326px}.tc-app[data-app="zi-wei"]{min-height:151px}.tc-app[data-app="bazi"]{min-height:151px}.tc-app[data-app="zodiac"]{min-height:1087px}.tc-app[data-app="birth-chart"]{min-height:561px}.tc-app[data-app="numerology"]{min-height:773px}.tc-app[data-app="i-ching"]{min-height:312px}.tc-app[data-app="tarot"]{min-height:244px}.tc-app[data-app="palm"]{min-height:508px}.tc-app[data-app="face"]{min-height:513px}.tc-app[data-app="profile"]{min-height:621px}.tc-app[data-app="about"]{min-height:1384px}}
 
 /* Elements with the hidden attribute stay hidden even when a rule gives them display:flex or grid */
 [hidden]{display:none!important}
@@ -182,3 +182,10 @@ main [id],.prose h2[id]{scroll-margin-top:76px}
   .ygrid{grid-template-columns:repeat(3,1fr);gap:6px}.ygrid a{padding:8px 9px}.ygrid small{font-size:.72rem}}
 .tv-hint{display:none;margin:0 0 6px}
 @media (max-width:860px){.tv-hint{display:block}}
+/* Home tool tiles: icon and name on one line, description below */
+.feat .fh{display:flex;align-items:center;gap:10px;font-size:inherit;color:inherit;min-width:0}
+.feat .fh .fi{flex:none;width:38px;height:38px;margin:0;border-radius:12px;font-size:1.1rem}
+.feat .fh b{line-height:1.25;min-width:0}
+.feat .fd{margin-top:6px}
+.feat a{padding:14px 16px}
+@media (max-width:600px){.feat .fh{gap:8px}.feat .fh .fi{width:32px;height:32px;border-radius:10px;font-size:1rem}.feat .fh b{font-size:.98rem}.feat a{padding:12px}}
