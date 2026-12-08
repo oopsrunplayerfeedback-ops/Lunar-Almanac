@@ -223,7 +223,8 @@ function write(p, html, opts = {}) {
   pageCount++;
   if (!opts.noindex && !p.endsWith(".html")) sitemaps[opts.map || "pages"].push({ loc: abs(p), lastmod: opts.lastmod || "" });
 }
-function page(o) { write(o.p, render(o), { noindex: o.noindex, map: o.map, lastmod: o.lastmod }); }
+const PAGE_DESC = new Map(); // page path → meta description, reused by llms.txt
+function page(o) { if (!o.noindex) PAGE_DESC.set(o.p, nm(o.desc)); write(o.p, render(o), { noindex: o.noindex, map: o.map, lastmod: o.lastmod }); }
 
 // ---------- Blog ----------
 // BLOG_NOW lets you preview the blog as it will look on a later date, e.g. BLOG_NOW=2027-01-01T00:00:00+09:00
@@ -874,7 +875,17 @@ function siteFiles() {
   // Preview builds are hidden from search engines, so they get no sitemap.
   if (!PREVIEW) for (const [k, urls] of Object.entries(sitemaps)) { for (let i = 0; i * 40000 < urls.length; i++) { const n = `sitemap-${k}${i ? "-" + (i + 1) : ""}.xml`; const part = urls.slice(i * 40000, (i + 1) * 40000); fs.writeFileSync(path.join(OUT, n), xml(part)); fileMod[n] = newest(part); names.push(n); } }
   if (!PREVIEW) fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${names.map((n) => `<sitemap><loc>${esc(abs(n))}</loc>${fileMod[n] ? `<lastmod>${esc(fileMod[n])}</lastmod>` : ""}</sitemap>`).join("\n")}\n</sitemapindex>\n`);
-  fs.writeFileSync(path.join(OUT, "robots.txt"), PREVIEW ? `# Preview build: pages carry "noindex" so only the final domain gets indexed.\nUser-agent: *\nAllow: /\n` : `User-agent: *\nAllow: /\n\nSitemap: ${abs("sitemap.xml")}\n`);
+  // llms.txt (llmstxt.org): a short Markdown map of the site for AI assistants and agents: what the site is, its tools and its articles.
+fs.writeFileSync(path.join(OUT, "llms.txt"), [
+  `# ${NAME}`, "",
+  `> Free Chinese lunar calendar and Chinese astrology site in English: today's lunar date, lucky days and hours from the traditional almanac (Tong Shu), lunar date conversion, Zi Wei Dou Shu and BaZi charts, zodiac compatibility, I Ching, tarot, moon phases and plain-English guides.`, "",
+  `Dates follow the Chinese calendar (China Standard Time, UTC+8) by default, with Vietnamese (UTC+7) and Korean (UTC+9) options; the supported range is 1901–2099. Charts and readings are calculated in the visitor's browser. Methods and sources are explained on the "How we calculate" page. Content is for cultural interest and reflection only, not medical, financial or legal advice.`, "",
+  ...FOOT.flatMap(([g, items]) => [`## ${g}`, "", ...items.filter(([h]) => h !== "blog/").map(([h, t]) => `- [${t}](${abs(h)})${PAGE_DESC.get(h) ? `: ${PAGE_DESC.get(h)}` : ""}`), ""]),
+  "## Articles", "", `- [All articles](${abs("blog/")}): ${PAGE_DESC.get("blog/") || "Guides to the lunar calendar and Chinese astrology."}`,
+  ...BLOG.published.map((P) => `- [${P.title}](${abs(`blog/${P.slug}/`)}): ${P.description}`), "",
+  "## Optional", "", `- [Sitemap](${abs("sitemap.xml")}): every indexable page, including one page per day of 2024–2030, each zodiac year, tarot card and hexagram.`, "",
+].join("\n"));
+fs.writeFileSync(path.join(OUT, "robots.txt"), PREVIEW ? `# Preview build: pages carry "noindex" so only the final domain gets indexed.\nUser-agent: *\nAllow: /\n` : `User-agent: *\nAllow: /\n\nSitemap: ${abs("sitemap.xml")}\n`);
   fs.writeFileSync(path.join(OUT, "manifest.webmanifest"), JSON.stringify({ name: `${NAME} – ${TAGLINE}`, short_name: NAME, lang: "en", start_url: u(), scope: u(), display: "standalone", background_color: "#f7f2e8", theme_color: "#0e1330", icons: [{ src: u("assets/icon-192.png"), sizes: "192x192", type: "image/png" }, { src: u("assets/icon-512.png"), sizes: "512x512", type: "image/png" }] }, null, 2));
   if (ADS) fs.writeFileSync(path.join(OUT, "ads.txt"), `google.com, ${ADS.replace(/^ca-/, "")}, DIRECT, f08c47fec0942fa0\n`);
   fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
