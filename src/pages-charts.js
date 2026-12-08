@@ -65,6 +65,7 @@ export function pageZiWei() {
     <div class="tv-tools"><label>Year to read <input type="number" id="zw-year" value="${viewYear}" min="1901" max="2099"></label>
       <button class="btn ghost" id="zw-svg">Show the chart drawing</button></div>
     <div class="tv-wrap">
+      <p class="tv-hint muted small" aria-hidden="true">Swipe sideways to see the whole chart ↔</p>
       <div class="tv-scroll"><div class="tv-grid">${GRID.map((row, r) => row.map((i, c) => i == null ? (r === 1 && c === 1 ? center : "") : cell(i)).join("")).join("")}</div></div>
       <aside class="card tv-detail" id="zw-detail" aria-live="polite">${detail(sel)}</aside>
     </div>

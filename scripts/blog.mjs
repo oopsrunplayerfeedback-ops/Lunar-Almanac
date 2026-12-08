@@ -35,13 +35,16 @@ export function markdown(md, { link = (u) => u, img = (u) => u } = {}) {
     return t.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
   };
   const lines = md.replace(/\r\n/g, "\n").split("\n"), out = [];
+  // Section headings get an id (from their text) so the "On this page" box can link to them.
+  const used = new Set();
+  const h2 = (txt) => { const html = inline(txt); let id = html.replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/gi, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "section"; let k = id, n = 2; while (used.has(k)) k = `${id}-${n++}`; used.add(k); return `<h2 id="${k}">${html}</h2>`; };
   let i = 0;
   while (i < lines.length) {
     const l = lines[i];
     if (!l.trim()) { i++; continue; }
     let m;
-    if ((m = /^(#{2,4})\s+(.*)$/.exec(l))) { out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); i++; continue; }
-    if (/^#\s/.test(l)) { out.push(`<h2>${inline(l.replace(/^#\s+/, ""))}</h2>`); i++; continue; }
+    if ((m = /^(#{2,4})\s+(.*)$/.exec(l))) { out.push(m[1].length === 2 ? h2(m[2]) : `<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); i++; continue; }
+    if (/^#\s/.test(l)) { out.push(h2(l.replace(/^#\s+/, ""))); i++; continue; }
     if (/^(-{3,}|\*{3,})\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
     if (/^>\s?/.test(l)) { const q = []; while (i < lines.length && /^>\s?/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, "")); out.push(`<blockquote><p>${inline(q.join(" "))}</p></blockquote>`); continue; }
     if (/^\s*[-*+]\s+/.test(l)) { const it = []; while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) it.push(lines[i++].replace(/^\s*[-*+]\s+/, "")); out.push(`<ul>${it.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`); continue; }

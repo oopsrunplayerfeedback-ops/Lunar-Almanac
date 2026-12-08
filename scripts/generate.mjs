@@ -149,12 +149,23 @@ function ping(){if(busy||document.visibilityState==="hidden")return;var c=null;t
 fetch(${JSON.stringify(u("api/visit"))},{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id}),credentials:"omit",signal:ac?ac.signal:void 0}).then(function(r){return r.ok?r.json():null}).then(function(d){clearTimeout(tm);busy=!1;if(d&&typeof d.online==="number"){var t=Date.now();try{S.setItem(C,JSON.stringify({t:t,d:d}))}catch(e){}show(d,t)}else stale()}).catch(function(){clearTimeout(tm);busy=!1;stale()})}
 setTimeout(ping,1200);setInterval(function(){ping();stale()},12e4);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ping()});
 b.onclick=function(){var o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o?"true":"false");pn.hidden=!o};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pn.hidden){pn.hidden=!0;b.setAttribute("aria-expanded","false");b.focus()}})})();</script>`;
-function render({ p, title, desc, h1, lead = "", body = "", crumbs = [], schema = [], noindex = false, app = null, home = false, ogImage = "", ogType = "website", extraHead = "" }) {
+// Which main-menu entry a page belongs to, so the menu can show where you are.
+const NAV_SECTIONS = [["calendar/", "chinese-calendar/"], ["lucky-days/", "auspicious-days/"], ["chinese-zodiac-compatibility/", "chinese-zodiac/"]];
+function navSection(p) {
+  for (const [h] of NAV) if (p === h || (h && p.startsWith(h))) return h;
+  for (const [pre, h] of NAV_SECTIONS) if (p.startsWith(pre)) return h;
+  return null;
+}
+const navAttr = (h, p, sec) => (h === p ? ' aria-current="page" class="on"' : h === sec ? ' class="on"' : "");
+// The mobile menu puts today's calendar and the articles first, so they are one tap away.
+const MNAV_TOP = [["", "☯", "Lunar calendar today"], ["blog/", "✎", "Articles"]];
+function render({ p, title, desc, h1, lead = "", body = "", crumbs = [], crumbName = "", schema = [], noindex = false, app = null, home = false, ogImage = "", ogType = "website", extraHead = "" }) {
   // Keep titles short for search results: drop the brand suffix when it would push the title past 70 characters.
   const fullTitle = (title + " | " + NAME).length <= 70 || home ? `${title} | ${NAME}` : title;
-  const bc = crumbs.length ? [["", "Home"], ...crumbs] : [];
+  // Every page except the home page and the 404 page gets a breadcrumb trail, at least "Home › Page".
+  const bc = home || p.endsWith(".html") ? [] : [["", "Home"], ...crumbs], here = crumbName || h1, sec = navSection(p);
   const ld = [...schema];
-  if (bc.length) ld.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...bc, [p, h1]].map(([cp, nm], i) => ({ "@type": "ListItem", position: i + 1, name: nm, item: abs(cp) })) });
+  if (bc.length) ld.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...bc, [p, here]].map(([cp, nm], i) => ({ "@type": "ListItem", position: i + 1, name: nm, item: abs(cp) })) });
   if (home) ld.push({ "@context": "https://schema.org", "@type": "WebSite", name: NAME, alternateName: `${NAME} – ${TAGLINE}`, url: abs(""), inLanguage: "en" });
   // Who publishes the site (home, About and Contact pages): helps search engines connect the brand, logo and contact.
   if (home || p === "about/" || p === "contact/") ld.push({ "@context": "https://schema.org", "@type": "Organization", name: NAME, url: abs(""), logo: abs("assets/icon-512.png"),
@@ -180,13 +191,13 @@ ${ADS ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsb
 <a class="skip" href="#page-title">Skip to content</a>
 <header class="site-h"><div class="wrap hb">
 <a class="brand" href="${u()}"><span class="logo" aria-hidden="true">☯</span> ${esc(NAME)}</a>
-<nav class="nav" aria-label="Main menu">${NAV.map(([h, t]) => `<a href="${u(h)}">${t}</a>`).join("")}</nav>
-<details class="mnav"><summary aria-label="Open menu">☰</summary><div class="mnav-in">${FOOT.map(([g, items]) => `<div><b>${g}</b>${items.map(([h, t]) => `<a href="${u(h)}">${t}</a>`).join("")}</div>`).join("")}</div></details>
+<nav class="nav" aria-label="Main menu">${NAV.map(([h, t]) => `<a href="${u(h)}"${navAttr(h, p, sec)}>${t}</a>`).join("")}</nav>
+<details class="mnav"><summary aria-label="Open menu">☰</summary><div class="mnav-in"><div class="mnav-top">${MNAV_TOP.map(([h, i, t]) => `<a href="${u(h)}"${navAttr(h, p, h && p.startsWith(h) ? h : null)}><span aria-hidden="true">${i}</span> ${t}</a>`).join("")}</div>${FOOT.map(([g, items]) => `<div><b>${g}</b>${items.filter(([h]) => !MNAV_TOP.some(([x]) => x === h)).map(([h, t]) => `<a href="${u(h)}"${h === p ? ' aria-current="page" class="on"' : ""}>${t}</a>`).join("")}</div>`).join("")}</div></details>
 <button class="theme-btn" type="button" aria-label="Switch light or dark theme" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('luckyalmanac:theme',JSON.stringify(t))}catch(e){}">☾</button>
 </div></header>
 <div class="hero${home ? " hero-home" : ""}"><div class="stars" aria-hidden="true"></div>${WHEEL}
 <div class="wrap hero-in"><div class="hero-text">
-${bc.length ? `<nav class="crumbs" aria-label="Breadcrumb">${bc.map(([cp, nm]) => `<a href="${u(cp)}">${esc(nm)}</a>`).join(" › ")} › <span>${esc(h1)}</span></nav>` : ""}
+${bc.length ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${bc.map(([cp, nm]) => `<li><a href="${u(cp)}">${esc(nm)}</a></li>`).join("")}<li aria-current="page">${esc(here)}</li></ol></nav>` : ""}
 <h1 id="page-title" tabindex="-1">${home && h1.includes(": ") ? `${esc(h1.split(": ")[0])}: <span class="h1-tail">${esc(h1.split(": ").slice(1).join(": "))}</span>` : esc(h1)}</h1>
 ${lead ? `<p class="lead">${lead}</p>` : ""}
 </div>${home ? HERO_WIDGET() : ""}</div></div>
@@ -264,19 +275,20 @@ function dayPage(y, m, d) {
  <div class="dc-grid"><div><span>Day pillar</span><b>${D.dp.label}</b><em>${D.dp.naYin}</em></div><div><span>Month pillar</span><b>${Ln.monthName}</b></div><div><span>Year</span><b>${Ln.yearName}</b><em>Year of the ${Y.title}</em></div><div><span>Solar term</span><b>${D.term.current.name}</b><em>${esc(D.termMeaning)}</em></div></div>
  <div class="dc-tags"><span class="tag">${O.name} officer <span class="han">${O.han}</span></span><span class="tag ${D.mansion.lucky ? "good" : "bad"}">Mansion: ${D.mansion.name}</span>${D.sanNiang ? `<span class="tag bad">San Niang Sha</span>` : ""}${D.yueJi ? `<span class="tag bad">Moon taboo day</span>` : ""}<span class="tag">Clashes with ${D.clash.name}</span></div>
 </div>
+<nav class="jump" aria-label="On this page"><a href="#lucky-hours">Lucky hours</a><a href="#do-avoid">Do &amp; avoid</a><a href="#good-for">Good for…</a><a href="#solar-term">Solar term</a></nav>
 <p>${nice} is <b>day ${Ln.day} of the ${lunarMonthName(Ln)}</b> in the Chinese calendar, in the ${Y.label} year (Year of the ${Y.title}). The day pillar is ${D.dp.label} (${D.dp.naYin}). It is a ${D.spirit.good ? "Yellow Path (auspicious)" : "Black Path (inauspicious)"} day ruled by the ${D.spirit.name}, with the ${O.name} (${O.pinyin}) officer: ${O.meaning}. The lunar mansion is ${D.mansion.name} in the ${D.mansion.group}, considered ${D.mansion.lucky ? "lucky" : "unlucky"}.${D.sanNiang ? " It is also a San Niang Sha day, when tradition avoids weddings and big starts." : ""}${D.yueJi ? " It is a moon taboo day (the 5th, 14th or 23rd of the lunar month)." : ""}</p>
-<div class="two">
- <section class="card"><h2>Lucky hours</h2><ul class="hlist">${gh.map((h) => `<li><b>${h.animal}</b> ${range(h)} <span class="muted">${h.spiritName}</span></li>`).join("")}</ul>
+<div class="two eq">
+ <section class="card" id="lucky-hours"><h2>Lucky hours</h2><ul class="hlist">${gh.map((h) => `<li><b>${h.animal}</b> ${range(h)} <span class="muted">${h.spiritName}</span></li>`).join("")}</ul>
  <h3>Unlucky hours</h3><p class="small">${bh.map((h) => `${h.animal} (${range(h)})`).join(", ")}</p><p class="small muted">The double hours follow local clock time wherever you are.</p></section>
- <section class="card"><h2>What to do and avoid</h2>
+ <section class="card" id="do-avoid"><h2>What to do and avoid</h2>
  <p><b>The ${O.name} officer favors:</b> ${favors.length ? favors.join(", ") : "everyday tasks"}.</p><p><b>The ${O.name} officer is unfavorable for:</b> ${avoid.length ? avoid.join(", ") : "nothing major"}.</p>${conflict.length ? `<p class="note">The ${O.name} officer favors ${conflict.join(", ")}, but ${drags.join(" and ")}, so the overall score stays low. See the table below.</p>` : ""}
  <p><b>Clashing sign:</b> people born in the year of the ${animalLink((D.dp.branchIndex + 6) % 12)} should think twice before choosing this day for a major event.</p></section>
 </div>
-<section class="card"><h2>Is ${nice} a good day?</h2>
+<section class="card" id="good-for"><h2>Is ${nice} a good day?</h2>
 <p>${good.length ? `Taking every factor together, the day <b>suits ${good.join(", ")}</b>.` : "Taking every factor together (the day spirit, officer, lunar mansion and taboo days), the day does not stand out for any major event."}${bad.length ? ` The score is low for ${bad.join(", ")}, so those are better avoided.` : ""}</p>
 <table class="tbl"><thead><tr><th>Activity</th><th>Verdict</th><th>Points</th></tr></thead><tbody>${scores.map((x) => `<tr><td>${x.a.name}</td><td>${pill(L.verdict(x.s))}</td><td>${x.s > 0 ? "+" : ""}${x.s}</td></tr>`).join("")}</tbody></table>
 <p class="small muted">Your own zodiac sign is not included here. Use the <a href="${u("auspicious-days/")}">auspicious days finder</a> to skip days that clash with you.</p></section>
-<section class="card"><h2>Solar term and hexagram of the day</h2>
+<section class="card" id="solar-term"><h2>Solar term and hexagram of the day</h2>
 <p>Current solar term: <b>${D.term.current.name}</b>, which began on ${fmtLong(D.term.current.date)} at ${D.term.current.time} (UTC+${D.term.current.timeZone}). Next: <b>${D.term.next.name}</b> on ${fmtLong(D.term.next.date)} at ${D.term.next.time}.</p>
 <p>Ruling hexagram (Gua Qi method): <a href="${u(hexPath(D.hex.hexagram.number))}">${D.hex.hexagram.symbol} ${D.hex.hexagram.number}. ${D.hex.hexagram.name}</a> – ${esc(L.HEX_GIST[D.hex.hexagram.number])}</p>
 <p class="small muted">Lunar dates follow the ${CAL_NAME}.${others.map(([n, o]) => ` In the ${n} calendar this day is lunar ${lunarShort(o)}.`).join("")}</p></section>
@@ -414,7 +426,7 @@ function matchList(a) {
     .map(({ b, r }) => `<li>${pairLink(a, b, `${L.ANIMALS[a].name} and ${L.ANIMALS[b].name}`)} <span class="pill ${r.cls}">${r.score}</span> <span class="small muted">${r.label}</span></li>`).join("");
 }
 function pairsIndex() {
-  return `<section class="card"><h2>Compatibility of every pair of signs</h2><p>Pick a sign to read its match with each of the 12 animals: love and marriage, friendship, work and the ${TARGET_Y} outlook.</p>
+  return `<section class="card" id="pairs"><h2>Compatibility of every pair of signs</h2><p>Pick a sign to read its match with each of the 12 animals: love and marriage, friendship, work and the ${TARGET_Y} outlook.</p>
 <div class="pairs">${L.ANIMALS.map((A, a) => `<details${a === 0 ? " open" : ""}><summary>${A.name}</summary><ul class="pairlist">${matchList(a)}</ul></details>`).join("")}</div></section>`;
 }
 const TS_TEXT = [[/^Ben Ming/, "its own zodiac year (Ben Ming Nian)", "tradition advises steady steps and no big gambles"], [/^Clash/, "a clash with Tai Sui", "expect change and movement, so plan carefully"],
@@ -593,11 +605,14 @@ function hexPage(n) {
 <nav class="pager"><span>${n > 1 ? `<a href="${u(hexPath(n - 1))}">← Hexagram ${n - 1}</a>` : ""}</span><a href="${u("i-ching/hexagrams/")}">All 64</a><span>${n < 64 ? `<a href="${u(hexPath(n + 1))}">Hexagram ${n + 1} →</a>` : ""}</span></nav>`;
   page({ p: hexPath(n), title: `I Ching Hexagram ${n}: ${H.name} (${H.nameHan} ${H.pinyin})`, h1: `Hexagram ${n}: ${H.name}`,
     desc: `I Ching hexagram ${n}, ${H.name} (${H.nameHan}): ${L.HEX_GIST[n]} With the Judgment, the six lines and the Legge translation.`,
-    body, crumbs: [["i-ching/hexagrams/", "64 hexagrams"]] });
+    body, crumbs: [["i-ching/", "I Ching"], ["i-ching/hexagrams/", "64 hexagrams"]] });
 }
 
 // ---------- Tarot ----------
 const cardPath = (c) => `tarot/cards/${slug(c.name)}/`;
+// The deck in five groups for the card index: the Major Arcana, then the four suits in the usual order.
+const TAROT_GROUPS = [{ id: "major-arcana", name: "Major Arcana", about: "Cards 0 to XXI, the big lessons and turning points of the Fool's journey.", cards: L.TAROT.filter((c) => !c.suit) },
+  ...["wands", "cups", "swords", "pentacles"].map((id) => { const cards = L.TAROT.filter((c) => c.suit && c.suit.id === id), S = cards[0].suit; return { id, name: S.name, about: `Element ${S.element}: ${S.about}.`, cards }; })];
 function cardFace(c) { return `<div class="tcard ${c.suit ? c.suit.id : "major"}"><div class="tc-in"><div class="tc-num">${c.num}</div><div class="tc-sym">${c.suit ? c.suit.sym : "✦"}</div><div class="tc-name">${esc(c.name)}</div></div></div>`; }
 function cardPage(c, i) {
   const extra = c.suit ? `<p>This card belongs to the suit of <b>${c.suit.name}</b>, element ${c.suit.element}, which speaks of ${c.suit.about}. Its rank brings ${L.RANK_MEANING[c.rank]}.</p>` : `<p>This is card ${c.num} of the 22 Major Arcana, one stage of the “Fool's journey” from card 0 to card XXI. The Major Arcana speak of big lessons and turning points.</p>`;
@@ -609,7 +624,7 @@ function cardPage(c, i) {
 <p class="small muted">Rider–Waite–Smith system (A. E. Waite and Pamela Colman Smith, 1909). Keywords are ${esc(NAME)}'s own summary.</p>
 <nav class="pager"><span>${prev ? `<a href="${u(cardPath(prev))}">← ${esc(prev.name)}</a>` : ""}</span><a href="${u("tarot/cards/")}">All 78 cards</a><span>${next ? `<a href="${u(cardPath(next))}">${esc(next.name)} →</a>` : ""}</span></nav>`;
   page({ p: cardPath(c), title: `${c.name} Tarot Card Meaning: Upright & Reversed`, h1: `${c.name} Tarot Card`,
-    desc: `${c.name} tarot card meaning. Upright: ${c.up}. Reversed: ${c.rev}.`, body, crumbs: [["tarot/cards/", "78 tarot cards"]] });
+    desc: `${c.name} tarot card meaning. Upright: ${c.up}. Reversed: ${c.rev}.`, body, crumbs: [["tarot/", "Tarot"], ["tarot/cards/", "78 tarot cards"]] });
 }
 
 // ---------- Zi Wei reference ----------
@@ -667,8 +682,12 @@ function indexPages() {
   }
   page({ p: "chinese-zodiac/", title: "Chinese Zodiac: 12 Animals, Years & Compatibility", h1: "Chinese Zodiac",
     desc: `The 12 Chinese zodiac animals: personality, compatibility and every birth year from ${AGE0} to ${AGE1} with its element and New Year date.`,
-    body: `<div class="zgrid">${L.ANIMALS.map((a, i) => `<a class="zc" href="${u(`chinese-zodiac/${a.slug}/`)}"><b>${a.name}</b><span>${L.BRANCHES[i]} · ${a.element}</span><small>${esc(a.trait)}</small></a>`).join("")}</div>
-<h2>Find your sign by birth year</h2><div class="mgrid">${Array.from({ length: AGE1 - AGE0 + 1 }, (_, i) => { const F = yearInfo(AGE0 + i); return `<a href="${u(`chinese-zodiac/${F.y}/`)}">${F.y}<small>${F.title}</small></a>`; }).join("")}</div>
+    body: `<nav class="jump" aria-label="On this page"><a href="#animals">The 12 animals</a><a href="#years">Find your sign by birth year ↓</a><a href="${u("chinese-zodiac-compatibility/")}">Compatibility →</a></nav>
+<h2 id="animals" class="sr-only">The 12 animals</h2><div class="zgrid zgrid-compact">${L.ANIMALS.map((a, i) => `<a class="zc" href="${u(`chinese-zodiac/${a.slug}/`)}"><b>${a.name}</b><span>${L.BRANCHES[i]} · ${a.element}</span><small>${esc(a.trait)}</small></a>`).join("")}</div>
+<h2 id="years">Find your sign by birth year</h2>
+<nav class="jump small-jump" aria-label="Jump to a decade">${Array.from({ length: Math.floor(AGE1 / 10) - Math.floor(AGE0 / 10) + 1 }, (_, i) => { const d = Math.max(AGE0, (Math.floor(AGE0 / 10) + i) * 10); return `<a href="#y${d}">${Math.floor(d / 10) * 10}s</a>`; }).join("")}</nav>
+<div class="mgrid ygrid">${Array.from({ length: AGE1 - AGE0 + 1 }, (_, i) => { const F = yearInfo(AGE0 + i); return `<a id="y${F.y}" href="${u(`chinese-zodiac/${F.y}/`)}">${F.y}<small>${F.title}</small></a>`; }).join("")}</div>
+<p class="back"><a href="#years">↑ Back to decades</a></p>
 <p>Check two signs together with the <a href="${u("chinese-zodiac-compatibility/")}">compatibility calculator</a>.</p>${relatedFor("chinese-zodiac/")}` });
   page({ p: "chinese-new-year/", title: `Chinese New Year Dates ${Y0}–${Y1} & Zodiac Animals`, h1: "Chinese New Year Dates",
     desc: `Dates of Chinese New Year from ${Y0} to ${Y1} with the zodiac animal and element of each year, plus Vietnamese Tet and Korean Seollal where they differ.`,
@@ -676,10 +695,15 @@ function indexPages() {
     body: `<table class="tbl"><thead><tr><th>Year</th><th>Chinese New Year</th><th>Zodiac</th><th>Notes</th></tr></thead><tbody>${Array.from({ length: Y1 - Y0 + 1 }, (_, i) => { const y = Y0 + i, F = yearInfo(y), d = newYear(y), vn = newYear(y, "VN"), kr = newYear(y, "KR"); const notes = [vn !== d && `Tet: ${fmtShort(vn)}`, kr !== d && `Seollal: ${fmtShort(kr)}`].filter(Boolean).join("; "); return `<tr><td>${nyLink(y, String(y))}</td><td>${WEEKDAYS[L.weekday(d)].slice(0, 3)}, ${isoLink(d, fmtShort(d))}</td><td>${F.title}</td><td class="small">${notes}</td></tr>`; }).join("")}</tbody></table>${relatedFor("chinese-new-year/")}` });
   page({ p: "i-ching/hexagrams/", title: "The 64 Hexagrams of the I Ching: Meanings", h1: "The 64 Hexagrams of the I Ching",
     desc: "All 64 hexagrams of the I Ching in the King Wen order, with the gist of each, the classical Judgment, the six lines and the James Legge translation.",
-    body: `<div class="hexgrid static">${HEX.map((H) => `<a href="${u(hexPath(H.number))}"><span>${H.symbol}</span><small>${H.number}. ${esc(H.name)}</small></a>`).join("")}</div><p><a class="btn" href="${u("i-ching/")}">Cast a hexagram</a></p>` });
+    crumbs: [["i-ching/", "I Ching"]], crumbName: "64 hexagrams",
+    body: `<nav class="jump" aria-label="Jump to hexagrams">${[1, 17, 33, 49].map((n) => `<a href="#hex-${n}">${n}–${n + 15}</a>`).join("")}</nav>
+<div class="hexgrid static">${HEX.map((H) => `<a${(H.number - 1) % 16 === 0 ? ` id="hex-${H.number}"` : ""} href="${u(hexPath(H.number))}"><span>${H.symbol}</span><small>${H.number}. ${esc(H.name)}</small></a>`).join("")}</div><p><a class="btn" href="${u("i-ching/")}">Cast a hexagram</a></p>` });
   page({ p: "tarot/cards/", title: "Tarot Card Meanings: All 78 Cards, Upright & Reversed", h1: "Tarot Card Meanings",
     desc: "Meanings of all 78 tarot cards: the 22 Major Arcana and the 56 Minor Arcana (Wands, Cups, Swords, Pentacles), upright and reversed, Rider–Waite–Smith.",
-    body: `<div class="tdeck">${L.TAROT.map((c) => `<a class="tdk" href="${u(cardPath(c))}">${cardFace(c)}</a>`).join("")}</div>` });
+    crumbs: [["tarot/", "Tarot"]], crumbName: "78 tarot cards",
+    body: `<nav class="jump" id="suits" aria-label="Jump to a suit">${TAROT_GROUPS.map((g) => `<a href="#${g.id}">${g.name} <small>${g.cards.length}</small></a>`).join("")}</nav>
+${TAROT_GROUPS.map((g) => `<section class="suit" id="${g.id}" aria-labelledby="${g.id}-h"><h2 id="${g.id}-h">${g.name} <small class="muted">${g.cards.length} cards</small></h2><p class="muted">${g.about}</p>
+<div class="tdeck">${g.cards.map((c) => `<a class="tdk" href="${u(cardPath(c))}">${cardFace(c)}</a>`).join("")}</div><p class="back"><a href="#suits">↑ Back to suits</a></p></section>`).join("")}` });
   page({ p: "zi-wei-dou-shu/guide/", title: "Zi Wei Dou Shu Guide: 14 Major Stars & 12 Palaces", h1: "Zi Wei Dou Shu: Stars & Palaces",
     desc: "A guide to Zi Wei Dou Shu (Purple Star Astrology): the meaning of the 14 major stars, the 12 palaces, star brightness and the Four Transformations.",
     body: `<h2>The 14 major stars</h2><div class="mgrid wide">${STARS.map((S) => `<a href="${u(`zi-wei-dou-shu/stars/${S.slug}/`)}">${S.name}<small>${S.han} · ${S.element}</small></a>`).join("")}</div>
@@ -710,6 +734,11 @@ function relatedFor(path) {
   const rel = BLOG.published.filter((P) => P.tool && TOOL_PATHS[P.tool] === path).slice(0, 3);
   return rel.length ? `<section class="latest related" aria-labelledby="rel-h"><h2 id="rel-h">Related articles</h2><div class="posts">${rel.map((P) => postCard(P)).join("")}</div></section>` : "";
 }
+// "On this page": a box that can be folded away, listing the sections of articles with four or more of them.
+function tocBox(html) {
+  const hs = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, t]) => [id, t.replace(/<[^>]+>/g, "")]);
+  return hs.length >= 4 ? `<details class="toc" open><summary>On this page <small>${hs.length} sections</small></summary><ol>${hs.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></details><script>if(matchMedia("(max-width:600px)").matches)document.querySelectorAll("details.toc").forEach(function(d){d.open=false})</script>\n` : "";
+}
 function blogPages() {
   const all = BLOG.published, pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
   for (let n = 1; n <= pages; n++) {
@@ -728,7 +757,7 @@ function blogPages() {
     const body = `<article class="card prose post">
 <p class="post-meta"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time> · ${mins} min read${updated ? ` · Updated <time datetime="${esc(mod)}">${fmtLong(mod.slice(0, 10))}</time>` : ""}</p>
 ${P.image ? `<figure class="post-cover"><img src="${imgUrl(P.image)}" alt="${esc(P.imageAlt)}" width="1200" height="630" fetchpriority="high" decoding="async"></figure>` : ""}
-${html}
+${tocBox(html)}${html}
 <p class="post-method">Dates, lucky days and hours in this article come from the same almanac calculations used across ${esc(NAME)}. <a href="${u("methodology/")}">How we calculate</a></p>
 ${tp != null ? `<aside class="post-cta"><b>Try it yourself</b><a class="btn gold" href="${u(tp)}">Open ${esc(TOOL_NAME[tp] || "the tool")} →</a></aside>` : ""}
 </article>
@@ -744,6 +773,8 @@ ${more.length ? `<section class="latest"><h2>More articles</h2><div class="posts
 }
 
 // ---------- Tool and static pages ----------
+// Short names for the last step of the breadcrumb on tool pages whose headings are long.
+const TOOL_CRUMB = { "zi-wei": "Zi Wei Dou Shu", bazi: "BaZi", zodiac: "Zodiac compatibility", "i-ching": "I Ching", tarot: "Tarot", profile: "Birth profiles" };
 function toolPages() {
   for (const t of TOOLS) {
     const schema = t.noindex ? [] : [{ "@context": "https://schema.org", "@type": "WebApplication", name: nm(t.h1), url: abs(t.path), applicationCategory: "LifestyleApplication", operatingSystem: "Any", inLanguage: "en", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }];
@@ -752,7 +783,7 @@ function toolPages() {
     if (extra) body = extra() + body;
     if (t.key === "today") body = homeExtras() + body;
     else if (!t.noindex) body += relatedFor(t.path);
-    page({ p: t.path, title: nm(t.title), desc: nm(t.desc), h1: nm(t.h1), lead: fill(t.lead), body, app: t.key, noindex: t.noindex, home: t.key === "today", schema,
+    page({ p: t.path, title: nm(t.title), desc: nm(t.desc), h1: nm(t.h1), lead: fill(t.lead) + (t.key === "zodiac" ? ` <a class="jump-down" href="#animals">See all 12 animals ↓</a>` : ""), body, app: t.key, noindex: t.noindex, home: t.key === "today", schema, crumbName: TOOL_CRUMB[t.key] || "",
       // The home page lists the newest articles, so it changes whenever a post is published or updated.
       lastmod: t.key === "today" ? newestModified(BLOG.published.slice(0, 4)) : "" });
   }

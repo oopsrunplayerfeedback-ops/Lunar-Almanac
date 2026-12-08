@@ -71,7 +71,7 @@ export function pageToday() {
   return { html: `
     <h1>Today</h1>
     <div class="cal-pick"><label>Calendar ${calSelect("cal-country", c)}</label><span class="muted small">Date follows your device's local time · ${CAL_NAMES[c]}</span></div>
-    ${D ? dayCard(s, true) : "<p>Outside the supported range (1901–2099).</p>"}
+    ${D ? (TC ? `<details class="today-more"><summary>More about today <small>pillars, officer, mansion, hexagram</small></summary>${dayCard(s, true)}</details>` : dayCard(s, true)) : "<p>Outside the supported range (1901–2099).</p>"}
     ${D ? `<h2>Is today good for…</h2>${activityTable(D, yb)}
     <p class="muted small">${yb == null ? `Scores do not include your zodiac sign yet. <a href="#profile?new=1&back=today">Add a birth profile</a> to flag days that clash with you.` : "Scores include days that clash with the zodiac sign of your active profile."}</p>
     <h2>The 12 double hours</h2>
@@ -264,7 +264,7 @@ export function pageZodiac() {
     <div class="card"><label>Lunar birth year<input type="number" id="cg-y" min="1901" max="2099" value="${y0}"></label><div id="cg-o" aria-live="polite"></div>
     <p class="muted small">The zodiac year starts on Chinese New Year, not January 1. If you were born in January or early February, check the date of that year's New Year below.</p></div>
     <div class="card"><h3>Compare two people</h3><div class="row2"><label>First person's lunar birth year<input type="number" id="cg-a" min="1900" max="2099" step="1" value="${y0}"></label><label>Second person's lunar birth year<input type="number" id="cg-b" min="1900" max="2099" step="1" value="${y0 + 2}"></label></div><div id="cg-r" aria-live="polite"></div></div>
-    <h2>The 12 animals</h2><div class="zgrid">${ANIMALS.map((a, i) => `<div class="zc"><b>${a.name}</b><span>${["Zi", "Chou", "Yin", "Mao", "Chen", "Si", "Wu", "Wei", "Shen", "You", "Xu", "Hai"][i]} · ${a.element}</span><small>${a.trait}</small></div>`).join("")}</div>`,
+    <h2 id="animals">The 12 animals</h2><div class="zgrid">${ANIMALS.map((a, i) => `<div class="zc"><b>${a.name}</b><span>${["Zi", "Chou", "Yin", "Mao", "Chen", "Si", "Wu", "Wei", "Shen", "You", "Xu", "Hai"][i]} · ${a.element}</span><small>${a.trait}</small></div>`).join("")}</div>`,
   mount(root) {
     // Only whole years in range are calculated; anything else clears the old result and explains why.
     const yearOf = (id, lo) => { const raw = $(id, root).value.trim(), y = Number(raw); return raw !== "" && Number.isInteger(y) && y >= lo && y <= 2099 ? y : null; };
