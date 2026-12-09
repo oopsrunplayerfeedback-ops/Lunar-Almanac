@@ -230,6 +230,7 @@ export const STATIC_PAGES = {
     desc: "Contact {name} with corrections, questions about a calculation, article ideas or partnership enquiries.",
     body: `<p>We would love to hear from you. The quickest way to reach us is by email:</p>
 <p class="contact-mail"><b>{contact}</b></p>
+{feedback-contact}
 <h2>What to write to us about</h2>
 <ul>
 <li><b>Corrections.</b> If a date, lucky day or explanation looks wrong, send the page address and what you expected. We check every report against our calculations.</li>
@@ -314,6 +315,7 @@ export const STATIC_PAGES = {
     body: `<p><b>Your birth data stays on your device.</b> Birth profiles, names and dates you enter are stored only in your browser's local storage. They are never sent to our servers, because all calculations run in your browser.</p>
 <h2>No account</h2><p>The site has no sign-up and no login.</p>
 <h2 id="visitor-counter">Visitor counter</h2><p>The small “online · today” button counts visitors anonymously. Your browser keeps one random ID (letters and numbers, not linked to you) in its local storage and sends it to our counter on Cloudflare about every two minutes while a page is open and visible. The counter stores only that ID, when it was last seen and the day of the visit. “Online” means active in the last 5 minutes; “today” counts each browser once per day, from midnight UTC; the total adds up those daily counts. The IDs are deleted after at most two days; only the daily totals are kept. No name, birth data, IP address or page address is stored, and search-engine bots are not counted. Clearing the site data in your browser removes the ID.</p>
+{feedback-privacy}
 {ads}
 <h2>Your choices</h2><p>You can delete your profiles at any time on the profile page, or clear the site data in your browser settings.</p>
 <h2>Contact</h2><p>{contact}</p>`,
