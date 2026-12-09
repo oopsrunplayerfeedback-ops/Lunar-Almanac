@@ -17,7 +17,7 @@ const OUT = path.join(ROOT, "dist");
 // ---------- Settings (site.config.json is optional: defaults are used when it is missing) ----------
 const DEFAULTS = {
   name: "Lucky Almanac", tagline: "Lunar Calendar & Astrology", siteUrl: "", contact: "", googleSiteVerification: "", adsenseClient: "",
-  visitorCounter: false, calendar: "CN", preview: null,
+  visitorCounter: false, feedbackUrl: "", feedbackButton: false, calendar: "CN", preview: null,
   calendarFrom: 2000, calendarTo: 2035, indexDaysFrom: 2024, indexDaysTo: 2030, ageFrom: 1940, ageTo: 2030,
   luckyDaysFrom: "2026-01", luckyDaysTo: "2028-12", newYearFrom: 2024, newYearTo: 2035, moonFrom: 2025, moonTo: 2030,
 };
@@ -42,6 +42,16 @@ const [LD0, LD1] = [cfg.luckyDaysFrom || cfg.goodDaysFrom || DEFAULTS.luckyDaysF
 const NOW_Y = new Date().getFullYear();
 // Visitor counter ("online now" and "today"): needs the Cloudflare Pages Function in functions/api/visit.js and a D1 database (README).
 const VC = cfg.visitorCounter === true && !PREVIEW;
+// Feedback form: the separate Cloudflare Worker in feedback-worker/ (see feedback-worker/HUONG_DAN.txt).
+// "feedbackUrl" is that Worker's address; empty = no feedback links anywhere on the site.
+const FB = (() => {
+  const raw = String(cfg.feedbackUrl || "").trim();
+  if (!raw) return "";
+  try { const x = new URL(raw); if (x.protocol === "https:" || x.hostname === "localhost") return x.origin; } catch { /* invalid */ }
+  console.warn(`site.config.json: feedbackUrl "${raw}" is not a valid https:// address, so feedback links are off.`);
+  return "";
+})();
+const FB_LINK = (text) => (FB ? `<a href="${esc(FB)}/feedback" data-feedback rel="nofollow">${text}</a>` : "");
 const MOON0 = cfg.moonFrom, MOON1 = cfg.moonTo;
 // Seasonal tools name the coming year from October on (people search "2027" in late 2026).
 const TARGET_Y = new Date().getMonth() >= 9 ? NOW_Y + 1 : NOW_Y;
@@ -59,7 +69,10 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const tcase = (s) => s.replace(/\b(?!and\b|of\b|&)([a-z])/g, (m) => m.toUpperCase());
 // Plain-text fields (titles, descriptions, headings) only need the site name; render() escapes them.
 const nm = (t) => String(t || "").replaceAll("{name}", NAME).replaceAll("{year}", String(TARGET_Y));
-const fill = (html) => String(html || "").replaceAll("{name}", esc(NAME)).replaceAll("{year}", String(TARGET_Y)).replaceAll("{base}", BASE).replaceAll("{contact}", cfg.contact ? `<a href="mailto:${esc(cfg.contact)}">${esc(cfg.contact)}</a>` : "contact details will be published here soon")
+const fill = (html) => String(html || "").replaceAll("{name}", esc(NAME)).replaceAll("{year}", String(TARGET_Y)).replaceAll("{base}", BASE)
+  .replaceAll("{feedback-contact}", FB ? `<p>Prefer a quick form? ${FB_LINK("Send feedback or report a problem")} without leaving the page: it opens a short form right here.</p>` : "")
+  .replaceAll("{feedback-privacy}", FB ? `<h2 id="feedback">Feedback form</h2><p>If you use the “Send feedback” form, we receive what you type (your message, the type and topic you choose, an optional rating, screenshot link and email or name), the address of the page you were on, your browser and device type (user agent) and the country your connection comes from. The form runs on Cloudflare and each message is forwarded to our email so we can read it. Your IP address is not stored: only a scrambled version is kept for one hour to stop spam. Leave the email field empty if you do not want a reply. To have a message deleted, write to us using the contact details below.</p>` : "")
+  .replaceAll("{contact}", cfg.contact ? `<a href="mailto:${esc(cfg.contact)}">${esc(cfg.contact)}</a>` : "contact details will be published here soon")
   .replaceAll("{ads}", ADS ? `<h2>Advertising</h2><p>This site shows ads served by Google AdSense. Google and its partners may use cookies to show ads based on your visits to this and other websites. You can opt out of personalized advertising in <a href="https://adssettings.google.com" rel="nofollow">Google's Ad Settings</a>. Visitors in the European Economic Area, the UK and Switzerland are asked for consent first.</p>` : "");
 const { fmtLong, fmtShort, ordinal, lunarMonthName, yearInfo, WEEKDAYS, MONTHS, daysIn: dim } = L;
 const hash = (f) => crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
@@ -149,6 +162,12 @@ function ping(){if(busy||document.visibilityState==="hidden")return;var c=null;t
 fetch(${JSON.stringify(u("api/visit"))},{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id}),credentials:"omit",signal:ac?ac.signal:void 0}).then(function(r){return r.ok?r.json():null}).then(function(d){clearTimeout(tm);busy=!1;if(d&&typeof d.online==="number"){var t=Date.now();try{S.setItem(C,JSON.stringify({t:t,d:d}))}catch(e){}show(d,t)}else stale()}).catch(function(){clearTimeout(tm);busy=!1;stale()})}
 setTimeout(ping,1200);setInterval(function(){ping();stale()},12e4);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ping()});
 b.onclick=function(){var o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o?"true":"false");pn.hidden=!o};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pn.hidden){pn.hidden=!0;b.setAttribute("aria-expanded","false");b.focus()}})})();</script>`;
+// Feedback: with "feedbackButton": true every page loads the Worker's widget.js (floating button, bottom right; the
+// visitor counter sits bottom left). Otherwise nothing loads until a visitor clicks a "Send feedback" link: then
+// widget.js is fetched once and opens the form over the page. If it cannot load, the link opens the form page itself.
+const FEEDBACK_SCRIPT = () => cfg.feedbackButton === true
+  ? `<script src="${esc(FB)}/widget.js" data-label="Feedback" data-color="#8a6420" defer></script>`
+  : `<script>(function(){var W=${JSON.stringify(FB)},busy=!1;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-feedback]");if(!a||window.openFeedback||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();if(busy)return;busy=!0;var s=document.createElement("script");s.src=W+"/widget.js";s.setAttribute("data-button","none");s.onload=function(){busy=!1;window.openFeedback?window.openFeedback():location.href=a.href};s.onerror=function(){busy=!1;location.href=a.href};document.head.appendChild(s)})})();</script>`;
 // Which main-menu entry a page belongs to, so the menu can show where you are.
 const NAV_SECTIONS = [["calendar/", "chinese-calendar/"], ["lucky-days/", "auspicious-days/"], ["chinese-zodiac-compatibility/", "chinese-zodiac/"]];
 function navSection(p) {
@@ -192,7 +211,7 @@ ${ADS ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsb
 <header class="site-h"><div class="wrap hb">
 <a class="brand" href="${u()}"><span class="logo" aria-hidden="true">☯</span> ${esc(NAME)}</a>
 <nav class="nav" aria-label="Main menu">${NAV.map(([h, t]) => `<a href="${u(h)}"${navAttr(h, p, sec)}>${t}</a>`).join("")}</nav>
-<details class="mnav"><summary aria-label="Open menu">☰</summary><div class="mnav-in"><div class="mnav-top">${MNAV_TOP.map(([h, i, t]) => `<a href="${u(h)}"${navAttr(h, p, h && p.startsWith(h) ? h : null)}><span aria-hidden="true">${i}</span> ${t}</a>`).join("")}</div>${FOOT.map(([g, items]) => `<div><b>${g}</b>${items.filter(([h]) => !MNAV_TOP.some(([x]) => x === h)).map(([h, t]) => `<a href="${u(h)}"${h === p ? ' aria-current="page" class="on"' : ""}>${t}</a>`).join("")}</div>`).join("")}</div></details>
+<details class="mnav"><summary aria-label="Open menu">☰</summary><div class="mnav-in"><div class="mnav-top">${MNAV_TOP.map(([h, i, t]) => `<a href="${u(h)}"${navAttr(h, p, h && p.startsWith(h) ? h : null)}><span aria-hidden="true">${i}</span> ${t}</a>`).join("")}</div>${FOOT.map(([g, items]) => `<div><b>${g}</b>${items.filter(([h]) => !MNAV_TOP.some(([x]) => x === h)).map(([h, t]) => `<a href="${u(h)}"${h === p ? ' aria-current="page" class="on"' : ""}>${t}</a>`).join("")}${g === FOOT[FOOT.length - 1][0] ? FB_LINK("Send feedback") : ""}</div>`).join("")}</div></details>
 <button class="theme-btn" type="button" aria-label="Switch light or dark theme" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('luckyalmanac:theme',JSON.stringify(t))}catch(e){}">☾</button>
 </div></header>
 <div class="hero${home ? " hero-home" : ""}"><div class="stars" aria-hidden="true"></div>${WHEEL}
@@ -207,12 +226,12 @@ ${app ? `<div id="tc-app" class="tc-app" data-app="${esc(app)}"><noscript><p cla
 ${body}
 </main>
 <footer class="site-f"><div class="wrap">
-<div class="fgrid">${FOOT.map(([g, items]) => `<div><b>${g}</b>${items.map(([h, t]) => `<a href="${u(h)}">${t}</a>`).join("")}</div>`).join("")}</div>
+<div class="fgrid">${FOOT.map(([g, items], i) => `<div><b>${g}</b>${items.map(([h, t]) => `<a href="${u(h)}">${t}</a>`).join("")}${i === FOOT.length - 1 ? FB_LINK("Send feedback") : ""}</div>`).join("")}</div>
 <p class="small">Calendar, astrology and divination content is for cultural interest and reflection only. It is not medical, financial or legal advice.</p>
 <p class="small">© ${NOW_Y} ${esc(NAME)} · <a href="${u("THIRD-PARTY-LICENSES.txt")}">Open-source licenses</a></p>
 </div></footer>
 <script>(function(){var t=new Date(),y=t.getFullYear();if(y<${Y0}||y>${Y1})return;var M=${JSON.stringify(MONTHS)},p=function(n){return(n<10?"0":"")+n};var c=null;try{c=JSON.parse(localStorage.getItem("luckyalmanac:calendar"))}catch(e){}var ds=y+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());document.querySelectorAll("[data-today-link]").forEach(function(a){a.href=c&&c!==${JSON.stringify(CAL)}?"${u("chinese-calendar/")}?d="+ds:"${u("calendar/")}"+ds.replace(/-/g,"/")+"/";a.textContent=a.getAttribute("data-today-link").replace("{d}",M[t.getMonth()]+" "+t.getDate()+", "+y)});document.querySelectorAll("[data-countdown]").forEach(function(el){var d=Math.ceil((Date.parse(el.getAttribute("data-countdown")+"T00:00:00")-t)/864e5);el.textContent=d>1?d+" days to go":d===1?"Tomorrow!":d===0?"It's today!":"This date has passed."})})();</script>
-${VC ? VISITORS : ""}
+${VC ? VISITORS : ""}${FB ? FEEDBACK_SCRIPT() : ""}
 ${app ? `<script>window.TC={name:${JSON.stringify(NAME)},base:${JSON.stringify(BASE)},page:${JSON.stringify(app)},y0:${Y0},y1:${Y1},cal:${JSON.stringify(CAL)}};</script>\n${CAL_KEYS.has(app) ? `<script src="${u("assets/cal.js")}?v=${V_CAL}" defer></script>` : `<script src="${u("assets/app.js")}?v=${V_JS}" defer></script>`}` : ""}
 </body></html>`;
 }
