@@ -106,8 +106,6 @@ The site still builds with default values if this file is missing.
 | `preview` | `true` to always hide from Google, `false` to always show |
 | `visitorCounter` | `true` shows the "online · today" button (needs the D1 database, see "Visitor counter"); `false` removes it |
 | `moonFrom`, `moonTo` | Range of years with a full moon calendar page |
-| `feedbackUrl` | Address of the feedback Worker (e.g. `https://feedback.luckyalmanac.com`). When set, the site adds "Send feedback" links (footer, mobile menu, Contact page) and a "Feedback form" section to the Privacy page; empty turns it all off. See "Feedback form" |
-| `feedbackButton` | `true` adds a floating "Feedback" button in the bottom-right corner of every page; `false` (default) shows only the links and loads nothing until one is clicked |
 
 ## Visitor counter ("online · today")
 
@@ -124,14 +122,6 @@ How it works: `functions/api/visit.js` is a Cloudflare Pages Function. Each brow
 Free-plan limits: 100,000 function requests and 100,000 database writes a day, which covers several thousand visitors a day. If a limit is ever reached, the button simply hides until the next day; the website itself is never affected. To remove the button, set `"visitorCounter": false` in `site.config.json`.
 
 (The site's first version used Firebase for this. The files `firebase-rules.json` and `assets/stats.js` are no longer used and can be deleted.)
-
-## Feedback form ("Send feedback")
-
-Visitors click **Send feedback** and a short English form opens over the page (bug report, idea or praise; topic, optional rating, screenshot link and email). Entries are stored on Cloudflare, emailed to you and managed at `/admin` on the Worker. The topic is pre-selected from the page the visitor was on.
-
-It runs as a separate Cloudflare Worker in `feedback-worker/` (same repository, own Cloudflare project), so the website stays static. Setup steps, in Vietnamese: `feedback-worker/HUONG_DAN.txt`. In short: import this repository as a Worker with **Root directory** `feedback-worker`, set the secrets `ADMIN_KEY`, `FEEDBACK_TO` and `FEEDBACK_FROM`, attach the custom domain `feedback.luckyalmanac.com` (`*.workers.dev` addresses are blocked in mainland China), then put that address in `feedbackUrl` in `site.config.json` and push.
-
-No IP address is stored (only a scrambled version for one hour, to limit spam); the Privacy page explains what is kept.
 
 ## Checks after every build
 
