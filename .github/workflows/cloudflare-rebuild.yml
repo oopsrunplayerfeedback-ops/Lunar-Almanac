@@ -1,12 +1,12 @@
-# Asks Cloudflare Pages to rebuild the website ten times a day.
+# Asks Cloudflare Pages to rebuild the website six times a day.
 # Needed so that scheduled posts (publishedAt in the future) appear on their own, and "this year" links stay correct.
 # Cloudflare only rebuilds by itself when you push code, so this file calls Cloudflare's "Deploy hook" on a schedule.
 #
-# Why ten runs: GitHub's scheduled runs are not guaranteed to be on time; they are often an hour or more late, and
+# Why six runs: GitHub's scheduled runs are not guaranteed to be on time; they are often an hour or more late, and
 # sometimes skipped entirely (on December 2, 2026 the 09:07 run never started; on December 10 none of the three
-# runs had started by 15:00). With ten runs spread over the day, a later run makes up for missed ones, and posts
+# runs had started by 15:00). With six runs spread over the day, a later run makes up for missed ones, and posts
 # scheduled in the afternoon or evening also appear the same day.
-# That is about 310 builds a month, below the 500-build limit of Cloudflare's free plan, leaving room for pushes.
+# That is about 186 builds a month, well below the 500-build limit of Cloudflare's free plan, leaving room for pushes.
 # The runs avoid minute 00 because that is GitHub's busiest time.
 #
 # To turn it on: Cloudflare → Workers & Pages → your project → Settings → Builds → Deploy hooks → create a hook
@@ -20,15 +20,11 @@ on:
   schedule:
     # Korea time = UTC + 9. Posts scheduled for 09:00 appear in the first run that starts after 09:00.
     - cron: "7 0 * * *"    # 09:07 Korea time
-    - cron: "37 0 * * *"   # 09:37
-    - cron: "17 1 * * *"   # 10:17
+    - cron: "47 0 * * *"   # 09:47
     - cron: "23 2 * * *"   # 11:23
-    - cron: "47 3 * * *"   # 12:47
     - cron: "23 5 * * *"   # 14:23
-    - cron: "41 6 * * *"   # 15:41
     - cron: "13 8 * * *"   # 17:13
-    - cron: "37 11 * * *"  # 20:37
-    - cron: "53 14 * * *"  # 23:53
+    - cron: "37 12 * * *"  # 21:37
   workflow_dispatch:
 
 # If two runs overlap, keep only one.
