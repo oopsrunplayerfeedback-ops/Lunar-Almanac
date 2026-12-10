@@ -12,6 +12,10 @@
 # GitHub schedules use UTC and ignore daylight saving time: from mid-March to early November (summer time) every
 # run happens one hour later in New York (02:07 to 07:07). That is fine for a night-time rebuild.
 # The runs avoid minute 00 because that is GitHub's busiest time.
+# Only the first scheduled run of the day that gets through rebuilds the site: the later ones see that today's
+# rebuild already happened and stop without building, so on a normal day Cloudflare builds once (about 30 builds
+# a month instead of 186). The later runs only build when the earlier ones were late, skipped or failed.
+# ("Today" is the UTC date, which starts at 09:00 Korea time, after the 09:00 posts.) "Run workflow" always rebuilds.
 #
 # To turn it on: Cloudflare → Workers & Pages → your project → Settings → Builds → Deploy hooks → create a hook
 # (branch main) and copy its URL. Then GitHub → Settings → Secrets and variables → Actions → New repository secret:
@@ -36,12 +40,34 @@ concurrency:
   group: cloudflare-rebuild
   cancel-in-progress: false
 
+# Reading this workflow's own past runs (to see if today's rebuild already happened) needs read access to Actions.
+permissions:
+  actions: read
+
 jobs:
   rebuild:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Skip if today's rebuild already happened
+        id: check
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today=$(date -u +%F)
+          # Successful scheduled runs of this workflow today, other than this one. If GitHub cannot be asked, rebuild anyway.
+          done_today=$(gh api "repos/${{ github.repository }}/actions/workflows/cloudflare-rebuild.yml/runs?event=schedule&status=success&created=${today}&per_page=20" \
+            --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length' 2>/dev/null || echo 0)
+          if [ "${done_today:-0}" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "The site was already rebuilt today ($today UTC), so this run does nothing."
+          else
+            echo "No rebuild yet today ($today UTC): rebuilding now."
+          fi
+
       - name: Call the Cloudflare deploy hook
+        if: steps.check.outputs.skip != 'true'
         env:
           HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
         run: |
