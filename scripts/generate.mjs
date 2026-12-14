@@ -410,13 +410,16 @@ function animalPage(bi) {
   const A = L.ANIMALS[bi], tr = L.TRINES.find((g) => g.includes(bi)).filter((i) => i !== bi), cl = (bi + 6) % 12;
   const years = []; for (let y = AGE0; y <= AGE1; y++) if (((y - 4) % 12 + 12) % 12 === bi) years.push(yearInfo(y));
   const nextY = years.find((F) => F.y > NOW_Y)?.y;
-  const body = `<section class="card"><p>${esc(A.trait)}</p><ul><li><b>Strengths:</b> ${A.strengths}</li><li><b>Watch out for:</b> ${A.watch}</li><li><b>Fixed element:</b> ${A.element} · ${A.yang ? "Yang" : "Yin"} · earthly branch ${L.BRANCHES[bi]} (${L.BRANCHES_HAN[bi]})</li><li><b>Hour of the ${A.name}:</b> ${A.hours}</li></ul></section>
+  // The Chinese 羊 (yáng) means goat, sheep and ram alike, and many people search for "Sheep".
+  const aka = A.slug === "goat" ? " (Sheep)" : "";
+  const akaNote = aka ? `<p>The Goat is also called the <b>Sheep</b> or <b>Ram</b>. The Chinese character 羊 (yáng) covers all three animals, so Goat and Sheep compatibility, years and traits are the same thing.</p>` : "";
+  const body = `<section class="card"><p>${esc(A.trait)}</p>${akaNote}<ul><li><b>Strengths:</b> ${A.strengths}</li><li><b>Watch out for:</b> ${A.watch}</li><li><b>Fixed element:</b> ${A.element} · ${A.yang ? "Yang" : "Yin"} · earthly branch ${L.BRANCHES[bi]} (${L.BRANCHES_HAN[bi]})</li><li><b>Hour of the ${A.name}:</b> ${A.hours}</li></ul></section>
 <section class="card"><h2>${A.name} compatibility</h2><ul><li><b>Best matches (trine):</b> ${tr.map(animalLink).join(", ")}</li><li><b>Secret friend (six harmony):</b> ${animalLink(L.SIX_HARMONY[bi])}</li><li><b>Clash:</b> ${animalLink(cl)}</li><li><b>Harm:</b> ${animalLink(L.SIX_HARM[bi])}</li></ul></section>
 <section class="card"><h2>The ${A.name} with every sign</h2><p class="small muted">Tap a pair for love, marriage, friendship and work. Scores summarize the traditional relations.</p><ul class="pairlist">${matchList(bi)}</ul></section>
 <section class="card"><h2>Years of the ${A.name}</h2><table class="tbl"><thead><tr><th>Birth year</th><th>Year</th><th>Lunar year begins</th></tr></thead><tbody>${years.map((F) => `<tr><td><a href="${u(`chinese-zodiac/${F.y}/`)}">${F.y}</a></td><td>${F.title} (${F.label})</td><td>${fmtShort(newYear(F.y))}</td></tr>`).join("")}</tbody></table>
 <p class="small muted">The zodiac year starts on Chinese New Year: people born before that date belong to the previous sign.${nextY ? ` The next Year of the ${A.name} begins in ${nextY}.` : ""}</p></section>`;
-  page({ p: `chinese-zodiac/${A.slug}/`, title: `Year of the ${A.name}: Personality, Compatibility & Years`, h1: `Year of the ${A.name}`,
-    desc: `Chinese zodiac ${A.name}: personality, strengths and weaknesses, best and worst matches, and every Year of the ${A.name} from ${years[0].y} to ${years.at(-1).y}.`, body, crumbs: [["chinese-zodiac/", "Chinese zodiac"]] });
+  page({ p: `chinese-zodiac/${A.slug}/`, title: `Year of the ${A.name}${aka}: Personality, Compatibility & Years`, h1: `Year of the ${A.name}${aka}`,
+    desc: `Chinese zodiac ${A.name}${aka}: personality, strengths and weaknesses, best and worst matches, and every Year of the ${A.name} from ${years[0].y} to ${years.at(-1).y}.`, body, crumbs: [["chinese-zodiac/", "Chinese zodiac"]] });
 }
 
 // ---------- Zodiac compatibility: one page per pair of signs (78 pages) ----------

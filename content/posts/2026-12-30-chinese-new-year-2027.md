@@ -44,7 +44,7 @@ The most important night of the festival is the eve. Families gather for the **r
 - Breaking dishes, crying or arguing.
 - Lending or borrowing money.
 
-These are folk customs, and many families keep only a few for fun.
+These are folk customs, and many families keep only a few for fun. For the full list, the reason behind each one and how long it lasts, see [Chinese New Year taboos](/blog/chinese-new-year-taboos/). To dress for the day, see the [lucky colors for 2027](/blog/chinese-new-year-lucky-colors-2027/).
 
 ## Greetings for the Year of the Goat
 
@@ -68,7 +68,7 @@ These are folk customs, and many families keep only a few for fun.
 
 ## Tai Sui and the Goat year
 
-Goat, Ox, Dog and Rat are the signs said to be in conflict with the 2027 Tai Sui. Many people visit a temple in the first lunar month to pay their respects. Read [Tai Sui 2027](/blog/tai-sui-2027/) for what each conflict means, and [Year of the Fire Goat 2027](/blog/year-of-the-fire-goat-2027/) for the year's overview.
+Goat, Ox, Dog and Rat are the signs said to be in conflict with the 2027 Tai Sui. Many people visit a temple in the first lunar month to pay their respects. Read [Tai Sui 2027](/blog/tai-sui-2027/) for what each conflict means, [Ben Ming Nian](/blog/ben-ming-nian/) if 2027 is your own zodiac year, and [Year of the Fire Goat 2027](/blog/year-of-the-fire-goat-2027/) for the year's overview.
 
 ## Count down with us
 

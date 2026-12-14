@@ -53,7 +53,7 @@ Harmony years are good for relationships of every kind: partnerships, marriages,
 
 **Born:** 1967, 1979, 1991, 2003, 2015 · **Lunar age in 2027:** 61, 49, 37, 25, 13
 
-**Relation to the year: Ben Ming Nian (本命年), your own year.** Every twelve years your sign comes around, and tradition treats that year as one to handle carefully: it's the year your sign "meets" Tai Sui. You'll see the custom of wearing red, often a red belt, red socks or a red bracelet, ideally given to you by someone else rather than bought yourself. Our [Tai Sui 2027](/blog/tai-sui-2027/) article explains the other traditional responses.
+**Relation to the year: Ben Ming Nian (本命年), your own year.** Every twelve years your sign comes around, and tradition treats that year as one to handle carefully: it's the year your sign "meets" Tai Sui. You'll see the custom of wearing red, often a red belt, red socks or a red bracelet, ideally given to you by someone else rather than bought yourself. Our [Tai Sui 2027](/blog/tai-sui-2027/) article explains the other traditional responses, and [Ben Ming Nian](/blog/ben-ming-nian/) covers the customs of your own zodiac year in detail.
 
 Many Goats find their own year is more a year of reflection than of trouble. The usual advice is to avoid gambling on big, sudden changes and to build on what you already have. It's also a year when you're very visible, since everyone is talking about your sign.
 
