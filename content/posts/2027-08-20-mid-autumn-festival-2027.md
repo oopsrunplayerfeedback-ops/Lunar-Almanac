@@ -38,6 +38,8 @@ In 2027 the Moon becomes exactly full on the morning of September 16 in China, s
 
 The festival moves about 11 days earlier each year, then jumps later after a leap month, as in 2028. That pattern is explained in [Is the Chinese calendar lunar or lunisolar?](/blog/chinese-calendar-lunar-or-lunisolar/).
 
+Dates to 2035, with the Vietnamese and Korean dates, are on our [Mid-Autumn Festival page](/festivals/mid-autumn-festival/).
+
 ## The legend of Chang'e
 
 The best-known story tells of **Hou Yi**, an archer who shot down nine of the ten suns that were scorching the earth. As a reward he received an elixir of immortality. His wife, **Chang'e** (嫦娥), drank it (in some versions to keep it from a thief, in others by her own choice) and floated up to the Moon, where she lives in a palace with a **Jade Rabbit** pounding medicine. Hou Yi laid out her favorite foods under the full moon, and people have honored her ever since.

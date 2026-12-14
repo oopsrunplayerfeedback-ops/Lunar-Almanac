@@ -10,6 +10,7 @@ import { OLD_HEX, OLD_SIGNS, OLD_ANIMALS, OLD_STARS, OLD_PALACES, OLD_TOOLS, OLD
 import { loadPosts, markdown, TOOL_PATHS } from "./blog.mjs";
 import { pairSlug, pairPath, relations, pairText, plural, factLine } from "./compat.mjs";
 import { PAIR_NOTES } from "./compat-notes/index.mjs";
+import { buildReference, festHubByKey, horoPath, HORO_Y, pillarPathByLabel, termPath, hourPathByAnimal, FOOT_CALENDAR, FOOT_ASTRO } from "./reference.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "dist");
@@ -75,10 +76,10 @@ let pageCount = 0;
 // ---------- Page frame ----------
 const NAV = [["chinese-calendar/", "Calendar"], ["auspicious-days/", "Auspicious Days"], ["chinese-zodiac/", "Chinese Zodiac"], ["zi-wei-dou-shu/", "Zi Wei"], ["bazi/", "BaZi"], ["i-ching/", "I Ching"], ["tarot/", "Tarot"], ["blog/", "Blog"]];
 const FOOT = [
-  ["Calendar", [["", "Lunar calendar today"], ["chinese-calendar/", "Monthly calendar"], ["calendar/", "Calendar by year"], ["lunar-date-converter/", "Lunar date converter"], ["auspicious-days/", "Auspicious days finder"], ["lucky-days/", "Lucky days by month"], ["chinese-new-year/", "Chinese New Year dates"], ["moon-calendar/", "Full moon calendar"], ["lunar-age-calculator/", "Lunar age calculator"]]],
-  ["Chinese astrology", [["chinese-zodiac/", "Chinese zodiac"], ["chinese-zodiac-compatibility/", "Zodiac compatibility"], ["zi-wei-dou-shu/", "Zi Wei Dou Shu chart"], ["zi-wei-dou-shu/guide/", "Zi Wei stars & palaces"], ["bazi/", "BaZi calculator"], ["chinese-gender-calendar/", "Chinese gender calendar"]]],
+  ["Calendar", [["", "Lunar calendar today"], ["chinese-calendar/", "Monthly calendar"], ["calendar/", "Calendar by year"], ["lunar-date-converter/", "Lunar date converter"], ["auspicious-days/", "Auspicious days finder"], ["lucky-days/", "Lucky days by month"], ["chinese-new-year/", "Chinese New Year dates"], ["moon-calendar/", "Full moon calendar"], ...FOOT_CALENDAR, ["lunar-age-calculator/", "Lunar age calculator"]]],
+  ["Chinese astrology", [["chinese-zodiac/", "Chinese zodiac"], ["chinese-zodiac-compatibility/", "Zodiac compatibility"], ["zi-wei-dou-shu/", "Zi Wei Dou Shu chart"], ["zi-wei-dou-shu/guide/", "Zi Wei stars & palaces"], ["bazi/", "BaZi calculator"], ["chinese-gender-calendar/", "Chinese gender calendar"], ...FOOT_ASTRO]],
   ["Divination", [["i-ching/", "I Ching reading"], ["i-ching/hexagrams/", "64 hexagrams"], ["tarot/", "Tarot reading"], ["tarot/cards/", "78 tarot cards"], ["palm-reading/", "Palm reading"], ["face-reading/", "Face reading"]]],
-  ["Astrology & more", [["birth-chart/", "Birth chart"], ["zodiac-signs/", "12 zodiac signs"], ["numerology/", "Numerology"], ["blog/", "Articles"], ["about/", "About"], ["methodology/", "How we calculate"], ["contact/", "Contact"], ["privacy/", "Privacy"], ["terms/", "Terms"]]],
+  ["Astrology & more", [["birth-chart/", "Birth chart"], ["zodiac-signs/", "12 zodiac signs"], ["numerology/", "Numerology"], ["blog/", "Articles"], ["about/", "About"], ["methodology/", "How we calculate"], ["editorial-policy/", "Editorial policy"], ["contact/", "Contact"], ["privacy/", "Privacy"], ["terms/", "Terms"]]],
 ];
 const BR_H = L.BRANCHES_HAN, BR_E = L.ANIMALS.map((a) => a.name);
 const WHEEL = (() => {
@@ -150,7 +151,7 @@ fetch(${JSON.stringify(u("api/visit"))},{method:"POST",headers:{"content-type":"
 setTimeout(ping,1200);setInterval(function(){ping();stale()},12e4);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ping()});
 b.onclick=function(){var o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o?"true":"false");pn.hidden=!o};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pn.hidden){pn.hidden=!0;b.setAttribute("aria-expanded","false");b.focus()}})})();</script>`;
 // Which main-menu entry a page belongs to, so the menu can show where you are.
-const NAV_SECTIONS = [["calendar/", "chinese-calendar/"], ["lucky-days/", "auspicious-days/"], ["chinese-zodiac-compatibility/", "chinese-zodiac/"]];
+const NAV_SECTIONS = [["calendar/", "chinese-calendar/"], ["lucky-days/", "auspicious-days/"], ["chinese-zodiac-compatibility/", "chinese-zodiac/"], ["chinese-horoscope/", "chinese-zodiac/"], ["festivals/", "chinese-calendar/"], ["solar-terms/", "chinese-calendar/"], ["chinese-hours/", "chinese-calendar/"]];
 function navSection(p) {
   for (const [h] of NAV) if (p === h || (h && p.startsWith(h))) return h;
   for (const [pre, h] of NAV_SECTIONS) if (p.startsWith(pre)) return h;
@@ -241,6 +242,8 @@ const dayPath = (y, m, d) => `calendar/${y}/${pad(m)}/${pad(d)}/`;
 const inCal = (y) => y >= Y0 && y <= Y1;
 const dayLink = (y, m, d, text) => (inCal(y) ? `<a href="${u(dayPath(y, m, d))}">${text}</a>` : text);
 const isoLink = (s, text) => { const [y, m, d] = s.split("-").map(Number); return dayLink(y, m, d, text ?? fmtLong(s)); };
+// Links to the reference pages (pillars, solar terms, hours); plain text when there is no page.
+const refLink = (p, text) => (p ? `<a href="${u(p)}">${text}</a>` : text);
 const pill = (v) => `<span class="pill ${v.c}">${v.t}</span>`;
 const ldInRange = (y, m) => { const k = `${y}-${pad(m)}`; return k >= LD0 && k <= LD1; };
 const nyLink = (y, text) => (y >= NY0 && y <= NY1 ? `<a href="${u(`chinese-new-year/${y}/`)}">${text}</a>` : text);
@@ -273,13 +276,13 @@ function dayPage(y, m, d) {
  <div class="dc-top"><div class="dc-solar"><div class="dc-wd">${wd}</div><div class="dc-num">${d}</div><div class="dc-my">${MONTHS[m - 1]} ${y}</div></div>
  <div class="dc-lunar"><div class="dc-wd">Lunar date</div><div class="dc-num lunar">${Ln.day}</div><div class="dc-my">${cap(lunarMonthName(Ln))}, ${Y.label}</div></div></div>
  ${D.fest.length ? `<div class="dc-le">${D.fest.map(esc).join(" · ")}</div>` : ""}
- <div class="dc-grid"><div><span>Day pillar</span><b>${D.dp.label}</b><em>${D.dp.naYin}</em></div><div><span>Month pillar</span><b>${Ln.monthName}</b></div><div><span>Year</span><b>${Ln.yearName}</b><em>Year of the ${Y.title}</em></div><div><span>Solar term</span><b>${D.term.current.name}</b><em>${esc(D.termMeaning)}</em></div></div>
+ <div class="dc-grid"><div><span>Day pillar</span><b>${refLink(pillarPathByLabel(D.dp.label), D.dp.label)}</b><em>${D.dp.naYin}</em></div><div><span>Month pillar</span><b>${refLink(pillarPathByLabel(Ln.monthName), Ln.monthName)}</b></div><div><span>Year</span><b>${refLink(pillarPathByLabel(Ln.yearName), Ln.yearName)}</b><em>Year of the ${Y.title}</em></div><div><span>Solar term</span><b>${refLink(termPath(D.term.current.name), D.term.current.name)}</b><em>${esc(D.termMeaning)}</em></div></div>
  <div class="dc-tags"><span class="tag">${O.name} officer <span class="han">${O.han}</span></span><span class="tag ${D.mansion.lucky ? "good" : "bad"}">Mansion: ${D.mansion.name}</span>${D.sanNiang ? `<span class="tag bad">San Niang Sha</span>` : ""}${D.yueJi ? `<span class="tag bad">Moon taboo day</span>` : ""}<span class="tag">Clashes with ${D.clash.name}</span></div>
 </div>
 <nav class="jump" aria-label="On this page"><a href="#lucky-hours">Lucky hours</a><a href="#do-avoid">Do &amp; avoid</a><a href="#good-for">Good for…</a><a href="#solar-term">Solar term</a></nav>
 <p>${nice} is <b>day ${Ln.day} of the ${lunarMonthName(Ln)}</b> in the Chinese calendar, in the ${Y.label} year (Year of the ${Y.title}). The day pillar is ${D.dp.label} (${D.dp.naYin}). It is a ${D.spirit.good ? "Yellow Path (auspicious)" : "Black Path (inauspicious)"} day ruled by the ${D.spirit.name}, with the ${O.name} (${O.pinyin}) officer: ${O.meaning}. The lunar mansion is ${D.mansion.name} in the ${D.mansion.group}, considered ${D.mansion.lucky ? "lucky" : "unlucky"}.${D.sanNiang ? " It is also a San Niang Sha day, when tradition avoids weddings and big starts." : ""}${D.yueJi ? " It is a moon taboo day (the 5th, 14th or 23rd of the lunar month)." : ""}</p>
 <div class="two eq">
- <section class="card" id="lucky-hours"><h2>Lucky hours</h2><ul class="hlist">${gh.map((h) => `<li><b>${h.animal}</b> ${range(h)} <span class="muted">${h.spiritName}</span></li>`).join("")}</ul>
+ <section class="card" id="lucky-hours"><h2>Lucky hours</h2><ul class="hlist">${gh.map((h) => `<li><b>${refLink(hourPathByAnimal(h.animal), h.animal)}</b> ${range(h)} <span class="muted">${h.spiritName}</span></li>`).join("")}</ul>
  <h3>Unlucky hours</h3><p class="small">${bh.map((h) => `${h.animal} (${range(h)})`).join(", ")}</p><p class="small muted">The double hours follow local clock time wherever you are.</p></section>
  <section class="card" id="do-avoid"><h2>What to do and avoid</h2>
  <p><b>The ${O.name} officer favors:</b> ${favors.length ? favors.join(", ") : "everyday tasks"}.</p><p><b>The ${O.name} officer is unfavorable for:</b> ${avoid.length ? avoid.join(", ") : "nothing major"}.</p>${conflict.length ? `<p class="note">The ${O.name} officer favors ${conflict.join(", ")}, but ${drags.join(" and ")}, so the overall score stays low. See the table below.</p>` : ""}
@@ -290,7 +293,7 @@ function dayPage(y, m, d) {
 <table class="tbl"><thead><tr><th>Activity</th><th>Verdict</th><th>Points</th></tr></thead><tbody>${scores.map((x) => `<tr><td>${x.a.name}</td><td>${pill(L.verdict(x.s))}</td><td>${x.s > 0 ? "+" : ""}${x.s}</td></tr>`).join("")}</tbody></table>
 <p class="small muted">Your own zodiac sign is not included here. Use the <a href="${u("auspicious-days/")}">auspicious days finder</a> to skip days that clash with you.</p></section>
 <section class="card" id="solar-term"><h2>Solar term and hexagram of the day</h2>
-<p>Current solar term: <b>${D.term.current.name}</b>, which began on ${fmtLong(D.term.current.date)} at ${D.term.current.time} (UTC+${D.term.current.timeZone}). Next: <b>${D.term.next.name}</b> on ${fmtLong(D.term.next.date)} at ${D.term.next.time}.</p>
+<p>Current solar term: <b>${refLink(termPath(D.term.current.name), D.term.current.name)}</b>, which began on ${fmtLong(D.term.current.date)} at ${D.term.current.time} (UTC+${D.term.current.timeZone}). Next: <b>${refLink(termPath(D.term.next.name), D.term.next.name)}</b> on ${fmtLong(D.term.next.date)} at ${D.term.next.time}.</p>
 <p>Ruling hexagram (Gua Qi method): <a href="${u(hexPath(D.hex.hexagram.number))}">${D.hex.hexagram.symbol} ${D.hex.hexagram.number}. ${D.hex.hexagram.name}</a> – ${esc(L.HEX_GIST[D.hex.hexagram.number])}</p>
 <p class="small muted">Lunar dates follow the ${CAL_NAME}.${others.map(([n, o]) => ` In the ${n} calendar this day is lunar ${lunarShort(o)}.`).join("")}</p></section>
 <nav class="pager"><span>${inCal(py) ? `<a href="${u(dayPath(py, pm, pd))}">← ${fmtShort(prev)}</a>` : ""}</span><a href="${u(`calendar/${y}/${pad(m)}/`)}">${MONTHS[m - 1]} ${y}</a><span>${inCal(ny) ? `<a href="${u(dayPath(ny, nm, nd))}">${fmtShort(next)} →</a>` : ""}</span></nav>`;
@@ -330,7 +333,7 @@ function monthPage(y, m) {
 }
 
 // ---------- Year pages ----------
-const lunarFestivalsOf = (ly, c = CAL) => Object.entries(L.FESTIVALS.lunar).map(([k]) => { const name = L.lunarFestivalName(k, c); const [d, m] = k.split("/").map(Number); try { return { name, lunar: `${m}/${d}`, date: L.AL.toSolar({ year: ly, month: m, day: d, leap: false }, { country: c }).date }; } catch { return null; } }).filter(Boolean);
+const lunarFestivalsOf = (ly, c = CAL) => Object.entries(L.FESTIVALS.lunar).map(([k]) => { const name = L.lunarFestivalName(k, c); const [d, m] = k.split("/").map(Number); try { return { name, lunar: `${m}/${d}`, href: festHubByKey(k), date: L.AL.toSolar({ year: ly, month: m, day: d, leap: false }, { country: c }).date }; } catch { return null; } }).filter(Boolean);
 function yearPage(y) {
   const F = yearInfo(y), ny = newYear(y), leap = L.leapMonthOf(y, CAL), terms = L.AL.solarTerms(y, { lang: "en", country: CAL });
   const fests = lunarFestivalsOf(y);
@@ -339,7 +342,7 @@ function yearPage(y) {
 <h2>${y} calendar by month</h2>
 <div class="mgrid">${MONTHS.map((n, i) => `<a href="${u(`calendar/${y}/${pad(i + 1)}/`)}">${n} ${y}</a>`).join("")}</div>
 <div class="two">
-<section class="card"><h2>Festivals of the lunar year ${y}</h2><table class="tbl"><thead><tr><th>Festival</th><th>Lunar</th><th>Date</th></tr></thead><tbody>${fests.map((h) => `<tr><td>${esc(h.name)}</td><td>${h.lunar}</td><td>${isoLink(h.date, fmtShort(h.date))}</td></tr>`).join("")}</tbody></table>
+<section class="card"><h2>Festivals of the lunar year ${y}</h2><table class="tbl"><thead><tr><th>Festival</th><th>Lunar</th><th>Date</th></tr></thead><tbody>${fests.map((h) => `<tr><td>${refLink(h.href, esc(h.name))}</td><td>${h.lunar}</td><td>${isoLink(h.date, fmtShort(h.date))}</td></tr>`).join("")}</tbody></table>
 <p class="small muted">Dates of the ${F.label} lunar year; the last festivals fall early in the next Gregorian year.</p></section>
 <section class="card"><h2>The 24 solar terms in ${y}</h2><table class="tbl"><thead><tr><th>Solar term</th><th>Date and time (UTC+${CAL_TZ})</th></tr></thead><tbody>${terms.map((t) => `<tr><td>${t.name}</td><td>${isoLink(t.date, fmtShort(t.date))}, ${t.time}</td></tr>`).join("")}</tbody></table></section>
 </div>
@@ -413,7 +416,7 @@ function animalPage(bi) {
   // The Chinese 羊 (yáng) means goat, sheep and ram alike, and many people search for "Sheep".
   const aka = A.slug === "goat" ? " (Sheep)" : "";
   const akaNote = aka ? `<p>The Goat is also called the <b>Sheep</b> or <b>Ram</b>. The Chinese character 羊 (yáng) covers all three animals, so Goat and Sheep compatibility, years and traits are the same thing.</p>` : "";
-  const body = `<section class="card"><p>${esc(A.trait)}</p>${akaNote}<ul><li><b>Strengths:</b> ${A.strengths}</li><li><b>Watch out for:</b> ${A.watch}</li><li><b>Fixed element:</b> ${A.element} · ${A.yang ? "Yang" : "Yin"} · earthly branch ${L.BRANCHES[bi]} (${L.BRANCHES_HAN[bi]})</li><li><b>Hour of the ${A.name}:</b> ${A.hours}</li></ul></section>
+  const body = `<section class="card"><p>${esc(A.trait)}</p>${akaNote}<ul><li><b>Strengths:</b> ${A.strengths}</li><li><b>Watch out for:</b> ${A.watch}</li><li><b>Fixed element:</b> ${A.element} · ${A.yang ? "Yang" : "Yin"} · earthly branch ${L.BRANCHES[bi]} (${L.BRANCHES_HAN[bi]})</li><li><b>Hour of the ${A.name}:</b> <a href="${u(hourPathByAnimal(A.name))}">${A.hours}</a></li></ul><p>The year ahead: <a href="${u(horoPath(bi))}">${A.name} horoscope ${HORO_Y}</a>, month by month.</p></section>
 <section class="card"><h2>${A.name} compatibility</h2><ul><li><b>Best matches (trine):</b> ${tr.map(animalLink).join(", ")}</li><li><b>Secret friend (six harmony):</b> ${animalLink(L.SIX_HARMONY[bi])}</li><li><b>Clash:</b> ${animalLink(cl)}</li><li><b>Harm:</b> ${animalLink(L.SIX_HARM[bi])}</li></ul></section>
 <section class="card"><h2>The ${A.name} with every sign</h2><p class="small muted">Tap a pair for love, marriage, friendship and work. Scores summarize the traditional relations.</p><ul class="pairlist">${matchList(bi)}</ul></section>
 <section class="card"><h2>Years of the ${A.name}</h2><table class="tbl"><thead><tr><th>Birth year</th><th>Year</th><th>Lunar year begins</th></tr></thead><tbody>${years.map((F) => `<tr><td><a href="${u(`chinese-zodiac/${F.y}/`)}">${F.y}</a></td><td>${F.title} (${F.label})</td><td>${fmtShort(newYear(F.y))}</td></tr>`).join("")}</tbody></table>
@@ -576,10 +579,10 @@ function newYearPage(y) {
 <section class="card"><h2>Lucky signs in ${y}</h2><p>Signs in harmony with the ${F.animal.name}: ${lucky.map(animalLink).join(", ")}. They are traditionally expected to find support and smooth progress this year.</p>
 <h3>The ${F.title} in brief</h3><p>${esc(F.animal.trait)} The ${F.element.toLowerCase()} element of the year adds ${elementGist(F.element)}</p></section>
 </div>
-<section class="card"><h2>Festival dates in the ${y} lunar year</h2><table class="tbl"><thead><tr><th>Festival</th><th>Lunar date</th><th>Date</th></tr></thead><tbody>${fests.map((h) => `<tr><td>${esc(h.name)}</td><td>${h.lunar}</td><td>${isoLink(h.date, `${WEEKDAYS[L.weekday(h.date)].slice(0, 3)}, ${fmtShort(h.date)}`)}</td></tr>`).join("")}</tbody></table></section>
+<section class="card"><h2>Festival dates in the ${y} lunar year</h2><table class="tbl"><thead><tr><th>Festival</th><th>Lunar date</th><th>Date</th></tr></thead><tbody>${fests.map((h) => `<tr><td>${refLink(h.href, esc(h.name))}</td><td>${h.lunar}</td><td>${isoLink(h.date, `${WEEKDAYS[L.weekday(h.date)].slice(0, 3)}, ${fmtShort(h.date)}`)}</td></tr>`).join("")}</tbody></table></section>
 <section class="card"><h2>How the year gets its name</h2><p>Each year combines one of the 10 heavenly stems with one of the 12 earthly branches, making a 60-year cycle. ${y} is ${F.label}: the stem ${F.label.split(" ")[0]} carries ${F.polarity.toLowerCase()} ${F.element.toLowerCase()} and the branch ${F.label.split(" ")[1]} is the ${F.animal.name}. The same combination last came in ${prev60} and returns in ${next60}.</p>
 <h3>Traditions</h3><ul><li>Clean the house before New Year's Eve to sweep away bad luck, and avoid sweeping on New Year's Day.</li><li>Gather for a reunion dinner on New Year's Eve.</li><li>Give red envelopes with crisp new notes to children and unmarried relatives.</li><li>Wear red and decorate with spring couplets and the character 福 (fortune).</li></ul></section>
-<p>See the full ${F.label} year in the <a href="${u(`calendar/${y}/`)}">${y} Chinese calendar</a>${y >= AGE0 && y <= AGE1 ? ` or read about people <a href="${u(`chinese-zodiac/${y}/`)}">born in ${y}</a>` : ""}.</p>
+${y === HORO_Y ? `<p>How does your sign fare? Read the <a href="${u(horoPath())}">Chinese horoscope ${HORO_Y}</a> for all 12 animals, and see the year's <a href="${u("festivals/")}">festival dates</a>.</p>\n` : ""}<p>See the full ${F.label} year in the <a href="${u(`calendar/${y}/`)}">${y} Chinese calendar</a>${y >= AGE0 && y <= AGE1 ? ` or read about people <a href="${u(`chinese-zodiac/${y}/`)}">born in ${y}</a>` : ""}.</p>
 <nav class="pager"><span>${y > NY0 ? `<a href="${u(`chinese-new-year/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u("chinese-new-year/")}">All dates</a><span>${y < NY1 ? `<a href="${u(`chinese-new-year/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>`;
   page({ p: `chinese-new-year/${y}/`, title: `Chinese New Year ${y}: ${fmtShort(ny)}, Year of the ${F.title}`, h1: `Chinese New Year ${y}: Year of the ${F.title}`,
     desc: `Chinese New Year ${y} is on ${WEEKDAYS[L.weekday(ny)]}, ${fmtLong(ny)}: the Year of the ${F.title}. Lantern Festival date, Tai Sui signs, lucky signs and festival dates.`,
@@ -829,8 +832,9 @@ function homeExtras() {
     ["Chinese astrology", [["zi-wei-dou-shu/", "Zi Wei Dou Shu", "Purple Star astrology: your chart in 12 palaces"], ["bazi/", "BaZi", "Four Pillars of Destiny: your birth in 8 characters"], ["chinese-zodiac/", "Chinese zodiac", "Your animal by birth year"], ["chinese-zodiac-compatibility/", "Compatibility", "Compare two signs"]]],
     ["Divination & astrology", [["i-ching/", "I Ching", "The Book of Changes: toss coins, read a hexagram"], ["tarot/", "Tarot", "1, 3 or 5 cards"], ["birth-chart/", "Birth chart", "Sun, Moon, rising, houses"], ["numerology/", "Numerology", "Life Path and more"]]],
     ["More free tools", [["lunar-age-calculator/", "Lunar age", "Your age by the lunar count"], ["chinese-gender-calendar/", "Gender calendar", `The Chinese birth chart for ${TARGET_Y}`], ["moon-calendar/", "Moon calendar", "Full moon dates and names"], ["lucky-days/", "Lucky days by month", "Weddings, moving, openings"]]],
+    ["Festivals & reference", [["festivals/", "Chinese festivals", "Every festival with its next date"], ["solar-terms/", "24 solar terms", "Dates, times and customs"], ["chinese-horoscope/2027/", "Horoscope 2027", "All 12 signs in the Fire Goat year"], ["kua-number/", "Kua number", "Feng shui lucky directions"]]],
   ];
-  const ICON = { "chinese-calendar/": "曆", "lunar-date-converter/": "⇄", "auspicious-days/": "吉", "chinese-new-year/": "春", "zi-wei-dou-shu/": "紫", "bazi/": "柱", "chinese-zodiac/": "生", "chinese-zodiac-compatibility/": "合", "i-ching/": "☯", "tarot/": "✦", "birth-chart/": "☾", "numerology/": "№", "lunar-age-calculator/": "歲", "chinese-gender-calendar/": "孕", "moon-calendar/": "月", "lucky-days/": "擇" };
+  const ICON = { "chinese-calendar/": "曆", "lunar-date-converter/": "⇄", "auspicious-days/": "吉", "chinese-new-year/": "春", "zi-wei-dou-shu/": "紫", "bazi/": "柱", "chinese-zodiac/": "生", "chinese-zodiac-compatibility/": "合", "i-ching/": "☯", "tarot/": "✦", "birth-chart/": "☾", "numerology/": "№", "lunar-age-calculator/": "歲", "chinese-gender-calendar/": "孕", "moon-calendar/": "月", "lucky-days/": "擇", "festivals/": "节", "solar-terms/": "气", "chinese-horoscope/2027/": "運", "kua-number/": "卦" };
   const nextNY = [NOW_Y, NOW_Y + 1].find((y) => newYear(y) >= `${NOW_Y}-${pad(new Date().getMonth() + 1)}-${pad(new Date().getDate())}`) ?? NOW_Y + 1;
   const shortcuts = `<section class="shortcuts" aria-label="Shortcuts"><div class="quick"><a href="${u("lunar-date-converter/")}" class="qbtn"><i>⇄</i>Convert a lunar date</a><a href="${u("chinese-calendar/")}" class="qbtn"><i>曆</i>Look up another date</a><a href="${u("auspicious-days/")}" class="qbtn"><i>吉</i>Lucky days by activity</a><a href="${u("zi-wei-dou-shu/")}" class="qbtn"><i>紫</i>Zi Wei Dou Shu chart</a></div></section>`;
   return `${latestArticles()}${shortcuts}<section class="home-links">${groups.map(([g, items]) => `<h2>${g}</h2><div class="feat">${items.map(([h, t, d]) => `<a href="${u(h)}"><span class="fh"><span class="fi" aria-hidden="true">${ICON[h] || "✶"}</span><b>${t}</b></span><span class="fd">${d}</span></a>`).join("")}</div>`).join("")}
@@ -861,6 +865,7 @@ function redirectRules() {
   return r;
 }
 const REDIRECTS = [];
+const REF_WARNINGS = [];
 
 function siteFiles() {
   // Cloudflare Pages: permanent (301) redirects. GitHub Pages ignores this file; the 404 page redirects there instead.
@@ -927,12 +932,15 @@ STARS.forEach(starPage);
 PAL.forEach(palacePage);
 L.SIGNS.forEach(signPage);
 NUMS.forEach(numPage);
+buildReference({ page, u, abs, esc, fmtLong, fmtShort, WEEKDAYS, isoLink, animalLink, yearInfo, newYear, zyLink, nyLink, tblRegion, NAME, CAL, AGE0, AGE1, NY0, NY1, Y0, Y1,
+  TODAY: new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10), publishedSlugs: new Set(BLOG.published.map((P) => P.slug)),
+  allSlugs: new Set([...BLOG.published, ...BLOG.scheduled].map((P) => P.slug)), warn: (w) => REF_WARNINGS.push(w) });
 blogPages();
 siteFiles();
 // ---------- Checks after the build ----------
 // Errors stop the build (Cloudflare then keeps the previous version online); warnings are only printed.
 function postBuildChecks() {
-  const errors = [], warnings = [];
+  const errors = [], warnings = [...new Set(REF_WARNINGS)];
   const fileOf = (p) => path.join(OUT, p === "" || p.endsWith("/") ? p + "index.html" : p);
   const exists = (p) => fs.existsSync(fileOf(p));
   for (const t of TOOLS) if (!exists(t.path)) errors.push(`tool page missing: /${t.path}`);

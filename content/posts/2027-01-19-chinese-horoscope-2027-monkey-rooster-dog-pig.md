@@ -25,6 +25,8 @@ That isn't a bad sign. Officer years are often the years of promotions, qualific
 
 **Careful month:** the Tiger month (February 4 – March 5), the Monkey's clash, right at the start of the year. Ease in rather than launching everything after the New Year holiday.
 
+See every month of 2027 for the Monkey, with its clash days, on the [Monkey horoscope 2027](/chinese-horoscope/2027/monkey/) page.
+
 ## Rooster
 
 **Born:** 1957, 1969, 1981, 1993, 2005, 2017 · **Lunar age in 2027:** 71, 59, 47, 35, 23, 11
@@ -36,6 +38,8 @@ For a sign known for high standards, that can be an opportunity: 2027 rewards th
 **Supportive months:** the Snake month (May 6 – June 5) and the Ox month (January 6 – February 3, 2028), your Metal trine, and the Dragon month (April 5 – May 5), the Rooster's secret friend. As for the Monkey, April to early June is strongest.
 
 **Careful month:** the Rabbit month (March 6 – April 4), the Rooster's clash.
+
+See every month of 2027 for the Rooster, with its clash days, on the [Rooster horoscope 2027](/chinese-horoscope/2027/rooster/) page.
 
 ## Dog
 
@@ -49,6 +53,8 @@ In ordinary life, that tends to show up as disagreements with authority, paperwo
 
 **Careful month:** the Dragon month (April 5 – May 5), the Dog's clash.
 
+See every month of 2027 for the Dog, with its clash days, on the [Dog horoscope 2027](/chinese-horoscope/2027/dog/) page.
+
 ## Pig
 
 **Born:** 1959, 1971, 1983, 1995, 2007, 2019 · **Lunar age in 2027:** 69, 57, 45, 33, 21, 9
@@ -60,6 +66,8 @@ The Pig's generosity is a strength in a cooperative Goat year, and people will w
 **Supportive months:** the Rabbit month (March 6 – April 4) and the Goat month (July 7 – August 7), your trine partners, and the Tiger month (February 4 – March 5), the Pig's secret friend.
 
 **Careful month:** the Snake month (May 6 – June 5), the Pig's clash.
+
+See every month of 2027 for the Pig, with its clash days, on the [Pig horoscope 2027](/chinese-horoscope/2027/pig/) page.
 
 ## All 12 signs in 2027 at a glance
 

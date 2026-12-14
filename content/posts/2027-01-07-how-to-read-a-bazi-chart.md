@@ -48,7 +48,7 @@ So is this Day Master weak? Not entirely. It has a root in the Shen branch (Meta
 
 ## Step 4: Name the Ten Gods
 
-The Ten Gods are labels for how each element relates to the Day Master. For a Metal Day Master:
+The [Ten Gods](/bazi/ten-gods/) are labels for how each element relates to the Day Master. For a Metal Day Master:
 
 - **Water is output** (Eating God, Hurting Officer): expression, creativity, talking, teaching.
 - **Wood is wealth** (Direct and Indirect Wealth): money, work you control, and in traditional texts a man's wife.

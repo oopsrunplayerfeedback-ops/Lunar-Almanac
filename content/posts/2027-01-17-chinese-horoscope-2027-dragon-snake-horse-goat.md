@@ -25,6 +25,8 @@ The catch for an ambitious sign is that the Goat year moves slowly. Projects tha
 
 **Careful month:** the Dog month (October 8 – November 6), the Dragon's clash. The Dog is also on the year's Tai Sui list, so that month is a good one for routine rather than risk.
 
+See every month of 2027 for the Dragon, with its clash days, on the [Dragon horoscope 2027](/chinese-horoscope/2027/dragon/) page.
+
 ## Snake
 
 **Born:** 1965, 1977, 1989, 2001, 2013, 2025 · **Lunar age in 2027:** 63, 51, 39, 27, 15, 3
@@ -37,6 +39,8 @@ That makes 2027 a year when Snakes tend to feel in their element, literally. Con
 
 **Careful month:** the Pig month (November 7 – December 6), the Snake's clash.
 
+See every month of 2027 for the Snake, with its clash days, on the [Snake horoscope 2027](/chinese-horoscope/2027/snake/) page.
+
 ## Horse
 
 **Born:** 1966, 1978, 1990, 2002, 2014, 2026 · **Lunar age in 2027:** 62, 50, 38, 26, 14, 2
@@ -48,6 +52,8 @@ Harmony years are good for relationships of every kind: partnerships, marriages,
 **Supportive months:** the Tiger month (February 4 – March 5) and the Dog month (October 8 – November 6), your Fire trine, and the Goat month (July 7 – August 7), when the year's secret-friend bond is at its strongest.
 
 **Careful month:** the Rat month (December 7 – January 5, 2028), the Horse's clash. A good time to wrap the year up rather than start something new.
+
+See every month of 2027 for the Horse, with its clash days, on the [Horse horoscope 2027](/chinese-horoscope/2027/horse/) page.
 
 ## Goat
 
@@ -62,6 +68,8 @@ Goats born in **1967** have a special year. They were born in a Ding Wei year, a
 **Supportive months:** the Rabbit month (March 6 – April 4) and the Pig month (November 7 – December 6), your Wood trine, and the Horse month (June 6 – July 6), the Goat's secret friend.
 
 **Careful month:** the Ox month (January 6 – February 3, 2028), the Goat's clash, which falls at the very end of the Goat year.
+
+See every month of 2027 for the Goat, with its clash days, on the [Goat horoscope 2027](/chinese-horoscope/2027/goat/) page.
 
 ## Coming next
 
