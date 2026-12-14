@@ -29,6 +29,8 @@ In practice, the Rat's natural sharpness helps here. The year rewards reading co
 
 **Careful month:** the Horse month (June 6 – July 6), the Rat's clash. Not a month to sign anything you haven't read properly.
 
+See every month of 2027 for the Rat, with its clash days, on the [Rat horoscope 2027](/chinese-horoscope/2027/rat/) page.
+
 ## Ox
 
 **Born:** 1961, 1973, 1985, 1997, 2009, 2021 · **Lunar age in 2027:** 67, 55, 43, 31, 19, 7
@@ -40,6 +42,8 @@ Clash years are usually years of movement. A job change, a move, a relationship 
 **Supportive months:** the Snake month (May 6 – June 5) and the Rooster month (September 8 – October 7), your trine partners, and the Rat month (December 7 – January 5, 2028), the Ox's secret friend.
 
 **Careful month:** the Goat month (July 7 – August 7). It's the Goat month inside a Goat year, so the clash is doubled. Drive carefully, keep an eye on your health, and leave large decisions for the autumn.
+
+See every month of 2027 for the Ox, with its clash days, on the [Ox horoscope 2027](/chinese-horoscope/2027/ox/) page.
 
 ## Tiger
 
@@ -53,6 +57,8 @@ That can be a good thing (a creative project, teaching, raising children, a busi
 
 **Careful month:** the Monkey month (August 8 – September 7), the Tiger's clash.
 
+See every month of 2027 for the Tiger, with its clash days, on the [Tiger horoscope 2027](/chinese-horoscope/2027/tiger/) page.
+
 ## Rabbit
 
 **Born:** 1963, 1975, 1987, 1999, 2011, 2023 · **Lunar age in 2027:** 65, 53, 41, 29, 17, 5
@@ -64,6 +70,8 @@ The Rabbit's best move is to use that goodwill for something that lasts. Ask for
 **Supportive months:** the Goat month (July 7 – August 7) and the Pig month (November 7 – December 6), your trine partners, and the Dog month (October 8 – November 6), the Rabbit's secret friend.
 
 **Careful month:** the Rooster month (September 8 – October 7), the Rabbit's clash. A good time to double-check travel plans and keep spending modest.
+
+See every month of 2027 for the Rabbit, with its clash days, on the [Rabbit horoscope 2027](/chinese-horoscope/2027/rabbit/) page.
 
 ## A note on lucky and unlucky signs
 

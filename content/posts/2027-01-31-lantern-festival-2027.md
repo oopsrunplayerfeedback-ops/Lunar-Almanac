@@ -63,3 +63,5 @@ The Lantern Festival is fixed by the calendar, not chosen for its luck, and in 2
 ## The end of the New Year
 
 After the Lantern Festival, the New Year season is over: the decorations come down, the last red envelopes are given out and normal life resumes. The next big festival on the lunar calendar is the Dragon Head Raising Day on March 9, and the full list of 2027 festivals is on the [Chinese New Year 2027](/chinese-new-year/2027/) page.
+
+Lantern Festival dates for every year from 2024 to 2035 are on our [Lantern Festival page](/festivals/lantern-festival/), and every other festival is in the [Chinese festival calendar](/festivals/).

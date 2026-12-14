@@ -29,7 +29,7 @@ The ancient name for this hour, "sunset", describes the time when the sun goes d
 
 ## Which Rooster-hour pillar do you have?
 
-The hour stem follows the day stem through a fixed rule, known as the "Five Rats" rule (五鼠遁). Find your Day Master (the stem of your day pillar) in the left column:
+The hour stem follows the day stem through a fixed rule, known as the "Five Rats" rule (五鼠遁). Find your [Day Master](/bazi/day-master/) (the stem of your day pillar) in the left column. Every hour has its own page in our guide to the [12 Chinese hours](/chinese-hours/rooster-hour/):
 
 | Day Master | Rooster-hour pillar | Ten God of the hour stem |
 | --- | --- | --- |

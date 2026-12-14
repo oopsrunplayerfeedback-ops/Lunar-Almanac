@@ -54,7 +54,7 @@ If the result has two digits, add them again. If a man gets **5**, his Kua is **
 
 ## Kua numbers by birth year, 1940–2030
 
-Remember to use the previous year if you were born before Start of Spring.
+Remember to use the previous year if you were born before Start of Spring, or let the [Kua number calculator](/kua-number/) apply the rule for you.
 
 | Kua | Men born in | Women born in |
 | --- | --- | --- |

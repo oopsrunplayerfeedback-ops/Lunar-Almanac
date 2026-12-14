@@ -37,6 +37,8 @@ Mainland China's holiday is usually three days long, with the exact days set by 
 
 The date moves because it follows the lunar calendar. In 2028 the 5th month is followed by a **leap 5th month**, but the festival stays on the first one. See [What is a leap month?](/blog/what-is-a-leap-month/) for how that works, and [Is the Chinese calendar lunar or lunisolar?](/blog/chinese-calendar-lunar-or-lunisolar/) for why festival dates move within a fixed window.
 
+Dates to 2035, with the Vietnamese and Korean dates, are on our [Dragon Boat Festival page](/festivals/dragon-boat-festival/).
+
 ## The story of Qu Yuan
 
 The festival is most often linked to **Qu Yuan** (屈原), a poet and minister of the state of Chu in the 3rd century BC. According to tradition, he was loyal to his king but was slandered and sent into exile. When he learned that Chu's capital had fallen, he drowned himself in the **Miluo River** on the 5th day of the 5th month.

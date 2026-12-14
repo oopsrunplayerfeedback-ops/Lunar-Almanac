@@ -28,7 +28,7 @@ export const TOOLS = [
 <p>The large number is the Gregorian date and the small number is the lunar day. On the first day of each lunar month the small label shows month/day, and “L” marks a leap month. A gold dot marks an auspicious Yellow Path day and a star marks a festival.</p>
 <h2>Why do the Chinese and Vietnamese calendars sometimes differ?</h2>
 <p>Both use the same astronomical rules but different time zones (UTC+8 and UTC+7). When a new moon falls between 11 pm and midnight in Vietnam, the first day of the month differs by one day. In 2007 Vietnamese Tet came one day before Chinese New Year; in 1985 the gap was a whole month (January 21 against February 20), because the leap month fell in a different place. In 2027 Korea celebrates one day after China.</p>
-<p>Browse the calendar year by year in the <a href="{base}calendar/">calendar archive</a>.</p>`,
+<p>Browse the calendar year by year in the <a href="{base}calendar/">calendar archive</a>, or see the dates of the <a href="{base}festivals/">traditional festivals</a> and the <a href="{base}solar-terms/">24 solar terms</a>.</p>`,
   },
   {
     key: "convert", path: "lunar-date-converter/",
@@ -77,7 +77,9 @@ export const TOOLS = [
 <h2>When does the BaZi year begin?</h2>
 <p>The year pillar changes at Start of Spring (around February 4), not on Chinese New Year, and the month pillar changes at each sectional solar term. That is why someone born in late January can belong to the previous BaZi year.</p>
 <h2>No birth time?</h2>
-<p>The calculator still builds the year, month and day pillars and shows what is missing.</p>`,
+<p>The calculator still builds the year, month and day pillars and shows what is missing.</p>
+<h2>BaZi reference</h2>
+<p>Read what your chart means: the <a href="{base}bazi/day-master/">ten Day Masters</a>, the <a href="{base}bazi/ten-gods/">Ten Gods</a> and all <a href="{base}bazi/pillars/">60 Jiazi pillars</a>, with their hidden stems and Na Yin. The month pillars change at the <a href="{base}solar-terms/">solar terms</a>, and the hour pillar follows the <a href="{base}chinese-hours/">12 Chinese hours</a>.</p>`,
   },
   {
     key: "lunar-age", path: "lunar-age-calculator/",
@@ -307,6 +309,33 @@ export const STATIC_PAGES = {
 <p>All explanations on this site are original summaries in our own words. Calculation libraries are listed in the <a href="{base}THIRD-PARTY-LICENSES.txt">open-source licenses</a>.</p>
 <h2>8. Limits</h2>
 <p>Almanacs differ slightly between schools and regions, and we follow one consistent set of rules. Calendar and astrology content is offered for cultural interest and reflection. It is not medical, financial, legal or psychological advice. If you spot something that looks wrong, please <a href="{base}contact/">tell us</a>.</p>`,
+  },
+  "editorial-policy/": {
+    title: "Editorial Policy: How We Write and Check Our Content", h1: "Editorial policy",
+    desc: "How {name} writes, checks and corrects its articles and reference pages: calculated data, original text, sources, AI assistance, advertising and corrections.",
+    body: `<p>{name} publishes calendars, reference pages and articles about the Chinese lunar calendar and Chinese astrology. This page explains how that content is made, what we promise and what we do not.</p>
+<h2>1. Calculated, not copied</h2>
+<p>Every date, time, pillar and rating on the site is calculated by the same open-source libraries that run our tools: lunar dates and the 24 solar terms from astronomical models, festival dates from the lunar calendar of each country's time zone, BaZi pillars from the exact moment of each solar term. Tables are generated when the site is built, so a page about the Mid-Autumn Festival and the calendar page for the same day always agree. <a href="{base}methodology/">How we calculate</a> lists the rules in detail.</p>
+<h2>2. Original text</h2>
+<ul>
+<li>Explanations, articles and summaries are written for this site in our own words. We do not copy text from other websites or books; classical works are paraphrased and cited by name.</li>
+<li>Where traditions differ between schools or regions, we say so and state which one we follow (for example, the 23rd or 24th of the twelfth month for Little New Year, or the hidden stems of the four Earth branches in BaZi).</li>
+<li>We keep folklore and belief clearly separate from fact. Old beliefs, such as some of the pentads of the solar terms, are reported as the calendar records them, not as natural history.</li>
+</ul>
+<h2>3. How we use software and AI</h2>
+<p>Drafts may be prepared with the help of AI writing tools. Nothing is published as written by a tool alone: every date, name and number in a draft is checked against our calculations before it goes online, Chinese characters and names are checked against the sources we cite, and text that cannot be verified is cut.</p>
+<h2>4. Sources</h2>
+<p>Our main references are the classical texts listed on the <a href="{base}methodology/">methodology page</a>, the documentation of the calculation libraries we use, and official sources for public holidays. Articles link to the tools and reference pages where you can check each figure for yourself.</p>
+<h2>5. What this content is, and is not</h2>
+<p>Chinese astrology, feng shui and almanac traditions are presented for cultural interest and reflection. They are not predictions, and nothing on the site is medical, financial, legal or psychological advice. We avoid fear-based language: a 'clash' or an 'inauspicious' day is explained as tradition sees it, never as a reason for alarm.</p>
+<h2>6. Updates and corrections</h2>
+<ul>
+<li>Pages with dates are regenerated several times a day, so countdowns and "next date" boxes stay current.</li>
+<li>When we correct an article, we change the text and show an "Updated" date at the top of it.</li>
+<li>If you find a mistake, please <a href="{base}contact/">write to us</a> with the page address. We check every report against our calculations.</li>
+</ul>
+<h2>7. Advertising and independence</h2>
+<p>The site is free and is supported by advertising. Advertisers have no say in what we write, ads are visually separate from the content, and we do not publish paid articles or sponsored rankings. See the <a href="{base}privacy/">privacy policy</a> for how ads use cookies.</p>`,
   },
   "privacy/": {
     title: "Privacy Policy", h1: "Privacy Policy",

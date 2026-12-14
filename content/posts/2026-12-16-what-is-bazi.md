@@ -30,7 +30,7 @@ BaZi follows the Sun, not the Moon. The year starts at Start of Spring (around F
 
 ## The Day Master
 
-If the stems and branches are new to you, start with our [beginner's guide to heavenly stems and earthly branches](/blog/heavenly-stems-and-earthly-branches/). The stem of your day pillar is called the **Day Master (日主)**. It represents you, and the whole chart is read in relation to it. There are ten possible Day Masters, two for each element:
+If the stems and branches are new to you, start with our [beginner's guide to heavenly stems and earthly branches](/blog/heavenly-stems-and-earthly-branches/). The stem of your day pillar is called the **Day Master (日主)**. It represents you, and the whole chart is read in relation to it. There are [ten possible Day Masters](/bazi/day-master/), two for each element:
 
 - **Jia** (yang Wood, a tall tree) and **Yi** (yin Wood, a flower or vine);
 - **Bing** (yang Fire, the sun) and **Ding** (yin Fire, a candle);
@@ -48,7 +48,7 @@ Every other character in the chart is compared with the Day Master through the [
 2. **Which elements are missing or overwhelming?** For example, a Fire Day Master born in winter, with lots of Water, is usually considered weak.
 3. **Which elements would bring balance?** These are the "useful" elements, and they guide advice about careers, colors and timing.
 
-The relationships between the Day Master and the other characters are named as the **Ten Gods**: Resource, Wealth, Officer, Output and Companion, each in a yin and a yang form. Each one has a meaning, such as Wealth for money and Officer for career or discipline.
+The relationships between the Day Master and the other characters are named as the **Ten Gods**: Resource, Wealth, Officer, Output and Companion, each in a yin and a yang form. Each one has a meaning, such as Wealth for money and Officer for career or discipline. Our [Ten Gods guide](/bazi/ten-gods/) explains all ten.
 
 ## Hidden stems
 
