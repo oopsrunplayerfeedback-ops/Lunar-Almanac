@@ -62,4 +62,4 @@ December 25, 2026 is one of the best days of the month for moving house, rated "
 
 ## Find days that don't clash with you
 
-The [auspicious days finder](/auspicious-days/) can do this automatically. Add a birth profile, tick **"Exclude zodiac clashes from recommendations"**, and clash days will be skipped in the best-day list and marked in the full calendar. Each [daily calendar page](/calendar/2026/12/) also shows the day's clash.
+The [auspicious days finder](/auspicious-days/) can do this automatically. Add a birth profile, tick **"Exclude zodiac clashes from recommendations"**, and clash days will be skipped in the best-day list and marked in the full calendar. Open the [December calendar](/calendar/2026/12/) and select a date to see its clash.

@@ -62,6 +62,6 @@ Days in bold are rated "Very good". Each day also clashes with one zodiac animal
 
 1. Start with the activity, not the day. A date that suits a wedding may not suit travel.
 2. Rule out days that clash with your zodiac animal, or with the animal of the main person involved.
-3. If you must act on a weaker day, start during one of its six lucky hours. Every day has them, and they are listed on each [daily calendar page](/calendar/2026/12/).
+3. If you must act on a weaker day, start during one of its six lucky hours. Every day has them: open the [December calendar](/calendar/2026/12/) and select a date to see its lucky hours.
 
 For a day-by-day view of the whole month, open the [Chinese calendar](/chinese-calendar/) and tap any date.

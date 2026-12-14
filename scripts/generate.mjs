@@ -212,7 +212,7 @@ ${body}
 <p class="small">Calendar, astrology and divination content is for cultural interest and reflection only. It is not medical, financial or legal advice.</p>
 <p class="small">© ${NOW_Y} ${esc(NAME)} · <a href="${u("THIRD-PARTY-LICENSES.txt")}">Open-source licenses</a></p>
 </div></footer>
-<script>(function(){var t=new Date(),y=t.getFullYear();if(y<${Y0}||y>${Y1})return;var M=${JSON.stringify(MONTHS)},p=function(n){return(n<10?"0":"")+n};var c=null;try{c=JSON.parse(localStorage.getItem("luckyalmanac:calendar"))}catch(e){}var ds=y+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());document.querySelectorAll("[data-today-link]").forEach(function(a){a.href=c&&c!==${JSON.stringify(CAL)}?"${u("chinese-calendar/")}?d="+ds:"${u("calendar/")}"+ds.replace(/-/g,"/")+"/";a.textContent=a.getAttribute("data-today-link").replace("{d}",M[t.getMonth()]+" "+t.getDate()+", "+y)});document.querySelectorAll("[data-countdown]").forEach(function(el){var d=Math.ceil((Date.parse(el.getAttribute("data-countdown")+"T00:00:00")-t)/864e5);el.textContent=d>1?d+" days to go":d===1?"Tomorrow!":d===0?"It's today!":"This date has passed."})})();</script>
+<script>(function(){var t=new Date(),y=t.getFullYear();if(y<${Y0}||y>${Y1})return;var M=${JSON.stringify(MONTHS)},p=function(n){return(n<10?"0":"")+n};var c=null;try{c=JSON.parse(localStorage.getItem("luckyalmanac:calendar"))}catch(e){}var ds=y+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());document.querySelectorAll("[data-today-link]").forEach(function(a){a.href=c&&c!==${JSON.stringify(CAL)}?"${u("chinese-calendar/")}?d="+ds:"${u("calendar/")}"+ds.replace(/-/g,"/")+"/";a.textContent=a.getAttribute("data-today-link").replace("{d}",M[t.getMonth()]+" "+t.getDate()+", "+y)});var today=Date.UTC(y,t.getMonth(),t.getDate());document.querySelectorAll("[data-countdown]").forEach(function(el){var q=el.getAttribute("data-countdown").split("-"),d=Math.round((Date.UTC(+q[0],q[1]-1,+q[2])-today)/864e5);el.textContent=d>1?d+" days to go":d===1?"Tomorrow!":d===0?"It's today!":"This date has passed."})})();</script>
 ${VC ? VISITORS : ""}
 ${app ? `<script>window.TC={name:${JSON.stringify(NAME)},base:${JSON.stringify(BASE)},page:${JSON.stringify(app)},y0:${Y0},y1:${Y1},cal:${JSON.stringify(CAL)}};</script>\n${CAL_KEYS.has(app) ? `<script src="${u("assets/cal.js")}?v=${V_CAL}" defer></script>` : `<script src="${u("assets/app.js")}?v=${V_JS}" defer></script>`}` : ""}
 </body></html>`;
@@ -371,12 +371,21 @@ function icsMonthFile(A, y, m, events) {
   fs.writeFileSync(path.join(OUT, f), L.icsCalendar(events, { name: `${NAME}: ${A.short} days, ${MONTHS[m - 1]} ${y}`, stamp: ICS_STAMP }));
   return f;
 }
+// The summary names the top score and every day that reaches it, so it never ranks tied days above each other.
+function topLine(good, mn) {
+  if (!good.length) return "";
+  const top = Math.max(...good.map((x) => x.s)), best = good.filter((x) => x.s === top), pts = `${top > 0 ? "+" : ""}${top}`;
+  const list = best.map((x) => `${mn} ${x.info.d}`), and = list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0];
+  if (good.length === 1) return ` It scores ${pts}.`;
+  if (best.length === good.length) return ` All ${good.length} recommended dates scored ${pts}.`;
+  return best.length === 1 ? ` Highest-scoring day: ${and} (${pts}).` : ` Highest-scoring days: ${and} (${pts} each).`;
+}
 function luckyPage(act, y, m) {
   const A = ACT[act], days = L.findDays(L.iso(y, m, 1), dim(y, m), act, null, CAL);
   const good = days.filter((x) => x.s >= 2), bad = days.filter((x) => x.s <= -3), mn = MONTHS[m - 1], low = A.short.toLowerCase();
   const pm = m === 1 ? [y - 1, 12] : [y, m - 1], nm = m === 12 ? [y + 1, 1] : [y, m + 1];
   const body = `
-<p>${mn} ${y} has <b>${good.length} good day${good.length === 1 ? "" : "s"}</b> for ${low} by the common almanac rules${good.length ? `; the best ${good.length > 1 ? "are" : "is"} ${[...good].sort((a, b) => b.s - a.s).slice(0, 3).sort((a, b) => a.info.d - b.info.d).map((x) => `${mn} ${x.info.d}`).join(", ")}` : ""}.</p>
+<p>${mn} ${y} has <b>${good.length} good day${good.length === 1 ? "" : "s"}</b> for ${low} by the common almanac rules.${topLine(good, mn)}</p>
 ${good.length ? `<div class="daylist">${good.map((x) => { const I = x.info, v = L.verdict(x.s), hrs = L.AL.auspiciousHours(I.date, { lang: "en" }).hours.filter((h) => h.auspicious).map(range).join(", "); return `<div class="dayrow ${v.c}"><div class="dr-date"><b>${dayLink(y, m, I.d, `${WEEKDAYS[I.wd]}, ${mn} ${I.d}, ${y}`)}</b><span>Lunar ${lunarShort(I.lunar)} · ${I.dp.label} · clashes with ${I.clash.name}</span><span class="small">Lucky hours: ${hrs}</span>${addCal(luckyEvent(A, I, hrs), A)}</div><div class="dr-score">${pill(v)}<small>${x.s > 0 ? "+" : ""}${x.s} pts</small></div>${why(x)}</div>`; }).join("")}</div>
 <p class="addall"><a class="btn ghost" href="${u(icsMonthFile(A, y, m, good.map((x) => luckyEvent(A, x.info, L.AL.auspiciousHours(x.info.date, { lang: "en" }).hours.filter((h) => h.auspicious).map(range).join(", ")))))}" rel="nofollow">Download all ${good.length} days (.ics)</a> <span class="small muted">One file for Apple Calendar or Outlook; Google Calendar can import it under Settings → Import. Dates follow the ${CAL_NAME}.</span></p>` : `<p class="card">No day reaches “Good” this month. Try the month before or after.</p>`}
 <section class="card"><h2>Days to avoid</h2><p>${bad.length ? bad.map((x) => dayLink(y, m, x.info.d, `${mn} ${x.info.d}`)).join(", ") : "No strongly unfavorable days."}</p></section>
@@ -504,7 +513,11 @@ const moonInRange = (y) => y >= MOON0 && y <= MOON1;
 // Fills in "your time" for every [data-utc] element (the visitor's own time zone, with the year). Without
 // JavaScript the UTC time written in the page stays. [data-next] holds several upcoming times: the first one
 // still ahead is shown, so the box stays right between daily rebuilds; [data-next-text] does the same for a text (the distance).
-const LOCAL_TIMES = `<script>(function(){try{var now=Date.now();document.querySelectorAll("[data-next]").forEach(function(e){var l=e.getAttribute("data-next").split(" ");for(var i=0;i<l.length;i++)if(Date.parse(l[i])>now){e.setAttribute("data-utc",l[i]);break}});document.querySelectorAll("[data-next-text]").forEach(function(e){var l=e.getAttribute("data-next-text").split(";");for(var i=0;i<l.length;i++){var p=l[i].split("|");if(Date.parse(p[0])>now){e.textContent=p[1];break}}});document.querySelectorAll("[data-utc]").forEach(function(e){var z=e.getAttribute("data-zone"),o={weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"};if(z)o.timeZone=z;else o.timeZoneName="short";e.textContent=(e.getAttribute("data-pre")||"")+new Date(e.getAttribute("data-utc")).toLocaleString("en-US",o)+(e.getAttribute("data-suf")||"")})}catch(e){}})();</script>`;
+// Moon times in the visitor's time zone. Boxes with data-next hold the coming moons in order: one update function
+// picks the first that has not passed, for every box and the distance text alike, so they always show the same moon.
+// It runs on load, again the moment the shown moon passes (a timer, rechecked at least every hour, since timers in a
+// background tab can be late), and whenever the tab becomes visible again.
+const LOCAL_TIMES = `<script>(function(){var T=0;function upd(){try{var now=Date.now(),soon=Infinity;document.querySelectorAll("[data-next]").forEach(function(e){var l=e.getAttribute("data-next").split(" ");for(var i=0;i<l.length;i++){var x=Date.parse(l[i]);if(x>now){e.setAttribute("data-utc",l[i]);if(x<soon)soon=x;break}}});document.querySelectorAll("[data-next-text]").forEach(function(e){var l=e.getAttribute("data-next-text").split(";");for(var i=0;i<l.length;i++){var p=l[i].split("|");if(Date.parse(p[0])>now){e.textContent=p[1];break}}});document.querySelectorAll("[data-utc]").forEach(function(e){var z=e.getAttribute("data-zone"),o={weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"};if(z)o.timeZone=z;else o.timeZoneName="short";e.textContent=(e.getAttribute("data-pre")||"")+new Date(e.getAttribute("data-utc")).toLocaleString("en-US",o)+(e.getAttribute("data-suf")||"")});clearTimeout(T);if(soon<Infinity)T=setTimeout(upd,Math.min(soon-now+1000,36e5))}catch(e){}}upd();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")upd()});addEventListener("pageshow",upd);addEventListener("focus",upd)})();</script>`;
 const kmMi = (km) => `${Math.round(km).toLocaleString("en-US")} km (${Math.round(km / 1.609344).toLocaleString("en-US")} mi)`;
 const NASA_SAFETY = "https://science.nasa.gov/eclipses/safety/", NASA_ECLIPSES = "https://science.nasa.gov/eclipses/future-eclipses/";
 const tblRegion = (label, html, cls = "") => `<div class="tblwrap${cls ? " " + cls : ""}" tabindex="0" role="region" aria-label="${esc(label)}">${html}</div>`;
@@ -751,12 +764,25 @@ function tocBox(html) {
   const hs = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, t]) => [id, t.replace(/<[^>]+>/g, "")]);
   return hs.length >= 4 ? `<details class="toc" open><summary>On this page <small>${hs.length} sections</small></summary><ol>${hs.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></details><script>if(matchMedia("(max-width:600px)").matches)document.querySelectorAll("details.toc").forEach(function(d){d.open=false})</script>\n` : "";
 }
+// Later list pages get a description of their own, made from the titles of the articles they list, so that no two
+// list pages share one. It names as many titles as fit in about 155 characters.
+function listDesc(list, n) {
+  const head = `Articles, page ${n}: `, titles = list.map((P) => P.title.replace(/[.:!?]+$/, ""));
+  let used = [];
+  for (const t of titles) {
+    const rest = titles.length - used.length - 1, tail = rest ? `, and ${rest} more.` : ".";
+    if ((head + [...used, t].join("; ") + tail).length > 155 && used.length) break;
+    used.push(t);
+  }
+  const rest = titles.length - used.length;
+  return head + used.join("; ") + (rest ? `, and ${rest} more.` : ".");
+}
 function blogPages() {
   const all = BLOG.published, pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
   for (let n = 1; n <= pages; n++) {
     const list = all.slice((n - 1) * PER_PAGE, n * PER_PAGE), p = n === 1 ? "blog/" : `blog/page/${n}/`;
     page({ p, map: "blog", lastmod: newestModified(list), title: n === 1 ? "Articles: Lunar Calendar, Lucky Days & Chinese Astrology" : `Articles – Page ${n}`, h1: n === 1 ? "Articles" : `Articles – Page ${n}`,
-      desc: "Guides to the lunar calendar, auspicious days and hours, Chinese New Year, the zodiac, Zi Wei Dou Shu, BaZi and the I Ching, in plain English.",
+      desc: n === 1 ? "Guides to the lunar calendar, auspicious days and hours, Chinese New Year, the zodiac, Zi Wei Dou Shu, BaZi and the I Ching, in plain English." : listDesc(list, n),
       lead: n === 1 ? "Plain-English guides to the lunar calendar and Chinese astrology, with links to the tools that put them into practice." : "",
       body: (list.length ? `<div class="posts">${list.map((P, i) => postCard(P, i === 0)).join("")}</div>` : `<p class="card">No articles yet.</p>`) +
         (pages > 1 ? `<nav class="pager"><span>${n > 1 ? `<a href="${u(n === 2 ? "blog/" : `blog/page/${n - 1}/`)}">← Newer</a>` : ""}</span><span>Page ${n} of ${pages}</span><span>${n < pages ? `<a href="${u(`blog/page/${n + 1}/`)}">Older →</a>` : ""}</span></nav>` : ""),

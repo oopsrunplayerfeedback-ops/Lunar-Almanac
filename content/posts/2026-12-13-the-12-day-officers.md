@@ -65,4 +65,4 @@ For example, December 1, 2026 has the Open officer, which favors weddings, but i
 
 ## Try it
 
-The [auspicious days finder](/auspicious-days/) combines all of these factors for the activity you choose, and explains each score in plain English. Each [daily calendar page](/calendar/2026/12/) also shows the officer and what it favors.
+The [auspicious days finder](/auspicious-days/) combines all of these factors for the activity you choose, and explains each score in plain English. Open the [December calendar](/calendar/2026/12/) and select a date to see its officer and what it favors.
