@@ -34,7 +34,7 @@ What matters more than the amount is the number:
 
 - **Choose even amounts.** Good things come in pairs, and odd amounts are associated with the money given at funerals.
 - **Avoid 4.** The word for four, *sì* (四), sounds like the word for death, *sǐ* (死). No 4, 40 or 400.
-- **8 is the favorite.** *Bā* (八) sounds like *fā* (發), "to prosper". Amounts like 8, 88 or 168 are popular; 168 is read as *yī lù fā*, "prosperity all the way".
+- **8 is the favorite.** *Bā* (八) sounds like *fā* (發), "to prosper". Amounts like 8, 88 or 168 are popular; 168 is read as *yī lù fā*, "prosperity all the way". Read more in [Chinese lucky numbers](/blog/chinese-lucky-numbers/).
 - **6 is good too.** It's linked with things going smoothly, as in the saying *liù liù dà shùn* (六六大順), "smooth in everything".
 
 ## New notes only

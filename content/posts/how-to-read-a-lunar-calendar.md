@@ -45,4 +45,4 @@ On our [Chinese calendar](/chinese-calendar/), each day shows:
 | Gold dot | An auspicious Yellow Path day |
 | Star | A festival |
 
-Tap any day to see its pillars, lucky hours, day officer and what the almanac suggests doing or avoiding. If your family follows the Vietnamese or Korean calendar, switch the calendar at the top of the page: the rules are the same, but the dates can occasionally differ by a day.
+Tap any day to see its pillars, lucky hours, day officer and what the almanac suggests doing or avoiding. If your family follows the Vietnamese or Korean calendar, switch the calendar at the top of the page: the rules are the same, but the dates can occasionally differ by a day. Why "lunar" calendars still keep pace with the seasons is explained in [Is the Chinese calendar lunar or lunisolar?](/blog/chinese-calendar-lunar-or-lunisolar/).

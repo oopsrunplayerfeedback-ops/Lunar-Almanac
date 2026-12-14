@@ -66,7 +66,7 @@ If you are in a Ben Ming Nian and feel nervous, you don't need to change anythin
 
 ## Is it different from "offending Tai Sui"?
 
-Yes, and the two ideas are often mixed up. **Ben Ming Nian** applies to **one sign only**, the Goat. **Offending Tai Sui** (犯太岁, *fàn tài suì*) is a wider idea: signs whose branch conflicts with the year's branch. In 2027, four signs are affected: Goat, Ox, Dog and Rat. The Goat is therefore doubly "highlighted". Our guide to [Tai Sui 2027](/blog/tai-sui-2027/) explains each relationship, and the [Year of the Fire Goat](/blog/year-of-the-fire-goat-2027/) gives the full year overview.
+Yes, and the two ideas are often mixed up. **Ben Ming Nian** applies to **one sign only**, the Goat. **Offending Tai Sui** (犯太岁, *fàn tài suì*) is a wider idea: signs whose branch conflicts with the year's branch. In 2027, four signs are affected: Goat, Ox, Dog and Rat. The Goat is therefore doubly "highlighted". Our guide to [Tai Sui 2027](/blog/tai-sui-2027/) explains each relationship, and the [Year of the Fire Goat](/blog/year-of-the-fire-goat-2027/) gives the full year overview. For month-by-month notes for Goat-born people, see the [Chinese horoscope 2027 for the Dragon, Snake, Horse and Goat](/blog/chinese-horoscope-2027-dragon-snake-horse-goat/).
 
 ## A practical approach to the year
 

@@ -67,4 +67,4 @@ The almanac uses the elements every day. Each day has a stem and branch, and its
 
 ## Find your elements
 
-The [BaZi calculator](/bazi/) shows all eight characters of your chart and counts how many of each element you have. For a quick look at your year animal and element, use the [Chinese zodiac](/chinese-zodiac/) tool.
+The [BaZi calculator](/bazi/) shows all eight characters of your chart and counts how many of each element you have. For a quick look at your year animal and element, use the [Chinese zodiac](/chinese-zodiac/) tool. The elements also decide the [lucky colors for 2027](/blog/chinese-new-year-lucky-colors-2027/) and the element of each [feng shui Kua number](/blog/feng-shui-kua-number/).

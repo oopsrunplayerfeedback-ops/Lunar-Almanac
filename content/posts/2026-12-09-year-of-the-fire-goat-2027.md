@@ -70,4 +70,4 @@ The **Pig, Rabbit and Horse** are the Goat's natural allies and are expected to 
 
 Popular guides commonly list these for Goat-born people: lucky colors green, red and purple; lucky numbers 2 and 7; and lucky flowers carnation and primrose. These come from folk tradition rather than the classical almanac, so treat them as fun extras.
 
-See dates, festivals and Tai Sui details on our [Chinese New Year 2027](/chinese-new-year/2027/) page, or read more about the [Goat sign](/chinese-zodiac/goat/).
+See dates, festivals and Tai Sui details on our [Chinese New Year 2027](/chinese-new-year/2027/) page, or read more about the [Goat sign](/chinese-zodiac/goat/). Expecting a baby this year? See [Fire Goat babies born in 2027](/blog/fire-goat-babies-2027/). Getting ready for the festival? Read [Chinese New Year taboos](/blog/chinese-new-year-taboos/) and the [lucky colors for 2027](/blog/chinese-new-year-lucky-colors-2027/).

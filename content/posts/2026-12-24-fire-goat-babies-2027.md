@@ -83,7 +83,7 @@ What matters in practice: **please don't plan, delay or time a birth for the zod
 
 ## Lunar age: your baby is already one
 
-Traditional Chinese age counting gives a newborn an age of **one at birth**, and everyone gains a year at Chinese New Year. A baby born in March 2027 is age 1 immediately and turns 2 at the New Year on **January 26, 2028**, even though they are only about ten months old. You can check any date with the [lunar age calculator](/lunar-age-calculator/).
+Traditional Chinese age counting gives a newborn an age of **one at birth**, and everyone gains a year at Chinese New Year. A baby born in March 2027 is age 1 immediately and turns 2 at the New Year on **January 26, 2028**, even though they are only about ten months old. You can check any date with the [lunar age calculator](/lunar-age-calculator/). Our guide [What is my lunar age?](/blog/what-is-my-lunar-age/) explains the rule in full.
 
 ## BaZi: the whole chart, not just the year
 
@@ -98,7 +98,7 @@ Tradition has no rule that says so. Goat years are described as gentle and famil
 Use the table above. A baby born on February 4 or 5 is a Horse in the everyday zodiac and has a Goat year pillar in BaZi. Neither is "more correct": they are two different systems for two different purposes.
 
 **Can I tell the baby's sex with the Chinese gender calendar?**
-Some families use the [Chinese gender calendar](/chinese-gender-calendar/) for fun. It is a folk chart, not a medical test. A blood test (NIPT) and ultrasound scans are the reliable ways to know.
+Some families use the [Chinese gender calendar](/chinese-gender-calendar/) for fun; our guide to the [Chinese gender calendar 2027](/blog/chinese-gender-calendar-2027/) shows how to read it. It is a folk chart, not a medical test. A blood test (NIPT) and ultrasound scans are the reliable ways to know.
 
 **Do Fire Goats have a special fate?**
 No. Fire Goat is a description of the year's element and animal, which tradition links with warmth and creativity. It doesn't describe any individual's destiny.

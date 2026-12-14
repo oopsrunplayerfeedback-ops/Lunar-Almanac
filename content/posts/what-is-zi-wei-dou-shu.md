@@ -46,7 +46,7 @@ If the Life palace has no major star, it is called "empty". Practitioners then b
 | Strength | Detailed picture of each life area | Elemental balance and timing |
 | Birth time | Essential | Recommended (6 characters without it) |
 
-Many practitioners use both: BaZi to understand the elemental balance, and Zi Wei to see how it plays out in career, relationships and wealth. You can read about the other system in [What is BaZi?](/blog/what-is-bazi/). For the elements both systems share, see [the five elements in Chinese astrology](/blog/five-elements-chinese-astrology/).
+Many practitioners use both: BaZi to understand the elemental balance, and Zi Wei to see how it plays out in career, relationships and wealth. You can read about the other system in [What is BaZi?](/blog/what-is-bazi/). For a deeper side-by-side comparison, see [Zi Wei Dou Shu vs BaZi](/blog/zi-wei-dou-shu-vs-bazi/). For the elements both systems share, see [the five elements in Chinese astrology](/blog/five-elements-chinese-astrology/).
 
 ## Luck periods and yearly readings
 
