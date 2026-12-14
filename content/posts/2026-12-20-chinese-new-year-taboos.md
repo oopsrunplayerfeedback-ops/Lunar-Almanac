@@ -31,7 +31,7 @@ Many "taboos" are really reasons to get a job done *before* the festival:
 - **Pay your debts.** Starting the year owing money is thought to set the pattern for the whole year, so people settle accounts before the eve.
 - **Buy new clothes and shoes before the festival**, ready to wear on the first day. Many people also finish repairs and buy their red envelopes and decorations ahead of time.
 
-For a full week-by-week plan, see our [Chinese New Year 2027 page](/chinese-new-year/2027/).
+For a full week-by-week plan, see the [Chinese New Year preparation timeline](/blog/chinese-new-year-preparation-timeline/), and for the festival itself, our guide to [Chinese New Year 2027](/blog/chinese-new-year-2027/).
 
 ## The main taboos and the reason behind them
 
@@ -81,7 +81,7 @@ The same wordplay shapes gift-giving, and it matters more than most people expec
 | Sets of four | *Sì* (四) sounds like *sǐ* (死, death) |
 | A green hat | A fixed idiom for a cheated husband (*dài lǜ mào*, 戴绿帽) |
 
-Safe, welcome gifts include **oranges and tangerines** (in pairs or sets of eight), tea, quality snacks, fruit baskets and wine. Wrap them in red, and avoid sets of four.
+Safe, welcome gifts include **oranges and tangerines** (in pairs or sets of eight), tea, quality snacks, fruit baskets and wine. Wrap them in red, and avoid sets of four. Why 8 is welcome and 4 is not is explained in [Chinese lucky numbers](/blog/chinese-lucky-numbers/).
 
 ## Red envelope taboos
 
@@ -91,6 +91,8 @@ Red envelopes (*hóngbāo*, 红包) have taboos of their own:
 - **Avoid amounts with a 4.** Even amounts, and amounts with 6 or 8, are preferred.
 - **Use new, crisp notes**, not creased or torn ones.
 - **Give and receive with both hands.** Many people don't open an envelope in front of the giver.
+
+For amounts and who gives to whom, see [Red envelope etiquette](/blog/red-envelope-etiquette/).
 
 ## A day-by-day guide for 2027
 
@@ -111,7 +113,7 @@ Day 3 is the one most often missed: some families avoid visiting because a "red 
 - **First visitor (Vietnam and parts of southern China).** In Vietnamese Tet, the first person to enter the home in the new year is said to bring that year's luck, so families invite someone whose zodiac sign and character they consider fortunate.
 - **Vegetarian first day.** Some Buddhist families eat vegetarian food on day one and avoid killing any animal.
 - **Fireworks and noise.** Firecrackers are traditionally used to scare off the monster Nian, but many cities now restrict or ban them.
-- **Weddings and funerals.** Many people avoid attending a funeral in the first few days of the year, and many avoid scheduling a wedding then. The [auspicious days tool](/auspicious-days/) shows which dates work better for a wedding.
+- **Weddings and funerals.** Many people avoid attending a funeral in the first few days of the year, and many avoid scheduling a wedding then. See [how to choose a wedding date](/blog/how-to-choose-a-wedding-date/) and the [best wedding dates in 2027](/blog/best-wedding-dates-2027/) for dates that work better.
 
 ## Which taboos are worth keeping?
 

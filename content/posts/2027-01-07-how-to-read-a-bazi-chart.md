@@ -78,4 +78,4 @@ These five steps give you the frame: who you are in the chart, what's strong, wh
 
 ## Read your own chart
 
-Enter your birth date, time and place in the [BaZi calculator](/bazi/). It shows your four pillars, hidden stems, Ten Gods and luck pillars with plain-English notes, so you can follow the same five steps on your own chart.
+Enter your birth date, time and place in the [BaZi calculator](/bazi/). It shows your four pillars, hidden stems, Ten Gods and luck pillars with plain-English notes, so you can follow the same five steps on your own chart. For the arithmetic behind step 5, see [how to calculate the luck-pillar starting age](/blog/bazi-luck-pillars-starting-age/), and check your birth time first with [true solar time and daylight saving in BaZi](/blog/bazi-true-solar-time-daylight-saving/).

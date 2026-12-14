@@ -23,14 +23,15 @@ export function frontMatter(text) {
   return { data, body: m[2] };
 }
 
-/** Markdown to HTML. link(url) rewrites site links such as "/lunar-date-converter/"; img(src) rewrites image paths. */
+/** Markdown to HTML. link(url) rewrites site links such as "/lunar-date-converter/" (null keeps the link text without a link); img(src) rewrites image paths. */
 export function markdown(md, { link = (u) => u, img = (u) => u } = {}) {
   const inline = (t) => {
     const codes = [];
     t = t.replace(/`([^`]+)`/g, (_, c) => `\u0000${codes.push(esc(c)) - 1}\u0000`);
     t = esc(t);
     t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => `<img src="${esc(img(u))}" alt="${a}" loading="lazy">`);
-    t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, a, u) => { const ext = /^https?:\/\//.test(u); return `<a href="${esc(ext ? u : link(u))}"${ext ? ' rel="noopener"' : ""}>${a}</a>`; });
+    // link() may return null for a link that should stay plain text for now (a post that is not published yet).
+    t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, a, u) => { const ext = /^https?:\/\//.test(u), href = ext ? u : link(u); return href === null ? a : `<a href="${esc(href)}"${ext ? ' rel="noopener"' : ""}>${a}</a>`; });
     t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
     return t.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
   };

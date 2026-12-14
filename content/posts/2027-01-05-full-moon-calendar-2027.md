@@ -53,4 +53,4 @@ Each month of the Chinese calendar starts at the new moon, so the full moon land
 
 ## See every phase
 
-The [2027 moon calendar](/moon-calendar/2027/) lists every new moon, quarter and full moon of the year, with times for New York and Toronto, Los Angeles, London, Sydney and your own time zone.
+The [2027 moon calendar](/moon-calendar/2027/) lists every new moon, quarter and full moon of the year, with times for New York and Toronto, Los Angeles, London, Sydney and your own time zone. Two festivals fall on full-moon nights later in the year: the [Mid-Autumn Festival](/blog/mid-autumn-festival-2027/) and, close to the June full moon, the [Dragon Boat Festival](/blog/dragon-boat-festival-2027/).

@@ -61,4 +61,4 @@ You can also convert dates in any of the three calendars with the [lunar date co
 
 **Why is Seollal on February 7, 2027?** The new moon that starts the year falls just before midnight on February 6 in China time (around 23:56), which is already after midnight on February 7 in Korea.
 
-**Does my Chinese zodiac animal change?** Only if you were born between two different New Year dates, as in early 1985 for Vietnam. Our guide to the [12 zodiac animals](/blog/chinese-zodiac-animals-in-order/) explains how the years are counted.
+**Does my Chinese zodiac animal change?** Only if you were born between two different New Year dates, as in early 1985 for Vietnam. Our guide to the [12 zodiac animals](/blog/chinese-zodiac-animals-in-order/) explains how the years are counted. For how both calendars combine the Moon and the Sun, see [Is the Chinese calendar lunar or lunisolar?](/blog/chinese-calendar-lunar-or-lunisolar/).

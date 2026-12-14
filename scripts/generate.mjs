@@ -725,6 +725,11 @@ const postDate = (P) => fmtLong(P.publishedAt.slice(0, 10));
 const imgFile = (f) => `blog/images/${String(f).replace(/^\/?(blog\/)?images\//, "")}`;
 const imgUrl = (f) => u(imgFile(f));
 const siteLink = (href) => (href.startsWith("/") && !href.startsWith("//") ? u(href.slice(1)) : href);
+// Links between articles can be written before the target is live. A link to a scheduled post stays plain
+// text until the build after that post's publish time, so a published page never links to a missing page.
+const SCHEDULED_SLUGS = new Set(BLOG.scheduled.map((P) => P.slug));
+const scheduledTarget = (href) => { const m = /^\/blog\/([a-z0-9-]+)\/?$/.exec(href); return m && SCHEDULED_SLUGS.has(m[1]) ? m[1] : null; };
+const postLink = (href) => (scheduledTarget(href) ? null : siteLink(href));
 const TOOL_NAME = Object.fromEntries(TOOLS.map((t) => [t.path, nm(t.h1)]));
 function postCard(P, eager = false) {
   return `<a class="post-card${P.image ? "" : " noimg"}" href="${u(postPath(P))}">${P.image ? `<img src="${imgUrl(P.image)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="630">` : ""}<span class="pc-body"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time><b>${esc(P.title)}</b><span>${esc(P.description)}</span></span></a>`;
@@ -755,7 +760,7 @@ function blogPages() {
       crumbs: n === 1 ? [] : [["blog/", "Articles"]] });
   }
   all.forEach((P, i) => {
-    const html = markdown(P.body, { link: siteLink, img: imgUrl }), tp = P.tool ? TOOL_PATHS[P.tool] : null;
+    const html = markdown(P.body, { link: postLink, img: imgUrl }), tp = P.tool ? TOOL_PATHS[P.tool] : null;
     const newer = all[i - 1], older = all[i + 1], more = all.filter((x) => x !== P).slice(0, 3);
     const mins = Math.max(1, Math.round(P.words / 220)), mod = postModified(P), updated = mod !== P.publishedAt;
     const body = `<article class="card prose post">
@@ -940,8 +945,12 @@ function postBuildChecks() {
     if (got.join() !== dates.join()) errors.push(`${f}: the calendar file does not match the days on its page`);
   }
   for (const P of BLOG.published) for (const m of P.body.matchAll(/\]\((\/[^)\s#?]*)/g)) {
+    if (scheduledTarget(m[1])) continue; // shown as plain text until that post is published
     const h = m[1].slice(1); if (!exists(h === "" || h.endsWith("/") || /\.[a-z0-9]+$/i.test(h) ? h : h + "/")) warnings.push(`${P.file}: link ${m[1]} leads to no page`);
   }
+  // Scheduled posts too: a link to an article that does not exist at all (a typo in the slug).
+  const allSlugs = new Set([...BLOG.published, ...BLOG.scheduled].map((P) => P.slug));
+  for (const P of BLOG.scheduled) for (const m of P.body.matchAll(/\]\(\/blog\/([^)\s#?/]+)\/?\)/g)) if (!allSlugs.has(m[1])) warnings.push(`${P.file}: link /blog/${m[1]}/ names no article`);
   const home = fs.readFileSync(fileOf(""), "utf8");
   if (PREVIEW && (!home.includes('content="noindex') || fs.existsSync(path.join(OUT, "sitemap.xml")))) errors.push("preview build is not hidden from search engines");
   if (!PREVIEW && home.includes('content="noindex')) errors.push("production home page is marked noindex");
