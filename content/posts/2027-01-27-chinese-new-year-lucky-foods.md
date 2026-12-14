@@ -68,4 +68,4 @@ The same lunar New Year is celebrated with different dishes elsewhere:
 
 ## Plan your feast
 
-Our guide to [Chinese New Year 2027](/blog/chinese-new-year-2027/) walks through all fifteen days of the festival with their dates and customs, and the [Chinese New Year 2027](/chinese-new-year/2027/) page has the year's festival dates at a glance.
+Our guide to [Chinese New Year 2027](/blog/chinese-new-year-2027/) walks through all fifteen days of the festival with their dates and customs, and the [Chinese New Year 2027](/chinese-new-year/2027/) page has the year's festival dates at a glance. Before the guests arrive, read up on the [Chinese New Year taboos](/blog/chinese-new-year-taboos/) and the [lucky colors for 2027](/blog/chinese-new-year-lucky-colors-2027/).

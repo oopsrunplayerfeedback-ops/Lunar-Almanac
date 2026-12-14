@@ -65,7 +65,7 @@ These are only estimates. If your conception date lands near the start or end of
 
 No better than a coin toss. A study of more than 2.8 million births in Sweden, published in 2010, compared the chart with real outcomes and found it right about 50% of the time. Several versions of the chart also circulate online, and they don't all agree. We use the common Chinese version, known as the Qing palace chart (清宮表).
 
-The reliable ways to find out are medical: a blood test (NIPT) from around 10 weeks, or the ultrasound scan in mid-pregnancy. Treat the chart as a bit of family fun and a nice conversation with grandparents who remember it.
+The reliable ways to find out are medical: a blood test (NIPT) from around 10 weeks, or the ultrasound scan in mid-pregnancy. Treat the chart as a bit of family fun and a nice conversation with grandparents who remember it. If your baby is due in 2027, see [Fire Goat babies](/blog/fire-goat-babies-2027/) for which zodiac sign they will have.
 
 ## Read your square
 

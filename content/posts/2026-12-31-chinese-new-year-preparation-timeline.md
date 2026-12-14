@@ -61,7 +61,7 @@ The rhyme ends with "stay up all night on the 30th". In 2027 the 12th month has 
 
 ## New Year's Day: Saturday, February 6
 
-Put on new clothes, greet elders first, and avoid sweeping, arguing and breaking things. Korean families celebrate Seollal one day later, on February 7.
+Put on new clothes, ideally in one of the [lucky colors for 2027](/blog/chinese-new-year-lucky-colors-2027/), greet elders first, and avoid sweeping, arguing and breaking things. Our list of [Chinese New Year taboos](/blog/chinese-new-year-taboos/) explains each custom. Korean families celebrate Seollal one day later, on February 7.
 
 ## Pick your own good days
 
