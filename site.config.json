@@ -7,6 +7,7 @@
   "adsenseClient": "ca-pub-2769577563100568",
   "clarityId": "ztdrl674di",
   "visitorCounter": true,
+  "visitorCounterShowFrom": 200,
   "calendar": "CN",
   "calendarFrom": 2000,
   "calendarTo": 2035,

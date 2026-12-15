@@ -44,6 +44,9 @@ const [LD0, LD1] = [cfg.luckyDaysFrom || cfg.goodDaysFrom || DEFAULTS.luckyDaysF
 const NOW_Y = new Date().getFullYear();
 // Visitor counter ("online now" and "today"): needs the Cloudflare Pages Function in functions/api/visit.js and a D1 database (README).
 const VC = cfg.visitorCounter === true && !PREVIEW;
+// The counter keeps counting from day one but only appears once a day reaches this many visitors
+// (site.config.json "visitorCounterShowFrom"; 0 shows it always).
+const VC_MIN = Number.isFinite(cfg.visitorCounterShowFrom) ? Math.max(0, cfg.visitorCounterShowFrom) : 200;
 const MOON0 = cfg.moonFrom, MOON1 = cfg.moonTo;
 // Seasonal tools name the coming year from October on (people search "2027" in late 2026).
 const TARGET_Y = new Date().getMonth() >= 9 ? NOW_Y + 1 : NOW_Y;
@@ -148,7 +151,7 @@ const VISITORS = `<button class="vc" id="tc-visitors" type="button" hidden aria-
 <div class="vc-panel" id="tc-visitors-more" role="region" aria-label="Visitor counter" hidden><p><b data-v="online">0</b> people active in the last 5 minutes</p><p><b data-v="today">0</b> visitors today (the day runs from midnight UTC)</p><p><b data-v="total">0</b> visits in total (each browser counts once a day)</p><p class="small"><a href="${u("privacy/")}#visitor-counter">How the counter works</a></p></div>
 <script>(function(){var b=document.getElementById("tc-visitors"),pn=document.getElementById("tc-visitors-more");if(!b||!pn||!window.fetch||navigator.webdriver)return;var S=localStorage,id,K="luckyalmanac:vid",C="luckyalmanac:vstat";try{id=S.getItem(K);if(!/^[0-9a-f]{32}$/.test(id||"")){id=Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)),function(x){return(x<16?"0":"")+x.toString(16)}).join("");S.setItem(K,id)}}catch(e){return}
 var f=function(n){return Number(n).toLocaleString("en-US")},busy=!1,last=0;
-function show(d,t){if(!d||typeof d.online!=="number")return;last=t;document.querySelectorAll("[data-v]").forEach(function(e){e.textContent=f(d[e.getAttribute("data-v")])});b.setAttribute("aria-label",f(d.online)+" online, "+f(d.today)+" visitors today. Show details");b.hidden=!1}
+function show(d,t){if(!d||typeof d.online!=="number")return;if(d.today<${VC_MIN}){b.hidden=!0;pn.hidden=!0;return}last=t;document.querySelectorAll("[data-v]").forEach(function(e){e.textContent=f(d[e.getAttribute("data-v")])});b.setAttribute("aria-label",f(d.online)+" online, "+f(d.today)+" visitors today. Show details");b.hidden=!1}
 function stale(){if(last&&Date.now()-last>36e4){b.hidden=!0;pn.hidden=!0;b.setAttribute("aria-expanded","false")}}
 function ping(){if(busy||document.visibilityState==="hidden")return;var c=null;try{c=JSON.parse(S.getItem(C))}catch(e){}if(c&&Date.now()-c.t<6e4){show(c.d,c.t);return}busy=!0;var ac=window.AbortController?new AbortController:null,tm=setTimeout(function(){ac&&ac.abort()},8e3);
 fetch(${JSON.stringify(u("api/visit"))},{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id}),credentials:"omit",signal:ac?ac.signal:void 0}).then(function(r){return r.ok?r.json():null}).then(function(d){clearTimeout(tm);busy=!1;if(d&&typeof d.online==="number"){var t=Date.now();try{S.setItem(C,JSON.stringify({t:t,d:d}))}catch(e){}show(d,t)}else stale()}).catch(function(){clearTimeout(tm);busy=!1;stale()})}

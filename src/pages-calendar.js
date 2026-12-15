@@ -5,7 +5,8 @@ import { ANIMALS, TRINES, TRINE_NAMES, SIX_HARMONY, SIX_HARM, FOUR_CLASHES, GENE
 import { HEX_GIST } from "./data/iching.js";
 import { googleCalendarUrl, icsDataUrl } from "./ics.js";
 import { CITIES, ZONES } from "./data/astro.js";
-import { TC, go, PATHS, esc, $, $$, store, activeProfile, saveProfile, deleteProfile, profiles, profileSummary, cityOptions, fmtDate, toast, profileBar, mountProfileBar, calendarCountry, fmtTz, setCalendar, dayHref, CAL_NAMES, defaultCountry } from "./ui.js";
+import { TC, go, PATHS, esc, $, $$, store, activeProfile, saveProfile, quickProfile, mountQuickProfile, deleteProfile, profiles, profileSummary, cityOptions, fmtDate, toast, profileBar, mountProfileBar, calendarCountry, fmtTz, setCalendar, dayHref, CAL_NAMES, defaultCountry } from "./ui.js";
+import { importNotice, syncPanel, mountSync } from "./sync.js";
 
 const ACT = Object.fromEntries(ACTIVITIES.map((a) => [a.id, a]));
 const calName = (c) => (CALENDARS.find(([k]) => k === c) || CALENDARS[0])[1];
@@ -73,7 +74,7 @@ export function pageToday() {
     <div class="cal-pick"><label>Calendar ${calSelect("cal-country", c)}</label><span class="muted small">Date follows your device's local time · ${CAL_NAMES[c]}</span></div>
     ${D ? (TC ? `<details class="today-more"><summary>More about today <small>pillars, officer, mansion, hexagram</small></summary>${dayCard(s, true)}</details>` : dayCard(s, true)) : "<p>Outside the supported range (1901–2099).</p>"}
     ${D ? `<h2>Is today good for…</h2>${activityTable(D, yb)}
-    <p class="muted small">${yb == null ? `Scores do not include your zodiac sign yet. <a href="#profile?new=1&back=today">Add a birth profile</a> to flag days that clash with you.` : "Scores include days that clash with the zodiac sign of your active profile."}</p>
+    ${yb == null ? quickProfile("Add your birth date to flag days that clash with your zodiac sign, here and in every tool.") : `<p class="muted small">Scores include days that clash with the zodiac sign of your active profile.</p>`}
     <h2>The 12 double hours</h2>
     <div class="hours">${D.hours.map((h, i) => `<div class="hour ${h.auspicious ? "good" : ""} ${i === nowIdx ? "now" : ""}">${i === nowIdx ? `<i class="nowtag">Now</i>` : ""}<b>${h.animal}</b><span>${h.range.replace("-", "–")}</span><em>${h.spiritName}</em></div>`).join("")}</div>
     <p class="muted small">Highlighted hours are Yellow Path (lucky) hours. The double hours follow local clock time wherever you are.</p>` : ""}
@@ -81,7 +82,7 @@ export function pageToday() {
       <a href="#convert" class="qbtn"><i>⇄</i>Convert a lunar date</a><a href="#calendar" class="qbtn"><i>曆</i>Look up another date</a>
       <a href="#lucky-days" class="qbtn"><i>吉</i>Lucky days by activity</a><a href="#zi-wei" class="qbtn"><i>紫</i>Zi Wei Dou Shu chart</a>
     </div>`}`,
-  mount(root) { const sel = $("#cal-country", root); if (sel) sel.onchange = () => setCalendar(sel.value); } };
+  mount(root) { const sel = $("#cal-country", root); if (sel) sel.onchange = () => setCalendar(sel.value); mountQuickProfile(root); } };
 }
 
 // ---------- Month calendar ----------
@@ -216,13 +217,14 @@ export function pageLuckyDays(params = new URLSearchParams()) {
       const clashes = (x) => yb != null && (x.info.dp.branchIndex - yb + 12) % 12 === 6;
       const best = [...all].filter((x) => !clashes(x)).sort((a, b) => b.s - a.s || a.info.date.localeCompare(b.info.date)).filter((x) => x.s >= 2).slice(0, 12).sort((a, b) => a.info.date.localeCompare(b.info.date));
       const nClash = all.filter(clashes).length;
-      const ageNote = age && yb == null ? `<p class="note small">No birth profile yet, so no day is skipped. <a href="#profile?new=1&back=lucky-days">Add a birth profile</a> to skip days that clash with your sign.</p>`
+      const ageNote = age && yb == null ? quickProfile("No birth profile yet, so no day is skipped. Add your birth date to skip days that clash with your sign.")
         : age ? `<p class="muted small">${nClash} day${nClash === 1 ? "" : "s"} that clash with the ${ANIMALS[yb].name} (your sign) ${nClash === 1 ? "is" : "are"} left out of the best days and marked below (−3 points, the same as on the Today page).</p>`
         : `<p class="muted small">Your zodiac sign is not taken into account.</p>`;
       $("#ld-out", root).innerHTML = `
         <h2>Best days for ${ACT[act].short.toLowerCase()}</h2>${ageNote}${cut ? `<p class="note small">The almanac on this site ends on December 31, 2099, so the list stops there (${n} day${n === 1 ? "" : "s"}).</p>` : ""}
         ${best.length ? `<div class="daylist">${best.map((x) => dayRow(x, true, false, act, c)).join("")}</div>` : `<p>No day reaches “Good” in this range. Try a longer range.</p>`}
         <details><summary>Show all ${all.length} days</summary><div class="daylist compact">${all.map((x) => dayRow(x, false, clashes(x))).join("")}</div></details>`;
+      mountQuickProfile(root);
     };
     $$("#ld-act,#ld-from,#ld-n,#ld-age", root).forEach((e) => e.onchange = run);
     $$(".qp", root).forEach((b) => b.onclick = () => { $("#ld-act", root).value = b.dataset.act; run(); });
@@ -315,8 +317,9 @@ export function pageProfile(params) {
     </form>`;
   };
   const list = () => `<div class="plist">${ps.map((x) => `<div class="pitem ${activeProfile()?.id === x.id ? "act" : ""}"><div><b>${esc(x.name || "Unnamed")}</b><div class="muted small">${profileSummary(x)}</div></div><div class="btns"><button class="btn ghost" data-use="${x.id}">Use</button><a class="btn ghost" href="#profile?edit=${x.id}${backKey ? "&back=" + backKey : ""}">Edit</a></div></div>`).join("")}</div><a class="btn" href="#profile?new=1${backKey ? "&back=" + backKey : ""}">+ Add a profile</a>`;
-  return { html: `<h1>Birth profiles</h1><p class="muted">Profiles are stored only in this browser and are never sent anywhere.</p>${p === undefined ? list() : form(p)}`,
+  return { html: `<h1>Birth profiles</h1><p class="muted">Profiles are stored only in this browser and are never sent anywhere.</p>${importNotice()}${p === undefined ? list() + syncPanel() : form(p) + (!ps.length ? syncPanel() : "")}`,
   mount(root) {
+    mountSync(root, () => window.dispatchEvent(new HashChangeEvent("hashchange")));
     $$("[data-use]", root).forEach((b) => b.onclick = () => { store.set("active", b.dataset.use); toast("Profile selected"); go(backKey || "today"); });
     const f = $("#pf", root); if (!f) return;
     const zoneNow = () => (f.place.value === "custom" ? f.zone.value : f.place.value === "" ? "" : (CITIES[f.place.value] || [])[3]) || "";
