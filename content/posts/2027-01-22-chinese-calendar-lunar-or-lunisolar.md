@@ -38,7 +38,7 @@ The basics of reading a lunar month are covered in [How to read a lunar calendar
 The Sun enters the calendar in two ways:
 
 1. **The 24 solar terms.** The calendar marks 24 points on the Sun's yearly path, such as the Winter Solstice and Start of Spring. They fall on nearly the same Gregorian dates every year. See [the 24 solar terms](/blog/the-24-solar-terms/).
-2. **Leap months.** When a lunar month contains none of the 12 "principal" solar terms, it becomes a leap month and repeats the number of the month before it. Over 19 years there are 7 leap months, on average, which brings the Moon and the Sun back into line.
+2. **Leap months.** When the span from one Winter Solstice month to the next holds 13 lunar months instead of 12, the first month in it that contains none of the 12 "principal" solar terms becomes a leap month and repeats the number of the month before it. (In a 12-month span, such a month stays regular; see [What is a leap month?](/blog/what-is-a-leap-month/).) Over 19 years there are 7 leap months, on average, which brings the Moon and the Sun back into line.
 
 Upcoming leap months fall in 2028 (a leap 5th month), 2031 (a leap 3rd month) and 2033 (a leap 11th month). Our guide to [what a leap month is](/blog/what-is-a-leap-month/) explains the rule in full.
 

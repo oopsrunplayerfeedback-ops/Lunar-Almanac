@@ -1,5 +1,5 @@
 import * as AL from "@nhatnguyet/am-lich";
-import { pad, dayDetail, dayInfo, monthGrid, todayIso, WEEKDAYS, MONTHS, iso, parseIso, scoreDay, verdict, findDays, inRange, daysIn, ordinal, lunarMonthName, yearInfo, newYearOf, zoneOffset, zoneTimeInfo, gapClock, isValidIso } from "./core.js";
+import { pad, dayDetail, dayInfo, monthGrid, todayIso, WEEKDAYS, MONTHS, iso, parseIso, scoreDay, verdict, findDays, inRange, daysIn, ordinal, lunarMonthName, yearInfo, newYearOf, zoneOffset, zoneTimeInfo, gapClock, isValidIso, termSince } from "./core.js";
 import { ACTIVITIES, MAIN_ACTIVITIES, CALENDARS } from "./data/almanac.js";
 import { ANIMALS, TRINES, TRINE_NAMES, SIX_HARMONY, SIX_HARM, FOUR_CLASHES, GENERATES, CONTROLS, ELEMENTS } from "./data/bazi.js";
 import { HEX_GIST } from "./data/iching.js";
@@ -42,7 +42,7 @@ export function dayCard(s, big = false) {
       <div><span>Day pillar</span><b>${D.dp.label}</b><em>${D.dp.naYin}</em></div>
       <div><span>Month pillar</span><b>${L.monthName}</b></div>
       <div><span>Year</span><b>${L.yearName}</b><em>${Y.title}</em></div>
-      <div><span>Solar term</span><b>${D.term.current.name}</b><em>${esc(D.termMeaning)}</em></div>
+      <div><span>Current solar term</span><b>${D.term.current.name}</b><em>${termSince(D.term.current, D.date)}. ${esc(D.termMeaning)}</em></div>
     </div>
     <div class="dc-tags">
       <span class="tag">${O.name} officer <span class="han">${O.han}</span></span>

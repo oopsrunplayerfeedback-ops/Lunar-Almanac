@@ -27,6 +27,8 @@ export const daysIn = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 export function ordinal(n) { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
 export const fmtLong = (s) => { const { y, m, d } = parseIso(s); return `${MONTHS[m - 1]} ${d}, ${y}`; };
 export const fmtShort = (s) => { const { y, m, d } = parseIso(s); return `${MONTHS[m - 1].slice(0, 3)} ${d}, ${y}`; };
+/** When the current solar term began, relative to day s: "Began today at 04:50 (UTC+8)" or "Since Dec 22". */
+export const termSince = (t, s) => t.date === s ? `Began today at ${t.time} (UTC+${t.timeZone})` : `Since ${MONTHS[+t.date.slice(5, 7) - 1].slice(0, 3)} ${+t.date.slice(8, 10)}`;
 export const fmtWeekdayLong = (s) => `${WEEKDAYS[weekday(s)]}, ${fmtLong(s)}`;
 export const lunarMonthName = (L) => `${L.leap ? "leap " : ""}${ordinal(L.month)} lunar month`;
 export const lunarText = (L) => `day ${L.day} of the ${lunarMonthName(L)}`;

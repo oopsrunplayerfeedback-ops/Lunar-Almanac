@@ -81,14 +81,14 @@ export const FESTIVALS = {
 export const TERM_MEANING = {
   315: "Spring begins; it is also the start of the year in BaZi (Four Pillars) astrology.",
   330: "Spring rain replaces snow as the ice melts.", 345: "Hibernating insects stir after winter.",
-  0: "Day and night are equal as the sun crosses the equator northward.", 15: "Clear skies and fresh air; the season for tending ancestors' graves.",
+  0: "The term opens on the equinox, when day and night are about equal as the sun crosses the equator northward.", 15: "Clear skies and fresh air; the season for tending ancestors' graves.",
   30: "Rains nourish newly sown grain.", 45: "Summer begins.", 60: "Grain begins to fill out but is not yet ripe.",
-  75: "Grain forms ears and the harvest season opens.", 90: "The longest day of the year in the northern hemisphere.",
+  75: "Grain forms ears and the harvest season opens.", 90: "The term opens on the longest day of the year in the northern hemisphere.",
   105: "Heat sets in but has not yet peaked.", 120: "The hottest stretch of the year.", 135: "Autumn begins.",
   150: "The summer heat recedes.", 165: "White dew gathers at dawn as the air cools.",
-  180: "Day and night are equal as the sun crosses the equator southward.", 195: "Cold dew; the chill becomes noticeable.",
+  180: "The term opens on the equinox, when day and night are about equal as the sun crosses the equator southward.", 195: "Cold dew; the chill becomes noticeable.",
   210: "Frost appears in the highlands.", 225: "Winter begins.", 240: "First snows in the north.",
-  255: "Heavy snowfall in the north.", 270: "The shortest day of the year in the northern hemisphere.",
+  255: "Heavy snowfall in the north.", 270: "The term opens on the shortest day of the year in the northern hemisphere.",
   285: "Deep cold sets in.", 300: "The coldest stretch of the year.",
 };
 
