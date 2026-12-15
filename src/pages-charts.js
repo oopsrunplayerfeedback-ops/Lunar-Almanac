@@ -155,13 +155,13 @@ export function pageNumerology() {
       const core = name ? ["lifePath", "expression", "soulUrge", "personality", "birthday", "attitude", "maturity"] : ["lifePath", "birthday", "attitude"];
       $("#nm-out", root).innerHTML = `${nameNote}
         <div class="nboxes">${core.map((k) => box(k, n[k])).join("")}</div>
-        <div class="card"><h3>Life Path ${n.lifePath}: ${NUMBERS[n.lifePath]?.title || ""}</h3><p>${NUMBERS[n.lifePath]?.text || ""}</p>
-        ${name ? `<h4>Expression ${n.expression}: ${NUMBERS[n.expression]?.title || ""}</h4><p>${NUMBERS[n.expression]?.text || ""}</p><h4>Soul Urge ${n.soulUrge}</h4><p>What you long for inside: ${NUMBERS[n.soulUrge]?.text || ""}</p>` : `<p class="muted">Enter your full birth name${raw ? " in Latin letters" : ""} to see your Expression, Soul Urge and Personality numbers.</p>`}</div>
+        <div class="card"><h2 class="h3">Life Path ${n.lifePath}: ${NUMBERS[n.lifePath]?.title || ""}</h2><p>${NUMBERS[n.lifePath]?.text || ""}</p>
+        ${name ? `<h3 class="h4">Expression ${n.expression}: ${NUMBERS[n.expression]?.title || ""}</h3><p>${NUMBERS[n.expression]?.text || ""}</p><h3 class="h4">Soul Urge ${n.soulUrge}</h3><p>What you long for inside: ${NUMBERS[n.soulUrge]?.text || ""}</p>` : `<p class="muted">Enter your full birth name${raw ? " in Latin letters" : ""} to see your Expression, Soul Urge and Personality numbers.</p>`}</div>
         <div class="two">
-          <div class="card"><h3>Your current cycle</h3><p><b>Personal Year ${n.personalYear}:</b> ${PERSONAL_YEAR[n.personalYear] || ""}</p><p>Personal Month ${n.personalMonth} · Personal Day ${n.personalDay}</p>
-            <h4>Pinnacles & challenges</h4><div class="tscroll"><table class="tbl"><tr><th>Period</th><th>Pinnacle</th><th>Challenge</th></tr>${n.pinnacles.map((x, i) => `<tr><td>${x.toAge ? "Until age " + x.toAge : "Rest of life"}</td><td>${x.number}</td><td>${n.challenges[i]}</td></tr>`).join("")}</table></div>
+          <div class="card"><h2 class="h3">Your current cycle</h2><p><b>Personal Year ${n.personalYear}:</b> ${PERSONAL_YEAR[n.personalYear] || ""}</p><p>Personal Month ${n.personalMonth} · Personal Day ${n.personalDay}</p>
+            <h3 class="h4">Pinnacles & challenges</h3><div class="tscroll"><table class="tbl"><tr><th>Period</th><th>Pinnacle</th><th>Challenge</th></tr>${n.pinnacles.map((x, i) => `<tr><td>${x.toAge ? "Until age " + x.toAge : "Rest of life"}</td><td>${x.number}</td><td>${n.challenges[i]}</td></tr>`).join("")}</table></div>
             ${n.karmicDebt ? `<p>Karmic debt: <b>${n.karmicDebt}</b></p>` : ""}</div>
-          <div class="card"><h3>Birth date grid</h3><div class="pgrid">${[3, 6, 9, 2, 5, 8, 1, 4, 7].map((d) => `<div class="${n.grid[d] ? "on" : ""}">${n.grid[d] ? String(d).repeat(n.grid[d]) : ""}</div>`).join("")}</div><p class="muted small">Empty squares are digits missing from your birth date.</p></div>
+          <div class="card"><h2 class="h3">Birth date grid</h2><div class="pgrid">${[3, 6, 9, 2, 5, 8, 1, 4, 7].map((d) => `<div class="${n.grid[d] ? "on" : ""}">${n.grid[d] ? String(d).repeat(n.grid[d]) : ""}</div>`).join("")}</div><p class="muted small">Empty squares are digits missing from your birth date.</p></div>
         </div>`;
     };
     $("#nm-name", root).oninput = run; $("#nm-date", root).onchange = run;

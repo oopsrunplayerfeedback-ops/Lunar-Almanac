@@ -151,11 +151,11 @@ export function pageConvert() {
   return { html: `
     <h1>Lunar date converter</h1>
     <div class="two">
-      <div class="card"><h3>Gregorian → lunar</h3>
+      <div class="card"><h2 class="h3">Gregorian → lunar</h2>
         <label>Gregorian date<input type="date" id="cv-d" value="${t}" min="1901-01-01" max="2099-12-31"></label>
         <label>Calendar ${calSelect("cv-c1", c)}</label>
         <div id="cv-o1" class="result" aria-live="polite"></div></div>
-      <div class="card"><h3>Lunar → Gregorian</h3>
+      <div class="card"><h2 class="h3">Lunar → Gregorian</h2>
         <div class="row3"><label>Lunar day<input type="number" id="cv-ld" min="1" max="30" value="${l.day}"></label><label>Lunar month<input type="number" id="cv-lm" min="1" max="12" value="${l.month}"></label><label>Lunar year<input type="number" id="cv-ly" min="1900" max="2099" value="${l.year}"></label></div>
         <label class="chk"><input type="checkbox" id="cv-leap"> Leap month</label>
         <label>Calendar ${calSelect("cv-c2", c)}</label>
@@ -268,7 +268,7 @@ export function pageZodiac() {
     <h1>Chinese zodiac & compatibility</h1>
     <div class="card"><label>Lunar birth year<input type="number" id="cg-y" min="1901" max="2099" value="${y0}"></label><div id="cg-o" aria-live="polite"></div>
     <p class="muted small">The zodiac year starts on Chinese New Year, not January 1. If you were born in January or early February, check the date of that year's New Year below.</p></div>
-    <div class="card"><h3>Compare two people</h3><div class="row2"><label>First person's lunar birth year<input type="number" id="cg-a" min="1900" max="2099" step="1" value="${y0}"></label><label>Second person's lunar birth year<input type="number" id="cg-b" min="1900" max="2099" step="1" value="${y0 + 2}"></label></div><div id="cg-r" aria-live="polite"></div></div>`,
+    <div class="card"><h2 class="h3">Compare two people</h2><div class="row2"><label>First person's lunar birth year<input type="number" id="cg-a" min="1900" max="2099" step="1" value="${y0}"></label><label>Second person's lunar birth year<input type="number" id="cg-b" min="1900" max="2099" step="1" value="${y0 + 2}"></label></div><div id="cg-r" aria-live="polite"></div></div>`,
   mount(root) {
     // Only whole years in range are calculated; anything else clears the old result and explains why.
     const yearOf = (id, lo) => { const raw = $(id, root).value.trim(), y = Number(raw); return raw !== "" && Number.isInteger(y) && y >= lo && y <= 2099 ? y : null; };
@@ -293,7 +293,7 @@ export function pageProfile(params) {
   const form = (p) => {
     const L = p ? AL.toLunar(p.date, { country: calendarCountry() }) : null;
     return `<form class="card" id="pf" novalidate>
-      <h3>${p ? "Edit profile" : "New profile"}</h3>
+      <h2 class="h3">${p ? "Edit profile" : "New profile"}</h2>
       <div class="row2"><label>Name<input name="name" value="${esc(p?.name || "")}" placeholder="Alex Chen" autocomplete="name"></label>
       <label>Gender<select name="gender"><option value="male" ${p?.gender !== "female" ? "selected" : ""}>Male</option><option value="female" ${p?.gender === "female" ? "selected" : ""}>Female</option></select></label></div>
       <p class="muted small">Zi Wei Dou Shu and BaZi use gender to set the direction of the luck periods.</p>
