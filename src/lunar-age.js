@@ -1,7 +1,7 @@
 // Lunar (East Asian) age, lunar birthdays and the Chinese gender chart lookup.
 // Shared by the browser tools and the site generator.
 import * as AL from "@nhatnguyet/am-lich";
-import { newYearOf, addDays, parseIso } from "./core.js";
+import { newYearOf, addDays, parseIso, ordinal } from "./core.js";
 import { genderOf } from "./data/gender.js";
 
 /** Whole years between two ISO dates (the usual "international" age). */
@@ -32,8 +32,8 @@ export function lunarBirthday(lb, ly, country = "CN") {
   const tries = [[lb.month, lb.day, lb.leap, ""]];
   if (lb.day === 30) tries.push([lb.month, 29, lb.leap, `this ${lb.leap ? "leap " : ""}month has only 29 days this year, so the 29th is used`]);
   if (lb.leap) {
-    tries.push([lb.month, lb.day, false, `this year has no leap ${lb.month}th month, so the regular ${lb.month}th month is used`]);
-    if (lb.day === 30) tries.push([lb.month, 29, false, `this year has no leap ${lb.month}th month and the regular one has only 29 days, so the 29th of the regular month is used`]);
+    tries.push([lb.month, lb.day, false, `this year has no leap ${ordinal(lb.month)} month, so the regular ${ordinal(lb.month)} month is used`]);
+    if (lb.day === 30) tries.push([lb.month, 29, false, `this year has no leap ${ordinal(lb.month)} month and the regular one has only 29 days, so the 29th of the regular month is used`]);
   }
   for (const [month, day, leap, note] of tries) {
     try { return { date: AL.toSolar({ year: ly, month, day, leap }, { country }).date, used: { month, day, leap }, note }; } catch { /* try the next rule */ }
