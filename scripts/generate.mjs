@@ -66,7 +66,10 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const tcase = (s) => s.replace(/\b(?!and\b|of\b|&)([a-z])/g, (m) => m.toUpperCase());
 // Plain-text fields (titles, descriptions, headings) only need the site name; render() escapes them.
 const nm = (t) => String(t || "").replaceAll("{name}", NAME).replaceAll("{year}", String(TARGET_Y));
-const fill = (html) => String(html || "").replaceAll("{name}", esc(NAME)).replaceAll("{year}", String(TARGET_Y)).replaceAll("{base}", BASE).replaceAll("{contact}", cfg.contact ? `<a href="mailto:${esc(cfg.contact)}">${esc(cfg.contact)}</a>` : "contact details will be published here soon")
+// The email link is wrapped in email_off comments so Cloudflare's email obfuscation leaves it as a plain mailto: link.
+// Otherwise the link points to /cdn-cgi/l/email-protection, which Pages answers with 404 when the decoding script
+// does not run. The address is already public as plain text in the Organization JSON-LD.
+const fill = (html) => String(html || "").replaceAll("{name}", esc(NAME)).replaceAll("{year}", String(TARGET_Y)).replaceAll("{base}", BASE).replaceAll("{contact}", cfg.contact ? `<!--email_off--><a href="mailto:${esc(cfg.contact)}">${esc(cfg.contact)}</a><!--/email_off-->` : "contact details will be published here soon")
   .replaceAll("{clarity}", CLARITY ? `<h2>Usage analytics</h2><p>We use Microsoft Clarity to see how visitors use the site, for example which pages are read, where people click and how far they scroll, so we can fix problems and improve it. Clarity uses cookies and similar technology to collect this usage data; on our calculators and charts, everything on the page is masked, so the birth dates, names and readings you enter or see there are not collected. The data is processed by Microsoft; see the <a href="https://privacy.microsoft.com/privacystatement" rel="nofollow">Microsoft Privacy Statement</a>.</p>` : "")
   .replaceAll("{ads}", ADS ? `<h2>Advertising</h2><p>This site shows ads served by Google AdSense. Google and its partners may use cookies to show ads based on your visits to this and other websites. You can opt out of personalized advertising in <a href="https://adssettings.google.com" rel="nofollow">Google's Ad Settings</a>. Visitors in the European Economic Area, the UK and Switzerland are asked for consent first.</p>` : "");
 const { fmtLong, fmtShort, ordinal, lunarMonthName, yearInfo, WEEKDAYS, MONTHS, daysIn: dim } = L;
@@ -1013,6 +1016,8 @@ function redirectRules() {
   for (const [o, n] of Object.entries(OLD_TOOLS)) r.push([o, n]);
   for (const [o, n] of Object.entries(OLD_ACTIVITIES)) r.push([`ngay-tot/${o}/*`, n ? `lucky-days/${n}/:splat` : "lucky-days/"]);
   r.push(["lich-am/*", "calendar/:splat"], ["tuoi/*", "chinese-zodiac/:splat"]);
+  // Short addresses people guess or copy from drafts: /articles/ is the blog, /zi-wei/ the Zi Wei Dou Shu chart.
+  r.push(["articles", "blog/"], ["articles/", "blog/"], ["articles/*", "blog/:splat"], ["zi-wei", "zi-wei-dou-shu/"], ["zi-wei/", "zi-wei-dou-shu/"], ["zi-wei/*", "zi-wei-dou-shu/:splat"]);
   // Compatibility pages use the zodiac order (rat-and-dragon); the reverse order (dragon-and-rat) redirects there.
   // Both with and without the final slash, because Cloudflare matches redirect paths exactly.
   for (let a = 0; a < 12; a++) for (let b = 0; b < a; b++) { const from = `chinese-zodiac-compatibility/${L.ANIMALS[a].slug}-and-${L.ANIMALS[b].slug}`; r.push([`${from}/`, pairPath(a, b)], [from, pairPath(a, b)]); }
