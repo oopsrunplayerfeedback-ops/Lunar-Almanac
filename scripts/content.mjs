@@ -57,25 +57,29 @@ export const TOOLS = [
   {
     key: "zi-wei", path: "zi-wei-dou-shu/",
     title: "Free Zi Wei Dou Shu Chart (Purple Star Astrology) Calculator",
-    desc: "Free Zi Wei Dou Shu (Purple Star Astrology) chart: 12 palaces, 14 major stars, minor stars, Four Transformations, 10-year periods and yearly readings.",
+    desc: "Free Zi Wei Dou Shu (Purple Star Astrology) chart: 12 palaces, 14 major stars, Four Transformations, and a reading of every 10-year period, year by year.",
     h1: "Zi Wei Dou Shu Chart",
     lead: "Create a birth profile (date, time, gender and place) and see your full chart. Tap any palace to read its stars, their brightness and the Four Transformations.",
     article: `<h2>What is Zi Wei Dou Shu?</h2>
 <p>Zi Wei Dou Shu, or Purple Star Astrology, is a Chinese system that places more than 100 stars into 12 palaces according to your lunar birth date and birth hour. Each palace stands for an area of life such as career, wealth, marriage or health, and the stars in it describe how that area tends to unfold.</p>
 <h2>Why is the birth time needed?</h2>
 <p>The birth hour decides where the Life palace and the Body palace fall, so a Zi Wei chart cannot be cast without it. If you don't know your birth time, you can still use BaZi with three pillars, the Chinese zodiac and numerology.</p>
+<h2>How are the 10-year periods read?</h2>
+<p>Each 10-year period runs through one palace, which acts as your Life palace for those years. The reading looks at the stars in that palace (or in the opposite palace when it has no major star), the Four Transformations set off by the palace's heavenly stem, and the palaces in three-harmony with it. Inside each period, every year has its own palace, the palace of the year's branch, and its own Hua Lu and Hua Ji from the year's stem.</p>
 <p>Learn the meaning of the <a href="{base}zi-wei-dou-shu/guide/">14 major stars and 12 palaces</a>.</p>`,
   },
   {
     key: "bazi", path: "bazi/",
     title: "Free BaZi Calculator: Four Pillars of Destiny Chart",
-    desc: "Free BaZi (Four Pillars of Destiny) calculator: the eight characters, Day Master, Ten Gods, hidden stems, Na Yin, symbolic stars and 10-year luck pillars.",
+    desc: "Free BaZi (Four Pillars of Destiny) calculator: the eight characters, Day Master, Ten Gods, favorable elements, and a reading of every 10-year luck pillar, year by year.",
     h1: "BaZi (Four Pillars of Destiny)",
     lead: "BaZi describes your birth moment with four pillars (year, month, day and hour), each made of a heavenly stem and an earthly branch: eight characters in all.",
     article: `<h2>What is the Day Master?</h2>
 <p>The heavenly stem of the day pillar is called the Day Master and represents you. Every other character is read through its relationship with the Day Master, which gives the Ten Gods: resource, output, wealth, power and companions.</p>
 <h2>When does the BaZi year begin?</h2>
 <p>The year pillar changes at Start of Spring (around February 4), not on Chinese New Year, and the month pillar changes at each sectional solar term. That is why someone born in late January can belong to the previous BaZi year.</p>
+<h2>How are the luck pillars read?</h2>
+<p>Each 10-year luck pillar is read through the Ten God of its stem (the theme of the period) and of its branch's main hidden stem (what lies underneath). Its tone comes from a simple strength estimate of your Day Master: a strong Day Master is helped by output, wealth and officer elements, a weak one by resource and companion elements. Clashes, combinations and harms between the luck branch and your birth branches point to where change is likely. Every year inside the period gets the same treatment.</p>
 <h2>No birth time?</h2>
 <p>The calculator still builds the year, month and day pillars and shows what is missing.</p>
 <h2>BaZi reference</h2>

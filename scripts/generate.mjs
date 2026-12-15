@@ -167,12 +167,16 @@ function navSection(p) {
 const navAttr = (h, p, sec) => (h === p ? ' aria-current="page" class="on"' : h === sec ? ' class="on"' : "");
 // The mobile menu puts today's calendar and the articles first, so they are one tap away.
 const MNAV_TOP = [["", "☯", "Lunar calendar today"], ["blog/", "✎", "Articles"]];
-function render({ p, title, desc, h1, lead = "", body = "", crumbs = [], crumbName = "", schema = [], noindex = false, app = null, home = false, ogImage = "", ogType = "website", extraHead = "" }) {
+function render({ p, title, desc, h1, lead = "", body = "", crumbs = [], crumbName = "", schema = [], noindex = false, app = null, home = false, ogImage = "", ogType = "website", extraHead = "", article = false }) {
   // Keep titles short for search results: drop the brand suffix when it would push the title past 70 characters.
   const fullTitle = (title + " | " + NAME).length <= 70 || home ? `${title} | ${NAME}` : title;
   // Every page except the home page and the 404 page gets a breadcrumb trail, at least "Home › Page".
   const bc = home || p.endsWith(".html") ? [] : [["", "Home"], ...crumbs], here = crumbName || h1, sec = navSection(p);
   const ld = [...schema];
+  // Guide pages (year overviews, horoscopes) describe themselves as an Article by the site. No dates are given:
+  // these pages are rebuilt from the calendar rules, so a "modified" date would only be the build date.
+  if (article && !noindex) ld.unshift({ "@context": "https://schema.org", "@type": "Article", headline: nm(h1), description: nm(desc), inLanguage: "en", mainEntityOfPage: abs(p), image: abs("assets/og.png"),
+    author: { "@type": "Organization", name: NAME, url: abs("") }, publisher: { "@type": "Organization", name: NAME, logo: { "@type": "ImageObject", url: abs("assets/icon-512.png") } } });
   if (bc.length) ld.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...bc, [p, here]].map(([cp, nm], i) => ({ "@type": "ListItem", position: i + 1, name: nm, item: abs(cp) })) });
   if (home) ld.push({ "@context": "https://schema.org", "@type": "WebSite", name: NAME, alternateName: `${NAME} – ${TAGLINE}`, url: abs(""), inLanguage: "en" });
   // Who publishes the site (home, About and Contact pages): helps search engines connect the brand, logo and contact.
@@ -399,10 +403,77 @@ ${good.length ? `<div class="daylist">${good.map((x) => { const I = x.info, v = 
 <p class="addall"><a class="btn ghost" href="${u(icsMonthFile(A, y, m, good.map((x) => luckyEvent(A, x.info, L.AL.auspiciousHours(x.info.date, { lang: "en" }).hours.filter((h) => h.auspicious).map(range).join(", ")))))}" rel="nofollow">Download all ${good.length} days (.ics)</a> <span class="small muted">One file for Apple Calendar or Outlook; Google Calendar can import it under Settings → Import. Dates follow the ${CAL_NAME}.</span></p>` : `<p class="card">No day reaches “Good” this month. Try the month before or after.</p>`}
 <section class="card"><h2>Days to avoid</h2><p>${bad.length ? bad.map((x) => dayLink(y, m, x.info.d, `${mn} ${x.info.d}`)).join(", ") : "No strongly unfavorable days."}</p></section>
 <section class="card"><h2>How these days were chosen</h2><p>Points are added for Yellow Path days, day officers that favor ${low} and lucky lunar mansions, and taken away for Black Path days, unfavorable officers, unlucky mansions, San Niang Sha and moon taboo days. The list <b>does not include your zodiac sign</b>: use the <a href="${u("auspicious-days/")}">auspicious days finder</a> to skip days that clash with the person the event is for.</p></section>
-<nav class="pager"><span>${ldInRange(...pm) ? `<a href="${u(`lucky-days/${A.slug}/${pm[0]}-${pad(pm[1])}/`)}">← ${MONTHS[pm[1] - 1]} ${pm[0]}</a>` : ""}</span><a href="${u(`lucky-days/${A.slug}/`)}">Other months</a><span>${ldInRange(...nm) ? `<a href="${u(`lucky-days/${A.slug}/${nm[0]}-${pad(nm[1])}/`)}">${MONTHS[nm[1] - 1]} ${nm[0]} →</a>` : ""}</span></nav>`;
+<nav class="pager"><span>${ldInRange(...pm) ? `<a href="${u(`lucky-days/${A.slug}/${pm[0]}-${pad(pm[1])}/`)}">← ${MONTHS[pm[1] - 1]} ${pm[0]}</a>` : ""}</span><a href="${u(`lucky-days/${A.slug}/${ldYears().includes(y) ? `${y}/` : ""}`)}">${ldYears().includes(y) ? `All of ${y}` : "Other months"}</a><span>${ldInRange(...nm) ? `<a href="${u(`lucky-days/${A.slug}/${nm[0]}-${pad(nm[1])}/`)}">${MONTHS[nm[1] - 1]} ${nm[0]} →</a>` : ""}</span></nav>`;
   page({ p: `lucky-days/${A.slug}/${y}-${pad(m)}/`, title: `Lucky Days for ${tcase(A.short)}: ${mn} ${y} (${good.length} Days)`, h1: `Auspicious Days for ${A.name} in ${mn} ${y}`,
     desc: `The ${good.length} auspicious days for ${low} in ${mn} ${y} by the Chinese almanac, with lunar dates, lucky hours, the reasons for each day and days to avoid.`,
     body, crumbs: [["lucky-days/", "Lucky days"], [`lucky-days/${A.slug}/`, A.short]] });
+}
+// ---------- Lucky days by activity: one page per year ----------
+const YEAR_TITLES = {
+  wedding: (y) => [`Best Wedding Dates in ${y}`, "wedding dates", "a wedding"],
+  opening: (y) => [`Best Days to Open a Business in ${y}`, "days to open a business", "a business opening"],
+  moving: (y) => [`Lucky Days to Move House in ${y}`, "days to move house", "a move"],
+  groundbreaking: (y) => [`Auspicious Days for Groundbreaking in ${y}`, "days for groundbreaking", "groundbreaking"],
+  travel: (y) => [`Lucky Days to Travel in ${y}`, "days to set out on a trip", "a trip"],
+  contract: (y) => [`Best Days to Sign a Contract in ${y}`, "days to sign a contract", "a signing"],
+  funeral: (y) => [`Auspicious Days for Funerals and Burials in ${y}`, "days for a funeral or burial", "a funeral"],
+};
+const ldYears = () => [...new Set(monthsLD().map(([y]) => y))].filter((y) => ldInRange(y, 1) && ldInRange(y, 12));
+const andList = (a) => (a.length > 1 ? `${a.slice(0, -1).join(", ")} and ${a.at(-1)}` : a[0] || "");
+const hrsOf = (I) => L.AL.auspiciousHours(I.date, { lang: "en" }).hours.filter((h) => h.auspicious).map(range).join(", ");
+function luckyYearPage(act, y) {
+  const A = ACT[act], [h1, what, one] = YEAR_TITLES[act](y), low = A.short.toLowerCase();
+  const months = Array.from({ length: 12 }, (_, i) => { const days = L.findDays(L.iso(y, i + 1, 1), dim(y, i + 1), act, null, CAL); return { m: i + 1, good: days.filter((x) => x.s >= 2) }; });
+  const good = months.flatMap((x) => x.good), n = good.length;
+  const top = Math.max(...good.map((x) => x.s)), best = good.filter((x) => x.s === top);
+  const ranked = [...good].sort((a, b) => b.s - a.s || (a.info.date < b.info.date ? -1 : 1)).slice(0, Math.max(12, Math.min(best.length, 30))).sort((a, b) => (a.info.date < b.info.date ? -1 : 1));
+  const weekend = good.filter((x) => x.info.wd === 0 || x.info.wd === 6);
+  const busiest = Math.max(...months.map((x) => x.good.length)), busy = months.filter((x) => x.good.length === busiest).map((x) => MONTHS[x.m - 1]);
+  const F = yearInfo(y), ny = newYear(y), clashAnimal = L.ANIMALS[(F.bi + 6) % 12];
+  // Ghost Month: the seventh lunar month, which many families avoid for celebrations and big starts.
+  const g0 = L.AL.toSolar({ year: y, month: 7, day: 1 }, { country: CAL }).date, g1 = L.addDays(L.AL.toSolar({ year: y, month: 8, day: 1 }, { country: CAL }).date, -1);
+  const inGhost = good.filter((x) => x.info.date >= g0 && x.info.date <= g1).length;
+  const clashCount = L.ANIMALS.map((a) => good.filter((x) => x.info.clash.name === a.name).length);
+  const fmtD = (I) => `${WEEKDAYS[I.wd].slice(0, 3)}, ${MONTHS[I.m - 1].slice(0, 3)} ${I.d}`;
+  const lnk = (I, t) => dayLink(I.y, I.m, I.d, t);
+  const bestTxt = andList(best.slice(0, 6).map((x) => `${MONTHS[x.info.m - 1]} ${x.info.d}`)) + (best.length > 6 ? ` and ${best.length - 6} more` : "");
+  const faq = [
+    [`What are the best ${what} in ${y}?`, `By the common Chinese almanac rules the highest-scoring ${best.length === 1 ? "day is" : "days are"} ${bestTxt} (${top > 0 ? "+" : ""}${top} points). ${n} days in ${y} rate Good or better for ${one}.`],
+    [`Which month of ${y} has the most good days for ${one}?`, `${andList(busy)}, with ${busiest} good day${busiest === 1 ? "" : "s"}${busy.length > 1 ? " each" : ""}.`],
+    ...(weekend.length ? [[`Are there lucky weekend dates in ${y}?`, `Yes: ${weekend.length} of the ${n} good days fall on a Saturday or Sunday. They are marked in the month table on this page.`]] : []),
+    [`Does this list take my zodiac sign into account?`, `No. Each day clashes with one zodiac animal, shown next to the date. If the day clashes with the sign of the person ${one} is for, the almanac says to pick another day. The auspicious days finder can do this for you.`],
+  ];
+  const body = `
+<div class="facts"><div><span>Good days in ${y}</span><b>${n}</b></div><div><span>Top score</span><b>${top > 0 ? "+" : ""}${top} (${best.length} day${best.length === 1 ? "" : "s"})</b></div><div><span>On weekends</span><b>${weekend.length}</b></div><div><span>Busiest month</span><b>${busy.slice(0, 2).join(", ")}</b></div><div><span>Lunar year</span><b>${F.label} (${F.title})</b></div></div>
+<section class="card"><h2>The highest-scoring ${what} in ${y}</h2><p class="small">${best.length === 1 ? "One day reaches" : `${best.length} days share`} the top score of ${top > 0 ? "+" : ""}${top}${ranked.length > best.length ? `; the next best days follow` : ""}. Open a date for its lucky hours and full almanac reading.</p>
+<div class="tscroll"><table class="tbl"><thead><tr><th>Date</th><th>Score</th><th>Lunar date</th><th>Day</th><th>Clashes with</th></tr></thead><tbody>${ranked.map((x) => { const I = x.info, we = I.wd === 0 || I.wd === 6; return `<tr${x.s === top ? ' class="hl"' : ""}><td>${lnk(I, `${WEEKDAYS[I.wd]}, ${MONTHS[I.m - 1]} ${I.d}`)}${we ? ' <span class="pill">weekend</span>' : ""}</td><td>${x.s > 0 ? "+" : ""}${x.s}</td><td>${lunarShort(I.lunar)}</td><td>${I.dp.label}</td><td>${I.clash.name}</td></tr>`; }).join("")}</tbody></table></div></section>
+<section class="card"><h2>Month by month</h2><div class="tscroll"><table class="tbl"><thead><tr><th>Month</th><th>Good days</th><th>Best dates</th><th>Weekends</th></tr></thead><tbody>${months.map(({ m, good: g }) => { const t = g.length ? Math.max(...g.map((x) => x.s)) : 0, b = g.filter((x) => x.s === t).slice(0, 4), we = g.filter((x) => x.info.wd === 0 || x.info.wd === 6);
+    return `<tr><td><a href="${u(`lucky-days/${A.slug}/${y}-${pad(m)}/`)}">${MONTHS[m - 1]}</a></td><td>${g.length}</td><td>${b.length ? b.map((x) => lnk(x.info, fmtD(x.info))).join(", ") + (g.filter((x) => x.s === t).length > 4 ? " …" : "") : "—"}</td><td>${we.length ? we.map((x) => lnk(x.info, fmtD(x.info))).join(", ") : "—"}</td></tr>`; }).join("")}</tbody></table></div>
+<p class="addall"><a class="btn ghost" href="${u(icsYearFile(A, y, good.map((x) => luckyEvent(A, x.info, hrsOf(x.info)))))}" rel="nofollow">Download all ${n} days of ${y} (.ics)</a> <span class="small muted">One file for Apple Calendar, Outlook or Google Calendar (Settings → Import).</span></p></section>
+<div class="two">
+<section class="card"><h2>If the day clashes with your sign</h2><p class="small">Every day clashes with one zodiac animal. Leave out the days that clash with the sign of the person ${one} is for:</p><div class="tscroll"><table class="tbl"><thead><tr><th>Born in the Year of the</th><th>Good days left</th></tr></thead><tbody>${L.ANIMALS.map((a, i) => `<tr><td><a href="${u(`chinese-zodiac/${a.slug}/`)}">${a.name}</a></td><td>${n - clashCount[i]} of ${n}</td></tr>`).join("")}</tbody></table></div>
+<p class="small">The <a href="${u(`auspicious-days/?activity=${act}`)}">auspicious days finder</a> skips them for you when you add a birth date.</p></section>
+<section class="card"><h2>Customs to keep in mind in ${y}</h2><ul>
+<li>The lunar year ${F.label}, the <a href="${u(`chinese-zodiac/${F.animal.slug}/`)}">Year of the ${F.title}</a>, begins on ${fmtLong(ny)}. People born in ${clashAnimal.name} years “clash with Tai Sui” this year; some families choose an especially strong day for them.</li>
+${act !== "funeral" ? `<li>Many families avoid the seventh lunar month, the <a href="${u("festivals/ghost-festival/")}">Ghost Month</a>, for ${act === "travel" ? "long trips" : "celebrations and big starts"}: ${fmtLong(g0)} to ${fmtLong(g1)}. ${inGhost ? `${inGhost} of the good days above fall in it.` : "None of the good days above fall in it."}</li>` : `<li>Customs differ by family and region; many also consult the deceased's birth sign and the burial direction.</li>`}
+<li>Dates follow the ${CAL_NAME}. Days begin at midnight local time.</li></ul></section>
+</div>
+<section class="card"><h2>Questions</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}</section>
+<section class="card"><h2>How these days were chosen</h2><p>Points are added for Yellow Path days, day officers that favor ${low} and lucky lunar mansions, and taken away for Black Path days, unfavorable officers, unlucky mansions, San Niang Sha and moon taboo days. A day needs +2 or more to be listed. The rules are those of the traditional Tong Shu almanac; they are a cultural guide, not a guarantee.</p></section>
+<nav class="pager"><span>${ldYears().includes(y - 1) ? `<a href="${u(`lucky-days/${A.slug}/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u(`lucky-days/${A.slug}/`)}">All months</a><span>${ldYears().includes(y + 1) ? `<a href="${u(`lucky-days/${A.slug}/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>`;
+  const desc = `${n} ${what} in ${y} by the Chinese almanac: the top-scoring dates, every month at a glance, weekend picks, zodiac clashes and customs to keep in mind.`;
+  const P = `lucky-days/${A.slug}/${y}/`;
+  page({ p: P, title: `${h1}: ${n} Days, Month by Month`.length <= 56 ? `${h1}: ${n} Days, Month by Month` : `${h1} (${n} Days)`, h1, desc,
+    lead: `By the traditional Chinese almanac, <b>${n} days in ${y}</b> are good for ${one}. The strongest ${best.length === 1 ? "is" : "are"} ${bestTxt}.`,
+    body, crumbs: [["lucky-days/", "Lucky days"], [`lucky-days/${A.slug}/`, A.short]], crumbName: `${y}`,
+    article: true, schema: [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] });
+}
+function icsYearFile(A, y, events) {
+  const f = `calendar-files/lucky-days-${A.slug}-${y}.ics`;
+  ICS_LOG.push({ f, dates: events.map((e) => e.date) });
+  fs.mkdirSync(path.join(OUT, "calendar-files"), { recursive: true });
+  fs.writeFileSync(path.join(OUT, f), L.icsCalendar(events, { name: `${NAME}: ${A.short} days, ${y}`, stamp: ICS_STAMP }));
+  return f;
 }
 function monthsLD() { const out = []; let [y, m] = LD0.split("-").map(Number); const [y1, m1] = LD1.split("-").map(Number); while (y < y1 || (y === y1 && m <= m1)) { out.push([y, m]); m++; if (m > 12) { m = 1; y++; } } return out; }
 
@@ -613,7 +684,7 @@ ${y === HORO_Y ? `<p>How does your sign fare? Read the <a href="${u(horoPath())}
   page({ p: `chinese-new-year/${y}/`, title: `Chinese New Year ${y}: ${fmtShort(ny)}, Year of the ${F.title}`, h1: `Chinese New Year ${y}: Year of the ${F.title}`,
     desc: `Chinese New Year ${y} is on ${WEEKDAYS[L.weekday(ny)]}, ${fmtLong(ny)}: the Year of the ${F.title}. Lantern Festival date, Tai Sui signs, lucky signs and festival dates.`,
     lead: `Chinese New Year ${y} falls on <b>${fmtLong(ny)}</b>, starting the Year of the ${F.title} (${F.label}).`,
-    body, crumbs: [["chinese-new-year/", "Chinese New Year"]] });
+    body, crumbs: [["chinese-new-year/", "Chinese New Year"]], article: true });
 }
 
 // ---------- I Ching ----------
@@ -705,12 +776,14 @@ function indexPages() {
     body: `<p class="small muted">These pages cover ${Y0} to ${Y1}. For any month from 1901 to 2099, use the <a href="${u("chinese-calendar/")}">monthly calendar</a> or the <a href="${u("lunar-date-converter/")}">lunar date converter</a>.</p><div class="mgrid">${Array.from({ length: Y1 - Y0 + 1 }, (_, i) => { const F = yearInfo(Y0 + i); return `<a href="${u(`calendar/${F.y}/`)}">${F.y}<small>${F.title}</small></a>`; }).join("")}</div>` });
   page({ p: "lucky-days/", title: "Lucky Days by Activity: Wedding, Moving, Business Opening", h1: "Lucky Days by Activity",
     desc: "Month-by-month lists of auspicious days for weddings, business openings, moving house, groundbreaking, travel, contracts and funerals by the Chinese almanac.",
-    body: `<div class="mgrid wide">${L.ACTIVITIES.map((a) => `<a href="${u(`lucky-days/${a.slug}/`)}">${a.name}</a>`).join("")}</div><p>To include your zodiac sign, use the <a href="${u("auspicious-days/")}">auspicious days finder</a>.</p>` });
+    body: `<div class="mgrid wide">${L.ACTIVITIES.map((a) => `<a href="${u(`lucky-days/${a.slug}/`)}">${a.name}</a>`).join("")}</div>
+${ldYears().map((y) => `<h2>The best days of ${y}</h2><div class="mgrid wide">${L.ACTIVITIES.map((a) => `<a href="${u(`lucky-days/${a.slug}/${y}/`)}">${YEAR_TITLES[a.id](y)[0]}</a>`).join("")}</div>`).join("")}<p>To include your zodiac sign, use the <a href="${u("auspicious-days/")}">auspicious days finder</a>.</p>` });
   for (const a of L.ACTIVITIES) {
     const byYear = {}; for (const [y, m] of monthsLD()) (byYear[y] ||= []).push(m);
     page({ p: `lucky-days/${a.slug}/`, title: `Auspicious Days for ${tcase(a.short)} by Month`, h1: `Auspicious Days for ${a.name}`,
       desc: `Choose a month to see the auspicious days for ${a.short.toLowerCase()} by the Chinese almanac, with lunar dates, lucky hours and the reasons for each day.`,
-      body: Object.entries(byYear).map(([y, ms]) => `<h2>${y}</h2><div class="mgrid">${ms.map((m) => `<a href="${u(`lucky-days/${a.slug}/${y}-${pad(m)}/`)}">${MONTHS[m - 1]} ${y}</a>`).join("")}</div>`).join(""), crumbs: [["lucky-days/", "Lucky days"]] });
+      lead: ldYears().length ? `Year guides: ${ldYears().map((y) => `<a href="${u(`lucky-days/${a.slug}/${y}/`)}">${YEAR_TITLES[a.id](y)[0]}</a>`).join(" · ")}` : "",
+      body: Object.entries(byYear).map(([y, ms]) => `<h2>${y}${ldYears().includes(+y) ? ` <a class="small" href="${u(`lucky-days/${a.slug}/${y}/`)}">The whole year →</a>` : ""}</h2><div class="mgrid">${ms.map((m) => `<a href="${u(`lucky-days/${a.slug}/${y}-${pad(m)}/`)}">${MONTHS[m - 1]} ${y}</a>`).join("")}</div>`).join(""), crumbs: [["lucky-days/", "Lucky days"]] });
   }
   page({ p: "chinese-zodiac/", title: "Chinese Zodiac Calendar: 12 Animals, Years & Compatibility", h1: "Chinese Zodiac",
     desc: `Chinese zodiac calendar of the 12 animals: personality, compatibility and every birth year from ${AGE0} to ${AGE1} with its element and New Year date.`,
@@ -980,6 +1053,7 @@ indexPages();
 page404();
 for (let y = Y0; y <= Y1; y++) { yearPage(y); for (let m = 1; m <= 12; m++) { monthPage(y, m); for (let d = 1; d <= dim(y, m); d++) dayPage(y, m, d); } }
 for (const a of L.ACTIVITIES) for (const [y, m] of monthsLD()) luckyPage(a.id, y, m);
+for (const a of L.ACTIVITIES) for (const y of ldYears()) luckyYearPage(a.id, y);
 for (let y = AGE0; y <= AGE1; y++) zodiacYearPage(y);
 L.ANIMALS.forEach((_, i) => animalPage(i));
 for (let a = 0; a < 12; a++) for (let b = a; b < 12; b++) pairPage(a, b);

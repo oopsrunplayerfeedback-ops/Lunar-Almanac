@@ -463,7 +463,7 @@ ${[blogPost, post("year-of-the-fire-goat-2027", "The Year of the Fire Goat 2027"
 ${pager(horoLink((bi + 11) % 12, `← ${A[(bi + 11) % 12].name} 2027`), `<a href="${u(horoPath())}">All 12 signs</a>`, horoLink((bi + 1) % 12, `${A[(bi + 1) % 12].name} 2027 →`))}`;
     page({ p: horoPath(bi), title: `${a.name} Chinese Horoscope ${HY}: Fire Goat Year Forecast`, h1: `${a.name} Horoscope ${HY}`,
       desc: `Chinese horoscope ${HY} for the ${a.name}: ${relLabel.toLowerCase()} with the Fire Goat year, month-by-month outlook, best and hardest months, and clash days.`,
-      lead: `Year of the ${HF.title}: ${esc(relLabel)} for the ${a.name}.`, body, crumbs: [[horoPath(), `Chinese horoscope ${HY}`]], crumbName: a.name });
+      lead: `Year of the ${HF.title}: ${esc(relLabel)} for the ${a.name}.`, body, crumbs: [[horoPath(), `Chinese horoscope ${HY}`]], crumbName: a.name, article: true });
   }
   function horoIndex() {
     const body = `<p>The Year of the ${HF.title} (${HF.label}, ${esc(HF.naYin)}) begins on <b>${fmtLong(newYear(HY))}</b> and ends on ${fmtLong(L.addDays(newYear(HY + 1), -1))}. Each sign's outlook starts from how its animal meets the Goat: trine and harmony bring support, clash, harm and punishment bring friction. Pick your sign:</p>
@@ -473,7 +473,7 @@ ${pager(horoLink((bi + 11) % 12, `← ${A[(bi + 11) % 12].name} 2027`), `<a href
 ${postSentence(horoPosts.map((s, j) => [s, `Horoscope 2027: ${A.slice(j * 4, j * 4 + 4).map((x) => x.name).join(", ")}`]).concat([["tai-sui-2027", "Tai Sui 2027"]]))}`;
     page({ p: horoPath(), title: `Chinese Horoscope ${HY}: All 12 Signs in the Fire Goat Year`, h1: `Chinese Horoscope ${HY}`,
       desc: `Chinese horoscope ${HY} for all 12 zodiac signs in the Year of the Fire Goat: each sign's relation to the year, best and hardest months and clash days.`,
-      lead: `The Year of the ${HF.title} begins on <b>${fmtLong(newYear(HY))}</b>. How does your sign meet it?`, body });
+      lead: `The Year of the ${HF.title} begins on <b>${fmtLong(newYear(HY))}</b>. How does your sign meet it?`, body, article: true });
   }
 
   // ================= Run =================

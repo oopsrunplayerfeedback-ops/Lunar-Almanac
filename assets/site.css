@@ -532,3 +532,13 @@ main h2.h3{font-size:1.15rem;margin:16px 0 .5em}main .card>h2.h3:first-child{mar
 .share-modal img{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .share-modal .modal-in p{text-align:center;margin:10px 0}
 .share-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+/* Luck period reading */
+button.lk{border:1px solid var(--line,rgba(0,0,0,.08));cursor:pointer;font:inherit;color:inherit;position:relative}
+button.lk.on{border-color:var(--red,#b3261e);box-shadow:0 0 0 2px var(--red,#b3261e) inset}
+.lk-dot{display:block;width:8px;height:8px;border-radius:50%;margin:4px auto 0}
+.lk-dot.lk-good{background:#3f8f5a}.lk-dot.lk-mid{background:#c39a45}.lk-dot.lk-bad{background:#c8452f}.pill.lk-good{background:#2f6b44}.pill.lk-mid{background:#7a5c22}.pill.lk-bad{background:#a8341f}
+.pill.lk-good,.pill.lk-mid,.pill.lk-bad{color:#fff;vertical-align:2px}
+.lk-detail{margin-top:14px;border-top:1px solid var(--line,rgba(0,0,0,.08));padding-top:12px}
+.lk-detail h4{margin:.2em 0 .5em}.lk-detail h5{margin:1em 0 .3em;font-size:1rem}
+.lk-years td{vertical-align:top}.lk-years tr.hl td{background:var(--gold-soft)}
+.el-tag i{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.3em;vertical-align:0}

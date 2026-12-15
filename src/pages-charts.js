@@ -8,6 +8,7 @@ import { NUMBERS, PERSONAL_YEAR, SIGNS, HOUSES } from "./data/astro.js";
 import { esc, $, $$, store, activeProfile, needProfile, profileBar, mountProfileBar, placeOf, fmtDate, tzOf, fmtTz } from "./ui.js";
 import { castBaZiTz } from "./bazi-tz.js";
 import { shareBtn } from "./share.js";
+import { luckDetail, luckTones, balanceCard, zwDecadeDetail } from "./luck.js";
 import { natalChart, toUtc, fmtDeg, signOf, todayIso, zoneTimeInfo } from "./core.js";
 
 const rerender = () => window.dispatchEvent(new HashChangeEvent("hashchange"));
@@ -25,6 +26,7 @@ export function pageZiWei() {
   const decades = TV.decadeLuck(ch), yl = TV.yearlyLuck(ch), pats = TV.findPatterns(ch);
   const decByPal = Object.fromEntries(decades.map((d) => [d.palaceIndex, d]));
   const sel = ch.lifePalace;
+  const curDec = Math.max(0, decades.findIndex((d) => viewYear >= d.fromYear && viewYear <= d.toYear));
   const short = (n) => n.replace(" Palace", "").replace("Friends/Subordinates", "Friends").replace("Fortune/Virtue", "Fortune");
 
   const cell = (i) => {
@@ -78,12 +80,18 @@ export function pageZiWei() {
         <h4>Yearly Four Transformations</h4><ul>${yl.transformations.map((t) => `<li><b>${t.type}</b>: ${t.star} in ${short(t.palace)}. <span class="muted small">${TRANSFORMATIONS[t.type] || ""}</span></li>`).join("")}</ul>
         <h4>Monthly palaces</h4><div class="months">${yl.months.map((m) => `<span>M${m.month}: ${short(m.palace)}</span>`).join("")}</div></div>
     </div>
+    <div class="card"><h3>Read a 10-year period</h3><div class="chips" role="group" aria-label="10-year periods">${decades.map((d, i) => `<button type="button" class="chip${i === curDec ? " on" : ""}" data-dec="${i}" aria-pressed="${i === curDec}">${d.fromAge}–${d.toAge}</button>`).join("")}</div>
+      <div id="zw-dec" aria-live="polite">${zwDecadeDetail(ch, TV, decades[curDec], viewYear)}</div></div>
     ${pats.length ? `<div class="card"><h3>Patterns in this chart</h3>${pats.map((x) => `<div class="star"><b>${x.name}</b> <span class="muted">${x.nameHan} · ${short(x.palace)}</span><p>${esc(x.description)}</p></div>`).join("")}</div>` : ""}
     <p class="disclaimer">Zi Wei Dou Shu is a traditional system, not a proven science. Do not use it for health, financial or legal decisions. Stars are placed by the Zi Wei Dou Shu Quan Shu with the common modern conventions; the lunar date follows the birth time zone (${fmtTz(tz)}).</p>`;
   return { html: usSpelling(html), mount(root) {
     mountProfileBar(root, rerender);
     $$(".tv-cell", root).forEach((b) => b.onclick = () => { $$(".tv-cell.sel", root).forEach((x) => x.classList.remove("sel")); b.classList.add("sel"); $("#zw-detail", root).innerHTML = usSpelling(detail(+b.dataset.p)); if (innerWidth < 900) $("#zw-detail", root).scrollIntoView({ behavior: "smooth" }); });
     $(`.tv-cell[data-p="${sel}"]`, root)?.classList.add("sel");
+    $$("[data-dec]", root).forEach((b) => b.onclick = () => {
+      $$("[data-dec]", root).forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      $("#zw-dec", root).innerHTML = usSpelling(zwDecadeDetail(ch, TV, decades[+b.dataset.dec], viewYear));
+    });
     $("#zw-year", root).onchange = (e) => { const v = +e.target.value; if (v >= 1901 && v <= 2099) { store.set("zwYear", v); rerender(); } };
     $("#zw-svg", root).onclick = () => { const dark = document.documentElement.dataset.theme === "dark"; const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog"); m.innerHTML = `<div class="modal-in"><button class="btn ghost modal-x">Close</button><div class="svgbox">${usSpelling(ch.toSvg(dark ? { theme: "dark" } : {}))}</div><p class="muted small">Take a screenshot to keep it.</p></div>`; m.onclick = (e) => { if (e.target === m || e.target.classList.contains("modal-x")) m.remove(); }; document.body.appendChild(m); };
   } };
@@ -114,7 +122,8 @@ export function pageBaZi() {
   const total = Object.values(count).reduce((a, b) => a + b, 0);
   const year = new Date().getFullYear(), ml = BT.minorLuck(bz, year);
   const tgs = new Set(); for (const [k] of keys) { const P = bz.pillars[k]; if (!P) continue; if (P.tenGod && P.tenGod !== "Day Master") tgs.add(P.tenGod); P.hiddenStems.forEach((h) => h.tenGod && tgs.add(h.tenGod)); }
-  const notes = bz.notes;
+  const notes = bz.notes, tones = luckTones(bz);
+  const curLk = Math.max(0, bz.luck.pillars.findIndex((L) => year >= L.fromYear && year <= L.toYear));
   const html = `
     <h1>BaZi (Four Pillars of Destiny)</h1>${profileBar()}
     <div class="card"><div class="tscroll"><table class="bz">
@@ -134,11 +143,19 @@ export function pageBaZi() {
         <p class="muted small">A simple count of the visible stems and branches; hidden stems and the season of birth are not weighted. An element with 0 is often seen as the one to strengthen.</p></div>
       <div class="card"><h3>Ten Gods in this chart</h3><ul>${[...tgs].map((t) => `<li><b>${t}</b>: ${TEN_GODS[t] || ""}</li>`).join("")}</ul></div>
     </div>
-    <div class="card"><h3>10-year luck pillars</h3><p class="small">${esc(bz.luck.explanation)}</p>
-      <div class="luck">${bz.luck.pillars.map((L) => `<div class="lk ${year >= L.fromYear && year <= L.toYear ? "hl" : ""}"><b>${L.label}</b><small>${L.fromYear ?? ""}–${L.toYear ?? ""}</small><small>${L.fromAge != null ? "from age " + L.fromAge : ""}</small></div>`).join("")}</div>
-      ${ml ? `<p>Minor luck for ${year}: <b>${ml.label}</b></p>` : ""}</div>
+    <div class="card"><h3>10-year luck pillars</h3><p class="small">${esc(bz.luck.explanation)} Tap a period to read it.</p>
+      <div class="luck" role="group" aria-label="10-year luck pillars">${bz.luck.pillars.map((L, i) => `<button type="button" class="lk ${year >= L.fromYear && year <= L.toYear ? "hl" : ""}${i === curLk ? " on" : ""}" data-lk="${i}" aria-pressed="${i === curLk}"><b>${L.label}</b><small>${L.fromYear ?? ""}–${L.toYear ?? ""}</small><small>${L.fromAge != null ? "from age " + L.fromAge : ""}</small><i class="lk-dot lk-${tones[i].c}" title="${tones[i].t}"></i></button>`).join("")}</div>
+      <div id="bz-lk" aria-live="polite">${luckDetail(bz, curLk, year)}</div>
+      ${ml ? `<p class="small">Minor luck for ${year}: <b>${ml.label}</b>. Before the first luck pillar starts, the books read the minor luck pillar of each year instead.</p>` : ""}</div>
+    <div class="card">${balanceCard(bz)}</div>
     <p class="disclaimer">The birth time is read as the local clock time at the birthplace. The year pillar changes at Start of Spring (around February 4) and the month pillar at each sectional solar term. ${notes.map(esc).join(" ")} BaZi is a traditional system, for reflection and cultural interest only.</p>`;
-  return { html: usSpelling(html), mount: (r) => mountProfileBar(r, rerender) };
+  return { html: usSpelling(html), mount(r) {
+    mountProfileBar(r, rerender);
+    $$("[data-lk]", r).forEach((b) => b.onclick = () => {
+      $$("[data-lk]", r).forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      $("#bz-lk", r).innerHTML = usSpelling(luckDetail(bz, +b.dataset.lk, year));
+    });
+  } };
 }
 
 const HAN_STEM = "甲乙丙丁戊己庚辛壬癸", HAN_BRANCH = "子丑寅卯辰巳午未申酉戌亥";
