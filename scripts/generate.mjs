@@ -700,8 +700,8 @@ function indexPages() {
       desc: `Choose a month to see the auspicious days for ${a.short.toLowerCase()} by the Chinese almanac, with lunar dates, lucky hours and the reasons for each day.`,
       body: Object.entries(byYear).map(([y, ms]) => `<h2>${y}</h2><div class="mgrid">${ms.map((m) => `<a href="${u(`lucky-days/${a.slug}/${y}-${pad(m)}/`)}">${MONTHS[m - 1]} ${y}</a>`).join("")}</div>`).join(""), crumbs: [["lucky-days/", "Lucky days"]] });
   }
-  page({ p: "chinese-zodiac/", title: "Chinese Zodiac: 12 Animals, Years & Compatibility", h1: "Chinese Zodiac",
-    desc: `The 12 Chinese zodiac animals: personality, compatibility and every birth year from ${AGE0} to ${AGE1} with its element and New Year date.`,
+  page({ p: "chinese-zodiac/", title: "Chinese Zodiac Calendar: 12 Animals, Years & Compatibility", h1: "Chinese Zodiac",
+    desc: `Chinese zodiac calendar of the 12 animals: personality, compatibility and every birth year from ${AGE0} to ${AGE1} with its element and New Year date.`,
     body: `<nav class="jump" aria-label="On this page"><a href="#animals">The 12 animals</a><a href="#years">Find your sign by birth year ↓</a><a href="${u("chinese-zodiac-compatibility/")}">Compatibility →</a></nav>
 <h2 id="animals" class="sr-only">The 12 animals</h2><div class="zgrid zgrid-compact">${L.ANIMALS.map((a, i) => `<a class="zc" href="${u(`chinese-zodiac/${a.slug}/`)}"><b>${a.name}</b><span>${L.BRANCHES[i]} · ${a.element}</span><small>${esc(a.trait)}</small></a>`).join("")}</div>
 <h2 id="years">Find your sign by birth year</h2>
