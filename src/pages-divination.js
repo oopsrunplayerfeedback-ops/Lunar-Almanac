@@ -138,17 +138,17 @@ export function pagePalm() {
   </svg>`;
   const html = `<h1>Palm reading</h1><p class="muted">Tap a line or a mount on the diagram, then pick the description that looks most like your hand. Palm readers usually read the dominant hand.</p>
     <div class="two palm-wrap"><div class="card center">${svg}</div><div class="card" id="palm-d" aria-live="polite"><p class="muted">Choose a line or a mount.</p>
-      <h4>Main lines</h4><div class="chips">${Object.entries(PALM_LINES).map(([k, v]) => `<button class="chip" data-k="${k}">${v.name.split(" (")[0]}</button>`).join("")}</div>
-      <h4>Mounts</h4><div class="chips">${Object.entries(MOUNTS).map(([k, v]) => `<button class="chip" data-k="${k}">${v.name.split(" (")[0]}</button>`).join("")}</div></div></div>
+      <h2 class="h4">Main lines</h2><div class="chips">${Object.entries(PALM_LINES).map(([k, v]) => `<button class="chip" data-k="${k}">${v.name.split(" (")[0]}</button>`).join("")}</div>
+      <h2 class="h4">Mounts</h2><div class="chips">${Object.entries(MOUNTS).map(([k, v]) => `<button class="chip" data-k="${k}">${v.name.split(" (")[0]}</button>`).join("")}</div></div></div>
     <p class="disclaimer">Summarized from Cheiro, <i>Palmistry for All</i> (1916). Palmistry is folk knowledge: it cannot diagnose health or predict how long anyone will live.</p>`;
   return { html, mount(root) {
     const show = (k) => {
       $$(".pline,.mount", root).forEach((e) => e.classList.toggle("on", e.dataset.k === k));
       const d = $("#palm-d", root);
       if (PALM_LINES[k]) { const L = PALM_LINES[k];
-        d.innerHTML = `<h3>${L.name}</h3><p class="muted small">${L.where}</p><p>${L.text}</p><h4>What does yours look like?</h4><div class="chips">${Object.keys(L.forms).map((x) => `<button class="chip" data-v="${esc(x)}">${x}</button>`).join("")}</div><div id="palm-r"></div><p><a href="#palm" class="small" id="palm-back">← Choose another line</a></p>`;
+        d.innerHTML = `<h2 class="h3">${L.name}</h2><p class="muted small">${L.where}</p><p>${L.text}</p><h3 class="h4">What does yours look like?</h3><div class="chips">${Object.keys(L.forms).map((x) => `<button class="chip" data-v="${esc(x)}">${x}</button>`).join("")}</div><div id="palm-r"></div><p><a href="#palm" class="small" id="palm-back">← Choose another line</a></p>`;
         $$("[data-v]", d).forEach((b) => b.onclick = () => { $$("[data-v]", d).forEach((x) => x.classList.toggle("on", x === b)); $("#palm-r", d).innerHTML = `<div class="result">${L.forms[b.dataset.v]}</div>`; });
-      } else { const G = MOUNTS[k]; d.innerHTML = `<h3>${G.name}</h3><p class="muted small">${G.where}</p><p>${G.text}</p><p class="small">A full, rosy mount is read as a strong quality; a flat one as average; an overly high one as excess.</p><p><a href="#palm" class="small" id="palm-back">← Choose another</a></p>`; }
+      } else { const G = MOUNTS[k]; d.innerHTML = `<h2 class="h3">${G.name}</h2><p class="muted small">${G.where}</p><p>${G.text}</p><p class="small">A full, rosy mount is read as a strong quality; a flat one as average; an overly high one as excess.</p><p><a href="#palm" class="small" id="palm-back">← Choose another</a></p>`; }
       const back = $("#palm-back", d); if (back) back.onclick = (e) => { e.preventDefault(); window.dispatchEvent(new HashChangeEvent("hashchange")); };
     };
     $$("[data-k]", root).forEach((e) => e.addEventListener("click", () => show(e.dataset.k)));
@@ -227,10 +227,10 @@ export function pageAbout() {
   const html = `<h1>About & sources</h1>
     <div class="card"><p><b>${esc((TC && TC.name) || "Lucky Almanac")}</b> is a lunar calendar and astrology site that runs entirely in your browser: nothing you type is sent to a server, and birth profiles are stored only on your own device.</p>
     <p>Everything here is for cultural interest and reflection. It is not a substitute for professional advice on health, money or legal matters.</p></div>
-    <div class="card"><h3>Automatic self-test: ${pass}/${rows.length} passed</h3><table class="tbl"><tr><th>Check</th><th>Expected</th><th>Result</th><th></th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3] ? "✅" : "❌"}</td></tr>`).join("")}</table>
+    <div class="card"><h2 class="h3">Automatic self-test: ${pass}/${rows.length} passed</h2><table class="tbl"><tr><th>Check</th><th>Expected</th><th>Result</th><th></th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3] ? "✅" : "❌"}</td></tr>`).join("")}</table>
     <p class="muted small">These checks run again every time this page opens.</p></div>
-    <div class="card"><h3>How it works</h3><p>Lunar dates, solar terms, BaZi and Zi Wei charts and I Ching texts are computed with open-source libraries released under the MIT license; planet positions use Astronomy Engine. ${TC ? `See the <a href="${TC.base}THIRD-PARTY-LICENSES.txt">open-source licenses</a>.` : ""}</p></div>
-    <div class="card"><h3>Classical sources behind the explanations</h3><ul>
+    <div class="card"><h2 class="h3">How it works</h2><p>Lunar dates, solar terms, BaZi and Zi Wei charts and I Ching texts are computed with open-source libraries released under the MIT license; planet positions use Astronomy Engine. ${TC ? `See the <a href="${TC.base}THIRD-PARTY-LICENSES.txt">open-source licenses</a>.` : ""}</p></div>
+    <div class="card"><h2 class="h3">Classical sources behind the explanations</h2><ul>
       <li>Zi Wei Dou Shu Quan Shu (紫微斗數全書)</li><li>San Ming Tong Hui (三命通會); Di Tian Sui (滴天髓)</li>
       <li>The Zhou Yi (周易), translated by James Legge, 1882</li><li>Xie Ji Bian Fang Shu (欽定協紀辨方書)</li>
       <li>Ptolemy, Tetrabiblos</li><li>A. E. Waite, The Pictorial Key to the Tarot (1910)</li>
