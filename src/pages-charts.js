@@ -138,20 +138,25 @@ export function pageNumerology() {
   const p = activeProfile();
   const st = store.get("num", { name: p?.name || "", date: p?.date || "1990-01-01" });
   const html = `<h1>Numerology</h1>
-    <div class="card form-inline"><label>Full birth name<input id="nm-name" value="${esc(st.name)}" placeholder="Alex Chen" autocomplete="name"></label><label>Birth date<input type="date" id="nm-date" value="${st.date}"></label>${p ? `<button class="btn ghost" id="nm-fill">Use my profile</button>` : ""}</div>
+    <div class="card form-inline"><label>Full birth name<input id="nm-name" value="${esc(st.name)}" placeholder="Alex Chen" autocomplete="name"></label><label>Birth date<input type="date" id="nm-date" value="${st.date}" min="1800-01-01" max="${todayIso()}"></label>${p ? `<button class="btn ghost" id="nm-fill">Use my profile</button>` : ""}</div>
     <div id="nm-out" aria-live="polite"></div>
     <p class="disclaimer">Pythagorean system: letters A–Z are counted (accents are ignored) and the master numbers 11, 22 and 33 are kept. The Life Path adds every digit of the birth date (for example 26 Dec 1990: 1+2+2+6+1+9+9+0 = 30 → 3). Numerology is a tradition, not a science.</p>`;
   return { html, mount(root) {
     const run = () => {
-      const name = $("#nm-name", root).value.trim(), date = $("#nm-date", root).value; store.set("num", { name, date });
-      if (!date) { $("#nm-out", root).innerHTML = `<p class="muted">Enter a birth date to see your numbers.</p>`; return; } let n;
-      try { n = NS.numerology({ name: name || "A", birthDate: date, today: todayIso(), lang: "en" }); } catch (e) { $("#nm-out", root).innerHTML = `<p class="warn">${esc(e.message)}</p>`; return; }
+      const raw = $("#nm-name", root).value.trim(), date = $("#nm-date", root).value, today = todayIso();
+      // Only Latin letters count; accents are dropped first (Đặng reads as Dang). A name with none left (digits, Chinese characters) gets no name numbers.
+      const latin = raw.normalize("NFD").replace(/\p{M}/gu, "").replace(/[đĐ]/g, "d"), name = /[a-z]/i.test(latin) ? raw : "";
+      const nameNote = raw && !name ? `<p class="warn">Enter a name with Latin letters A–Z, or use a romanized spelling.</p>` : "";
+      if (!date) { $("#nm-out", root).innerHTML = nameNote + `<p class="muted">Enter a birth date to see your numbers.</p>`; return; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < "1800-01-01" || date > today) { $("#nm-out", root).innerHTML = nameNote + `<p class="warn">Enter a real birth date between January 1, 1800 and today.</p>`; return; }
+      store.set("num", { name: raw, date }); let n;
+      try { n = NS.numerology({ name: name || "A", birthDate: date, today, lang: "en" }); } catch (e) { $("#nm-out", root).innerHTML = `<p class="warn">${esc(e.message)}</p>`; return; }
       const box = (k, v) => `<div class="nbox"><div class="nnum">${v}</div><div class="nlbl">${n.labels[k]}</div></div>`;
       const core = name ? ["lifePath", "expression", "soulUrge", "personality", "birthday", "attitude", "maturity"] : ["lifePath", "birthday", "attitude"];
-      $("#nm-out", root).innerHTML = `
+      $("#nm-out", root).innerHTML = `${nameNote}
         <div class="nboxes">${core.map((k) => box(k, n[k])).join("")}</div>
         <div class="card"><h3>Life Path ${n.lifePath}: ${NUMBERS[n.lifePath]?.title || ""}</h3><p>${NUMBERS[n.lifePath]?.text || ""}</p>
-        ${name ? `<h4>Expression ${n.expression}: ${NUMBERS[n.expression]?.title || ""}</h4><p>${NUMBERS[n.expression]?.text || ""}</p><h4>Soul Urge ${n.soulUrge}</h4><p>What you long for inside: ${NUMBERS[n.soulUrge]?.text || ""}</p>` : `<p class="muted">Enter your full birth name to see your Expression, Soul Urge and Personality numbers.</p>`}</div>
+        ${name ? `<h4>Expression ${n.expression}: ${NUMBERS[n.expression]?.title || ""}</h4><p>${NUMBERS[n.expression]?.text || ""}</p><h4>Soul Urge ${n.soulUrge}</h4><p>What you long for inside: ${NUMBERS[n.soulUrge]?.text || ""}</p>` : `<p class="muted">Enter your full birth name${raw ? " in Latin letters" : ""} to see your Expression, Soul Urge and Personality numbers.</p>`}</div>
         <div class="two">
           <div class="card"><h3>Your current cycle</h3><p><b>Personal Year ${n.personalYear}:</b> ${PERSONAL_YEAR[n.personalYear] || ""}</p><p>Personal Month ${n.personalMonth} · Personal Day ${n.personalDay}</p>
             <h4>Pinnacles & challenges</h4><div class="tscroll"><table class="tbl"><tr><th>Period</th><th>Pinnacle</th><th>Challenge</th></tr>${n.pinnacles.map((x, i) => `<tr><td>${x.toAge ? "Until age " + x.toAge : "Rest of life"}</td><td>${x.number}</td><td>${n.challenges[i]}</td></tr>`).join("")}</table></div>

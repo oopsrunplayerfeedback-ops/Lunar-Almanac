@@ -447,6 +447,10 @@ function matchList(a) {
   return L.ANIMALS.map((_, b) => ({ b, r: relations(a, b) })).sort((x, y) => y.r.score - x.r.score || x.b - y.b)
     .map(({ b, r }) => `<li>${pairLink(a, b, `${L.ANIMALS[a].name} and ${L.ANIMALS[b].name}`)} <span class="pill ${r.cls}">${r.score}</span> <span class="small muted">${r.label}</span></li>`).join("");
 }
+// Server-rendered so the "See all 12 animals" link in the lead works without JavaScript.
+function animalsCard() {
+  return `<section class="card" id="animals"><h2>The 12 animals</h2><div class="zgrid zgrid-compact">${L.ANIMALS.map((a, i) => `<a class="zc" href="${u(`chinese-zodiac/${a.slug}/`)}"><b>${a.name}</b><span>${L.BRANCHES[i]} · ${a.element}</span><small>${esc(a.trait)}</small></a>`).join("")}</div></section>`;
+}
 function pairsIndex() {
   return `<section class="card" id="pairs"><h2>Compatibility of every pair of signs</h2><p>Pick a sign to read its match with each of the 12 animals: love and marriage, friendship, work and the ${TARGET_Y} outlook.</p>
 <div class="pairs">${L.ANIMALS.map((A, a) => `<details${a === 0 ? " open" : ""}><summary>${A.name}</summary><ul class="pairlist">${matchList(a)}</ul></details>`).join("")}</div></section>`;
@@ -539,7 +543,7 @@ function moonYearPage(y) {
   const cell = (list, q) => list.filter((p) => p.q === q).map((p) => fmtZ(p.date, "America/New_York")).join("<br>") || "–";
   const eclipses = [...M.lunar.map((e) => ({ ...e, type: "lunar" })), ...M.solar.map((e) => ({ ...e, type: "solar" }))].sort((a, b) => a.date - b.date);
   const eclipseText = (e) => e.type === "lunar"
-    ? `${e.kind === "penumbral" ? "Penumbral lunar eclipse (a subtle shading of the Moon)" : `${e.kind === "total" ? "Total" : "Partial"} lunar eclipse`}: greatest eclipse ${fmtZ(e.date, "America/New_York")} ET (${fmtZ(e.date, "Europe/London")} ${fmtZoneName(e.date, "Europe/London")}, ${utcText(e.date)})${e.totalMin ? `, totality about ${e.totalMin} minutes` : ""}. It can be seen from wherever the Moon is above the horizon at that moment.`
+    ? `${e.kind === "penumbral" ? "Penumbral lunar eclipse (a subtle shading of the Moon; some are too slight to notice)" : `${e.kind === "total" ? "Total" : "Partial"} lunar eclipse`}: greatest eclipse ${fmtZ(e.date, "America/New_York")} ET (${fmtZ(e.date, "Europe/London")} ${fmtZoneName(e.date, "Europe/London")}, ${utcText(e.date)})${e.totalMin ? `, totality about ${e.totalMin} minutes` : ""}. It can be seen from wherever the Moon is above the horizon at that moment.`
     : e.kind === "partial" || !Number.isFinite(e.lat) ? `Partial solar eclipse: greatest eclipse ${utcText(e.date)}. The Moon covers only part of the Sun, seen from one region of the Earth (often near the poles).`
     : `${e.kind === "annular" ? "Annular solar eclipse (a “ring of fire”)" : e.kind === "hybrid" ? "Hybrid solar eclipse" : "Total solar eclipse"}: greatest eclipse ${utcText(e.date)} near ${Math.abs(e.lat).toFixed(1)}° ${e.lat >= 0 ? "N" : "S"}, ${Math.abs(e.lon).toFixed(1)}° ${e.lon >= 0 ? "E" : "W"}. ${e.kind === "annular" ? "The ring" : e.kind === "total" ? "Totality" : "The central eclipse"} is seen only along a narrow path, with a partial eclipse over a wider region.`;
   const closest = M.fulls.reduce((a, b) => (b.km < a.km ? b : a), M.fulls[0]), blue = M.fulls.find((f) => f.name === "Blue Moon");
@@ -606,8 +610,7 @@ ${y === HORO_Y ? `<p>How does your sign fare? Read the <a href="${u(horoPath())}
   page({ p: `chinese-new-year/${y}/`, title: `Chinese New Year ${y}: ${fmtShort(ny)}, Year of the ${F.title}`, h1: `Chinese New Year ${y}: Year of the ${F.title}`,
     desc: `Chinese New Year ${y} is on ${WEEKDAYS[L.weekday(ny)]}, ${fmtLong(ny)}: the Year of the ${F.title}. Lantern Festival date, Tai Sui signs, lucky signs and festival dates.`,
     lead: `Chinese New Year ${y} falls on <b>${fmtLong(ny)}</b>, starting the Year of the ${F.title} (${F.label}).`,
-    body, crumbs: [["chinese-new-year/", "Chinese New Year"]],
-    schema: [{ "@context": "https://schema.org", "@type": "Event", name: `Chinese New Year ${y}`, startDate: ny, endDate: lantern, eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode", eventStatus: "https://schema.org/EventScheduled", description: `Start of the Year of the ${F.title}.`, location: { "@type": "VirtualLocation", url: abs(`chinese-new-year/${y}/`) } }] });
+    body, crumbs: [["chinese-new-year/", "Chinese New Year"]] });
 }
 
 // ---------- I Ching ----------
@@ -824,7 +827,7 @@ function toolPages() {
   for (const t of TOOLS) {
     const schema = t.noindex ? [] : [{ "@context": "https://schema.org", "@type": "WebApplication", name: nm(t.h1), url: abs(t.path), applicationCategory: "LifestyleApplication", operatingSystem: "Any", inLanguage: "en", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }];
     let body = t.article ? `<article class="card prose">${fill(t.article)}</article>` : "";
-    const extra = { "lunar-age": lunarAgeExtras, gender: genderExtras, zodiac: pairsIndex }[t.key];
+    const extra = { "lunar-age": lunarAgeExtras, gender: genderExtras, zodiac: () => animalsCard() + pairsIndex() }[t.key];
     if (extra) body = extra() + body;
     if (t.key === "today") body = homeExtras() + body;
     else if (!t.noindex) body += relatedFor(t.path);

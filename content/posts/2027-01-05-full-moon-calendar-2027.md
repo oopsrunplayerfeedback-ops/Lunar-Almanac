@@ -44,7 +44,7 @@ The Harvest Moon is the full moon closest to the September equinox, which falls 
 
 - **February 6: annular solar eclipse.** A long "ring of fire" whose path crosses southern Chile, Argentina and Uruguay, runs along the coast of Brazil and ends in West Africa. It falls on Chinese New Year itself, because the new moon that starts the lunar year is the one that passes in front of the Sun.
 - **February 20: penumbral lunar eclipse**, peaking at 6:13 PM Eastern (11:13 PM UK time). The Moon dims only slightly, so look for a faint shading on one side. In the Americas, it happens on the evening of the Lantern Festival.
-- **July 18 and August 17: penumbral lunar eclipses**, both subtle.
+- **July 18 and August 17: penumbral lunar eclipses.** The July 18 eclipse is extremely slight, effectively imperceptible to most observers; the August 17 one is subtle too, a faint shading at best.
 - **August 2: total solar eclipse.** The path of totality crosses southern Spain, North Africa and the Middle East, with more than six minutes of darkness near Luxor in Egypt, one of the longest totalities of the century. If you travel to see it, use proper eclipse glasses for every partial phase.
 
 ## Full moons and the lunar calendar

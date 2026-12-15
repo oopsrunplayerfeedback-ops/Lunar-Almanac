@@ -268,8 +268,7 @@ export function pageZodiac() {
     <h1>Chinese zodiac & compatibility</h1>
     <div class="card"><label>Lunar birth year<input type="number" id="cg-y" min="1901" max="2099" value="${y0}"></label><div id="cg-o" aria-live="polite"></div>
     <p class="muted small">The zodiac year starts on Chinese New Year, not January 1. If you were born in January or early February, check the date of that year's New Year below.</p></div>
-    <div class="card"><h3>Compare two people</h3><div class="row2"><label>First person's lunar birth year<input type="number" id="cg-a" min="1900" max="2099" step="1" value="${y0}"></label><label>Second person's lunar birth year<input type="number" id="cg-b" min="1900" max="2099" step="1" value="${y0 + 2}"></label></div><div id="cg-r" aria-live="polite"></div></div>
-    <h2 id="animals">The 12 animals</h2><div class="zgrid">${ANIMALS.map((a, i) => `<div class="zc"><b>${a.name}</b><span>${["Zi", "Chou", "Yin", "Mao", "Chen", "Si", "Wu", "Wei", "Shen", "You", "Xu", "Hai"][i]} · ${a.element}</span><small>${a.trait}</small></div>`).join("")}</div>`,
+    <div class="card"><h3>Compare two people</h3><div class="row2"><label>First person's lunar birth year<input type="number" id="cg-a" min="1900" max="2099" step="1" value="${y0}"></label><label>Second person's lunar birth year<input type="number" id="cg-b" min="1900" max="2099" step="1" value="${y0 + 2}"></label></div><div id="cg-r" aria-live="polite"></div></div>`,
   mount(root) {
     // Only whole years in range are calculated; anything else clears the old result and explains why.
     const yearOf = (id, lo) => { const raw = $(id, root).value.trim(), y = Number(raw); return raw !== "" && Number.isInteger(y) && y >= lo && y <= 2099 ? y : null; };
