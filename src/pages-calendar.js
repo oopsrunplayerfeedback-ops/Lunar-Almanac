@@ -180,17 +180,21 @@ export function pageConvert() {
 export function pageLuckyDays(params = new URLSearchParams()) {
   const st = store.get("luckydays", { act: "wedding", from: todayIso(), n: 60, age: true });
   const fromUrl = params.get("activity"); if (fromUrl && ACT[fromUrl]) st.act = fromUrl;
+  // A saved start date outside 1901–2099 (or not a date) is replaced by today, with a short note; a past date moves to today.
+  const today = todayIso(), badSaved = st.from && !(isValidIso(st.from) && inRange(st.from)) ? String(st.from) : "";
+  const start = badSaved || !st.from || st.from < today ? today : st.from;
   return { html: `
     <h1>Auspicious days</h1>
     ${profileBar()}
     <div class="quickpick" role="group" aria-label="Quick pick">${MAIN_ACTIVITIES.map((id) => `<button class="qp ${id === st.act ? "on" : ""}" data-act="${id}"><span aria-hidden="true">${ACT[id].icon}</span>${ACT[id].short}</button>`).join("")}</div>
     <div class="card form-inline">
       <label>Activity<select id="ld-act">${ACTIVITIES.map((a) => `<option value="${a.id}" ${a.id === st.act ? "selected" : ""}>${a.name}</option>`).join("")}</select></label>
-      <label>From<input type="date" id="ld-from" value="${st.from < todayIso() ? todayIso() : st.from}"></label>
+      <label>From<span class="ld-from"><input type="date" id="ld-from" value="${start}" min="1901-01-01" max="2099-12-31"><button type="button" class="btn ghost" id="ld-today">Today</button></span></label>
       <label>Within<select id="ld-n">${[30, 60, 90, 180].map((n) => `<option ${n === st.n ? "selected" : ""} value="${n}">${n} days</option>`).join("")}</select></label>
       <label>Calendar ${calSelect("cal-country", calendarCountry())}</label>
       <label class="chk"><input type="checkbox" id="ld-age" ${st.age ? "checked" : ""}> Exclude zodiac clashes from recommendations</label>
     </div>
+    ${badSaved ? `<p class="note small" id="ld-reset">The saved start date (${esc(badSaved)}) was outside the supported range, January 1, 1901 to December 31, 2099, so the list starts today instead.</p>` : ""}
     <div id="ld-out" aria-live="polite"></div>
     <details class="card"><summary>How the score works</summary>
       <p>Each day gains or loses points by the common rules of the Chinese almanac: Yellow Path day (+2) or Black Path day (−2), a day officer that favors the activity (+2) or is unfavorable for it (−3), a lucky (+1) or unlucky (−1) lunar mansion, San Niang Sha and moon taboo days, and days that clash with your zodiac sign (−3).</p>
@@ -201,9 +205,9 @@ export function pageLuckyDays(params = new URLSearchParams()) {
     const run = () => {
       const act = $("#ld-act", root).value, from = $("#ld-from", root).value || todayIso(), age = $("#ld-age", root).checked;
       let n = +$("#ld-n", root).value;
+      // The almanac covers 1901–2099: refuse other start dates (and do not save them) and stop the list at December 31, 2099.
+      if (!isValidIso(from) || !inRange(from)) { store.set("luckydays", { act, from: todayIso(), n, age }); $("#ld-out", root).innerHTML = `<div class="warn">${RANGE_MSG} <button type="button" class="btn ghost" id="ld-fix">Use today</button></div>`; const fx = $("#ld-fix", root); if (fx) fx.onclick = () => { $("#ld-from", root).value = todayIso(); run(); }; return; }
       store.set("luckydays", { act, from, n, age });
-      // The almanac covers 1901–2099: refuse other start dates and stop the list at December 31, 2099.
-      if (!isValidIso(from) || !inRange(from)) { $("#ld-out", root).innerHTML = `<div class="warn">${RANGE_MSG}</div>`; return; }
       const room = Math.round((Date.parse("2099-12-31T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / 864e5) + 1, cut = room < n;
       if (cut) n = room;
       $$(".qp", root).forEach((b) => b.classList.toggle("on", b.dataset.act === act));
@@ -222,6 +226,7 @@ export function pageLuckyDays(params = new URLSearchParams()) {
     };
     $$("#ld-act,#ld-from,#ld-n,#ld-age", root).forEach((e) => e.onchange = run);
     $$(".qp", root).forEach((b) => b.onclick = () => { $("#ld-act", root).value = b.dataset.act; run(); });
+    $("#ld-today", root).onclick = () => { $("#ld-from", root).value = todayIso(); const r = $("#ld-reset", root); if (r) r.remove(); run(); };
     run();
   } };
 }

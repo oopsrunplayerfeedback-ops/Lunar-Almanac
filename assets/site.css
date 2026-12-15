@@ -495,3 +495,5 @@ main [id],.prose h2[id]{scroll-margin-top:76px}
 .feat .fd{margin-top:6px}
 .feat a{padding:14px 16px}
 @media (max-width:600px){.feat .fh{gap:8px}.feat .fh .fi{width:32px;height:32px;border-radius:10px;font-size:1rem}.feat .fh b{font-size:.98rem}.feat a{padding:12px}}
+.ld-from{display:flex;gap:6px;align-items:center}.ld-from input{flex:1;min-width:0}.ld-from .btn{padding:6px 10px;font-size:.85rem;white-space:nowrap}
+.post-card .pc-t{margin:0;font-family:var(--serif);font-size:1.12rem;line-height:1.3;letter-spacing:normal;color:inherit}
