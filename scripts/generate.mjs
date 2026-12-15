@@ -827,7 +827,7 @@ function toolPages() {
   for (const t of TOOLS) {
     const schema = t.noindex ? [] : [{ "@context": "https://schema.org", "@type": "WebApplication", name: nm(t.h1), url: abs(t.path), applicationCategory: "LifestyleApplication", operatingSystem: "Any", inLanguage: "en", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }];
     let body = t.article ? `<article class="card prose">${fill(t.article)}</article>` : "";
-    const extra = { "lunar-age": lunarAgeExtras, gender: genderExtras, zodiac: () => animalsCard() + pairsIndex() }[t.key];
+    const extra = { "lunar-age": lunarAgeExtras, gender: genderExtras, zodiac: () => animalsCard() + pairsIndex(), palm: palmExtras, face: faceExtras }[t.key];
     if (extra) body = extra() + body;
     if (t.key === "today") body = homeExtras() + body;
     else if (!t.noindex) body += relatedFor(t.path);
@@ -844,6 +844,18 @@ function lunarMonthsOf(ly, c = "CN") {
   return out;
 }
 const lunarYearSpan = (y) => `${fmtShort(newYear(y))} – ${fmtShort(L.addDays(newYear(y + 1), -1))}`;
+// Reference tables for the palm and face reading pages, built from the same data as the tools.
+function palmExtras() {
+  const PL = L.PALM_LINES;
+  return `<section class="card"><h2>The four hand types</h2>${tblRegion("The four hand types", `<table class="tbl"><thead><tr><th scope="col">Type</th><th scope="col">Palm and fingers</th><th scope="col">Read as</th></tr></thead><tbody>${Object.values(L.HAND_SHAPES).map((h) => `<tr><td><b>${h.name}</b></td><td>${h.palm === "square" ? "Square" : "Long"} palm, ${h.fingers} fingers</td><td>${esc(h.short[0].toUpperCase() + h.short.slice(1))}. ${esc(h.strengths)}.</td></tr>`).join("")}</tbody></table>`)}</section>
+<section class="card"><h2>Palm lines and what they mean</h2>${L.LINE_ORDER.map((id) => `<h3>${PL[id].name}</h3><p class="small muted">${esc(PL[id].where)}</p><ul>${Object.entries(L.LINE_DEEP[id]).map(([f, [t]]) => `<li><b>${esc(f)}:</b> ${esc(t)}</li>`).join("")}</ul>`).join("")}</section>`;
+}
+function faceExtras() {
+  const R = L.AGE_REGIONS;
+  return `<section class="card"><h2>The five face shapes</h2>${tblRegion("The five face shapes", `<table class="tbl"><thead><tr><th scope="col">Element</th><th scope="col">Shape</th><th scope="col">Read as</th></tr></thead><tbody>${Object.entries(L.FACE_ELEMENTS).map(([k, f]) => `<tr><td><b>${k}</b> <span class="han">${f.han}</span></td><td>${esc(f.shape)}: ${esc(f.hint)}</td><td>${esc(f.strengths)}</td></tr>`).join("")}</tbody></table>`)}</section>
+<section class="card"><h2>The face age map, year by year</h2><p>Ages are East Asian lunar ages: 1 at birth, plus 1 at each Lunar New Year. The points below are for a man; for a woman, left and right are swapped.</p>
+${Object.entries(R).map(([k, r]) => `<h3>${r.title}</h3><p>${r.text}</p><p class="small">${L.AGE_MAP.filter((p) => p[6] === k).map((p) => `<b>${p[0]}${p[1] !== p[0] ? "–" + p[1] : ""}</b> ${esc(p[3])} <span class="han">${p[2]}</span>`).join(" · ")}</p>`).join("")}</section>`;
+}
 function lunarAgeExtras() {
   const T = TARGET_Y, rows = [];
   for (let y = Math.min(T, AGE1); y >= AGE0; y--) { const F = yearInfo(y); rows.push(`<tr><td>${zyLink(y, String(y))}</td><td>${lunarYearSpan(y)}</td><td>${F.title}</td><td><b>${T - y + 1}</b></td></tr>`); }

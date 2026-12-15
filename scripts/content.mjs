@@ -173,23 +173,28 @@ export const TOOLS = [
   },
   {
     key: "palm", path: "palm-reading/",
-    title: "Palm Reading Guide: Life, Head, Heart & Fate Lines",
-    desc: "Interactive palm reading guide: tap the life, head, heart, fate, sun and health lines or the mounts, and pick what your hand looks like.",
+    title: "Palm Reading Online: Read Your Palm Step by Step",
+    desc: "Read your own palm in 11 quick steps: hand shape, thumb, heart, head, life and fate lines and mounts. Get a full reading and compare both hands.",
     h1: "Palm Reading",
-    lead: "An interactive guide to the main lines and mounts of the hand, based on Cheiro's classic Palmistry for All (1916).",
-    article: `<h2>Which hand should I read?</h2>
-<p>Palm readers usually read the dominant hand for the present and future, and the other hand for inborn tendencies.</p>
+    lead: "Answer 11 quick questions about your hand and get a full reading: your hand type, how your lines work together and what your two hands say. Based on Cheiro's classic Palmistry for All.",
+    article: `<h2>How to read your palm</h2>
+<ol><li>Choose your hand. Palm readers read the dominant hand (the one you write with) for the life you are building, and the other hand for what you were born with.</li>
+<li>Find your hand type from the shape of the palm and the length of the fingers.</li>
+<li>Look at the thumb, then at the four main lines: heart, head, life and fate. Good light and a slightly cupped hand make the lines easier to see.</li>
+<li>Finish with the sun and Mercury lines and the mounts, the fleshy pads around the palm.</li></ol>
+<p>The tool draws your answers onto a diagram of the hand, so you can check that it matches your palm. Your answers are saved only on this device.</p>
 <h2>A note of caution</h2>
 <p>Palmistry is folk tradition. A short or broken line says nothing about your health or how long you will live.</p>`,
   },
   {
     key: "face", path: "face-reading/",
-    title: "Chinese Face Reading Guide: The Twelve Palaces of the Face",
-    desc: "Interactive guide to Chinese face reading: the three zones, the twelve palaces and the five features of the face as described in classical texts.",
+    title: "Chinese Face Reading: Face Shape, Features & Age Map",
+    desc: "Describe your face shape and features for a Chinese face reading: your five-element face type, the three zones and this year's point on the age map.",
     h1: "Chinese Face Reading",
-    lead: "Tap an area of the face to learn its traditional name and meaning in the classic Shen Xiang Quan Bian. No photos are used.",
-    article: `<h2>The three zones</h2>
-<p>Classical face reading divides the face into an upper, middle and lower zone, linked with youth, middle age and later life. The twelve palaces map areas of life, such as career and wealth, onto parts of the face.</p>
+    lead: "Pick your face shape and features for a personal reading from the classic Shen Xiang Quan Bian, find the point of the face that rules this year on the age map, and explore the twelve palaces. No photos are used.",
+    article: `<h2>How Chinese face reading works</h2>
+<p>Classical face reading (面相, mian xiang) looks at the face in layers: the overall shape, read through the five elements; the three zones, linked with youth, middle age and later life; the five features (eyebrows, eyes, nose, mouth and ears); and the twelve palaces, which map areas of life such as career and wealth onto parts of the face.</p>
+<p>The age map (流年部位) adds time: every year of life, from 1 to 99, has its own point on the face, starting at the ears in childhood and moving down to the chin in later life.</p>
 <p>This page is for cultural interest. Appearance is not a reliable guide to anyone's character or future.</p>`,
   },
   {
