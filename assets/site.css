@@ -542,3 +542,4 @@ button.lk.on{border-color:var(--red,#b3261e);box-shadow:0 0 0 2px var(--red,#b32
 .lk-detail h4{margin:.2em 0 .5em}.lk-detail h5{margin:1em 0 .3em;font-size:1rem}
 .lk-years td{vertical-align:top}.lk-years tr.hl td{background:var(--gold-soft)}
 .el-tag i{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.3em;vertical-align:0}
+.ld-more{display:flex;flex-wrap:wrap;gap:8px}.ld-empty p:last-child{margin-bottom:0}

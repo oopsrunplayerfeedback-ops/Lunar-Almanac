@@ -221,15 +221,28 @@ export function pageLuckyDays(params = new URLSearchParams()) {
         : `<p class="muted small">Your zodiac sign is not taken into account.</p>`;
       $("#ld-out", root).innerHTML = `
         <h2>Best days for ${ACT[act].short.toLowerCase()}</h2>${ageNote}${cut ? `<p class="note small">The almanac on this site ends on December 31, 2099, so the list stops there (${n} day${n === 1 ? "" : "s"}).</p>` : ""}
-        ${best.length ? `<div class="daylist">${best.map((x) => dayRow(x, true, false, act, c)).join("")}</div>` : `<p>No day reaches “Good” in this range. Try a longer range.</p>`}
-        <details><summary>Show all ${all.length} days</summary><div class="daylist compact">${all.map((x) => dayRow(x, false, clashes(x))).join("")}</div></details>`;
+        ${best.length ? `<div class="daylist">${best.map((x) => dayRow(x, true, false, act, c)).join("")}</div>` : emptyBest(n, cut, all.filter((x) => clashes(x) && x.s >= 2).length)}
+        <details id="ld-all"><summary>Show all ${all.length} days</summary><div class="daylist compact"></div></details>`;
+      // The full list (up to 180 rows) is built only when it is opened, so changing the range or activity stays quick.
+      const det = $("#ld-all", root);
+      det.ontoggle = () => { const box = det.lastElementChild; if (det.open && !box.childElementCount) box.innerHTML = all.map((x) => dayRow(x, false, clashes(x))).join(""); };
       mountQuickProfile(root);
+      $$("[data-ld-n]", root).forEach((bt) => bt.onclick = () => { $("#ld-n", root).value = bt.dataset.ldN; run(); });
+      const inc = $("#ld-inc", root); if (inc) inc.onclick = () => { $("#ld-age", root).checked = false; run(); };
     };
     $$("#ld-act,#ld-from,#ld-n,#ld-age", root).forEach((e) => e.onchange = run);
     $$(".qp", root).forEach((b) => b.onclick = () => { $("#ld-act", root).value = b.dataset.act; run(); });
     $("#ld-today", root).onclick = () => { $("#ld-from", root).value = todayIso(); const r = $("#ld-reset", root); if (r) r.remove(); run(); };
     run();
   } };
+}
+/** No "Good" day in the range: offer a longer range (unless the list already stops at 2099), and the good days that were
+ * left out only because they clash with the user's sign. */
+function emptyBest(n, cut, goodClashes) {
+  const longer = cut ? [] : [60, 90, 180].filter((x) => x > n);
+  return `<div class="card ld-empty"><p><b>No day reaches “Good” within ${n} days.</b> Good days for some activities are rare, especially in short ranges.</p>
+    ${longer.length ? `<p class="ld-more">${longer.map((x) => `<button type="button" class="btn ghost" data-ld-n="${x}">Search ${x} days</button>`).join(" ")}</p>` : ""}
+    ${goodClashes ? `<p class="small">${goodClashes} good day${goodClashes === 1 ? " was" : "s were"} left out because ${goodClashes === 1 ? "it clashes" : "they clash"} with your sign. <button type="button" class="linkish" id="ld-inc">Show ${goodClashes === 1 ? "it" : "them"} anyway</button></p>` : ""}</div>`;
 }
 /** "Add to calendar" links for one lucky day: Google Calendar and an .ics file (Apple Calendar, Outlook). */
 export function addToCalendar(I, act, hours, url, country = calendarCountry()) {
