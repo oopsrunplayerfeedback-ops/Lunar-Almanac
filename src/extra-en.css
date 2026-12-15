@@ -69,12 +69,12 @@
 .tc-app[data-app="numerology"]{min-height:1146px}
 .tc-app[data-app="i-ching"]{min-height:420px}
 .tc-app[data-app="tarot"]{min-height:384px}
-.tc-app[data-app="palm"]{min-height:955px}
-.tc-app[data-app="face"]{min-height:879px}
+.tc-app[data-app="palm"]{min-height:994px}
+.tc-app[data-app="face"]{min-height:1194px}
 .tc-app[data-app="profile"]{min-height:967px}
 .tc-app[data-app="about"]{min-height:2029px}
-@media (min-width:700px){.tc-app[data-app="today"]{min-height:822px}.tc-app[data-app="calendar"]{min-height:1070px}.tc-app[data-app="convert"]{min-height:375px}.tc-app[data-app="lucky-days"]{min-height:2325px}.tc-app[data-app="zi-wei"]{min-height:151px}.tc-app[data-app="bazi"]{min-height:151px}.tc-app[data-app="zodiac"]{min-height:1125px}.tc-app[data-app="birth-chart"]{min-height:580px}.tc-app[data-app="numerology"]{min-height:773px}.tc-app[data-app="i-ching"]{min-height:312px}.tc-app[data-app="tarot"]{min-height:244px}.tc-app[data-app="palm"]{min-height:531px}.tc-app[data-app="face"]{min-height:555px}.tc-app[data-app="profile"]{min-height:621px}.tc-app[data-app="about"]{min-height:1407px}}
-@media (min-width:1100px){.tc-app[data-app="today"]{min-height:804px}.tc-app[data-app="calendar"]{min-height:1027px}.tc-app[data-app="convert"]{min-height:375px}.tc-app[data-app="lucky-days"]{min-height:2326px}.tc-app[data-app="zi-wei"]{min-height:151px}.tc-app[data-app="bazi"]{min-height:151px}.tc-app[data-app="zodiac"]{min-height:1087px}.tc-app[data-app="birth-chart"]{min-height:561px}.tc-app[data-app="numerology"]{min-height:773px}.tc-app[data-app="i-ching"]{min-height:312px}.tc-app[data-app="tarot"]{min-height:244px}.tc-app[data-app="palm"]{min-height:508px}.tc-app[data-app="face"]{min-height:513px}.tc-app[data-app="profile"]{min-height:621px}.tc-app[data-app="about"]{min-height:1384px}}
+@media (min-width:700px){.tc-app[data-app="today"]{min-height:822px}.tc-app[data-app="calendar"]{min-height:1070px}.tc-app[data-app="convert"]{min-height:375px}.tc-app[data-app="lucky-days"]{min-height:2325px}.tc-app[data-app="zi-wei"]{min-height:151px}.tc-app[data-app="bazi"]{min-height:151px}.tc-app[data-app="zodiac"]{min-height:1125px}.tc-app[data-app="birth-chart"]{min-height:580px}.tc-app[data-app="numerology"]{min-height:773px}.tc-app[data-app="i-ching"]{min-height:312px}.tc-app[data-app="tarot"]{min-height:244px}.tc-app[data-app="palm"]{min-height:656px}.tc-app[data-app="face"]{min-height:823px}.tc-app[data-app="profile"]{min-height:621px}.tc-app[data-app="about"]{min-height:1407px}}
+@media (min-width:1100px){.tc-app[data-app="today"]{min-height:804px}.tc-app[data-app="calendar"]{min-height:1027px}.tc-app[data-app="convert"]{min-height:375px}.tc-app[data-app="lucky-days"]{min-height:2326px}.tc-app[data-app="zi-wei"]{min-height:151px}.tc-app[data-app="bazi"]{min-height:151px}.tc-app[data-app="zodiac"]{min-height:1087px}.tc-app[data-app="birth-chart"]{min-height:561px}.tc-app[data-app="numerology"]{min-height:773px}.tc-app[data-app="i-ching"]{min-height:312px}.tc-app[data-app="tarot"]{min-height:244px}.tc-app[data-app="palm"]{min-height:613px}.tc-app[data-app="face"]{min-height:586px}.tc-app[data-app="profile"]{min-height:621px}.tc-app[data-app="about"]{min-height:1384px}}
 
 /* Elements with the hidden attribute stay hidden even when a rule gives them display:flex or grid */
 [hidden]{display:none!important}
@@ -192,3 +192,26 @@ main [id],.prose h2[id]{scroll-margin-top:76px}
 .ld-from{display:flex;gap:6px;align-items:center}.ld-from input{flex:1;min-width:0}.ld-from .btn{padding:6px 10px;font-size:.85rem;white-space:nowrap}
 .post-card .pc-t{margin:0;font-family:var(--serif);font-size:1.12rem;line-height:1.3;letter-spacing:normal;color:inherit}
 main h2.h3{font-size:1.15rem;margin:16px 0 .5em}main .card>h2.h3:first-child{margin-top:0}main h2.h4,main h3.h4{font-size:1rem;margin:1em 0 .4em}
+/* guided palm & face readings */
+.gr-step h2:focus{outline:none}.gr-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px}
+.gr-prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 14px}.gr-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .3s}
+.gr-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}.gr-opts.wide{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.gr-opt{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.gr-opt:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}.gr-opt.on{border-color:var(--red);background:var(--gold-soft)}.gr-opt b{font-size:.95rem;line-height:1.25}.gr-opt small{color:var(--muted);font-size:.78rem;line-height:1.35}
+.gr-opt .gi{width:78px;height:auto;margin-bottom:2px}.gr-nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gr-hands{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.gr-hero{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start}.gr-hero-img .hand,.gr-hero-img .gi{width:100%;max-width:220px}.gr-title{margin:.1em 0 .4em;font-size:1.4rem}
+@media (max-width:640px){.gr-hero{grid-template-columns:1fr}.gr-hero-img{max-width:180px;margin:0 auto}.gr-opts.wide{grid-template-columns:repeat(2,1fr)}.gr-opts{grid-template-columns:1fr 1fr}}
+.gr-bars div{display:grid;grid-template-columns:72px 1fr 40px;gap:8px;align-items:center;font-size:.88rem;margin:5px 0}.gr-bars i{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.gr-bars b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--red))}.gr-bars em{font-style:normal;color:var(--muted);text-align:right}
+.gr-list{padding-left:1.1em;margin:.3em 0}.gr-list li{margin:.45em 0}.gr-combos{border-left:4px solid var(--gold)}.gr-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hand .skin rect,.hand .skin path,.gi .skin rect{fill:#f2d7bd;stroke:#c9a07c;stroke-width:1.5}[data-theme=dark] .hand .skin rect,[data-theme=dark] .hand .skin path,[data-theme=dark] .gi .skin rect{fill:#5a4a3e;stroke:#8a7360}
+.gl{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round}.gi .gl{stroke-width:9}.gl-ghost{fill:none;stroke:#b08a6a;stroke-width:2.5;stroke-dasharray:6 7;opacity:.7}.gi .gl-ghost{stroke-width:5}
+.gm-on{fill:rgba(184,137,47,.45);stroke:var(--gold)}.gm-low{fill:none;stroke:#8a8a8a;stroke-dasharray:4 4}
+.skin-f{fill:#f2d7bd;stroke:#c9a07c;stroke-width:3}[data-theme=dark] .skin-f{fill:#5a4a3e;stroke:#8a7360}.gf{fill:none;stroke:#5a3e2b;stroke-width:4;stroke-linecap:round}.gf.thin{stroke-width:2.5}[data-theme=dark] .gf{stroke:#e8d5c0}
+.gz-on{fill:rgba(168,50,42,.32)}.gz-even{fill:rgba(47,107,90,.18)}.gz-even.alt{fill:rgba(184,137,47,.22)}.gz-line{stroke:var(--red);stroke-width:2;stroke-dasharray:6 5}.gi.big{width:100%;max-width:220px}
+.gr-now{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:start}.gr-now .agemap{max-width:130px}
+.am-dot{fill:rgba(168,50,42,.35);stroke:#fff;stroke-width:1;cursor:pointer}.am-dot:hover{fill:var(--red)}.am-dot.r-ears{fill:rgba(47,107,90,.55)}.am-dot.r-forehead,.am-dot.r-seal{fill:rgba(184,137,47,.6)}.am-dot.r-brows,.am-dot.r-eyes{fill:rgba(60,80,160,.5)}.am-dot.r-chin,.am-dot.r-edge{fill:rgba(110,80,50,.5)}
+.am-ring{fill:none;stroke:var(--red);stroke-width:3}.am-cur{fill:var(--red)}
+.gr-am-ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.gr-am-ctl label{flex:0 0 auto}.gr-am-ctl label.grow{flex:1 1 200px}.gr-am-ctl input[type=number]{width:90px}.gr-am-ctl input[type=range]{width:100%;accent-color:var(--red)}
+
+.gr-next{list-style:none;padding:0;margin:.3em 0}.gr-next li{margin:.3em 0;font-size:.92rem}.linkish{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--red);text-decoration:underline;cursor:pointer}

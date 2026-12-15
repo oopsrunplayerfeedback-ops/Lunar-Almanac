@@ -6,7 +6,6 @@ import * as AE from "astronomy-engine";
 import { HEX_GIST } from "./data/iching.js";
 import { hexagramText } from "./legge.js";
 import { TAROT, SPREADS } from "./data/tarot.js";
-import { PALM_LINES, MOUNTS, FACE_ZONES } from "./data/reading.js";
 import { esc, $, $$, randInt, toast, TC } from "./ui.js";
 import { natalChart, ascCheck, toUtc, todayIso, zoneOffset } from "./core.js";
 
@@ -122,78 +121,6 @@ export function pageTarot() {
   } };
 }
 
-// ---------- Palm reading ----------
-const LINE_PATHS = {
-  "heart-line": "M 238 214 C 205 200 150 196 98 210", "head-line": "M 80 240 C 120 250 172 256 226 284",
-  "life-line": "M 82 240 C 66 285 78 335 122 370", "fate-line": "M 152 372 C 150 320 146 262 136 200",
-  "sun-line": "M 188 336 C 185 288 182 246 178 204", "health-line": "M 122 356 C 162 318 200 282 224 232",
-};
-const MOUNT_POS = { "mount-jupiter": [87, 192, 15], "mount-saturn": [132, 186, 13], "mount-apollo": [177, 190, 13], "mount-mercury": [220, 202, 13], "mount-venus": [98, 318, 30], "mount-moon": [210, 332, 28], "mount-mars": [228, 252, 12] };
-export function pagePalm() {
-  const svg = `<svg viewBox="0 0 300 400" class="palm" role="img" aria-label="Diagram of a palm">
-    <g class="skin"><rect x="66" y="52" width="40" height="150" rx="20"/><rect x="111" y="26" width="42" height="170" rx="21"/><rect x="158" y="42" width="40" height="156" rx="20"/><rect x="203" y="92" width="36" height="112" rx="18"/>
-    <rect x="34" y="200" width="46" height="130" rx="23" transform="rotate(-32 80 330)"/><path d="M 62 190 Q 60 170 90 172 L 220 178 Q 246 180 246 210 L 244 300 Q 240 390 160 392 Q 80 392 66 320 Z"/></g>
-    ${Object.entries(MOUNT_POS).map(([k, [x, y, r]]) => `<circle cx="${x}" cy="${y}" r="${r}" class="mount" data-k="${k}"><title>${MOUNTS[k].name}</title></circle>`).join("")}
-    ${Object.entries(LINE_PATHS).map(([k, d]) => `<path d="${d}" class="pline-hit" data-k="${k}"/><path d="${d}" class="pline" data-k="${k}"><title>${PALM_LINES[k].name}</title></path>`).join("")}
-  </svg>`;
-  const html = `<h1>Palm reading</h1><p class="muted">Tap a line or a mount on the diagram, then pick the description that looks most like your hand. Palm readers usually read the dominant hand.</p>
-    <div class="two palm-wrap"><div class="card center">${svg}</div><div class="card" id="palm-d" aria-live="polite"><p class="muted">Choose a line or a mount.</p>
-      <h2 class="h4">Main lines</h2><div class="chips">${Object.entries(PALM_LINES).map(([k, v]) => `<button class="chip" data-k="${k}">${v.name.split(" (")[0]}</button>`).join("")}</div>
-      <h2 class="h4">Mounts</h2><div class="chips">${Object.entries(MOUNTS).map(([k, v]) => `<button class="chip" data-k="${k}">${v.name.split(" (")[0]}</button>`).join("")}</div></div></div>
-    <p class="disclaimer">Summarized from Cheiro, <i>Palmistry for All</i> (1916). Palmistry is folk knowledge: it cannot diagnose health or predict how long anyone will live.</p>`;
-  return { html, mount(root) {
-    const show = (k) => {
-      $$(".pline,.mount", root).forEach((e) => e.classList.toggle("on", e.dataset.k === k));
-      const d = $("#palm-d", root);
-      if (PALM_LINES[k]) { const L = PALM_LINES[k];
-        d.innerHTML = `<h2 class="h3">${L.name}</h2><p class="muted small">${L.where}</p><p>${L.text}</p><h3 class="h4">What does yours look like?</h3><div class="chips">${Object.keys(L.forms).map((x) => `<button class="chip" data-v="${esc(x)}">${x}</button>`).join("")}</div><div id="palm-r"></div><p><a href="#palm" class="small" id="palm-back">← Choose another line</a></p>`;
-        $$("[data-v]", d).forEach((b) => b.onclick = () => { $$("[data-v]", d).forEach((x) => x.classList.toggle("on", x === b)); $("#palm-r", d).innerHTML = `<div class="result">${L.forms[b.dataset.v]}</div>`; });
-      } else { const G = MOUNTS[k]; d.innerHTML = `<h2 class="h3">${G.name}</h2><p class="muted small">${G.where}</p><p>${G.text}</p><p class="small">A full, rosy mount is read as a strong quality; a flat one as average; an overly high one as excess.</p><p><a href="#palm" class="small" id="palm-back">← Choose another</a></p>`; }
-      const back = $("#palm-back", d); if (back) back.onclick = (e) => { e.preventDefault(); window.dispatchEvent(new HashChangeEvent("hashchange")); };
-    };
-    $$("[data-k]", root).forEach((e) => e.addEventListener("click", () => show(e.dataset.k)));
-  } };
-}
-
-// ---------- Face reading ----------
-const FACE_SHAPES = {
-  "career": [["e", 150, 108, 30, 16]], "seal-hall": [["e", 150, 150, 11, 11]], "parents": [["e", 108, 98, 15, 13], ["e", 192, 98, 15, 13]],
-  "travel": [["e", 64, 140, 13, 18], ["e", 236, 140, 13, 18]], "siblings": [["e", 108, 148, 24, 7], ["e", 192, 148, 24, 7]],
-  "property": [["e", 108, 162, 17, 4.5], ["e", 192, 162, 17, 4.5]], "spouse": [["e", 78, 170, 7, 8], ["e", 222, 170, 7, 8]],
-  "children": [["e", 108, 186, 16, 5], ["e", 192, 186, 16, 5]], "health": [["e", 150, 176, 7, 11]], "wealth": [["e", 150, 224, 18, 11]],
-  "cheekbones": [["e", 86, 212, 16, 14], ["e", 214, 212, 16, 14]], "philtrum": [["e", 150, 247, 6, 8]], "mouth": [["e", 150, 270, 27, 10]],
-  "servants": [["e", 106, 306, 15, 13], ["e", 194, 306, 15, 13]], "ears": [["e", 40, 190, 13, 30], ["e", 260, 190, 13, 30]],
-};
-const chipName = (v) => v.name.split(" (")[0].replace(/ palace.*$/, "").replace(/ – .*$/, "");
-export function pageFace() {
-  const zones = (mode) => mode === "three" ?
-    `<clipPath id="fc"><ellipse cx="150" cy="195" rx="104" ry="140"/></clipPath><g clip-path="url(#fc)"><rect x="40" y="55" width="220" height="92" class="zone z1" data-k="upper-zone"/><rect x="40" y="147" width="220" height="86" class="zone z2" data-k="middle-zone"/><rect x="40" y="233" width="220" height="110" class="zone z3" data-k="lower-zone"/></g>`
-    : Object.entries(FACE_SHAPES).map(([k, sh]) => sh.map(([, x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" class="zone" data-k="${k}"><title>${FACE_ZONES[k].name}</title></ellipse>`).join("")).join("");
-  const face = (mode) => `<svg viewBox="0 0 300 360" class="face" role="img" aria-label="Diagram of a face">
-    <ellipse cx="40" cy="190" rx="13" ry="30" class="skin"/><ellipse cx="260" cy="190" rx="13" ry="30" class="skin"/>
-    <ellipse cx="150" cy="195" rx="104" ry="140" class="skin"/><path d="M 52 140 Q 60 50 150 48 Q 240 50 248 140 Q 230 80 150 78 Q 70 80 52 140 Z" class="hair"/>
-    <path d="M 86 150 Q 108 140 132 148" class="feat"/><path d="M 168 148 Q 192 140 214 150" class="feat"/>
-    <ellipse cx="108" cy="172" rx="15" ry="6" class="eye"/><ellipse cx="192" cy="172" rx="15" ry="6" class="eye"/><circle cx="108" cy="172" r="3.5" class="pupil"/><circle cx="192" cy="172" r="3.5" class="pupil"/>
-    <path d="M 146 160 L 141 222 Q 150 232 159 222 L 154 160" class="feat thin"/><path d="M 126 270 Q 150 282 174 270" class="feat"/><path d="M 126 270 Q 150 264 174 270" class="feat thin"/>
-    ${zones(mode)}</svg>`;
-  const html = `<h1>Chinese face reading</h1><p class="muted">Tap an area of the diagram to see its traditional name and how the classical texts read it. No photos are used and no face is ever scored.</p>
-    <div class="tabs" id="fc-tabs"><button data-m="palaces" class="on">Twelve palaces & features</button><button data-m="three">Three zones</button></div>
-    <div class="two"><div class="card center" id="fc-svg">${face("palaces")}</div><div class="card" id="fc-d" aria-live="polite"><p class="muted">Choose an area of the face.</p>
-      <div class="chips">${Object.entries(FACE_ZONES).map(([k, v]) => `<button class="chip" data-k="${k}">${chipName(v)}</button>`).join("")}</div></div></div>
-    <p class="disclaimer">Summarized from the classic <i>Shen Xiang Quan Bian</i> (神相全編) for cultural reference. Appearance is not a reliable guide to anyone's character, trustworthiness or future.</p>`;
-  return { html, mount(root) {
-    const show = (k) => { const z = FACE_ZONES[k]; $$(".zone", root).forEach((e) => e.classList.toggle("on", e.dataset.k === k));
-      $("#fc-d", root).innerHTML = `<div class="muted small">${z.group}</div><h3>${z.name}</h3><p>${z.text}</p><div class="chips">${Object.entries(FACE_ZONES).filter(([, v]) => v.group === z.group).map(([kk, v]) => `<button class="chip ${kk === k ? "on" : ""}" data-k="${kk}">${chipName(v)}</button>`).join("")}</div>`; bind(); };
-    const bind = () => $$("[data-k]", root).forEach((e) => e.onclick = () => {
-      const k = e.dataset.k, mode = FACE_ZONES[k].group === "Three zones" ? "three" : "palaces";
-      if (!$(`#fc-svg .zone[data-k="${k}"]`, root)) { $("#fc-svg", root).innerHTML = face(mode); $$("#fc-tabs button", root).forEach((b) => b.classList.toggle("on", b.dataset.m === mode)); }
-      show(k);
-    });
-    $$("#fc-tabs button", root).forEach((b) => b.onclick = () => { $$("#fc-tabs button", root).forEach((x) => x.classList.toggle("on", x === b)); $("#fc-svg", root).innerHTML = face(b.dataset.m); bind(); });
-    bind();
-  } };
-}
-
 // ---------- About & self-test ----------
 const CASES = `1985-01-21,VN,1985,1,1,false
 1985-01-21,CN,1984,12,1,false
@@ -238,3 +165,5 @@ export function pageAbout() {
       <p class="muted small">All explanations on this site are original summaries written in our own words.</p></div>`;
   return { html };
 }
+
+export { pagePalm, pageFace } from "./reading-tools.js";

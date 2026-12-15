@@ -15,3 +15,4 @@ export * from "../src/lunar-age.js";
 export * from "../src/ics.js";
 export * from "../src/moon-cal.js";
 export { hexagramText } from "../src/legge.js";
+export * from "../src/data/reading-guided.js";
