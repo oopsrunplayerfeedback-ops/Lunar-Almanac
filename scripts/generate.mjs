@@ -748,7 +748,7 @@ const scheduledTarget = (href) => { const m = /^\/blog\/([a-z0-9-]+)\/?$/.exec(h
 const postLink = (href) => (scheduledTarget(href) ? null : siteLink(href));
 const TOOL_NAME = Object.fromEntries(TOOLS.map((t) => [t.path, nm(t.h1)]));
 function postCard(P, eager = false) {
-  return `<a class="post-card${P.image ? "" : " noimg"}" href="${u(postPath(P))}">${P.image ? `<img src="${imgUrl(P.image)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="630">` : ""}<span class="pc-body"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time><b>${esc(P.title)}</b><span>${esc(P.description)}</span></span></a>`;
+  return `<a class="post-card${P.image ? "" : " noimg"}" href="${u(postPath(P))}">${P.image ? `<img src="${imgUrl(P.image)}" alt="${esc(P.imageAlt || P.title)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="630">` : ""}<span class="pc-body"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time><b>${esc(P.title)}</b><span>${esc(P.description)}</span></span></a>`;
 }
 function latestArticles() {
   if (!BLOG.published.length) return "";
