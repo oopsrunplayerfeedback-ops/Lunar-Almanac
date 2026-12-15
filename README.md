@@ -13,7 +13,7 @@ A static English-language website, displayed as **Lucky Almanac**, for the domai
 - **"Today" follows the visitor's device clock**; the lunar date follows the calendar set in `calendar` in `site.config.json` (China, UTC+8, by default). Visitors can switch to the Vietnamese or Korean calendar, and every part of the page (top card, details, countdown, the "Today's calendar page" link) changes together. Example, February 6, 2027: the Chinese calendar shows Lunar New Year's Day, the Korean calendar still shows the 30th of the 12th month, and the link opens the right day for the chosen region.
 - **Birth profiles have two time-zone modes**: Automatic recalculates whenever the birthplace, date or time changes (including daylight saving time, e.g. Seoul in July 1988 was UTC+10); Manual keeps exactly the number you enter, including UTC+0.
 - **Fonts are served by the site itself** (no Google Fonts), so pages load in every country, including China.
-- **Light home page**: calendar pages use the `cal.js` bundle (about 61 KB compressed); the other tools use the full `app.js`.
+- **Light pages**: calendar pages use the `cal.js` bundle (about 70 KB compressed); each heavier tool (Zi Wei, BaZi, birth chart, numerology, I Ching, tarot, palm and face reading) has its own bundle in `assets/p/` (about 55–100 KB compressed) with only the code it needs. The About page and stand-alone use keep the full `app.js`.
 - **Dates are always written in US English** ("Jan 15, 2027"), whatever language the visitor's device uses.
 
 ## Publishing with GitHub Desktop

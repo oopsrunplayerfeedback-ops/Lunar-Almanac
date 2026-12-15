@@ -74,6 +74,9 @@ const hash = (f) => crypto.createHash("sha1").update(fs.readFileSync(path.join(R
 // Required files: say clearly which one is missing instead of failing with a stack trace.
 for (const f of ["assets/site.css", "assets/app.js", "assets/cal.js", "scripts/lib.mjs"]) if (!fs.existsSync(path.join(ROOT, f))) { console.error(`Missing required file: ${f}. Run "node scripts/build.mjs" (needs esbuild) or restore it from the full project.`); process.exit(1); }
 const V_CSS = hash("assets/site.css"), V_JS = hash("assets/app.js"), V_CAL = hash("assets/cal.js");
+// Per-page bundles built by scripts/build.mjs (assets/p/<page>.js); a page without one loads the full app.js.
+const PAGE_JS = Object.fromEntries((fs.existsSync(path.join(ROOT, "assets/p")) ? fs.readdirSync(path.join(ROOT, "assets/p")) : []).filter((f) => f.endsWith(".js")).map((f) => [f.slice(0, -3), hash(`assets/p/${f}`)]));
+const appScript = (app) => CAL_KEYS.has(app) ? `${u("assets/cal.js")}?v=${V_CAL}` : PAGE_JS[app] ? `${u(`assets/p/${app}.js`)}?v=${PAGE_JS[app]}` : `${u("assets/app.js")}?v=${V_JS}`;
 
 // Tools that only need the light calendar bundle.
 const CAL_KEYS = new Set(["today", "calendar", "convert", "lucky-days", "zodiac", "profile", "lunar-age", "gender"]);
@@ -227,7 +230,7 @@ ${body}
 </div></footer>
 <script>(function(){var t=new Date(),y=t.getFullYear();if(y<${Y0}||y>${Y1})return;var M=${JSON.stringify(MONTHS)},p=function(n){return(n<10?"0":"")+n};var c=null;try{c=JSON.parse(localStorage.getItem("luckyalmanac:calendar"))}catch(e){}var ds=y+"-"+p(t.getMonth()+1)+"-"+p(t.getDate());document.querySelectorAll("[data-today-link]").forEach(function(a){a.href=c&&c!==${JSON.stringify(CAL)}?"${u("chinese-calendar/")}?d="+ds:"${u("calendar/")}"+ds.replace(/-/g,"/")+"/";a.textContent=a.getAttribute("data-today-link").replace("{d}",M[t.getMonth()]+" "+t.getDate()+", "+y)});var today=Date.UTC(y,t.getMonth(),t.getDate());document.querySelectorAll("[data-countdown]").forEach(function(el){var q=el.getAttribute("data-countdown").split("-"),d=Math.round((Date.UTC(+q[0],q[1]-1,+q[2])-today)/864e5);el.textContent=d>1?d+" days to go":d===1?"Tomorrow!":d===0?"It's today!":"This date has passed."})})();</script>
 ${VC ? VISITORS : ""}
-${app ? `<script>window.TC={name:${JSON.stringify(NAME)},base:${JSON.stringify(BASE)},page:${JSON.stringify(app)},y0:${Y0},y1:${Y1},cal:${JSON.stringify(CAL)}};</script>\n${CAL_KEYS.has(app) ? `<script src="${u("assets/cal.js")}?v=${V_CAL}" defer></script>` : `<script src="${u("assets/app.js")}?v=${V_JS}" defer></script>`}` : ""}
+${app ? `<script>window.TC={name:${JSON.stringify(NAME)},base:${JSON.stringify(BASE)},page:${JSON.stringify(app)},y0:${Y0},y1:${Y1},cal:${JSON.stringify(CAL)}};</script>\n<script src="${appScript(app)}" defer></script>` : ""}
 </body></html>`;
 }
 function write(p, html, opts = {}) {
@@ -928,7 +931,7 @@ ${more.length ? `<section class="latest"><h2>More articles</h2><div class="posts
 const TOOL_CRUMB = { "zi-wei": "Zi Wei Dou Shu", bazi: "BaZi", zodiac: "Zodiac compatibility", "i-ching": "I Ching", tarot: "Tarot", profile: "Birth profiles" };
 function toolPages() {
   for (const t of TOOLS) {
-    const schema = t.noindex ? [] : [{ "@context": "https://schema.org", "@type": "WebApplication", name: nm(t.h1), url: abs(t.path), applicationCategory: "LifestyleApplication", operatingSystem: "Any", inLanguage: "en", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }];
+    const schema = t.noindex ? [] : [{ "@context": "https://schema.org", "@type": "WebApplication", name: nm(t.h1), url: abs(t.path), description: nm(t.desc), applicationCategory: "LifestyleApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", inLanguage: "en", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, isPartOf: { "@type": "WebSite", name: NAME, url: abs("") }, publisher: { "@type": "Organization", name: NAME, url: abs("") } }];
     let body = t.article ? `<article class="card prose">${fill(t.article)}</article>` : "";
     const extra = { "lunar-age": lunarAgeExtras, gender: genderExtras, zodiac: () => animalsCard() + pairsIndex(), palm: palmExtras, face: faceExtras }[t.key];
     if (extra) body = extra() + body;
@@ -1033,6 +1036,7 @@ function siteFiles() {
     "# Script and style files are linked with ?v=<content hash>, so a changed file gets a new address: browsers may keep them for a year.",
     "/assets/app.js", "  Cache-Control: public, max-age=31536000, immutable", "",
     "/assets/cal.js", "  Cache-Control: public, max-age=31536000, immutable", "",
+    "/assets/p/*", "  Cache-Control: public, max-age=31536000, immutable", "",
     "/assets/site.css", "  Cache-Control: public, max-age=31536000, immutable", "",
     "# Fonts, icons and article images keep their names when unchanged; a month or a week, then the browser checks again.",
     "/assets/fonts/*", "  Cache-Control: public, max-age=2592000", "",
