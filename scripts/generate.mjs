@@ -243,6 +243,8 @@ const newestModified = (list) => list.reduce((best, P) => { const m = postModifi
 // ---------- Content helpers ----------
 const ACT = Object.fromEntries(L.ACTIVITIES.map((a) => [a.id, a]));
 const dayPath = (y, m, d) => `calendar/${y}/${pad(m)}/${pad(d)}/`;
+// Today in China (UTC+8) at build time; pages fill in the visitor's own date with JavaScript.
+const BUILD_DAY = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 const inCal = (y) => y >= Y0 && y <= Y1;
 const dayLink = (y, m, d, text) => (inCal(y) ? `<a href="${u(dayPath(y, m, d))}">${text}</a>` : text);
 const isoLink = (s, text) => { const [y, m, d] = s.split("-").map(Number); return dayLink(y, m, d, text ?? fmtLong(s)); };
@@ -694,7 +696,7 @@ function indexPages() {
   page({ p: "calendar/", title: `Chinese Calendar by Year (${Y0}–${Y1})`, h1: "Chinese Calendar by Year",
     desc: `Browse the Chinese lunar calendar from ${Y0} to ${Y1}: New Year dates, leap months, festivals, solar terms, every month and every day.`,
     lead: `Pick a year to see its 12 months. <a data-today-link="Today: {d} →" href="${u()}">Today →</a>`,
-    body: `<div class="mgrid">${Array.from({ length: Y1 - Y0 + 1 }, (_, i) => { const F = yearInfo(Y0 + i); return `<a href="${u(`calendar/${F.y}/`)}">${F.y}<small>${F.title}</small></a>`; }).join("")}</div>` });
+    body: `<p class="small muted">These pages cover ${Y0} to ${Y1}. For any month from 1901 to 2099, use the <a href="${u("chinese-calendar/")}">monthly calendar</a> or the <a href="${u("lunar-date-converter/")}">lunar date converter</a>.</p><div class="mgrid">${Array.from({ length: Y1 - Y0 + 1 }, (_, i) => { const F = yearInfo(Y0 + i); return `<a href="${u(`calendar/${F.y}/`)}">${F.y}<small>${F.title}</small></a>`; }).join("")}</div>` });
   page({ p: "lucky-days/", title: "Lucky Days by Activity: Wedding, Moving, Business Opening", h1: "Lucky Days by Activity",
     desc: "Month-by-month lists of auspicious days for weddings, business openings, moving house, groundbreaking, travel, contracts and funerals by the Chinese almanac.",
     body: `<div class="mgrid wide">${L.ACTIVITIES.map((a) => `<a href="${u(`lucky-days/${a.slug}/`)}">${a.name}</a>`).join("")}</div><p>To include your zodiac sign, use the <a href="${u("auspicious-days/")}">auspicious days finder</a>.</p>` });
@@ -751,8 +753,9 @@ const SCHEDULED_SLUGS = new Set(BLOG.scheduled.map((P) => P.slug));
 const scheduledTarget = (href) => { const m = /^\/blog\/([a-z0-9-]+)\/?$/.exec(href); return m && SCHEDULED_SLUGS.has(m[1]) ? m[1] : null; };
 const postLink = (href) => (scheduledTarget(href) ? null : siteLink(href));
 const TOOL_NAME = Object.fromEntries(TOOLS.map((t) => [t.path, nm(t.h1)]));
-function postCard(P, eager = false) {
-  return `<a class="post-card${P.image ? "" : " noimg"}" href="${u(postPath(P))}">${P.image ? `<img src="${imgUrl(P.image)}" alt="${esc(P.imageAlt || P.title)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="630">` : ""}<span class="pc-body"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time><b>${esc(P.title)}</b><span>${esc(P.description)}</span></span></a>`;
+// h is the heading level of the card title: h2 on the blog list pages, h3 under a section heading elsewhere.
+function postCard(P, eager = false, h = "h3") {
+  return `<a class="post-card${P.image ? "" : " noimg"}" href="${u(postPath(P))}">${P.image ? `<img src="${imgUrl(P.image)}" alt="${esc(P.imageAlt || P.title)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="630">` : ""}<span class="pc-body"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time><${h} class="pc-t">${esc(P.title)}</${h}><span>${esc(P.description)}</span></span></a>`;
 }
 function latestArticles() {
   if (!BLOG.published.length) return "";
@@ -788,7 +791,7 @@ function blogPages() {
     page({ p, map: "blog", lastmod: newestModified(list), title: n === 1 ? "Articles: Lunar Calendar, Lucky Days & Chinese Astrology" : `Articles – Page ${n}`, h1: n === 1 ? "Articles" : `Articles – Page ${n}`,
       desc: n === 1 ? "Guides to the lunar calendar, auspicious days and hours, Chinese New Year, the zodiac, Zi Wei Dou Shu, BaZi and the I Ching, in plain English." : listDesc(list, n),
       lead: n === 1 ? "Plain-English guides to the lunar calendar and Chinese astrology, with links to the tools that put them into practice." : "",
-      body: (list.length ? `<div class="posts">${list.map((P, i) => postCard(P, i === 0)).join("")}</div>` : `<p class="card">No articles yet.</p>`) +
+      body: (list.length ? `<div class="posts">${list.map((P, i) => postCard(P, i === 0, "h2")).join("")}</div>` : `<p class="card">No articles yet.</p>`) +
         (pages > 1 ? `<nav class="pager"><span>${n > 1 ? `<a href="${u(n === 2 ? "blog/" : `blog/page/${n - 1}/`)}">← Newer</a>` : ""}</span><span>Page ${n} of ${pages}</span><span>${n < pages ? `<a href="${u(`blog/page/${n + 1}/`)}">Older →</a>` : ""}</span></nav>` : ""),
       crumbs: n === 1 ? [] : [["blog/", "Articles"]] });
   }
@@ -868,7 +871,7 @@ function homeExtras() {
   const nextNY = [NOW_Y, NOW_Y + 1].find((y) => newYear(y) >= `${NOW_Y}-${pad(new Date().getMonth() + 1)}-${pad(new Date().getDate())}`) ?? NOW_Y + 1;
   const shortcuts = `<section class="shortcuts" aria-label="Shortcuts"><div class="quick"><a href="${u("lunar-date-converter/")}" class="qbtn"><i>⇄</i>Convert a lunar date</a><a href="${u("chinese-calendar/")}" class="qbtn"><i>曆</i>Look up another date</a><a href="${u("auspicious-days/")}" class="qbtn"><i>吉</i>Lucky days by activity</a><a href="${u("zi-wei-dou-shu/")}" class="qbtn"><i>紫</i>Zi Wei Dou Shu chart</a></div></section>`;
   return `${latestArticles()}${shortcuts}<section class="home-links">${groups.map(([g, items]) => `<h2>${g}</h2><div class="feat">${items.map(([h, t, d]) => `<a href="${u(h)}"><span class="fh"><span class="fi" aria-hidden="true">${ICON[h] || "✶"}</span><b>${t}</b></span><span class="fd">${d}</span></a>`).join("")}</div>`).join("")}
-<h2>Quick links</h2><p><a data-today-link="Chinese calendar for {d}" href="${u("calendar/")}">Today's calendar page</a> · ${[NOW_Y, NOW_Y + 1].filter(inCal).map((y) => `<a href="${u(`calendar/${y}/`)}">${y} Chinese calendar</a>`).join(" · ")} · ${nyLink(nextNY, `Chinese New Year ${nextNY}`)} · <a href="${u("i-ching/hexagrams/")}">64 hexagrams</a> · <a href="${u("tarot/cards/")}">78 tarot cards</a></p></section>`;
+<h2>Quick links</h2><p><a data-today-link="Chinese calendar for {d}" href="${u(dayPath(...BUILD_DAY.split("-").map(Number)))}">Today's calendar page</a> · ${[NOW_Y, NOW_Y + 1].filter(inCal).map((y) => `<a href="${u(`calendar/${y}/`)}">${y} Chinese calendar</a>`).join(" · ")} · ${nyLink(nextNY, `Chinese New Year ${nextNY}`)} · <a href="${u("i-ching/hexagrams/")}">64 hexagrams</a> · <a href="${u("tarot/cards/")}">78 tarot cards</a></p></section>`;
 }
 function page404() {
   const js = `<script>(function(){var B=${JSON.stringify(BASE)},R=${JSON.stringify(REDIRECTS).replace(/</g, "\\u003c")},p=location.pathname;if(p.indexOf(B)!==0)return;p=p.slice(B.length);if(p&&p.slice(-1)!=="/"&&p.indexOf(".")<0)p+="/";for(var i=0;i<R.length;i++){var f=R[i][0],t=R[i][1];if(f.slice(-1)==="*"){var s=f.slice(0,-1);if(p.indexOf(s)===0){location.replace(B+t.replace(":splat",p.slice(s.length)));return}}else if(p===f){location.replace(B+t);return}}})();</script>`;
@@ -909,6 +912,15 @@ function siteFiles() {
     "# Calendar files: served as calendar data (Apple Calendar and Outlook open them), not shown in search results.",
     "/calendar-files/*", "  Content-Type: text/calendar; charset=utf-8", "  X-Robots-Tag: noindex", "",
     "/build.txt", "  X-Robots-Tag: noindex", "  Cache-Control: no-store", "",
+    "# Script and style files are linked with ?v=<content hash>, so a changed file gets a new address: browsers may keep them for a year.",
+    "/assets/app.js", "  Cache-Control: public, max-age=31536000, immutable", "",
+    "/assets/cal.js", "  Cache-Control: public, max-age=31536000, immutable", "",
+    "/assets/site.css", "  Cache-Control: public, max-age=31536000, immutable", "",
+    "# Fonts, icons and article images keep their names when unchanged; a month or a week, then the browser checks again.",
+    "/assets/fonts/*", "  Cache-Control: public, max-age=2592000", "",
+    "/assets/*.png", "  Cache-Control: public, max-age=604800", "",
+    "/assets/*.svg", "  Cache-Control: public, max-age=604800", "",
+    "/blog/images/*", "  Cache-Control: public, max-age=604800", "",
   ].join("\n"));
   const xml = (urls) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((x) => `<url><loc>${esc(x.loc)}</loc>${x.lastmod ? `<lastmod>${esc(x.lastmod)}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
   // A sitemap file's own <lastmod> is the newest <lastmod> inside it (left out when none of its pages has one).
