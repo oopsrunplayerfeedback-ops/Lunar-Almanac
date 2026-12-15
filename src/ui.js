@@ -1,5 +1,5 @@
 import { CITIES } from "./data/astro.js";
-import { fmtShort, zoneOffset, parseIso } from "./core.js";
+import { fmtShort, zoneOffset, parseIso, todayIso } from "./core.js";
 
 // Multi-page site mode: every HTML page sets window.TC = { base, page, y0, y1 }.
 export const TC = (typeof window !== "undefined" && window.TC) || null;
@@ -97,3 +97,27 @@ export function toast(msg) {
   t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200);
 }
 export function randInt(n) { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch { return Math.floor(Math.random() * n); } }
+
+// Quick birth profile: a one-line form (birth date and gender) shown where a profile would personalize the page.
+// It saves a minimal profile (no time or place, which can be added later) and redraws the page in place.
+export function quickProfile(why) {
+  if (activeProfile()) return "";
+  return `<form class="qpf" id="qpf" novalidate aria-labelledby="qpf-t"><div class="qpf-t"><b id="qpf-t">Personalize the almanac</b><span>${why}</span></div>
+    <div class="qpf-f"><label>Birth date<input type="date" name="d" min="1901-01-01" max="${todayIso()}" required></label>
+    <label>Gender<select name="g"><option value="female">Female</option><option value="male">Male</option></select></label>
+    <button class="btn" type="submit">Personalize</button></div>
+    <p class="small qpf-n">Saved only on this device. Add a birth time and place later for BaZi hours and Zi Wei Dou Shu. <a href="#profile?new=1&back=${encodeURIComponent(currentKey())}">Full profile form</a></p><p class="warn small" id="qpf-err" hidden></p></form>`;
+}
+export function mountQuickProfile(root) {
+  const f = $("#qpf", root); if (!f) return;
+  f.onsubmit = (e) => {
+    e.preventDefault();
+    const d = f.d.value, err = $("#qpf-err", f);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < "1901-01-01" || d > todayIso()) { err.textContent = "Enter a birth date between January 1, 1901 and today."; err.hidden = false; f.d.focus(); return; }
+    // Without a birthplace, the offset is the visitor's own time zone on that date (it only affects the birth hour).
+    const tz = -new Date(d + "T12:00:00").getTimezoneOffset() / 60;
+    saveProfile({ id: "p" + Date.now().toString(36), name: "Me", gender: f.g.value, date: d, time: "", place: "", lat: null, lon: null, zone: null, tz, tzMode: "manual", zoneUsed: null, tzFold: null });
+    toast("Saved. The almanac is now personalized for you.");
+    window.dispatchEvent(new CustomEvent("tc:calendar", { detail: calendarCountry() }));
+  };
+}

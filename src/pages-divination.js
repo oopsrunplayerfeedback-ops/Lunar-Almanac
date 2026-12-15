@@ -8,6 +8,7 @@ import { hexagramText } from "./legge.js";
 import { TAROT, SPREADS } from "./data/tarot.js";
 import { esc, $, $$, randInt, toast, TC } from "./ui.js";
 import { natalChart, ascCheck, toUtc, todayIso, zoneOffset } from "./core.js";
+import { shareBtn } from "./share.js";
 
 // ---------- I Ching ----------
 function hexSvg(lines, moving = [], w = 120) {
@@ -39,6 +40,7 @@ function castResult(cast) {
     <p class="muted small">Nuclear hexagram: ${mut.name}, the hidden side of the matter. Palace ${P.palace.name} (${P.palace.element}); world line ${P.world}, response line ${P.response}.</p>
     <h4>The Judgment</h4><p class="han">${T.judgment.zh}</p><p class="legge">${esc(T.judgment.en)}</p>
     ${mvLines.length ? `<h4>Changing lines</h4>${mvLines.map((l) => `<div class="star"><b>${l.line === 7 ? "All lines changing" : "Line " + l.line}</b> <span class="muted">${l.label}</span><p class="han">${l.zh}</p><p class="legge">${esc(l.en)}</p></div>`).join("")}` : `<p class="muted small">No changing lines: read the Judgment of the primary hexagram.</p>`}
+    <p class="gr-btns">${shareBtn({ kicker: "I Ching reading", title: `${P.number}. ${P.name} ${P.nameHan}`, subtitle: `${P.upper.image} over ${P.lower.image}${C && mv.length ? ` · changing to ${C.number}. ${C.name}` : ""}`, file: `i-ching-${P.number}`, path: "i-ching/", hex: { lines: P.lines, moving: mv }, rows: mv.length ? [["Changing lines", useAll ? "All six" : mv.join(", ")]] : [], text: HEX_GIST[P.number] })}</p>
     ${hexLink(P)}
     <p class="muted xs">Classical Chinese text and the English translation by James Legge (1882), both in the public domain. Text segmentation: Nhat Nguyet classical-parallel dataset (CC BY 4.0).</p></div>`;
 }
@@ -113,7 +115,7 @@ export function pageTarot() {
       const draw = deck.slice(0, n).map((c) => ({ c, rev: useRev && randInt(2) === 1 })), pos = SPREADS[n].pos;
       $("#ta-out", root).innerHTML = `${q ? `<p class="q-show">“${esc(q)}”</p>` : ""}<p class="muted small center">Tap each card to turn it over.</p>
         <div class="spread s${n}">${draw.map((d, i) => `<div class="slot"><div class="muted small">${i + 1}. ${pos[i]}</div><button class="flipcard" data-i="${i}" aria-label="Turn card ${i + 1}"><div class="back"></div><div class="front">${cardFace(d.c, d.rev)}</div></button><div class="tmean" hidden><b>${d.c.name}${d.rev ? " (reversed)" : ""}</b><span class="muted small">${d.c.group}</span><p>${d.rev ? d.c.rev : d.c.up}</p></div></div>`).join("")}</div>
-        <div class="center"><button class="btn ghost" id="ta-all">Turn all cards</button></div>`;
+        <div class="center gr-btns"><button class="btn ghost" id="ta-all">Turn all cards</button>${shareBtn({ kicker: "Tarot reading", title: SPREADS[n].name, file: "tarot", path: "tarot/", items: draw.map((d, i) => `${pos[i]}: ${d.c.name}${d.rev ? " (reversed)" : ""} — ${d.rev ? d.c.rev : d.c.up}`) })}</div>`;
       const flip = (b) => { b.classList.add("open"); b.nextElementSibling.hidden = false; };
       $$(".flipcard", root).forEach((b) => b.onclick = () => flip(b));
       $("#ta-all", root).onclick = () => $$(".flipcard", root).forEach(flip);

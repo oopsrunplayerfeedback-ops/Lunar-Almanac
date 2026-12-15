@@ -7,6 +7,7 @@ import { DAY_MASTER, TEN_GODS, ELEMENTS } from "./data/bazi.js";
 import { NUMBERS, PERSONAL_YEAR, SIGNS, HOUSES } from "./data/astro.js";
 import { esc, $, $$, store, activeProfile, needProfile, profileBar, mountProfileBar, placeOf, fmtDate, tzOf, fmtTz } from "./ui.js";
 import { castBaZiTz } from "./bazi-tz.js";
+import { shareBtn } from "./share.js";
 import { natalChart, toUtc, fmtDeg, signOf, todayIso, zoneTimeInfo } from "./core.js";
 
 const rerender = () => window.dispatchEvent(new HashChangeEvent("hashchange"));
@@ -63,7 +64,7 @@ export function pageZiWei() {
   const html = `
     <h1>Zi Wei Dou Shu chart</h1>${profileBar()}
     <div class="tv-tools"><label>Year to read <input type="number" id="zw-year" value="${viewYear}" min="1901" max="2099"></label>
-      <button class="btn ghost" id="zw-svg">Show the chart drawing</button></div>
+      <button class="btn ghost" id="zw-svg">Show the chart drawing</button>${shareBtn(zwCard(ch, yl, viewYear, short))}</div>
     <div class="tv-wrap">
       <p class="tv-hint muted small" aria-hidden="true">Swipe sideways to see the whole chart ↔</p>
       <div class="tv-scroll"><div class="tv-grid">${GRID.map((row, r) => row.map((i, c) => i == null ? (r === 1 && c === 1 ? center : "") : cell(i)).join("")).join("")}</div></div>
@@ -86,6 +87,13 @@ export function pageZiWei() {
     $("#zw-year", root).onchange = (e) => { const v = +e.target.value; if (v >= 1901 && v <= 2099) { store.set("zwYear", v); rerender(); } };
     $("#zw-svg", root).onclick = () => { const dark = document.documentElement.dataset.theme === "dark"; const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog"); m.innerHTML = `<div class="modal-in"><button class="btn ghost modal-x">Close</button><div class="svgbox">${usSpelling(ch.toSvg(dark ? { theme: "dark" } : {}))}</div><p class="muted small">Take a screenshot to keep it.</p></div>`; m.onclick = (e) => { if (e.target === m || e.target.classList.contains("modal-x")) m.remove(); }; document.body.appendChild(m); };
   } };
+}
+
+function zwCard(ch, yl, viewYear, short) {
+  const L = ch.palaces[ch.lifePalace], Y = ch.palaces[yl.yearPalace.index];
+  const stars = (P) => P.stars.filter((s) => s.kind === "major").map((s) => s.name + (s.transformation ? ` (${s.transformation})` : "")).join(", ");
+  return { kicker: "Zi Wei Dou Shu chart", title: `Life palace: ${stars(L) || "no major star"}`, subtitle: `${ch.bureau.name} bureau · year ${ch.yearPillar} · ${ch.naYin}`, file: "zi-wei", path: "zi-wei-dou-shu/",
+    rows: [["Life palace", `${L.stemBranch} · ${stars(L) || "borrows the stars of the opposite palace"}`], [`The year ${viewYear}`, `${short(yl.yearPalace.palace)} palace · ${stars(Y) || "no major star"}`], ["10-year period", yl.decade ? `Ages ${yl.decade.fromAge}–${yl.decade.toAge} in the ${short(yl.decade.palace)} palace` : "—"], ["Yearly transformations", yl.transformations.map((t) => `${t.type}: ${t.star}`).join(" · ")]] };
 }
 
 // ---------- BaZi ----------
@@ -118,7 +126,7 @@ export function pageBaZi() {
       <tr><td class="lbl">Na Yin</td>${keys.map(([k]) => `<td class="small">${bz.pillars[k]?.naYin || ""}</td>`).join("")}</tr>
       <tr><td class="lbl">Life stage</td>${keys.map(([k]) => `<td class="small">${bz.pillars[k]?.stage || ""}</td>`).join("")}</tr>
       <tr><td class="lbl">Symbolic stars</td>${keys.map(([k]) => `<td class="small">${bz.pillars[k]?.stars?.join(", ") || ""}</td>`).join("")}</tr>
-    </table></div>${!p.time ? `<p class="warn small">No birth time, so only three pillars are shown.</p>` : ""}</div>
+    </table></div>${!p.time ? `<p class="warn small">No birth time, so only three pillars are shown.</p>` : ""}<p class="gr-btns">${shareBtn(bzCard(bz, keys, count, total))}</p></div>
     <div class="two">
       <div class="card"><h3>Day Master: ${bz.dayMaster.stem} (${bz.dayMaster.yinYang} ${bz.dayMaster.element})</h3><p>${DAY_MASTER[bz.dayMaster.stem] || ""}</p>
         <h4>Five elements in the ${p.time ? "8" : "6"} characters</h4>
@@ -131,6 +139,17 @@ export function pageBaZi() {
       ${ml ? `<p>Minor luck for ${year}: <b>${ml.label}</b></p>` : ""}</div>
     <p class="disclaimer">The birth time is read as the local clock time at the birthplace. The year pillar changes at Start of Spring (around February 4) and the month pillar at each sectional solar term. ${notes.map(esc).join(" ")} BaZi is a traditional system, for reflection and cultural interest only.</p>`;
   return { html: usSpelling(html), mount: (r) => mountProfileBar(r, rerender) };
+}
+
+const HAN_STEM = "甲乙丙丁戊己庚辛壬癸", HAN_BRANCH = "子丑寅卯辰巳午未申酉戌亥";
+function bzCard(bz, keys, count, total) {
+  const dm = bz.dayMaster, cur = new Date().getFullYear(), L = bz.luck.pillars.find((x) => cur >= x.fromYear && cur <= x.toYear);
+  // Lighten the element colors by a third so they stand out on the dark card.
+  const lit = (c) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * 0.65 + 255 * 0.35).toString(16).padStart(2, "0")).join("");
+  return { kicker: "BaZi · Four Pillars of Destiny", title: `Day Master ${dm.stem}: ${dm.yinYang} ${dm.element}`, subtitle: (DAY_MASTER[dm.stem] || "").split(/(?<=\.)\s/)[0], file: "bazi", path: "bazi/",
+    pillars: keys.map(([k, n]) => { const P = bz.pillars[k]; return P ? { label: n.toUpperCase(), top: HAN_STEM[P.stemIndex], bottom: HAN_BRANCH[P.branchIndex], c1: lit(ELEMENTS[P.stemElement].color), c2: lit(ELEMENTS[P.branchElement].color), sub: P.label, hi: k === "day" } : { label: n.toUpperCase(), top: "?", bottom: "?", sub: "no time" }; }),
+    bars: Object.entries(count).map(([e, n]) => [e, Math.round((n / total) * 100)]),
+    rows: L ? [["Current 10-year luck", `${L.label} · ${L.fromYear}–${L.toYear}`]] : [] };
 }
 
 // ---------- Numerology ----------
@@ -154,7 +173,7 @@ export function pageNumerology() {
       const box = (k, v) => `<div class="nbox"><div class="nnum">${v}</div><div class="nlbl">${n.labels[k]}</div></div>`;
       const core = name ? ["lifePath", "expression", "soulUrge", "personality", "birthday", "attitude", "maturity"] : ["lifePath", "birthday", "attitude"];
       $("#nm-out", root).innerHTML = `${nameNote}
-        <div class="nboxes">${core.map((k) => box(k, n[k])).join("")}</div>
+        <div class="nboxes">${core.map((k) => box(k, n[k])).join("")}</div><p class="gr-btns">${shareBtn({ kicker: "Numerology", title: `Life Path ${n.lifePath}: ${NUMBERS[n.lifePath]?.title || ""}`, subtitle: `Personal Year ${n.personalYear} in ${today.slice(0, 4)}`, file: "numerology", path: "numerology/", nums: core.map((k) => [n.labels[k], n[k]]), text: NUMBERS[n.lifePath]?.text || "" })}</p>
         <div class="card"><h2 class="h3">Life Path ${n.lifePath}: ${NUMBERS[n.lifePath]?.title || ""}</h2><p>${NUMBERS[n.lifePath]?.text || ""}</p>
         ${name ? `<h3 class="h4">Expression ${n.expression}: ${NUMBERS[n.expression]?.title || ""}</h3><p>${NUMBERS[n.expression]?.text || ""}</p><h3 class="h4">Soul Urge ${n.soulUrge}</h3><p>What you long for inside: ${NUMBERS[n.soulUrge]?.text || ""}</p>` : `<p class="muted">Enter your full birth name${raw ? " in Latin letters" : ""} to see your Expression, Soul Urge and Personality numbers.</p>`}</div>
         <div class="two">
@@ -202,6 +221,7 @@ export function pageBirthChart() {
         ${cusp ? `<p class="warn small">You were born close to a sign change, so the result depends on your exact birth time and time zone.</p>` : ""}
         <p><b>Moon:</b> ${fmtDeg(moon.lon)}${!hasTime ? " <span class='muted small'>(estimated at noon; the Moon moves about 13° a day)</span>" : ""}</p>
         ${c.asc != null ? `<p><b>Ascendant (rising sign):</b> ${fmtDeg(c.asc)} · <b>Midheaven (MC):</b> ${fmtDeg(c.mc)}</p>` : `<p class="muted small">The Ascendant and the 12 houses need a birth time and a birth place. ${!place ? "This profile has no birth place yet." : ""}</p>`}
+        <p class="gr-btns">${shareBtn({ kicker: "Birth chart", title: `Sun in ${sS.name}`, subtitle: `${sS.element} sign · ruled by ${sS.ruler}`, file: "birth-chart", path: "birth-chart/", rows: [["Sun", `${sS.sym} ${fmtDeg(sun.lon)}`], ["Moon", fmtDeg(moon.lon) + (hasTime ? "" : " (estimated)")], ...(c.asc != null ? [["Ascendant", fmtDeg(c.asc)], ["Midheaven", fmtDeg(c.mc)]] : [])], text: sS.text })}</p>
         ${c.asc != null ? `<label>House system <select id="bc-h"><option value="whole" ${st.houses === "whole" ? "selected" : ""}>Whole sign</option><option value="equal" ${st.houses === "equal" ? "selected" : ""}>Equal houses</option></select></label>` : ""}
       </div>
       <div class="card center">${wheelSvg(c)}<p class="muted xs">Tropical zodiac · ${place && hasTime ? esc(place.name) : "no birth place/time"} · ${fmtTz(tz)}</p></div>

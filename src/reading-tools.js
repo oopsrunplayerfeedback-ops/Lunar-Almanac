@@ -8,6 +8,7 @@ import { esc, $, $$, store, toast, activeProfile, tzOf, TC } from "./ui.js";
 import { todayIso } from "./core.js";
 import { agesOn } from "./lunar-age.js";
 import { castBaZiTz } from "./bazi-tz.js";
+import { shareBtn } from "./share.js";
 
 // ---------- Palm reading ----------
 const LINE_PATHS = {
@@ -213,7 +214,14 @@ function palmText(a) {
   PALM_COMBOS.filter(([t]) => t(a)).forEach(([, t]) => out.push(t));
   return out.filter(Boolean).join("\n");
 }
-const st = () => store.get("palm2", { hand: "dom", dom: {}, non: {} });
+function palmCard(a) {
+  const H = HAND_SHAPES[a.shape], sc = palmScores(a);
+  return { kicker: "Palm reading", title: H ? `${H.name}: ${H.short}` : "My palm reading", subtitle: st().hand === "non" ? "Other hand: inborn tendencies" : "Dominant hand: the life I am building", file: "palm", path: "palm-reading/",
+    bars: Object.entries(PALM_THEMES).map(([k, n]) => [n, Math.round((sc[k] || 0) / (Object.values(sc).reduce((x, y) => x + y, 0) || 1) * 100)]),
+    rows: H ? [["Strengths", H.strengths]] : [],
+    items: LINE_ORDER.filter((id) => shown(a[id])).map((id) => `${PALM_LINES[id].name.split(" (")[0]}: ${a[id].toLowerCase()}`) };
+}
+const st = () => cleanPalm(store.get("palm2", null)) || { hand: "dom", dom: {}, non: {} };
 export function pagePalm() {
   const html = `<h1>Palm reading</h1>
     <div class="tabs" id="pr-tabs"><button type="button" data-t="guide" class="on">Read my palm</button><button type="button" data-t="explore">Explore the lines</button></div>
@@ -233,7 +241,7 @@ export function pagePalm() {
       const s = st(), a = s[s.hand], o = s[s.hand === "dom" ? "non" : "dom"];
       wrap.innerHTML = hands() + `<div class="gr-result">${palmReport(a, complete(o) ? o : null)}
         <div class="card gr-actions"><h3 class="h4">Change an answer</h3><div class="chips">${steps.map((x) => `<button type="button" class="chip" data-edit="${x.id}">${x.short || x.title}${shown(a[x.id]) ? "" : " (skipped)"}</button>`).join("")}</div>
-        <p class="gr-btns"><button type="button" class="btn" id="pr-other">${complete(o) ? "View" : "Read"} my ${s.hand === "dom" ? "other" : "dominant"} hand</button><button type="button" class="btn ghost" id="pr-copy">Copy my reading</button><button type="button" class="btn ghost" id="pr-new">Start over</button></p></div></div>`;
+        <p class="gr-btns"><button type="button" class="btn" id="pr-other">${complete(o) ? "View" : "Read"} my ${s.hand === "dom" ? "other" : "dominant"} hand</button>${shareBtn(palmCard(a))}<button type="button" class="btn ghost" id="pr-copy">Copy my reading</button><button type="button" class="btn ghost" id="pr-new">Start over</button></p></div></div>`;
       bindHands();
       $$("[data-edit]", wrap).forEach((b) => b.onclick = () => { showSteps(); S.edit(b.dataset.edit); });
       $("#pr-other", wrap).onclick = () => switchHand(s.hand === "dom" ? "non" : "dom");
@@ -293,7 +301,7 @@ const faceSteps = () => [
     opts: Object.entries(FACE_ZONE_LONGEST).map(([k, z]) => [k, z.label, "", faceIcon("Metal", k)]) },
   ...FACE_FEATURES.map((F) => ({ id: F.key, title: F.title, help: F.note, opts: Object.keys(F.options).map((o) => [o, o, ""]) })),
 ];
-const fst = () => store.get("face2", { a: {}, sex: "", birth: "" });
+const fst = () => cleanFace(store.get("face2", null)) || { a: {}, sex: "", birth: "" };
 function nominalAge(birthIso) { try { return agesOn(birthIso, todayIso(), "CN").lunar; } catch { return null; } }
 function birthInfo() {
   const p = activeProfile(), s = fst();
@@ -324,6 +332,12 @@ function faceReport(a) {
     <div>${E ? `<div class="card"><h3>Face shape and BaZi</h3>${dm ? `<p>Your BaZi Day Master is <b>${dm}</b> (${ELEMENTS[dm].han}). ${faceBazi(a.el, dm)}</p><p class="small"><a href="${TC ? TC.base + "bazi/" : "#bazi"}">See your full BaZi chart →</a></p>` : `<p>Classical readers compared the face shape with the five elements of the birth chart. <a href="${TC ? TC.base + "profile/" : "#profile"}">Add a birth profile</a> to see how your face shape relates to your BaZi Day Master.</p>`}</div>` : ""}
     <div class="card"><h3>This year on your face</h3>${pt ? `<div class="gr-now">${ageFace(AGE_MAP, pt, bi.sex)}<div><p>At lunar age <b>${age}</b>, the classical age map points to the <b>${esc(nameOf(pt, bi.sex))}</b> <span class="han">${pt[2]}</span>.</p><p class="small">${AGE_REGIONS[pt[6]].text}</p><button type="button" class="btn ghost" data-tab="ages">Open the age map</button></div></div>`
       : age > 99 ? `<p>The age map covers ages 1 to 99.</p>` : `<p>The classical age map links every year of life to a point on the face. <button type="button" class="btn ghost" data-tab="ages">Find your point</button></p>`}</div></div></div>`;
+}
+function faceCard(a) {
+  const E = FACE_ELEMENTS[a.el], Z = FACE_ZONE_LONGEST[a.zone], bi = birthInfo(), age = bi ? nominalAge(bi.date) : null, pt = age && age <= 99 ? pointFor(age) : null;
+  return { kicker: "Chinese face reading", title: E ? `${a.el} face ${E.han}: ${E.shape.toLowerCase()}` : "My face map", subtitle: E ? `Strengths: ${E.strengths}` : "", file: "face", path: "face-reading/",
+    rows: [...(Z ? [[`${Z.label} is longest`, Z.text]] : []), ...(pt ? [["This year on the face", `${nameOf(pt, bi.sex)} ${pt[2]}`]] : [])],
+    items: FACE_FEATURES.filter((F) => shown(a[F.key])).map((F) => `${F.title}: ${a[F.key].toLowerCase()}`) };
 }
 function faceText(a) {
   const E = FACE_ELEMENTS[a.el], out = ["My face map (Lucky Almanac)", E ? `${a.el} face: ${E.text}` : ""];
@@ -380,7 +394,7 @@ export function pageFace() {
       const a = fst().a;
       wrap.innerHTML = `<div class="gr-result">${faceReport(a)}
         <div class="card gr-actions"><h3 class="h4">Change an answer</h3><div class="chips">${steps.map((x) => `<button type="button" class="chip" data-edit="${x.id}">${x.short || x.title}${shown(a[x.id]) ? "" : " (skipped)"}</button>`).join("")}</div>
-        <p class="gr-btns"><button type="button" class="btn ghost" id="fr-copy">Copy my reading</button><button type="button" class="btn ghost" id="fr-new">Start over</button></p></div></div>`;
+        <p class="gr-btns">${shareBtn(faceCard(a))}<button type="button" class="btn ghost" id="fr-copy">Copy my reading</button><button type="button" class="btn ghost" id="fr-new">Start over</button></p></div></div>`;
       $$("[data-edit]", wrap).forEach((b) => b.onclick = () => { wrap.innerHTML = ""; wrap.append(stepBox); S.edit(b.dataset.edit); });
       $$("[data-tab]", wrap).forEach((b) => b.onclick = () => tab(b.dataset.tab));
       $("#fr-copy", wrap).onclick = () => copyText(faceText(a));
@@ -389,4 +403,22 @@ export function pageFace() {
     if (complete(fst().a)) showResult(); else { wrap.append(stepBox); S.start(); }
     $$("#fr-tabs button", root).forEach((b) => b.onclick = () => tab(b.dataset.t));
   } };
+}
+
+// ---------- Cleaning answers that come from a backup link or file ----------
+// Keeps only answers that one of the steps offers (or "?" for a skipped step), so a damaged backup cannot break a reading.
+function cleanAnswers(a, steps) {
+  const out = {}; if (!a || typeof a !== "object") return out;
+  for (const s of steps) { const v = a[s.id]; if (v === "?" || s.opts.some((o) => o[0] === v)) out[s.id] = v; }
+  return out;
+}
+const isoOk = (d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= "1901-01-01" && d <= todayIso();
+function cleanPalm(o) {
+  if (!o || typeof o !== "object") return null;
+  const steps = (cleanPalm.steps ||= palmSteps());
+  return { hand: o.hand === "non" ? "non" : "dom", dom: cleanAnswers(o.dom, steps), non: cleanAnswers(o.non, steps) };
+}
+function cleanFace(o) {
+  if (!o || typeof o !== "object") return null;
+  return { a: cleanAnswers(o.a, (cleanFace.steps ||= faceSteps())), sex: o.sex === "female" || o.sex === "male" ? o.sex : "", birth: isoOk(o.birth) ? o.birth : "" };
 }
