@@ -10,6 +10,7 @@ import { OLD_HEX, OLD_SIGNS, OLD_ANIMALS, OLD_STARS, OLD_PALACES, OLD_TOOLS, OLD
 import { loadPosts, markdown, TOOL_PATHS } from "./blog.mjs";
 import { pairSlug, pairPath, relations, pairText, plural, factLine } from "./compat.mjs";
 import { PAIR_NOTES } from "./compat-notes/index.mjs";
+import { buildGuides, WHAT_YEAR_PATH, ASTRO_PATH } from "./guides.mjs";
 import { buildReference, festHubByKey, horoPath, HORO_Y, pillarPathByLabel, termPath, hourPathByAnimal, FOOT_CALENDAR, FOOT_ASTRO } from "./reference.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -79,8 +80,8 @@ let pageCount = 0;
 // ---------- Page frame ----------
 const NAV = [["chinese-calendar/", "Calendar"], ["auspicious-days/", "Auspicious Days"], ["chinese-zodiac/", "Chinese Zodiac"], ["zi-wei-dou-shu/", "Zi Wei"], ["bazi/", "BaZi"], ["i-ching/", "I Ching"], ["tarot/", "Tarot"], ["blog/", "Blog"]];
 const FOOT = [
-  ["Calendar", [["", "Lunar calendar today"], ["chinese-calendar/", "Monthly calendar"], ["calendar/", "Calendar by year"], ["lunar-date-converter/", "Lunar date converter"], ["auspicious-days/", "Auspicious days finder"], ["lucky-days/", "Lucky days by month"], ["chinese-new-year/", "Chinese New Year dates"], ["moon-calendar/", "Full moon calendar"], ...FOOT_CALENDAR, ["lunar-age-calculator/", "Lunar age calculator"]]],
-  ["Chinese astrology", [["chinese-zodiac/", "Chinese zodiac"], ["chinese-zodiac-compatibility/", "Zodiac compatibility"], ["zi-wei-dou-shu/", "Zi Wei Dou Shu chart"], ["zi-wei-dou-shu/guide/", "Zi Wei stars & palaces"], ["bazi/", "BaZi calculator"], ["chinese-gender-calendar/", "Chinese gender calendar"], ...FOOT_ASTRO]],
+  ["Calendar", [["", "Lunar calendar today"], ["chinese-calendar/", "Monthly calendar"], ["calendar/", "Calendar by year"], ["lunar-date-converter/", "Lunar date converter"], ["auspicious-days/", "Auspicious days finder"], ["lucky-days/", "Lucky days by month"], ["chinese-new-year/", "Chinese New Year dates"], [WHAT_YEAR_PATH, "What year is it in China?"], ["moon-calendar/", "Full moon calendar"], ...FOOT_CALENDAR, ["lunar-age-calculator/", "Lunar age calculator"]]],
+  ["Chinese astrology", [[ASTRO_PATH, "Chinese astrology guide"], ["chinese-zodiac/", "Chinese zodiac"], ["chinese-zodiac-compatibility/", "Zodiac compatibility"], ["zi-wei-dou-shu/", "Zi Wei Dou Shu chart"], ["zi-wei-dou-shu/guide/", "Zi Wei stars & palaces"], ["bazi/", "BaZi calculator"], ["chinese-gender-calendar/", "Chinese gender calendar"], ...FOOT_ASTRO]],
   ["Divination", [["i-ching/", "I Ching reading"], ["i-ching/hexagrams/", "64 hexagrams"], ["tarot/", "Tarot reading"], ["tarot/cards/", "78 tarot cards"], ["palm-reading/", "Palm reading"], ["face-reading/", "Face reading"]]],
   ["Astrology & more", [["birth-chart/", "Birth chart"], ["zodiac-signs/", "12 zodiac signs"], ["numerology/", "Numerology"], ["blog/", "Articles"], ["about/", "About"], ["methodology/", "How we calculate"], ["editorial-policy/", "Editorial policy"], ["contact/", "Contact"], ["privacy/", "Privacy"], ["terms/", "Terms"]]],
 ];
@@ -962,6 +963,9 @@ PAL.forEach(palacePage);
 L.SIGNS.forEach(signPage);
 NUMS.forEach(numPage);
 buildReference({ page, u, abs, esc, fmtLong, fmtShort, WEEKDAYS, isoLink, animalLink, yearInfo, newYear, zyLink, nyLink, tblRegion, NAME, CAL, AGE0, AGE1, NY0, NY1, Y0, Y1,
+  TODAY: new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10), publishedSlugs: new Set(BLOG.published.map((P) => P.slug)),
+  allSlugs: new Set([...BLOG.published, ...BLOG.scheduled].map((P) => P.slug)), warn: (w) => REF_WARNINGS.push(w) });
+buildGuides({ page, u, abs, esc, fmtLong, fmtShort, WEEKDAYS, isoLink, animalLink, yearInfo, newYear, zyLink, nyLink, tblRegion, NAME, CAL, AGE0, AGE1, NY0, NY1, Y0, Y1,
   TODAY: new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10), publishedSlugs: new Set(BLOG.published.map((P) => P.slug)),
   allSlugs: new Set([...BLOG.published, ...BLOG.scheduled].map((P) => P.slug)), warn: (w) => REF_WARNINGS.push(w) });
 blogPages();
