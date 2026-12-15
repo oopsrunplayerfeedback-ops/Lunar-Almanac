@@ -102,8 +102,8 @@ export const TOOLS = [
   },
   {
     key: "gender", path: "chinese-gender-calendar/",
-    title: "Chinese Gender Calendar {year}: Boy or Girl Chart",
-    desc: "Free Chinese gender calendar {year}: enter the mother's birth date and the conception date, due date or last period to read the traditional boy or girl chart.",
+    title: "Chinese Gender Calendar {year}: Baby Gender Predictor Chart",
+    desc: "Free Chinese gender predictor for {year}: enter the mother's birth date and the conception or due date to read the traditional baby gender chart, boy or girl.",
     h1: "Chinese Gender Calendar {year}",
     lead: "The traditional Chinese birth chart guesses a boy or a girl from the mother's lunar age and the lunar month of conception. Enter your dates and the chart is read for you.",
     article: `<h2>How the Chinese gender calendar works</h2>
