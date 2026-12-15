@@ -344,6 +344,7 @@ export const STATIC_PAGES = {
 <h2>No account</h2><p>The site has no sign-up and no login.</p>
 <h2 id="visitor-counter">Visitor counter</h2><p>The small “online · today” button counts visitors anonymously. Your browser keeps one random ID (letters and numbers, not linked to you) in its local storage and sends it to our counter on Cloudflare about every two minutes while a page is open and visible. The counter stores only that ID, when it was last seen and the day of the visit. “Online” means active in the last 5 minutes; “today” counts each browser once per day, from midnight UTC; the total adds up those daily counts. The IDs are deleted after at most two days; only the daily totals are kept. No name, birth data, IP address or page address is stored, and search-engine bots are not counted. Clearing the site data in your browser removes the ID.</p>
 {ads}
+{clarity}
 <h2>Your choices</h2><p>You can delete your profiles at any time on the profile page, or clear the site data in your browser settings.</p>
 <h2>Contact</h2><p>{contact}</p>`,
   },

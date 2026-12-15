@@ -47,6 +47,8 @@ const MOON0 = cfg.moonFrom, MOON1 = cfg.moonTo;
 // Seasonal tools name the coming year from October on (people search "2027" in late 2026).
 const TARGET_Y = new Date().getMonth() >= 9 ? NOW_Y + 1 : NOW_Y;
 const ADS = /^ca-pub-\d{10,20}$/.test(String(cfg.adsenseClient || "").trim()) ? String(cfg.adsenseClient).trim() : "";
+// Microsoft Clarity project id (site.config.json "clarityId"). Left out of preview builds so test visits are not recorded.
+const CLARITY = /^[a-z0-9]{6,20}$/.test(String(cfg.clarityId || "").trim()) ? String(cfg.clarityId).trim() : "";
 const CAL_NAME = { CN: "Chinese calendar (UTC+8)", VN: "Vietnamese calendar (UTC+7)", KR: "Korean calendar (UTC+9)" }[CAL] || "Chinese calendar (UTC+8)";
 const CAL_TZ = { CN: 8, VN: 7, KR: 9 }[CAL] || 8;
 
@@ -61,6 +63,7 @@ const tcase = (s) => s.replace(/\b(?!and\b|of\b|&)([a-z])/g, (m) => m.toUpperCas
 // Plain-text fields (titles, descriptions, headings) only need the site name; render() escapes them.
 const nm = (t) => String(t || "").replaceAll("{name}", NAME).replaceAll("{year}", String(TARGET_Y));
 const fill = (html) => String(html || "").replaceAll("{name}", esc(NAME)).replaceAll("{year}", String(TARGET_Y)).replaceAll("{base}", BASE).replaceAll("{contact}", cfg.contact ? `<a href="mailto:${esc(cfg.contact)}">${esc(cfg.contact)}</a>` : "contact details will be published here soon")
+  .replaceAll("{clarity}", CLARITY ? `<h2>Usage analytics</h2><p>We use Microsoft Clarity to see how visitors use the site, for example which pages are read, where people click and how far they scroll, so we can fix problems and improve it. Clarity uses cookies and similar technology to collect this usage data; on our calculators and charts, everything on the page is masked, so the birth dates, names and readings you enter or see there are not collected. The data is processed by Microsoft; see the <a href="https://privacy.microsoft.com/privacystatement" rel="nofollow">Microsoft Privacy Statement</a>.</p>` : "")
   .replaceAll("{ads}", ADS ? `<h2>Advertising</h2><p>This site shows ads served by Google AdSense. Google and its partners may use cookies to show ads based on your visits to this and other websites. You can opt out of personalized advertising in <a href="https://adssettings.google.com" rel="nofollow">Google's Ad Settings</a>. Visitors in the European Economic Area, the UK and Switzerland are asked for consent first.</p>` : "");
 const { fmtLong, fmtShort, ordinal, lunarMonthName, yearInfo, WEEKDAYS, MONTHS, daysIn: dim } = L;
 const hash = (f) => crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
@@ -187,7 +190,7 @@ function render({ p, title, desc, h1, lead = "", body = "", crumbs = [], crumbNa
 ${home && cfg.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(cfg.googleSiteVerification)}">\n` : ""}<link rel="preload" href="${u("assets/fonts/dm-sans.woff")}" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="${u("assets/site.css")}?v=${V_CSS}">
 <script>try{var S=localStorage,O="thienco:",N="luckyalmanac:",K=[],i,k;for(i=0;i<S.length;i++){k=S.key(i);if(k&&k.indexOf(O)===0)K.push(k)}for(i=0;i<K.length;i++){k=N+K[i].slice(O.length);if(S.getItem(k)==null)S.setItem(k,S.getItem(K[i]));S.removeItem(K[i])}var t=S.getItem("luckyalmanac:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
-${ADS ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ADS)}" crossorigin="anonymous"></script>\n` : ""}${ld.map(ldJson).join("\n")}
+${CLARITY && !PREVIEW ? `<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${CLARITY}");</script>\n` : ""}${ADS ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ADS)}" crossorigin="anonymous"></script>\n` : ""}${ld.map(ldJson).join("\n")}
 </head><body>
 <a class="skip" href="#page-title">Skip to content</a>
 <header class="site-h"><div class="wrap hb">
@@ -202,7 +205,7 @@ ${bc.length ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${bc.map(([cp, nm
 <h1 id="page-title" tabindex="-1">${home && h1.includes(": ") ? `${esc(h1.split(": ")[0])}: <span class="h1-tail">${esc(h1.split(": ").slice(1).join(": "))}</span>` : esc(h1)}</h1>
 ${lead ? `<p class="lead">${lead}</p>` : ""}
 </div>${home ? HERO_WIDGET() : ""}</div></div>
-<main id="main-content" class="wrap">
+<main id="main-content" class="wrap"${app && CLARITY ? ` data-clarity-mask="true"` : ""}>
 ${home ? `<h2 class="sec-h">Today in detail</h2>` : ""}
 ${app ? `<div id="tc-app" class="tc-app" data-app="${esc(app)}"><noscript><p class="card">This tool needs JavaScript.</p></noscript><p class="muted">Loading the tool…</p></div>` : ""}
 ${body}
