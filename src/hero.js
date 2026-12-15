@@ -3,7 +3,7 @@
 import * as AL from "@nhatnguyet/am-lich";
 import { dayDetail, todayIso, parseIso, pad, inRange, WEEKDAYS, MONTHS, lunarMonthName, yearInfo } from "./core.js";
 import { FESTIVALS, lunarFestivalName } from "./data/almanac.js";
-import { calendarCountry, fmtDate, dayHref, CAL_NAMES } from "./ui.js";
+import { calendarCountry, setCalendar, fmtDate, dayHref, CAL_NAMES } from "./ui.js";
 import { moonSvg } from "./moon.js";
 // The serif font has proportional digits ("1" is narrower than "0"), so each character gets a
 // fixed-width box. Without this the clock changes width every second and the text beside it jumps.
@@ -30,6 +30,7 @@ export function mountHero(el, base, y0, y1) {
   const s = todayIso();
   if (!inRange(s)) return;
   const country = calendarCountry(), D = dayDetail(s, country), L = D.lunar, Y = yearInfo(L.year);
+  el.querySelectorAll("[data-cal]").forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.cal === country)); b.onclick = () => { if (b.dataset.cal !== calendarCountry()) setCalendar(b.dataset.cal); }; });
   set("solar", fmtDate(s, { weekday: "long", year: "numeric", month: "long", day: "numeric" }));
   set("lday", L.day);
   set("lmonth", `${lunarMonthName(L)} · Year of the ${Y.title}`);
