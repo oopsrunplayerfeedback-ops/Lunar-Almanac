@@ -197,10 +197,9 @@ export function pageLuckyDays(params = new URLSearchParams()) {
     </div>
     ${badSaved ? `<p class="note small" id="ld-reset">The saved start date (${esc(badSaved)}) was outside the supported range, January 1, 1901 to December 31, 2099, so the list starts today instead.</p>` : ""}
     <div id="ld-out" aria-live="polite"></div>
-    <details class="card"><summary>How the score works</summary>
-      <p>Each day gains or loses points by the common rules of the Chinese almanac: Yellow Path day (+2) or Black Path day (−2), a day officer that favors the activity (+2) or is unfavorable for it (−3), a lucky (+1) or unlucky (−1) lunar mansion, San Niang Sha and moon taboo days, and days that clash with your zodiac sign (−3).</p>
-      <p>Classical books such as the <i>Xie Ji Bian Fang Shu</i> add many more rules and sometimes disagree, so treat the result as cultural guidance.</p></details>`,
+    <p class="small muted"><button type="button" class="linkish" id="ld-how-btn">How days are scored ↓</button></p>`,
   mount(root) {
+    const hb = $("#ld-how-btn", root); if (hb) hb.onclick = () => document.getElementById("ld-how")?.scrollIntoView({ behavior: "smooth" });
     mountProfileBar(root, () => location.reload());
     const c = calendarCountry(), csel = $("#cal-country", root); if (csel) csel.onchange = () => setCalendar(csel.value);
     const run = () => {

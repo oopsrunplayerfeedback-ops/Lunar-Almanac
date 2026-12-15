@@ -49,9 +49,10 @@ export const TOOLS = [
     desc: "Find auspicious days for a wedding, moving house, a business opening or groundbreaking with the Chinese almanac. Every day is scored with clear reasons.",
     h1: "Auspicious Days Finder",
     lead: "Choose an activity and a date range. Every day is scored by the Chinese almanac rules (Yellow Path days, day officers, lunar mansions and taboo days) and, if you like, your zodiac sign.",
-    article: `<h2>How days are scored</h2>
-<ul><li>Yellow Path day +2, Black Path day −2.</li><li>A day officer that favors the activity +2; one that is unfavorable for it −3.</li><li>Lucky lunar mansion +1, unlucky mansion −1.</li><li>San Niang Sha days, moon taboo days and days that clash with your zodiac sign lose points.</li></ul>
-<p>These are the common rules of the traditional almanac. Classical books add many more and sometimes disagree, so use the results as cultural guidance alongside practical needs.</p>
+    article: `<h2 id="ld-how">How days are scored</h2>
+<ul><li>Yellow Path day +2, Black Path day −2.</li><li>A day officer that favors the activity +2; one that is unfavorable for it −3.</li><li>Lucky lunar mansion +1, unlucky mansion −1.</li><li>San Niang Sha days (lunar days 3, 7, 13, 18, 22 and 27): −3 for weddings, groundbreaking and travel, −1 for other activities.</li><li>Moon taboo days (lunar days 5, 14 and 23) −2.</li><li>A day that clashes with your zodiac sign −3 (only when you add a birth profile).</li></ul>
+<p>A total of +4 or more is rated Very good, +2 or +3 Good, 0 or +1 Neutral, −1 to −3 Poor and below −3 Avoid. Each day in the results lists the rules behind its score.</p>
+<p>These are the common rules of the traditional almanac. Classical books such as the <i>Xie Ji Bian Fang Shu</i> add many more and sometimes disagree, so use the results as cultural guidance alongside practical needs.</p>
 <p>Prefer a ready-made list? See <a href="{base}lucky-days/">lucky days by month</a>.</p>`,
   },
   {
