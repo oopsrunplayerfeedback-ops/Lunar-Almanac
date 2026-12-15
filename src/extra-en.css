@@ -237,3 +237,11 @@ button.lk.on{border-color:var(--red,#b3261e);box-shadow:0 0 0 2px var(--red,#b32
 .lk-years td{vertical-align:top}.lk-years tr.hl td{background:var(--gold-soft)}
 .el-tag i{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.3em;vertical-align:0}
 .ld-more{display:flex;flex-wrap:wrap;gap:8px}.ld-empty p:last-child{margin-bottom:0}
+
+/* Home: calendar switch in the Today card, popular tools next to it */
+.t-calsw{display:flex;gap:6px;margin:12px 0 10px}.t-calsw button{flex:1;min-width:0;padding:8px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:var(--on-night);font:inherit;font-size:.88rem;cursor:pointer}
+.t-calsw button[aria-pressed="true"]{background:rgba(240,216,150,.2);border-color:var(--gold2);color:var(--gold2);font-weight:600}.t-calsw button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.hero-quick{display:flex;flex-wrap:wrap;gap:8px}.hero-quick a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid rgba(230,200,122,.32);background:rgba(255,255,255,.06);color:var(--on-night);text-decoration:none;font-size:.92rem}
+.hero-quick a:hover{border-color:var(--gold2);color:var(--gold2)}.hero-quick i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--serif);color:var(--gold2);background:rgba(14,19,48,.7)}
+@media (min-width:901px){.hero-home .hero-text{grid-column:1;grid-row:1;align-self:end}.hero-home .today{grid-column:2;grid-row:1/3}.hero-home .hero-quick{grid-column:1;grid-row:2;align-self:start;margin-top:-20px}}
+@media (max-width:900px){.hero-quick{display:grid;grid-template-columns:1fr;gap:8px;margin-top:-8px}.hero-quick a{padding:10px 14px 10px 10px}}

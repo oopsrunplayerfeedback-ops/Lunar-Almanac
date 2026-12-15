@@ -144,9 +144,14 @@ const HERO_WIDGET = () => {
 <div class="t-solar" data-h="solar">${H.solar}</div><div class="t-canchi" data-h="canchi">${H.canchi}</div><div class="t-tags" data-h="than">${H.than}</div>
 <div class="t-clock"><span class="t-time" data-h="clock"><i class="td">-</i><i class="td">-</i><i class="tc">:</i><i class="td">-</i><i class="td">-</i><small><i class="tc">:</i><i class="td">-</i><i class="td">-</i></small></span><span class="t-hour" data-h="hour">&nbsp;</span></div>
 <div class="t-next" data-h="next">${H.next}</div>
+<div class="t-calsw" role="group" aria-label="Lunar calendar">${HERO_CALS.map(([k, n]) => `<button type="button" data-cal="${k}" aria-pressed="${k === CAL}">${n}</button>`).join("")}</div>
 <a class="btn gold block" data-h="link" href="${u(H.link)}">See today in detail →</a>
 <div class="t-cal" data-h="cal">${H.cal}</div></div>`;
 };
+// Home page: the calendar switch sits in the Today card and the three most used tools right next to it, so neither
+// needs a long scroll on a phone. The buttons work once cal.js has loaded (it marks the visitor's saved calendar).
+const HERO_CALS = [["CN", "China"], ["VN", "Vietnam"], ["KR", "Korea"]];
+const HERO_QUICK = () => `<nav class="hero-quick" aria-label="Popular tools">${[["auspicious-days/", "吉", "Lucky days by activity"], ["lunar-date-converter/", "⇄", "Convert a lunar date"], ["chinese-calendar/", "曆", "Look up another date"]].map(([h, i, t]) => `<a href="${u(h)}"><i aria-hidden="true">${i}</i>${t}</a>`).join("")}</nav>`;
 const ldJson = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 // Visitor counter: a small fixed button (no layout shift) that appears once the counter answers; tapping it opens
 // a short explanation. Each browser keeps one random ID in localStorage; the server stores no name, IP address or
@@ -220,7 +225,7 @@ ${CLARITY && !PREVIEW ? `<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){
 ${bc.length ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${bc.map(([cp, nm]) => `<li><a href="${u(cp)}">${esc(nm)}</a></li>`).join("")}<li aria-current="page">${esc(here)}</li></ol></nav>` : ""}
 <h1 id="page-title" tabindex="-1">${home && h1.includes(": ") ? `${esc(h1.split(": ")[0])}: <span class="h1-tail">${esc(h1.split(": ").slice(1).join(": "))}</span>` : esc(h1)}</h1>
 ${lead ? `<p class="lead">${lead}</p>` : ""}
-</div>${home ? HERO_WIDGET() : ""}</div></div>
+</div>${home ? HERO_WIDGET() + HERO_QUICK() : ""}</div></div>
 <main id="main-content" class="wrap"${app && CLARITY ? ` data-clarity-mask="true"` : ""}>
 ${home ? `<h2 class="sec-h">Today in detail</h2>` : ""}
 ${app ? `<div id="tc-app" class="tc-app" data-app="${esc(app)}"><noscript><p class="card">This tool needs JavaScript.</p></noscript><p class="muted">Loading the tool…</p></div>` : ""}
@@ -993,8 +998,7 @@ function homeExtras() {
   ];
   const ICON = { "chinese-calendar/": "曆", "lunar-date-converter/": "⇄", "auspicious-days/": "吉", "chinese-new-year/": "春", "zi-wei-dou-shu/": "紫", "bazi/": "柱", "chinese-zodiac/": "生", "chinese-zodiac-compatibility/": "合", "i-ching/": "☯", "tarot/": "✦", "birth-chart/": "☾", "numerology/": "№", "lunar-age-calculator/": "歲", "chinese-gender-calendar/": "孕", "moon-calendar/": "月", "lucky-days/": "擇", "festivals/": "节", "solar-terms/": "气", "chinese-horoscope/2027/": "運", "kua-number/": "卦" };
   const nextNY = [NOW_Y, NOW_Y + 1].find((y) => newYear(y) >= `${NOW_Y}-${pad(new Date().getMonth() + 1)}-${pad(new Date().getDate())}`) ?? NOW_Y + 1;
-  const shortcuts = `<section class="shortcuts" aria-label="Shortcuts"><div class="quick"><a href="${u("lunar-date-converter/")}" class="qbtn"><i>⇄</i>Convert a lunar date</a><a href="${u("chinese-calendar/")}" class="qbtn"><i>曆</i>Look up another date</a><a href="${u("auspicious-days/")}" class="qbtn"><i>吉</i>Lucky days by activity</a><a href="${u("zi-wei-dou-shu/")}" class="qbtn"><i>紫</i>Zi Wei Dou Shu chart</a></div></section>`;
-  return `${latestArticles()}${shortcuts}<section class="home-links">${groups.map(([g, items]) => `<h2>${g}</h2><div class="feat">${items.map(([h, t, d]) => `<a href="${u(h)}"><span class="fh"><span class="fi" aria-hidden="true">${ICON[h] || "✶"}</span><b>${t}</b></span><span class="fd">${d}</span></a>`).join("")}</div>`).join("")}
+  return `${latestArticles()}<section class="home-links">${groups.map(([g, items]) => `<h2>${g}</h2><div class="feat">${items.map(([h, t, d]) => `<a href="${u(h)}"><span class="fh"><span class="fi" aria-hidden="true">${ICON[h] || "✶"}</span><b>${t}</b></span><span class="fd">${d}</span></a>`).join("")}</div>`).join("")}
 <h2>Quick links</h2><p><a data-today-link="Chinese calendar for {d}" href="${u(dayPath(...BUILD_DAY.split("-").map(Number)))}">Today's calendar page</a> · ${[NOW_Y, NOW_Y + 1].filter(inCal).map((y) => `<a href="${u(`calendar/${y}/`)}">${y} Chinese calendar</a>`).join(" · ")} · ${nyLink(nextNY, `Chinese New Year ${nextNY}`)} · <a href="${u("i-ching/hexagrams/")}">64 hexagrams</a> · <a href="${u("tarot/cards/")}">78 tarot cards</a></p></section>`;
 }
 function page404() {
