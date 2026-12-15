@@ -291,7 +291,7 @@ function dayPage(y, m, d) {
  <div class="dc-top"><div class="dc-solar"><div class="dc-wd">${wd}</div><div class="dc-num">${d}</div><div class="dc-my">${MONTHS[m - 1]} ${y}</div></div>
  <div class="dc-lunar"><div class="dc-wd">Lunar date</div><div class="dc-num lunar">${Ln.day}</div><div class="dc-my">${cap(lunarMonthName(Ln))}, ${Y.label}</div></div></div>
  ${D.fest.length ? `<div class="dc-le">${D.fest.map(esc).join(" · ")}</div>` : ""}
- <div class="dc-grid"><div><span>Day pillar</span><b>${refLink(pillarPathByLabel(D.dp.label), D.dp.label)}</b><em>${D.dp.naYin}</em></div><div><span>Month pillar</span><b>${refLink(pillarPathByLabel(Ln.monthName), Ln.monthName)}</b></div><div><span>Year</span><b>${refLink(pillarPathByLabel(Ln.yearName), Ln.yearName)}</b><em>Year of the ${Y.title}</em></div><div><span>Solar term</span><b>${refLink(termPath(D.term.current.name), D.term.current.name)}</b><em>${esc(D.termMeaning)}</em></div></div>
+ <div class="dc-grid"><div><span>Day pillar</span><b>${refLink(pillarPathByLabel(D.dp.label), D.dp.label)}</b><em>${D.dp.naYin}</em></div><div><span>Month pillar</span><b>${refLink(pillarPathByLabel(Ln.monthName), Ln.monthName)}</b></div><div><span>Year</span><b>${refLink(pillarPathByLabel(Ln.yearName), Ln.yearName)}</b><em>Year of the ${Y.title}</em></div><div><span>Current solar term</span><b>${refLink(termPath(D.term.current.name), D.term.current.name)}</b><em>${L.termSince(D.term.current, s)}. ${esc(D.termMeaning)}</em></div></div>
  <div class="dc-tags"><span class="tag">${O.name} officer <span class="han">${O.han}</span></span><span class="tag ${D.mansion.lucky ? "good" : "bad"}">Mansion: ${D.mansion.name}</span>${D.sanNiang ? `<span class="tag bad">San Niang Sha</span>` : ""}${D.yueJi ? `<span class="tag bad">Moon taboo day</span>` : ""}<span class="tag">Clashes with ${D.clash.name}</span></div>
 </div>
 <nav class="jump" aria-label="On this page"><a href="#lucky-hours">Lucky hours</a><a href="#do-avoid">Do &amp; avoid</a><a href="#good-for">Good for…</a><a href="#solar-term">Solar term</a></nav>
@@ -318,6 +318,18 @@ function dayPage(y, m, d) {
 }
 
 // ---------- Month pages ----------
+// Astronomical new and full moons, dated in the calendar's own time zone (UTC+8 for the Chinese calendar).
+const MOON_Y = new Map();
+const moonPhasesOf = (y) => { if (!MOON_Y.has(y)) MOON_Y.set(y, L.moonYear(y).phases.filter((p) => p.q === 0 || p.q === 2)); return MOON_Y.get(y); };
+function moonsInMonth(y, m) {
+  const seen = new Set(), out = [];
+  for (const p of [...moonPhasesOf(y - 1), ...moonPhasesOf(y), ...moonPhasesOf(y + 1)]) {
+    const t = new Date(p.date.getTime() + CAL_TZ * 3600e3).toISOString(), key = p.date.getTime();
+    if (+t.slice(0, 4) !== y || +t.slice(5, 7) !== m || seen.has(key)) continue;
+    seen.add(key); out.push({ q: p.q, iso: t.slice(0, 10), time: t.slice(11, 16) });
+  }
+  return out.sort((a, b) => (a.iso + a.time < b.iso + b.time ? -1 : 1));
+}
 function monthPage(y, m) {
   const cells = L.monthGrid(y, m);
   const infos = []; for (let d = 1; d <= dim(y, m); d++) infos.push(L.dayInfo(L.iso(y, m, d), CAL));
@@ -335,7 +347,9 @@ function monthPage(y, m) {
 <p class="small muted">Gold dot: Yellow Path (auspicious) day. ★: festival. Small number: lunar day; on the 1st it shows month/day (“L” = leap month). ${CAL_NAME}.</p>
 <div class="two">
  <section class="card"><h2>Auspicious days in ${mn} ${y}</h2><p>${yellow.map((I) => dayLink(y, m, I.d, `${mn.slice(0, 3)} ${I.d}`)).join(", ")}</p>
- <h3>New moons and full moons</h3><ul>${moons.map((I) => `<li>${dayLink(y, m, I.d, `${WEEKDAYS[I.wd]}, ${mn} ${I.d}`)}: ${I.lunar.day === 1 ? "1st day (new moon)" : "15th day (full moon)"} of the ${lunarMonthName(I.lunar)}</li>`).join("")}</ul></section>
+ <h3>Lunar month starts and 15th days</h3><ul>${moons.map((I) => `<li>${dayLink(y, m, I.d, `${WEEKDAYS[I.wd]}, ${mn} ${I.d}`)}: ${I.lunar.day === 1 ? "1st" : "15th"} day of the ${lunarMonthName(I.lunar)}</li>`).join("")}</ul>
+ <h3>New and full moons (UTC+${CAL_TZ})</h3><ul>${moonsInMonth(y, m).map((p) => { const d = +p.iso.slice(8), Ld = L.dayInfo(p.iso, CAL).lunar; return `<li>${p.q === 2 ? "Full moon" : "New moon"}: ${dayLink(y, m, d, `${WEEKDAYS[L.weekday(p.iso)]}, ${mn} ${d}`)} at ${p.time} <span class="muted">(lunar day ${Ld.day})</span></li>`; }).join("")}</ul>
+ <p class="small muted">The 1st day of a lunar month is the day of the new moon. The full moon usually falls on the 15th or 16th day, sometimes the 14th or 17th. Times are calculated for UTC+${CAL_TZ}; the <a href="${u("moon-calendar/")}">moon calendar</a> gives them in your own time zone.</p></section>
  <section class="card"><h2>Solar terms and festivals</h2><ul>${terms.map((t) => `<li><b>${t.name}</b>: ${mn} ${Number(t.date.slice(8))} at ${t.time} (UTC+${t.timeZone})</li>`).join("") || "<li>None</li>"}</ul>
  <h3>Festivals</h3><ul>${fest.map((I) => `<li>${dayLink(y, m, I.d, `${mn} ${I.d}`)}: ${esc(I.fest.join(", "))}</li>`).join("") || "<li>No major festivals</li>"}</ul></section>
 </div>
@@ -847,6 +861,17 @@ function relatedFor(path) {
   const rel = BLOG.published.filter((P) => P.tool && TOOL_PATHS[P.tool] === path).slice(0, 3);
   return rel.length ? `<section class="latest related" aria-labelledby="rel-h"><h2 id="rel-h">Related articles</h2><div class="posts">${rel.map((P) => postCard(P)).join("")}</div></section>` : "";
 }
+// "More articles" under a post: the posts closest in topic (links between the two posts, the same tool, shared title
+// words), never the post itself or the two already in the pager below, so no URL is listed twice. Ties go to the post
+// published closest in time, not simply the newest, so one recent post does not appear under every article.
+const TITLE_STOP = new Set(["chinese", "calendar", "lunar", "what", "when", "your", "with", "from", "year", "years", "days", "does", "that", "this", "the", "and", "for", "how", "2026", "2027", "2028"]);
+const titleWords = (t) => new Set(t.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(" ").filter((w) => w.length > 3 && !TITLE_STOP.has(w)));
+function relatedPosts(P, all, skip, n = 3) {
+  const mine = titleWords(P.title), when = Date.parse(P.publishedAt);
+  const score = (x) => (P.body.includes(`/blog/${x.slug}/`) ? 4 : 0) + (x.body.includes(`/blog/${P.slug}/`) ? 3 : 0) + (P.tool && x.tool === P.tool ? 2 : 0) + [...titleWords(x.title)].filter((w) => mine.has(w)).length;
+  return all.filter((x) => x !== P && !skip.includes(x)).map((x) => ({ x, s: score(x), gap: Math.abs(Date.parse(x.publishedAt) - when) }))
+    .sort((a, b) => b.s - a.s || a.gap - b.gap).slice(0, n).map((r) => r.x);
+}
 // "On this page": a box that can be folded away, listing the sections of articles with four or more of them.
 function tocBox(html) {
   const hs = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, t]) => [id, t.replace(/<[^>]+>/g, "")]);
@@ -878,7 +903,7 @@ function blogPages() {
   }
   all.forEach((P, i) => {
     const html = markdown(P.body, { link: postLink, img: imgUrl }), tp = P.tool ? TOOL_PATHS[P.tool] : null;
-    const newer = all[i - 1], older = all[i + 1], more = all.filter((x) => x !== P).slice(0, 3);
+    const newer = all[i - 1], older = all[i + 1], more = relatedPosts(P, all, [newer, older]);
     const mins = Math.max(1, Math.round(P.words / 220)), mod = postModified(P), updated = mod !== P.publishedAt;
     const body = `<article class="card prose post">
 <p class="post-meta"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time> · ${mins} min read${updated ? ` · Updated <time datetime="${esc(mod)}">${fmtLong(mod.slice(0, 10))}</time>` : ""}</p>

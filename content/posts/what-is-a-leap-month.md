@@ -17,7 +17,14 @@ A lunar month follows the Moon from one new moon to the next, about 29.5 days. T
 
 ## How the leap month is chosen
 
-The calendar uses the 24 solar terms to decide. Twelve of them are "principal" terms, such as the Winter Solstice and the Spring Equinox, and normally each lunar month contains one. Because a lunar month is shorter than the gap between two principal terms, every few years a lunar month contains none. That month becomes the leap month and takes the number of the month before it.
+The calendar uses the 24 solar terms to decide. Twelve of them are "principal" terms, such as the Winter Solstice and the Spring Equinox, and normally each lunar month contains one. Because a lunar month is shorter than the gap between two principal terms, every few years a lunar month contains none.
+
+A month without a principal term is not automatically a leap month, though. The full rule works from the Winter Solstice:
+
+1. The lunar month that contains the Winter Solstice is always month 11.
+2. Count the lunar months from one month 11 up to, but not including, the next month 11.
+3. If there are 12, there is no leap month in that span, even if one of the months has no principal term.
+4. If there are 13, the first month in the span without a principal term is the leap month. It takes the number of the month before it.
 
 This rule means the leap month can fall almost anywhere in the year, though leap months in winter are rare because the Earth moves faster around the Sun at that time of year.
 
@@ -31,7 +38,7 @@ This rule means the leap month can fall almost anywhere in the year, though leap
 | 2031 | Leap 3rd month | April 22, 2031 |
 | 2033 | Leap 11th month | December 22, 2033 |
 
-2033 is a famous case. Its winter leap month is so unusual that calendar makers and software have disagreed about where it belongs, a puzzle often called "the 2033 problem".
+2033 is a famous case, often called "the 2033 problem", and it shows why the counting step matters. The 8th month of 2033, which begins on August 25, contains no principal term. But the span from month 11 of 2032 (December 3, 2032) to month 11 of 2033 (November 22, 2033) has only 12 months, so that month stays a regular 8th month. The next span, from November 22, 2033 to the Winter Solstice month of 2034, has 13 months, and its first month without a principal term begins on December 22, 2033. That month becomes the leap 11th month. The 12th month then begins on January 20, 2034, and Chinese New Year falls on February 19, 2034. A shortcut rule that only looks for a month without a principal term would make the August month a leap 7th month instead and shift every month after it. You can check them in the [December 2033](/calendar/2033/12/) and [January 2034](/calendar/2034/01/) calendars.
 
 ## What it means for birthdays and festivals
 
