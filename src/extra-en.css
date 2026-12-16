@@ -5,7 +5,7 @@
 .dc-verdict.good{background:var(--jade-soft);border-color:color-mix(in srgb,var(--jade) 35%,transparent)}.dc-verdict.good b{color:var(--jade)}
 .dc-verdict.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--red) 30%,transparent)}.dc-verdict.bad b{color:var(--red)}
 .han{font-family:var(--serif)}
-.cal-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 14px}.cal-pick label{display:flex;align-items:center;gap:8px;font-weight:600}
+.cal-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 14px}.cal-pick label{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0;font-weight:600}.cal-pick select{max-width:100%}
 .cal-pick select{width:auto}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:8px}
 .act{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0}
@@ -170,8 +170,8 @@ main [id],.prose h2[id]{scroll-margin-top:76px}
 .toc summary{cursor:pointer;font-weight:600}.toc summary small{margin-left:6px;color:var(--muted);font-weight:400}
 .toc ol{margin:8px 0 2px;padding-left:22px}.toc li{margin:4px 0}
 .today-more{margin:6px 0 20px}
-.today-more>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:600}
-.today-more>summary::-webkit-details-marker{display:none}.today-more>summary::after{content:"▾";margin-left:auto;color:var(--muted)}
+.today-more>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:600}
+.today-more>summary::-webkit-details-marker{display:none}.today-more>summary::after{content:"▾";color:var(--muted)}.today-more>summary small{display:block;margin-top:2px}
 .today-more[open]>summary::after{content:"▴"}.today-more>summary small{color:var(--muted);font-weight:400}.today-more[open]>summary{margin-bottom:12px}
 .nav a.on{background:rgba(230,200,122,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(230,200,122,.35)}
 .mnav-in .mnav-top{grid-column:1/-1;display:flex;flex-direction:row;flex-wrap:wrap;gap:10px}
