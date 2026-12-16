@@ -40,6 +40,8 @@ If the stems and branches are new to you, start with our [beginner's guide to he
 
 These images are a classic shorthand for character. A Jia Wood person is often described as upright and steady, and a Gui Water person as sensitive and intuitive.
 
+Whether the Day Master is strong or weak shapes everything else; our guide to [Day Master strength](/blog/day-master-strong-or-weak/) shows how to judge it.
+
 ## Reading the balance
 
 Every other character in the chart is compared with the Day Master through the [five elements](/blog/five-elements-chinese-astrology/). An astrologer asks:
@@ -53,6 +55,8 @@ The relationships between the Day Master and the other characters are named as t
 ## Hidden stems
 
 Each branch "hides" one to three stems inside it. The Goat branch Wei, for instance, contains Ji Earth, Ding Fire and Yi Wood. Hidden stems add depth: a chart that looks short of Wood on the surface may hold Wood inside its branches.
+
+Our guide to [hidden stems in BaZi](/blog/hidden-stems-bazi/) lists the stems inside all twelve branches.
 
 ## Luck pillars: BaZi over time
 

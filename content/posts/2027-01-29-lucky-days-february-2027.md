@@ -61,6 +61,8 @@ The first days of February are popular for moving in before the New Year. Februa
 
 Many Chinese businesses reopen after the holiday on the 5th day, **February 10**, to welcome the God of Wealth. In the almanac, though, February 10 is a weak "Break" day. If you have a choice, February 12 (lunar 1/7) or February 14 (1/9) scores better. February 12 and 18 are San Niang Sha days, which matter mainly to families who follow that rule for weddings.
 
+Planning a launch later in the year? Our list of the [best days to open a business in 2027](/blog/best-days-to-open-a-business-2027/) picks the strongest dates month by month.
+
 ## Signing contracts & deals
 
 Good days: **February 1, 4, 6, 7, 9, 12, 14, 18, 21, 24 and 26.** February 1, 4, 9 and 24 are rated "Very good".
@@ -84,6 +86,8 @@ Wednesday, February 24, 2027 (lunar 1/19) is rated "Very good" for weddings, mov
 ## Days to approach with caution
 
 Black Path days in February are **2, 3, 8, 10, 11, 13, 16, 17, 20, 22, 23, 25 and 28**. The weakest are the Break days, **February 10 and 22**, and the Danger days, **February 11 and 23**. If you have to act on one of them, start in a lucky hour; each daily page lists six.
+
+The next month is already out: see [lucky days in March 2027](/blog/lucky-days-march-2027/).
 
 ## Get a personal list
 

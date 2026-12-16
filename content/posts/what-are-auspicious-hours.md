@@ -30,6 +30,8 @@ Traditional timekeeping divides the day into twelve periods of two hours each. T
 | Dog | 7 – 9 pm |
 | Pig | 9 – 11 pm |
 
+Each double hour has its own animal, organ and traditional activity. Read [the 12 Chinese double hours](/blog/chinese-double-hours-shichen/) for the full guide.
+
 ## Why six hours are lucky each day
 
 The almanac places twelve spirits on the twelve hours of each day. Six are auspicious, such as the Azure Dragon and the Golden Coffer, and six are not, such as the White Tiger and the Black Tortoise. Where the cycle starts depends on the earthly branch of the day. Days whose branches sit opposite each other, such as Rat and Horse days, share the same starting point, so the pattern of lucky hours repeats every six days.

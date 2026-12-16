@@ -32,6 +32,8 @@ If the new moon happens at 11:30 pm in Beijing, it is already 12:30 am the next 
 
 The 1985 case is the most striking. Vietnam celebrated Tet a whole month before China: a new moon that fell on different calendar days in UTC+7 and UTC+8 changed how the winter months of 1984–85 were numbered, so the New Year itself moved by a month.
 
+2027 is one of those rare years: see [Seollal 2027](/blog/seollal-2027/) for why Korea's New Year falls on February 7 while China's is on February 6.
+
 ## Leap months can differ too
 
 A difference of one day at a new moon can also move a **leap month**. Leap months are placed by the solar terms: the first lunar month without a principal solar term (zhongqi) becomes the leap month. If a new moon and a solar term fall within an hour of each other, one country can end up with the leap month in a different place. This is rare, but it is exactly what happened in 1984–85: China and Korea had a leap 10th month in 1984, while Vietnam's leap month came later, as a leap 2nd month in 1985. Our article on [what a leap month is](/blog/what-is-a-leap-month/) explains the rule in more detail.

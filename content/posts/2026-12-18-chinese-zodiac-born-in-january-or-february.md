@@ -52,6 +52,8 @@ Only if you were born on the boundary day itself. Chinese New Year starts at mid
 
 The lunar calendars of China, Korea and Vietnam use the same rules but different time zones, so once in a while they start a month on different days. The famous case is **1985**: Chinese New Year was February 20, but Vietnamese Tet was January 21. Someone born on January 30, 1985 is a Rat by the Chinese calendar but an Ox by the Vietnamese one. We explain why in [Chinese and Korean lunar calendars: why dates can differ](/blog/chinese-and-korean-lunar-calendars/).
 
+For the element as well as the animal, see [Chinese zodiac elements by year](/blog/chinese-zodiac-elements-by-year/).
+
 ## Check yours in seconds
 
 Enter your full birth date in the [lunar age calculator](/lunar-age-calculator/) or the [lunar date converter](/lunar-date-converter/). Both apply the exact New Year date for your year and show your lunar birth year and zodiac sign, so you don't have to look anything up. If you want the BaZi answer as well, the [BaZi calculator](/bazi/) uses Start of Spring.

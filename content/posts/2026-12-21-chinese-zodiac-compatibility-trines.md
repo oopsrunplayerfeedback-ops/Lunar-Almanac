@@ -74,6 +74,8 @@ The classics add a few subtler patterns:
 
 "Most challenging" lists the clash first, then the harm.
 
+The trines also decide your Peach Blossom animal, the sign tied to romance in your chart; see [the Peach Blossom star in BaZi](/blog/peach-blossom-star-bazi/).
+
 ## Don't take it too literally
 
 Year animals are only one-eighth of a full chart. Astrologers who match couples traditionally compare whole BaZi charts, especially the day pillars. Plenty of happy couples are "clashing" signs. Treat the zodiac as a fun starting point for conversation, not a verdict on a relationship.

@@ -53,6 +53,8 @@ The second tier of difficult pairs are the **harms**, such as Rat and Goat or Ti
 
 **Two Dragons, two Horses, two Roosters or two Pigs score a little lower** than other same-sign couples (62 rather than 72). These four signs each have a "self-punishment" in the tradition: two of a kind can amplify each other's weak spots.
 
+Your year animal is not the only romance signal. See [the Peach Blossom star](/blog/peach-blossom-star-bazi/) in BaZi, or try one of our [love tarot spreads](/blog/love-tarot-spreads/) for a question about a specific relationship.
+
 ## How much should a chart matter?
 
 Year signs are a fun starting point, not a verdict. Millions of happy couples are "clashing" signs, and a full reading would compare both people's whole charts, not just their birth years. If you want more than a score, each pair page has a longer reading with notes on love, work and everyday life together.

@@ -27,6 +27,8 @@ These hours were defined by the Sun, at a time when every town kept its own sola
 | **Local mean time** | Clock time corrected for how far east or west you are from the center of your time zone |
 | **True (apparent) solar time** | Local mean time corrected for the equation of time: the time a sundial would show |
 
+For what each two-hour block means, see [the 12 Chinese double hours](/blog/chinese-double-hours-shichen/).
+
 ## Step 1: Remove daylight saving time
 
 If daylight saving time (summer time) was in force at your birth, **subtract one hour**. This is the step nearly everyone agrees on. Check the rules for the year and place of birth, because they have changed often:

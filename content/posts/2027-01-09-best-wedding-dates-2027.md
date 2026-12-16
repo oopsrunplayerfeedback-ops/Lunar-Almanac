@@ -67,6 +67,8 @@ You may hear older relatives call the 2027 lunar year a "blind year" or "widow y
 3. Check the lucky hours of your favorite day on its calendar page, and try to start the ceremony or the tea ceremony in one of them.
 4. Then let the venue, the weather and your guests decide.
 
+For the customs that go with the date, see [Chinese wedding traditions](/blog/chinese-wedding-traditions/).
+
 ## Find your own day
 
 The [auspicious days finder](/auspicious-days/) lets you pick "Wedding", enter your birth year and skip every day that clashes with you, so you get a shortlist made for your sign.

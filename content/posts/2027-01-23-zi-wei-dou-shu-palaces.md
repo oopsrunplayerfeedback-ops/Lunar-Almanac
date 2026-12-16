@@ -30,6 +30,8 @@ The palaces always come in the same order around the chart, starting from the Li
 11. **Fortune (福德宮).** Inner contentment, peace of mind, hobbies, and how much you can enjoy what you have. [More](/zi-wei-dou-shu/palaces/fortune/).
 12. **Parents (父母宮).** Parents, but also bosses, teachers and your relationship with authority and official paperwork.
 
+What fills a palace matters as much as which palace it is. See [the 14 major stars of Zi Wei Dou Shu](/blog/zi-wei-dou-shu-14-major-stars/) for what each star brings.
+
 ## Opposite palaces: the six axes
 
 No palace is read alone. The first partner is always the one directly opposite, six boxes away. Each pair forms an axis, and the two ends tend to pull on each other:

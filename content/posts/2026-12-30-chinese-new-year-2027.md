@@ -22,6 +22,8 @@ draft: false
 
 Korea celebrates a day later in 2027 because the new moon falls just before midnight China time, which is already the next day in Korea's time zone. We explained how this happens in [Chinese and Korean lunar calendars](/blog/chinese-and-korean-lunar-calendars/).
 
+The same day is Seollal in Korea and Tết in Vietnam this year, which is not always the case. See [Tết 2027](/blog/tet-2027/) and [Seollal 2027](/blog/seollal-2027/) for how each country celebrates, and [Lunar New Year or Chinese New Year?](/blog/lunar-new-year-vs-chinese-new-year/) for which name to use. New Year's Day also coincides with an [annular solar eclipse](/blog/annular-solar-eclipse-february-2027/) visible from South America and West Africa.
+
 ## Why the date changes every year
 
 Chinese New Year is the first day of the first lunar month. It usually falls on the second new moon after the Winter Solstice, so it moves between January 21 and February 20. Next year, 2028, it is on January 26.
@@ -53,6 +55,8 @@ These are folk customs, and many families keep only a few for fun. For the full 
 - **Yángnián dàjí (羊年大吉):** Great luck in the Year of the Goat.
 - **Sān yáng kāi tài (三阳开泰):** "Three yangs bring prosperity", a classic Goat-year pun on *yáng* (goat) and *yáng* (yang energy).
 
+Need the right words? Our guide to [Lunar New Year greetings](/blog/lunar-new-year-greetings/) has Mandarin, Cantonese, Korean and Vietnamese phrases with pronunciation.
+
 ## The 15 days of the festival in 2027
 
 | Day | 2027 date | Tradition |
@@ -61,9 +65,9 @@ These are folk customs, and many families keep only a few for fun. For the full 
 | 1 | Sat, Feb 6 | New Year's Day: visiting elders, red envelopes |
 | 2 | Sun, Feb 7 | Married daughters visit their parents |
 | 3 | Mon, Feb 8 | "Red mouth" day: a quiet day at home |
-| 5 | Wed, Feb 10 | Welcoming the God of Wealth; many shops reopen |
-| 7 | Fri, Feb 12 | Renri, "everyone's birthday" |
-| 9 | Sun, Feb 14 | Jade Emperor's birthday, and Valentine's Day this year |
+| 5 | Wed, Feb 10 | [Welcoming the God of Wealth](/blog/god-of-wealth-day-2027/); many shops reopen |
+| 7 | Fri, Feb 12 | [Renri](/blog/renri-human-day/), "everyone's birthday" |
+| 9 | Sun, Feb 14 | [Jade Emperor's birthday](/blog/jade-emperor-birthday-2027/), and Valentine's Day this year |
 | 15 | Sat, Feb 20 | **Lantern Festival**: lanterns, riddles and tangyuan |
 
 ## Tai Sui and the Goat year

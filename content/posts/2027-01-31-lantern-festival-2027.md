@@ -29,6 +29,8 @@ So in North America and Europe, the Moon is exactly full on Lantern night itself
 
 There's a bonus in 2027: a **penumbral lunar eclipse**, peaking at 6:13 PM Eastern time (11:13 PM in the UK). The Moon only dims slightly, so you may notice a faint shadow on one side if you look closely as it rises. The [full moon calendar 2027](/blog/full-moon-calendar-2027/) has the other eclipses of the year.
 
+In 2027 that moon is also the [Snow Moon](/blog/snow-moon-2027/), and it passes through Earth's outer shadow in a penumbral eclipse.
+
 ## Lanterns and riddles
 
 The festival's name comes from the lanterns hung in streets, temples and homes, from simple red globes to huge lit-up sculptures of the year's animal. Expect a lot of glowing goats and sheep in 2027. One popular story traces the custom to the Han dynasty, when an emperor who favored Buddhism ordered lamps lit in palaces and temples on the 15th night of the first month.

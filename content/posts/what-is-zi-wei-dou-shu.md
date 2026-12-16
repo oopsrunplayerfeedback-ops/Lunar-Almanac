@@ -29,6 +29,8 @@ Each palace stands for one area of life. The most important is the Life palace, 
 
 The heart of a chart is 14 major stars, such as the Purple Star (authority), the Celestial Mechanism (strategy), the Military Song (money and willpower), the Greedy Wolf (desire and social life) and the Seven Killings (boldness and risk). Each star has a brightness, from exalted to weak, that shows whether its good or difficult side comes through more. Dozens of minor stars and the Four Transformations (prosperity, power, fame and obstacle) add detail.
 
+Each star has its own character and favorite palaces; our guide to [the 14 major stars](/blog/zi-wei-dou-shu-14-major-stars/) covers them one by one.
+
 ## How to read your Life palace in three steps
 
 1. **Find the Life palace** (命宫). Its major stars describe your core temperament. For example, the Sun suggests generosity and visibility, and the Moon gentleness and care.
