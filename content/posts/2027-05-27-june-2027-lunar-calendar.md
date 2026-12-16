@@ -57,24 +57,24 @@ All four phases are on the [moon calendar 2027](/moon-calendar/2027/), and what 
 
 ## Yellow Path days in June 2027
 
-**June 1, 3, 5, 8, 10, 11, 14, 15, 17, 20, 22, 23, 26, 27 and 29** are Yellow Path days. See [Yellow Path and Black Path days](/blog/yellow-path-and-black-path-days/).
+**June 1, 3, 8, 10, 11, 14, 15, 17, 20, 22, 23, 26, 27 and 29** are Yellow Path days. See [Yellow Path and Black Path days](/blog/yellow-path-and-black-path-days/).
 
 ## Best days for big plans
 
 | Activity | Best days in June 2027 |
 | --- | --- |
-| Wedding & engagement | **3**, 5, 8, 11, **23**, 29 |
+| Wedding & engagement | **3**, 8, 11, **23**, 29 |
 | Moving house | **3**, 8, 10, **11**, **17**, 22, **23**, **29** |
-| Business opening | **3**, 5, **8**, 10, 11, 20, 22, 23 |
-| Signing contracts | **3**, 5, **8**, 10, 11, **17**, 20, 22, 23, **29** |
-| Travel | **3**, 5, **8**, 20, 23, 29 |
-| Groundbreaking | **3**, 5, 11, **23**, 29 |
+| Business opening | **3**, **8**, 10, 11, 20, 22, 23 |
+| Signing contracts | **3**, **8**, 10, 11, **17**, 20, 22, 23, **29** |
+| Travel | **3**, **8**, 20, 23, 29 |
+| Groundbreaking | **3**, 11, **23**, 29 |
 
 Bold days are rated "Very good". **June 23**, a Wednesday (lunar 5/19), is a Yellow Path day of the Bright Hall with the Balance officer, very good for weddings, moving and groundbreaking; it clashes with the Rabbit. **June 3** scores highly too, but it's an **Ox day**, which clashes with the Goat year: many almanacs call it a Year Breaker day (岁破日). The full tables with each day's clash are in [Lucky Days in June 2027](/blog/lucky-days-june-2027/).
 
 ## Days to approach with caution
 
-Black Path days in June: **2, 4, 6, 7, 9, 12, 13, 16, 18, 19, 21, 24, 25, 28 and 30.** Break days fall on **June 1, 14 and 26**. San Niang Sha days are June 1, 7, 11, 17, 22 and 26, and moon-taboo days June 9, 18 and 27. The Ox days, **June 3, 15 and 27**, clash with the year's Goat.
+Black Path days in June: **2, 4, 5, 6, 7, 9, 12, 13, 16, 18, 19, 21, 24, 25, 28 and 30.** Break days fall on **June 1, 14 and 26**. San Niang Sha days are June 1, 7, 11, 17, 22 and 26, and moon-taboo days June 9, 18 and 27. The Ox days, **June 3, 15 and 27**, clash with the year's Goat.
 
 ## The sky in June
 

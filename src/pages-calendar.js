@@ -31,7 +31,7 @@ export function dayCard(s, big = false) {
       <div class="dc-solar"><div class="dc-wd">${WEEKDAYS[D.wd]}</div><div class="dc-num">${D.d}</div><div class="dc-my">${MONTHS[D.m - 1]} ${D.y}</div></div>
       <div class="dc-lunar"><div class="dc-wd">Lunar date</div><div class="dc-num lunar">${L.day}</div><div class="dc-my">${lunarMonthName(L)}, year of the ${Y.animal.name}</div></div>
     </div>
-    <div class="dc-cal muted small">${D.dp.label} day · ${L.monthName} month · ${L.yearName} year · ${CAL_NAMES[c] || CAL_NAMES.CN}</div>
+    <div class="dc-cal muted small">${D.dp.label} day · ${D.mp.label} month · ${L.yearName} year · ${CAL_NAMES[c] || CAL_NAMES.CN}</div>
     ${D.fest.length ? `<div class="dc-le">🎉 ${D.fest.map(esc).join(" · ")}</div>` : ""}
     <div class="dc-row"><b>Lucky hours:</b> ${gh.map((h) => `${h.animal} (${h.range.replace("-", "–")})`).join(", ")}</div>
     ${!D.spirit.good ? `<div class="dc-row dc-note">A Black Path day still has six lucky (Yellow Path) hours. If you must act today, the almanac suggests starting in one of them.</div>` : ""}
@@ -40,7 +40,7 @@ export function dayCard(s, big = false) {
     ${drags.length >= 2 && good.length ? `<div class="dc-row dc-note"><b>Note:</b> ${drags.join(", ")}, so big events still deserve caution even where the officer is favorable.</div>` : ""}
     <div class="dc-grid">
       <div><span>Day pillar</span><b>${D.dp.label}</b><em>${D.dp.naYin}</em></div>
-      <div><span>Month pillar</span><b>${L.monthName}</b></div>
+      <div><span>Month pillar</span><b>${D.mp.label}</b></div>
       <div><span>Year</span><b>${L.yearName}</b><em>${Y.title}</em></div>
       <div><span>Current solar term</span><b>${D.term.current.name}</b><em>${termSince(D.term.current, D.date)}. ${esc(D.termMeaning)}</em></div>
     </div>
@@ -168,7 +168,7 @@ export function pageConvert() {
   mount(root) {
     const f1 = () => { const s = $("#cv-d", root).value, o = $("#cv-o1", root); if (!s || !inRange(s)) { o.innerHTML = `<div class="warn">${RANGE_MSG}</div>`; return; }
       const L = AL.toLunar(s, { lang: "en", country: $("#cv-c1", root).value }), Y = yearInfo(L.year);
-      o.innerHTML = `<div class="big">Day ${L.day}, ${lunarMonthName(L)}</div><div>Lunar year ${L.year} · ${L.yearName}, Year of the ${Y.title}</div><div>Day pillar ${L.dayName} · month pillar ${L.monthName}</div><div class="muted">Solar term: ${L.solarTerm}</div>`; };
+      o.innerHTML = `<div class="big">Day ${L.day}, ${lunarMonthName(L)}</div><div>Lunar year ${L.year} · ${L.yearName}, Year of the ${Y.title}</div><div>Day pillar ${L.dayName} · month pillar ${dayInfo(s, $("#cv-c1", root).value).mp.label}</div><div class="muted">Solar term: ${L.solarTerm}</div>`; };
     const f2 = () => {
       const o = $("#cv-o2", root), r = lunarToSolar(+$("#cv-ly", root).value, +$("#cv-lm", root).value, +$("#cv-ld", root).value, $("#cv-leap", root).checked, $("#cv-c2", root).value);
       o.innerHTML = r.date ? `<div class="big">${fmtDate(r.date, { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</div>` : `<div class="warn">${r.error}</div>`;

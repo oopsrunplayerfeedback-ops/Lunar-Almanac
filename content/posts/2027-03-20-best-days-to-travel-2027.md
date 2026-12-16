@@ -9,7 +9,7 @@ tool: "lucky-days"
 draft: false
 ---
 
-**The Chinese almanac's best days to set out on a journey for the rest of 2027 are April 7 and 17, June 3 and 8, September 15, October 20 and 30, and November 3 and 16.** These are the only days rated "Very good" for travel from late March to the end of the year, because the almanac is stricter about travel than about most activities. Below is every good travel day by month, and how to fit them around Western holidays, Mercury retrograde and the Ghost Month.
+**The Chinese almanac's best days to set out on a journey for the rest of 2027 are April 7 and 17, June 3 and 8, September 15, October 7 and 20, November 1 and 16, and December 6.** These are the only days rated "Very good" for travel from late March to the end of the year, because the almanac is stricter about travel than about most activities. Below is every good travel day by month, and how to fit them around Western holidays, Mercury retrograde and the Ghost Month.
 
 ## Travel days in 2027
 
@@ -18,13 +18,13 @@ draft: false
 | March (from the 20th) | none | 22, 25 |
 | April | 7 Wed (Dog), 17 Sat (Monkey) | 5, 19, 29 |
 | May | none | 1, 22 |
-| June | 3 Thu (Goat), 8 Tue (Rat) | 5, 20, 23, 29 |
+| June | 3 Thu (Goat), 8 Tue (Rat) | 20, 23, 29 |
 | July | none | 2, 11, 13, 23, 25 |
-| August | none | 6, 11, 17, 18, 29 |
-| September | 15 Wed (Rabbit) | 13, 25 |
-| October | 20 Wed (Tiger), 30 Sat (Rat) | 5 |
-| November | 3 Wed (Dragon), 16 Tue (Snake) | 12, 18, 24 |
-| December | none | 8, 14, 23, 31 |
+| August | none | 4, 6, 11, 17, 18, 29 |
+| September | 15 Wed (Rabbit) | 4, 13, 25 |
+| October | 7 Thu (Ox), 20 Wed (Tiger) | 8 |
+| November | 1 Mon (Tiger), 16 Tue (Snake) | 12, 18, 24, 28 |
+| December | 6 Mon (Ox) | 7, 8, 14, 23, 31 |
 
 The "clash" animal is the zodiac sign that the day opposes. If you were born in that year, pick a different day, or let someone else in the group start the journey first.
 
@@ -42,13 +42,13 @@ In the almanac, the travel entry is **出行 (chū xíng), "going out"**: the da
 
 **Mid-Autumn.** The Mid-Autumn Festival is on **Wednesday, September 15, 2027**, and that day is rated "Very good" for travel, a happy coincidence for people heading home for the reunion dinner.
 
-**Autumn holidays.** China's National Day "Golden Week" starts on October 1. October 5 is the only good travel day in the first half of October; **October 20 and 30** are the best of the month. For US Thanksgiving (November 25), November 24 is rated good, and November 16 is the strongest day of the month.
+**Autumn holidays.** China's National Day "Golden Week" runs from October 1 to 7, and its last day, **October 7**, is rated "Very good" for travel, handy for the trip home; **October 20** is the other top day of the month. For US Thanksgiving (November 25), November 24 is rated good, and November 1 and 16 are the strongest days of the month.
 
-**Christmas and New Year.** December 23 and 31 are both good travel days.
+**Christmas and New Year.** December 23 and 31 are both good travel days, and December 6 is the strongest day of the month.
 
 ## Mercury retrograde
 
-If you also follow Western astrology, Mercury retrograde is the classic warning for travel delays. It runs **June 10 – July 4** and **October 7 – October 28** in 2027, which covers June 20, 23 and 29, July 2 and October 20. The almanac's June 3 and 8 and October 30 avoid both problems. Full dates are in [Mercury retrograde 2027](/blog/mercury-retrograde-2027/).
+If you also follow Western astrology, Mercury retrograde is the classic warning for travel delays. It runs **June 10 – July 4** and **October 7 – October 28** in 2027, which covers June 20, 23 and 29, July 2 and October 7, 8 and 20. The almanac's June 3 and 8 and November 1 and 16 avoid both problems. Full dates are in [Mercury retrograde 2027](/blog/mercury-retrograde-2027/).
 
 ## How the days are rated
 

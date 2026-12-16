@@ -24,13 +24,12 @@ Our advice: use June 3 freely for smaller things, such as signing a contract, a 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
 | Thu, Jun 3 | **Very good** (Year Breaker day) | Goat |
-| Sat, Jun 5 | Good | Rooster |
 | Tue, Jun 8 | Good | Rat |
 | Fri, Jun 11 | Good | Rabbit |
 | Wed, Jun 23 | **Very good** | Rabbit |
 | Tue, Jun 29 | Good | Rooster |
 
-**June 23** is the best wedding day of the month. If you need a weekend, **Saturday, June 5** is the only one. June 11 is a San Niang Sha day, which some families avoid for weddings. Couples born in a Rabbit year (1963, 1975, 1987, 1999) should skip June 11 and 23 and look at June 5, 8 or 29. The year's best dates are in [best wedding dates 2027](/blog/best-wedding-dates-2027/).
+**June 23** is the best wedding day of the month. No weekend day makes the list this month. June 11 is a San Niang Sha day, which some families avoid for weddings. Couples born in a Rabbit year (1963, 1975, 1987, 1999) should skip June 11 and 23 and look at June 8 or 29. The year's best dates are in [best wedding dates 2027](/blog/best-wedding-dates-2027/).
 
 ## Moving house
 
@@ -52,7 +51,6 @@ Five "Very good" days make June one of the strongest moving months of the year. 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
 | Thu, Jun 3 | **Very good** (Year Breaker day) | Goat |
-| Sat, Jun 5 | Good | Rooster |
 | Tue, Jun 8 | **Very good** | Rat |
 | Thu, Jun 10 | Good | Tiger |
 | Fri, Jun 11 | Good | Rabbit |
@@ -60,19 +58,19 @@ Five "Very good" days make June one of the strongest moving months of the year. 
 | Tue, Jun 22 | Good | Tiger |
 | Wed, Jun 23 | Good | Rabbit |
 
-**June 8**, a Yellow Path day of the Life Governor with the Establish officer, is the cleanest "Very good" opening day. **Saturday, June 5**, the first day of the new lunar month, is a good choice for a shop that wants weekend crowds. See [best days to open a business in 2027](/blog/best-days-to-open-a-business-2027/).
+**June 8**, a Yellow Path day of the Life Governor with the Establish officer, is the cleanest "Very good" opening day. **Sunday, June 20**, Father's Day, is the only good weekend day for a shop that wants weekend crowds. See [best days to open a business in 2027](/blog/best-days-to-open-a-business-2027/).
 
 ## Signing contracts & deals
 
-Good days: **June 3, 5, 8, 10, 11, 17, 20, 22, 23 and 29**, with June 3, 8, 17 and 29 rated "Very good". If you also follow Western astrology, note that [Mercury turns retrograde on June 10](/blog/mercury-retrograde-2027/) and stays retrograde until July 4: **June 3 and 8** are the best almanac days before it starts. See [best days to sign a contract in 2027](/blog/best-days-to-sign-a-contract-2027/).
+Good days: **June 3, 8, 10, 11, 17, 20, 22, 23 and 29**, with June 3, 8, 17 and 29 rated "Very good". If you also follow Western astrology, note that [Mercury turns retrograde on June 10](/blog/mercury-retrograde-2027/) and stays retrograde until July 4: **June 3 and 8** are the best almanac days before it starts. See [best days to sign a contract in 2027](/blog/best-days-to-sign-a-contract-2027/).
 
 ## Travel & setting out
 
-Good days: **June 3, 5, 8, 20, 23 and 29**, with June 3 and 8 rated "Very good". Sunday, June 20 is Father's Day in the US and UK, a good day for a family trip. More in [best days to travel in 2027](/blog/best-days-to-travel-2027/).
+Good days: **June 3, 8, 20, 23 and 29**, with June 3 and 8 rated "Very good". Sunday, June 20 is Father's Day in the US and UK, a good day for a family trip. More in [best days to travel in 2027](/blog/best-days-to-travel-2027/).
 
 ## Groundbreaking & construction
 
-Good days: **June 3, 5, 11, 23 and 29**, with June 3 and 23 rated "Very good". Because June 3 is a Year Breaker day, **June 23** is the safer choice for breaking ground. Direction matters as much as the date: in 2027 the Tai Sui sits in the south-southwest, the Year Breaker in the north-northeast, the Three Killings in the west and the Five Yellow in the north, so avoid starting work on those sides of a building. The full rules are in [best days to start construction in 2027](/blog/best-days-to-start-construction-2027/).
+Good days: **June 3, 11, 23 and 29**, with June 3 and 23 rated "Very good". Because June 3 is a Year Breaker day, **June 23** is the safer choice for breaking ground. Direction matters as much as the date: in 2027 the Tai Sui sits in the south-southwest, the Year Breaker in the north-northeast, the Three Killings in the west and the Five Yellow in the north, so avoid starting work on those sides of a building. The full rules are in [best days to start construction in 2027](/blog/best-days-to-start-construction-2027/).
 
 ## Funerals & burials
 
@@ -84,7 +82,7 @@ June 23, 2027 is a **Gui You** day, a Yellow Path day of the **Bright Hall** (æ˜
 
 ## Days to approach with caution
 
-The three Break days, **June 1, 14 and 26**, are avoided for anything important (June 1 and 14 still suit funerals). Black Path days are June 2, 4, 6, 7, 9, 12, 13, 16, 18, 19, 21, 24, 25, 28 and 30. San Niang Sha days fall on June 1, 7, 11, 17, 22 and 26, and moon-taboo days on June 9, 18 and 27. June 9 is also the [Dragon Boat Festival](/blog/dragon-boat-festival-2027/): a day for zongzi and boat races, not for weddings.
+The three Break days, **June 1, 14 and 26**, are avoided for anything important (June 1 and 14 still suit funerals). Black Path days are June 2, 4, 5, 6, 7, 9, 12, 13, 16, 18, 19, 21, 24, 25, 28 and 30. San Niang Sha days fall on June 1, 7, 11, 17, 22 and 26, and moon-taboo days on June 9, 18 and 27. June 9 is also the [Dragon Boat Festival](/blog/dragon-boat-festival-2027/): a day for zongzi and boat races, not for weddings.
 
 ## Get a personal list
 

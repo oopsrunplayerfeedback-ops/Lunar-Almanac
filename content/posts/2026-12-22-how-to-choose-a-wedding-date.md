@@ -50,14 +50,14 @@ Following these rules, our almanac rates these days as good for weddings in Janu
 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
-| **Wed, January 6** | **Very good** | Rabbit |
+| Thu, January 7 | Good | Dragon |
 | Fri, January 8 | Good | Snake |
 | Thu, January 14 | Good | Pig |
 | Tue, January 19 | Good | Dragon |
 | Wed, January 20 | Good | Snake |
 | Tue, January 26 | Good | Pig |
 
-January 6 stands out: a Yellow Path day of the Bright Hall, with the Success officer and the lucky Chariot mansion. January 14 and January 20 are good but fall on San Niang Sha days, so stricter families skip them. None of them falls on a Saturday, a common frustration. Many couples hold the legal ceremony on the lucky day and the party on the following weekend.
+No January day is rated "Very good" for a wedding this year; January 7, 8, 19 and 26 score highest. January 14 and January 20 are good but fall on San Niang Sha days, so stricter families skip them. None of them falls on a Saturday, a common frustration. Many couples hold the legal ceremony on the lucky day and the party on the following weekend.
 
 The days to avoid for weddings this month include January 2, 4, 9, 10, 15, 16, 21, 28, 29 and 30.
 

@@ -56,7 +56,7 @@ More in our [full moon calendar 2027](/blog/full-moon-calendar-2027/), our guide
 
 ## Yellow Path days in February 2027
 
-**February 1, 4, 5, 6, 7, 9, 12, 14, 15, 18, 19, 21, 24, 26 and 27.**
+**February 1, 6, 7, 9, 12, 14, 15, 18, 19, 21, 24, 26 and 27.**
 
 Chinese New Year's Day is a Yellow Path day of the Golden Coffer, which is a nice start to the year. As always, the spirit is only one of several things the almanac weighs.
 
@@ -64,11 +64,11 @@ Chinese New Year's Day is a Yellow Path day of the Golden Coffer, which is a nic
 
 | Activity | Best days in February 2027 |
 | --- | --- |
-| Wedding & engagement | **1**, 4, **7**, 9, 14, 19, **24**, 26 |
-| Moving house | 1, 4, 6, **7**, 12, 18, 19, **24** |
-| Business opening | **1**, **4**, 6, 7, 12, 14, 18, **24**, 26 |
-| Signing contracts | **1**, **4**, 6, 7, **9**, 12, 14, 18, 21, **24**, 26 |
-| Travel | **1**, **4**, 7, 14, **24**, 26 |
+| Wedding & engagement | **1**, **7**, 9, 14, 19, **24**, 26 |
+| Moving house | 1, 6, **7**, 12, 18, 19, **24** |
+| Business opening | **1**, 6, 7, 12, 14, 18, **24**, 26 |
+| Signing contracts | **1**, 6, 7, **9**, 12, 14, 18, 21, **24**, 26 |
+| Travel | **1**, 7, 14, **24**, 26 |
 
 Bold days are rated "Very good". **February 24** (lunar 1/19) is the standout of the month: a Yellow Path day of the Life Governor, with the Success officer and the lucky Three Stars mansion, rated "Very good" for every activity in the table. It clashes with the Dragon, so Dragon-born people should look at February 1 or 7 instead.
 
@@ -78,7 +78,7 @@ Tomorrow's article has the full tables with every day's clash and rating. You ca
 
 ## Days to approach with caution
 
-Black Path days in February: **2, 3, 8, 10, 11, 13, 16, 17, 20, 22, 23, 25 and 28.** The weakest are the Break days, February 10 and 22, which most almanacs would not choose for anything important. Even the Lantern Festival is a Black Path day this year, a reminder that festival dates are fixed by the calendar, not chosen by the almanac.
+Black Path days in February: **2, 3, 4, 5, 8, 10, 11, 13, 16, 17, 20, 22, 23, 25 and 28.** The weakest are the Break days, February 10 and 22, which most almanacs would not choose for anything important. Even the Lantern Festival is a Black Path day this year, a reminder that festival dates are fixed by the calendar, not chosen by the almanac.
 
 ## Looking ahead to March
 

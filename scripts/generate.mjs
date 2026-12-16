@@ -134,7 +134,7 @@ function heroPrefill() {
     moon: L.moonSvg(Lu.day), lday: String(Lu.day), lmonth: esc(`${L.lunarMonthName(Lu)} · Year of the ${Y.title}`),
     verdict: `<b>${D.spirit.good ? "Auspicious day" : "Inauspicious day"}</b> · ${D.spirit.good ? "Yellow Path" : "Black Path"} (${esc(D.spirit.name)})`,
     hours: `<b>Lucky hours:</b> ${D.hours.filter((h) => h.auspicious).map((h) => `${esc(h.animal)} ${h.range.replace("-", "–")}`).join(" · ")}`,
-    solar, canchi: esc(`${D.dp.label} day · ${Lu.monthName} month · ${Lu.yearName} year`),
+    solar, canchi: esc(`${D.dp.label} day · ${D.mp.label} month · ${Lu.yearName} year`),
     than: `<span class="tag">${esc(D.officer.name)} officer</span><span class="tag">Clashes with ${esc(D.clash.name)}</span><span class="tag">${esc(D.term.current.name)}</span>`,
     next, link: `calendar/${s.slice(0, 4)}/${s.slice(5, 7)}/${s.slice(8, 10)}/`, cal: `Date follows your device's local time · ${CAL_LABEL[CAL] || CAL_LABEL.CN}`,
   };
@@ -306,7 +306,7 @@ function dayPage(y, m, d) {
  <div class="dc-top"><div class="dc-solar"><div class="dc-wd">${wd}</div><div class="dc-num">${d}</div><div class="dc-my">${MONTHS[m - 1]} ${y}</div></div>
  <div class="dc-lunar"><div class="dc-wd">Lunar date</div><div class="dc-num lunar">${Ln.day}</div><div class="dc-my">${cap(lunarMonthName(Ln))}, ${Y.label}</div></div></div>
  ${D.fest.length ? `<div class="dc-le">${D.fest.map(esc).join(" · ")}</div>` : ""}
- <div class="dc-grid"><div><span>Day pillar</span><b>${refLink(pillarPathByLabel(D.dp.label), D.dp.label)}</b><em>${D.dp.naYin}</em></div><div><span>Month pillar</span><b>${refLink(pillarPathByLabel(Ln.monthName), Ln.monthName)}</b></div><div><span>Year</span><b>${refLink(pillarPathByLabel(Ln.yearName), Ln.yearName)}</b><em>Year of the ${Y.title}</em></div><div><span>Current solar term</span><b>${refLink(termPath(D.term.current.name), D.term.current.name)}</b><em>${L.termSince(D.term.current, s)}. ${esc(D.termMeaning)}</em></div></div>
+ <div class="dc-grid"><div><span>Day pillar</span><b>${refLink(pillarPathByLabel(D.dp.label), D.dp.label)}</b><em>${D.dp.naYin}</em></div><div><span>Month pillar</span><b>${refLink(pillarPathByLabel(D.mp.label), D.mp.label)}</b></div><div><span>Year</span><b>${refLink(pillarPathByLabel(Ln.yearName), Ln.yearName)}</b><em>Year of the ${Y.title}</em></div><div><span>Current solar term</span><b>${refLink(termPath(D.term.current.name), D.term.current.name)}</b><em>${L.termSince(D.term.current, s)}. ${esc(D.termMeaning)}</em></div></div>
  <div class="dc-tags"><span class="tag">${O.name} officer <span class="han">${O.han}</span></span><span class="tag ${D.mansion.lucky ? "good" : "bad"}">Mansion: ${D.mansion.name}</span>${D.sanNiang ? `<span class="tag bad">San Niang Sha</span>` : ""}${D.yueJi ? `<span class="tag bad">Moon taboo day</span>` : ""}<span class="tag">Clashes with ${D.clash.name}</span></div>
 </div>
 <nav class="jump" aria-label="On this page"><a href="#lucky-hours">Lucky hours</a><a href="#do-avoid">Do &amp; avoid</a><a href="#good-for">Good for…</a><a href="#solar-term">Solar term</a></nav>

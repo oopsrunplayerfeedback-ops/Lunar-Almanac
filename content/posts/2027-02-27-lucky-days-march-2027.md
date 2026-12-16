@@ -81,7 +81,7 @@ It clashes with the **Ox**: if the main person was born in an Ox year (1961, 197
 
 ## Days to approach with caution
 
-Black Path days in March are **1, 4, 6, 7, 8, 9, 11, 14, 15, 18, 20, 21, 23, 26, 27 and 30**. The weakest are the Break days, **March 7, 19 and 31**, and the Danger days, **March 8 and 20**. If you have to act on one of them, start in a lucky hour; each daily page lists six.
+Black Path days in March are **1, 4, 6, 8, 9, 11, 14, 15, 18, 20, 21, 23, 26, 27 and 30**. The weakest are the Break days, **March 7, 19 and 31**, and the Danger days, **March 8 and 20**. If you have to act on one of them, start in a lucky hour; each daily page lists six.
 
 ## Get a personal list
 

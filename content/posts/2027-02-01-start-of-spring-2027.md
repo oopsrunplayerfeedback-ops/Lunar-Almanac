@@ -69,7 +69,7 @@ Each solar term is divided into three five-day pentads (候), named after things
 
 ## What the almanac says about the day
 
-February 4, 2027 is a **Yellow Path day of the Golden Coffer** with the Establish officer and the lucky Horn mansion, rated "Very good" for opening a business, signing contracts and travel, and "Good" for weddings and moving house. It clashes with the Monkey. Open the [day page for February 4, 2027](/calendar/2027/02/04/) for the hours and the full list of what the almanac favors, or use the [auspicious days finder](/auspicious-days/) to plan around it.
+February 4, 2027 is a **Black Path day of the Heavenly Punishment**. It has the Establish officer and the lucky Horn mansion, but the Black Path spirit keeps it off the almanac's lists for weddings, moving, openings and travel. It clashes with the Monkey. Open the [day page for February 4, 2027](/calendar/2027/02/04/) for the hours and the full list of what the almanac favors, or use the [auspicious days finder](/auspicious-days/) to plan around it.
 
 ## Where to go next
 

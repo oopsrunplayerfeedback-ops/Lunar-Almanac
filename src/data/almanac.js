@@ -31,7 +31,7 @@ export const SPIRITS = [
 // Pinyin names used by the hour spirits of the calendar library -> English.
 export const SPIRIT_BY_PINYIN = Object.fromEntries(SPIRITS.map((s) => [s.pinyin, s]));
 SPIRIT_BY_PINYIN["Yuan Wu"] = SPIRITS[9];
-// Azure Dragon day by the branch of the lunar month.
+// Azure Dragon day by the branch of the solar month (the month that starts at a jie solar term).
 export const AZURE_DRAGON_START = { 2: 0, 8: 0, 3: 2, 9: 2, 4: 4, 10: 4, 5: 6, 11: 6, 0: 8, 6: 8, 1: 10, 7: 10 };
 
 // The 12 day officers (建除十二神).

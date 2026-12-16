@@ -9,25 +9,25 @@ tool: "lucky-days"
 draft: false
 ---
 
-**The best days to break ground or start a renovation for the rest of 2027 include April 17, July 7, September 8, October 20 and 30, and December 14.** These are rated "Very good" for groundbreaking by the Chinese almanac. Traditional practice also looks at *where* you dig: in 2027, the Tai Sui in the south-southwest, the Three Killings in the west and the Five Yellow star in the north are the areas to leave alone.
+**The best days to break ground or start a renovation for the rest of 2027 include April 17, June 23, September 8, October 20, November 1 and December 14.** These are rated "Very good" for groundbreaking by the Chinese almanac. Traditional practice also looks at *where* you dig: in 2027, the Tai Sui in the south-southwest, the Three Killings in the west and the Five Yellow star in the north are the areas to leave alone.
 
 ## Groundbreaking days, April to December 2027
 
 | Month | Very good (clash) | Good |
 | --- | --- | --- |
-| April | 17 Sat (Monkey) | 5, 6, 8, 12, 29 |
+| April | 17 Sat (Monkey) | 5, 8, 12, 29 |
 | May | none | 2, 5, 7, 15, 19, 22, 31 |
-| June | 3 Thu (Goat, see note), 23 Wed (Rabbit) | 5, 11, 29 |
-| July | 7 Wed (Snake) | 11, 13, 18, 19, 23, 25, 28 |
-| August | 26 Thu (Goat, see note) | 6, 11, 17, 18, 25, 29 |
-| September | 8 Wed (Monkey) | 1, 6, 13, 20, 25 |
-| October | 20 Wed (Tiger), 30 Sat (Rat) | 2, 5, 11, 14 |
-| November | none | 6, 9, 12, 18, 21, 24, 27, 29 |
-| December | 14 Tue (Rooster) | 8, 12, 26, 28, 31 |
+| June | 3 Thu (Goat, see note), 23 Wed (Rabbit) | 11, 29 |
+| July | none | 5, 7, 11, 13, 18, 19, 23, 25, 28 |
+| August | 26 Thu (Goat, see note) | 4, 6, 11, 17, 18, 25, 29 |
+| September | 8 Wed (Monkey) | 1, 4, 6, 13, 20, 25, 30 |
+| October | 7 Thu (Goat, see note), 20 Wed (Tiger) | 2, 8, 11, 14 |
+| November | 1 Mon (Tiger) | 9, 12, 18, 21, 24, 27 |
+| December | 6 Mon (Goat, see note), 14 Tue (Rooster) | 3, 7, 8, 12, 26, 31 |
 
 In late March, March 28 is still rated good.
 
-**Note:** June 3 and August 26 are Ox days, which clash with the Goat, the animal of the year. Many feng shui practitioners call such a day a **Year Breaker day (岁破日)** and avoid it for construction even when the rest of the day scores well. August 26 also falls in the Ghost Month. If you follow these rules, use June 23 and September 8 instead.
+**Note:** June 3, August 26, October 7 and December 6 are Ox days, which clash with the Goat, the animal of the year. Many feng shui practitioners call such a day a **Year Breaker day (岁破日)** and avoid it for construction even when the rest of the day scores well. August 26 also falls in the Ghost Month. If you follow these rules, use June 23, September 8, October 20 and December 14 instead.
 
 The "clash" animal is the sign the day opposes. The homeowner, and ideally anyone whose name is on the project, should avoid their own clash day.
 
@@ -52,11 +52,11 @@ If work in one of these areas can't wait, a common approach is to **start in a n
 
 ## Seasonal notes
 
-- **Spring:** April 17 is the outstanding day, also "Very good" for weddings, openings and travel. If you need a weekday, April 6 and 8 are good.
-- **Summer:** July 7 is the strongest day. Summer heat, and in many places the rainy season, are practical reasons to plan foundations carefully.
+- **Spring:** April 17 is the outstanding day, also "Very good" for weddings, openings and travel. If you need a weekday, April 5 and 8 are good.
+- **Summer:** June 23 is the strongest day. July has no "Very good" day this year, though July 7 and 19 are good. Summer heat, and in many places the rainy season, are practical reasons to plan foundations carefully.
 - **Ghost Month (August 2–31):** many families avoid starting construction during the 7th lunar month.
-- **Autumn:** September 8 and October 20 and 30 are the best of the season, and the weather is often ideal.
-- **Winter:** December 14 is the only "Very good" day before the end of the year.
+- **Autumn:** September 8, October 20 and November 1 are the best of the season, and the weather is often ideal.
+- **Winter:** December 14 is the best day before the end of the year. December 6 is also rated "Very good", but it is a Year Breaker day.
 
 ## How the days are rated
 

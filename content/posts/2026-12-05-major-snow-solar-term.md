@@ -42,7 +42,7 @@ So a person born on December 10, 2026 has a Rat month pillar, even though the lu
 
 ## Major Snow in the almanac
 
-December 7, 2026 itself is a Black Path day of the Black Tortoise with the Balance officer, so it is not a strong day for big events. The good days around it are December 5 and December 8, both Yellow Path days. See the details on the [December 7, 2026 calendar page](/calendar/2026/12/07/).
+December 7, 2026 itself is a good day: a Yellow Path day of the Jade Hall with the Balance officer and the lucky Extended Net mansion, rated "Very good" for weddings, moving house and groundbreaking. See the details on the [December 7, 2026 calendar page](/calendar/2026/12/07/).
 
 ## The solar terms around it
 

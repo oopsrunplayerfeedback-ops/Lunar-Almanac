@@ -39,7 +39,7 @@ For Western astrology fans, the Sun moves from Capricorn into Aquarius at the sa
 
 ## Yellow Path days in January 2027
 
-**January 3, 5, 6, 8, 11, 12, 14, 17, 19, 20, 23, 24, 26, 29 and 31.**
+**January 3, 5, 7, 8, 11, 12, 14, 17, 19, 20, 23, 24, 26, 29 and 31.**
 
 As always, a Yellow Path day is only the first filter. The day officer, the lunar mansion and taboo days still matter, and each day clashes with one zodiac animal.
 
@@ -47,13 +47,13 @@ As always, a Yellow Path day is only the first filter. The day officer, the luna
 
 | Activity | Best days in January 2027 |
 | --- | --- |
-| Wedding & engagement | **6**, 8, 14, 19, 20, 26 |
-| Moving house | **6**, 12, **14**, **19**, 20, 23, 24, 26, 31 |
-| Business opening | **6**, 8, 12, **14**, **20**, 23, 24, 26 |
-| Signing contracts | **6**, 8, 12, **14**, **19**, **20**, 24, 26, 31 |
-| Travel | **6**, 8, 19, 20 |
+| Wedding & engagement | 7, 8, 14, 19, 20, 26 |
+| Moving house | **7**, 12, **14**, **19**, 20, 23, 24, 26, 31 |
+| Business opening | 8, 12, **14**, **20**, 23, 24, 26 |
+| Signing contracts | **7**, 8, 12, **14**, **19**, **20**, 24, 26, 31 |
+| Travel | 7, 8, 19, 20 |
 
-Bold days are rated "Very good". **January 6** is the standout of the month and scores "Very good" for every activity listed. It clashes with the Rabbit, though, so Rabbit-born people should look at January 8 instead, or January 14 or 19 for a move.
+Bold days are rated "Very good". **January 7 and 19**, both Azure Dragon days, make four of the five lists. They clash with the Dragon, though, so Dragon-born people should look at January 8 instead, or January 14 for a move.
 
 For every good day with its lucky hours and clash, open the monthly pages for [weddings](/lucky-days/wedding/2027-01/) or [moving house](/lucky-days/moving-house/2027-01/), or browse all activities in [lucky days by month](/lucky-days/).
 

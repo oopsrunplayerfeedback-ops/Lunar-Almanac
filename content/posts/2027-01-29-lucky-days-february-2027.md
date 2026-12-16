@@ -18,7 +18,6 @@ February 2027 starts in the last days of the Horse year and runs into the first 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
 | Mon, Feb 1 | **Very good** | Snake |
-| Thu, Feb 4 | Good | Monkey |
 | Sun, Feb 7 | **Very good** | Pig |
 | Tue, Feb 9 | Good | Ox |
 | Sun, Feb 14 | Good | Horse |
@@ -26,7 +25,7 @@ February 2027 starts in the last days of the Horse year and runs into the first 
 | Wed, Feb 24 | **Very good** | Dragon |
 | Fri, Feb 26 | Good | Horse |
 
-Couples who'd rather marry before the Horse year ends have February 1 and 4. Some older relatives prefer that, because the Goat year is a so-called "blind year" without a Start of Spring of its own; our list of the [best wedding dates in 2027](/blog/best-wedding-dates-2027/) explains the belief and why many couples ignore it.
+Couples who'd rather marry before the Horse year ends have February 1. Some older relatives prefer that, because the Goat year is a so-called "blind year" without a Start of Spring of its own; our list of the [best wedding dates in 2027](/blog/best-wedding-dates-2027/) explains the belief and why many couples ignore it.
 
 **Valentine's Day** makes the list this year, scoring "Good", unless one of you was born in a Horse year. And **Sunday, February 7**, the second day of the New Year, is the only top-rated weekend day of the month.
 
@@ -35,7 +34,6 @@ Couples who'd rather marry before the Horse year ends have February 1 and 4. Som
 | Date | Rating | Clashes with |
 | --- | --- | --- |
 | Mon, Feb 1 | Good | Snake |
-| Thu, Feb 4 | Good | Monkey |
 | Sat, Feb 6 | Good | Dog |
 | Sun, Feb 7 | **Very good** | Pig |
 | Fri, Feb 12 | Good | Dragon |
@@ -43,14 +41,13 @@ Couples who'd rather marry before the Horse year ends have February 1 and 4. Som
 | Fri, Feb 19 | Good | Pig |
 | Wed, Feb 24 | **Very good** | Dragon |
 
-The first days of February are popular for moving in before the New Year. February 6 scores well, but it's New Year's Day, so most families would choose February 1 or 4 instead, or wait until after the holiday.
+The first days of February are popular for moving in before the New Year. February 6 scores well, but it's New Year's Day, so most families would choose February 1 instead, or wait until after the holiday.
 
 ## Business opening
 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
 | Mon, Feb 1 | **Very good** | Snake |
-| Thu, Feb 4 | **Very good** | Monkey |
 | Sat, Feb 6 | Good | Dog |
 | Sun, Feb 7 | Good | Pig |
 | Fri, Feb 12 | Good | Dragon |
@@ -65,13 +62,13 @@ Planning a launch later in the year? Our list of the [best days to open a busine
 
 ## Signing contracts & deals
 
-Good days: **February 1, 4, 6, 7, 9, 12, 14, 18, 21, 24 and 26.** February 1, 4, 9 and 24 are rated "Very good".
+Good days: **February 1, 6, 7, 9, 12, 14, 18, 21, 24 and 26.** February 1, 9 and 24 are rated "Very good".
 
 ## Travel & setting out
 
 Planning ahead? See the [best days to travel in 2027](/blog/best-days-to-travel-2027/).
 
-Good days: **February 1, 4, 7, 14, 24 and 26**, with February 1, 4 and 24 rated "Very good". If you're heading home for the New Year, February 4 is the best day to set out; for the return trip, February 7 or 14.
+Good days: **February 1, 7, 14, 24 and 26**, with February 1 and 24 rated "Very good". If you're heading home for the New Year, February 1 is the best day to set out; for the return trip, February 7 or 14.
 
 ## Groundbreaking & construction
 
@@ -87,7 +84,7 @@ Wednesday, February 24, 2027 (lunar 1/19) is rated "Very good" for weddings, mov
 
 ## Days to approach with caution
 
-Black Path days in February are **2, 3, 8, 10, 11, 13, 16, 17, 20, 22, 23, 25 and 28**. The weakest are the Break days, **February 10 and 22**, and the Danger days, **February 11 and 23**. If you have to act on one of them, start in a lucky hour; each daily page lists six.
+Black Path days in February are **2, 3, 4, 5, 8, 10, 11, 13, 16, 17, 20, 22, 23, 25 and 28**. The weakest are the Break days, **February 10 and 22**, and the Danger days, **February 11 and 23**. If you have to act on one of them, start in a lucky hour; each daily page lists six.
 
 The next month is already out: see [lucky days in March 2027](/blog/lucky-days-march-2027/).
 

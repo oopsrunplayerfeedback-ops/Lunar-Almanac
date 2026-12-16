@@ -58,6 +58,16 @@ function solarMonthBranch(s) {
   for (const [d, br] of [...jieStarts(y - 1), ...jieStarts(y)]) if (d <= s) b = br;
   return b;
 }
+/**
+ * Month pillar of the solar month, as Chinese almanacs and BaZi write it: the branch from solarMonthBranch and the
+ * stem from the year that starts at Start of Spring (Jia and Ji years open with a Bing Yin month, and so on).
+ */
+function solarMonthPillar(s, b) {
+  const y = +s.slice(0, 4), m = +s.slice(5, 7);
+  const Y = m <= 2 && b <= 1 ? y - 1 : y;
+  const yearStem = (((Y - 4) % 10) + 10) % 10;
+  return AL.pillarFromIndex(((yearStem % 5) * 2 + 2 + (b - 2 + 12) % 12) % 10, b, "en");
+}
 const termFestCache = new Map();
 function termFestivals(y, country) {
   const k = y + country;
@@ -81,12 +91,13 @@ export function dayInfo(s, country = "CN") {
   const { y, m, d } = parseIso(s);
   const lunar = AL.toLunar(s, { lang: "en", country });
   const dp = AL.dayPillar(s, { lang: "en" });
-  const lunarMonthBranch = (lunar.month + 1) % 12;
-  const spirit = SPIRITS[(dp.branchIndex - AZURE_DRAGON_START[lunarMonthBranch] + 12) % 12];
-  const officerIdx = (dp.branchIndex - solarMonthBranch(s) + 12) % 12;
+  // Both the Yellow/Black Path spirits and the 12 officers follow the solar month, as in Chinese almanacs.
+  const monthBranch = solarMonthBranch(s);
+  const spirit = SPIRITS[(dp.branchIndex - AZURE_DRAGON_START[monthBranch] + 12) % 12];
+  const officerIdx = (dp.branchIndex - monthBranch + 12) % 12;
   const mn = AL.saoCuaNgay(d, m, y);
   const info = {
-    date: s, y, m, d, wd: weekday(s), lunar, dp, spirit,
+    date: s, y, m, d, wd: weekday(s), lunar, dp, mp: solarMonthPillar(s, monthBranch), spirit,
     officer: { idx: officerIdx, ...OFFICERS[officerIdx] },
     mansion: { name: mn.tenEn, group: mn.chomEn, lucky: LUCKY_MANSIONS.has(mn.tenEn) },
     sanNiang: SAN_NIANG.has(lunar.day), yueJi: YUE_JI.has(lunar.day),

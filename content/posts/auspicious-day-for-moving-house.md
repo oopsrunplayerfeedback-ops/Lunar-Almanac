@@ -9,7 +9,7 @@ tool: "auspicious-days"
 draft: false
 ---
 
-To find an auspicious day for moving house with the Chinese almanac, look for a Yellow Path day whose day officer favors moving, avoid days that clash with your zodiac sign, and then start the move in a lucky hour. In January 2027, for example, nine days pass these basic rules for moving, including January 6, 12, 14 and 19.
+To find an auspicious day for moving house with the Chinese almanac, look for a Yellow Path day whose day officer favors moving, avoid days that clash with your zodiac sign, and then start the move in a lucky hour. In January 2027, for example, nine days pass these basic rules for moving, including January 7, 12, 14 and 19.
 
 ## 1. Start with a Yellow Path day
 
@@ -44,9 +44,9 @@ Even on a good day, tradition suggests carrying the first items in, or arriving 
 | Month | Good days for moving house |
 | --- | --- |
 | Late December 2026 | December 24, **25**, 28 and 31 |
-| January 2027 | January **6**, 12, **14**, **19**, 20, 23, 24, 26 and 31 |
+| January 2027 | January **7**, 12, **14**, **19**, 20, 23, 24, 26 and 31 |
 
-Days in bold are rated "Very good". Remember to check each one against your zodiac sign: December 25 clashes with the Rabbit, and January 6 clashes with the Rabbit too. Our guide to [zodiac clash days](/blog/zodiac-clash-days/) explains why.
+Days in bold are rated "Very good". Remember to check each one against your zodiac sign: December 25 clashes with the Rabbit, and January 7 clashes with the Dragon. Our guide to [zodiac clash days](/blog/zodiac-clash-days/) explains why.
 
 ## Traditional move-in customs
 

@@ -9,7 +9,7 @@ tool: "lucky-days"
 draft: false
 ---
 
-The best days to open a business in 2027, by the Chinese almanac, are the days rated **"Very good"** for a grand opening: a Yellow Path day, a day officer that favors opening (such as Establish, Full, Success or Open), a lucky lunar mansion and no taboo days. **February 24, March 17, April 7, April 17 (a Saturday), June 3, July 19, August 11, September 15, October 30 (a Saturday) and November 18** are among the strongest of the year. Below is the full list, month by month, from February to December 2027.
+The best days to open a business in 2027, by the Chinese almanac, are the days rated **"Very good"** for a grand opening: a Yellow Path day, a day officer that favors opening (such as Establish, Full, Success or Open), a lucky lunar mansion and no taboo days. **February 24, March 17, April 7, April 17 (a Saturday), June 3, July 19, August 11, September 15, October 7 and November 18** are among the strongest of the year. Below is the full list, month by month, from February to December 2027.
 
 **How to use this list:** skip any day that clashes with the owner's zodiac sign (the "clashes with" column), then pick the one that suits your schedule. If you'd rather filter automatically, put the owner's birth year into the [auspicious days finder](/auspicious-days/). Each month also links to its own page with every good day and the lucky hours.
 
@@ -62,7 +62,6 @@ May has the most good weekend days of the year. [All May days](/lucky-days/busin
 | --- | --- | --- |
 | Thu, Jun 3 | **Very good** | Goat |
 | Tue, Jun 8 | **Very good** | Rat |
-| Sat, Jun 5 | Good | Rooster |
 | Sun, Jun 20 | Good | Rat |
 
 June 3 clashes with the Goat, the zodiac sign of the year, which some owners prefer to avoid. [All June days](/lucky-days/business-opening/2027-06/).
@@ -71,7 +70,7 @@ June 3 clashes with the Goat, the zodiac sign of the year, which some owners pre
 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
-| Tue, Jul 6 | **Very good** | Dragon |
+| Wed, Jul 7 | **Very good** | Snake |
 | Mon, Jul 19 | **Very good** | Snake |
 | **Sun, Jul 25** | **Very good** | Pig |
 
@@ -81,6 +80,7 @@ July has ten good days, the most of the year. [All July days](/lucky-days/busine
 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
+| Wed, Aug 4 | **Very good** | Rooster |
 | Wed, Aug 11 | **Very good** | Dragon |
 | Wed, Aug 25 | **Very good** | Horse |
 | Sun, Aug 29 | Good | Dog |
@@ -91,6 +91,7 @@ The 7th lunar month, the "Ghost Month", runs from August 2 to August 31, 2027. M
 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
+| **Sat, Sep 4** | **Very good** | Dragon |
 | Mon, Sep 6 | **Very good** | Horse |
 | Mon, Sep 13 | **Very good** | Ox |
 | Wed, Sep 15 | **Very good** | Rabbit |
@@ -102,10 +103,10 @@ September 15 is also the [Mid-Autumn Festival](/blog/mid-autumn-festival-2027/).
 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
+| Thu, Oct 7 | **Very good** | Ox |
 | Thu, Oct 14 | **Very good** | Monkey |
 | Wed, Oct 20 | **Very good** | Tiger |
 | Tue, Oct 26 | **Very good** | Monkey |
-| **Sat, Oct 30** | **Very good** | Rat |
 
 [All October days](/lucky-days/business-opening/2027-10/).
 
@@ -113,24 +114,24 @@ September 15 is also the [Mid-Autumn Festival](/blog/mid-autumn-festival-2027/).
 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
-| Wed, Nov 3 | **Very good** | Dragon |
+| Mon, Nov 1 | **Very good** | Tiger |
 | Tue, Nov 16 | **Very good** | Snake |
 | Thu, Nov 18 | **Very good** | Goat |
 | Wed, Nov 24 | **Very good** | Ox |
 
-November has four top-rated days but no good weekend days. [All November days](/lucky-days/business-opening/2027-11/).
+November has four top-rated days, and one good weekend day, Sunday, November 28. [All November days](/lucky-days/business-opening/2027-11/).
 
 ## December 2027
 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
-| Thu, Dec 2 | Good | Rooster |
+| Mon, Dec 6 | **Very good** | Ox |
 | Sun, Dec 12 | Good | Goat |
 | Tue, Dec 14 | Good | Rooster |
 | Thu, Dec 23 | Good | Horse |
 | Fri, Dec 31 | Good | Tiger |
 
-December has no "Very good" days for an opening, so if your date is flexible, November is better. [All December days](/lucky-days/business-opening/2027-12/).
+December has one "Very good" day for an opening, Monday, December 6. [All December days](/lucky-days/business-opening/2027-12/).
 
 ## How the days were chosen
 

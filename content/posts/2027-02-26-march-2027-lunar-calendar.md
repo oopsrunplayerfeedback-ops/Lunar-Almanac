@@ -63,7 +63,7 @@ The Worm Moon, March's full moon, gets its name from the earthworms that appear 
 
 ## Yellow Path days in March 2027
 
-**March 2, 3, 5, 10, 12, 13, 16, 17, 19, 22, 24, 25, 28, 29 and 31.**
+**March 2, 3, 5, 7, 10, 12, 13, 16, 17, 19, 22, 24, 25, 28, 29 and 31.**
 
 A Yellow Path day is ruled by one of the six auspicious spirits, and it's the first thing the almanac looks for. [Yellow Path and Black Path Days](/blog/yellow-path-and-black-path-days/) explains the system.
 
@@ -85,7 +85,7 @@ Our [Lucky Days in March 2027](/blog/lucky-days-march-2027/) has the full tables
 
 ## Days to approach with caution
 
-Black Path days in March: **1, 4, 6, 7, 8, 9, 11, 14, 15, 18, 20, 21, 23, 26, 27 and 30.** Watch out too for the three Break days, **March 7, 19 and 31**, the weakest officer of the twelve: March 19 and 31 are Yellow Path days, but most almanacs still avoid all three for anything important. San Niang Sha days, avoided especially for weddings, fall on March 4, 10, 14, 20, 25 and 29 (lunar 1/27, 2/3, 2/7, 2/13, 2/18 and 2/22).
+Black Path days in March: **1, 4, 6, 8, 9, 11, 14, 15, 18, 20, 21, 23, 26, 27 and 30.** Watch out too for the three Break days, **March 7, 19 and 31**, the weakest officer of the twelve: all three are Yellow Path days, but most almanacs still avoid them for anything important. San Niang Sha days, avoided especially for weddings, fall on March 4, 10, 14, 20, 25 and 29 (lunar 1/27, 2/3, 2/7, 2/13, 2/18 and 2/22).
 
 ## Looking ahead to April
 

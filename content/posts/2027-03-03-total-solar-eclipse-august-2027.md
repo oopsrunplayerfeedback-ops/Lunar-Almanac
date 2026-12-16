@@ -71,7 +71,7 @@ The 2027 eclipse belongs to **Saros 136**, the same eclipse family that produced
 
 In the Chinese calendar, a solar eclipse can only happen on the **first day of a lunar month**, the day of the new moon. August 2, 2027 is the 1st day of the 7th lunar month, the day traditionally said to open the gates of the underworld at the start of the [Ghost Festival](/festivals/ghost-festival/) month. In old China, an eclipse was described as the "heavenly dog eating the Sun" (天狗食日), and court astronomers who failed to predict one could be punished.
 
-The day itself is a Yellow Path day of the Bright Hall, but its day officer is **Break**, so the almanac would not choose it for a wedding or an opening. Open the [August 2, 2027 day page](/calendar/2027/08/02/) for its full almanac.
+The day itself is a Black Path day of the Vermilion Bird, and its day officer is **Break**, so the almanac would not choose it for a wedding or an opening. Open the [August 2, 2027 day page](/calendar/2027/08/02/) for its full almanac.
 
 This is the second solar eclipse of 2027. The first was the [annular eclipse of February 6](/blog/annular-solar-eclipse-february-2027/), on Chinese New Year's Day.
 
