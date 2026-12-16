@@ -24,7 +24,7 @@ Ancient calendars split each solar term into three five-day "pentads", each name
 
 1. **The mountain bird stops calling.** The hedan bird (鹖鴠, hé dàn), a bird of the northern mountains, falls silent in the cold.
 2. **Tigers begin to court.** Yang energy is at its lowest and is about to return. Tigers, symbols of strength, were said to sense this first.
-3. **The orchid shoots appear.** The lithe grass (荔挺), a hardy orchid-like plant, sends up new shoots under the snow.
+3. **The wild iris sprouts.** Lì tǐng (荔挺), usually identified as a hardy wild iris, sends up new shoots under the snow.
 
 Together they describe the turning point of winter: everything is still and dormant on the surface, but new life is already stirring.
 
@@ -39,7 +39,7 @@ Together they describe the turning point of winter: everything is still and dorm
 
 In BaZi (Four Pillars) astrology, months begin at solar terms, not at lunar months. Major Snow starts the **Zi (Rat) month**, the month of deepest Water. For 2026, the Zi month runs from December 7, 2026 to January 5, 2027, when Minor Cold begins.
 
-So a person born on December 10, 2026 has a Rat month pillar, even though the lunar calendar still calls it the 11th month. Our [BaZi calculator](/bazi/) handles this automatically.
+So a person born on December 8, 2026 has a Rat month pillar, even though the lunar calendar still counts that day as the 30th of the 10th month. The 11th lunar month only begins on December 9. Our [BaZi calculator](/bazi/) handles this automatically.
 
 ## Major Snow in the almanac
 

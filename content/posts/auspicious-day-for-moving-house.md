@@ -54,7 +54,7 @@ Suppose the head of the household was born in May 1988, a Dragon year, and the f
 
 1. **Start with the good days:** January 7, 12, 14, 19, 20, 23, 24, 26 and 31.
 2. **Remove the clashes.** January 7, 19 and 31 are Dragon-clash days, so they're out. That leaves six days.
-3. **Pick the strongest of the rest.** January 14, a Thursday, is the only "Very good" day left: a Yellow Path day of the Jade Hall with the Stable officer and the lucky Dipper mansion.
+3. **Pick the strongest of the rest.** January 14, a Thursday, is the only "Very good" day left: a Yellow Path day of the Jade Hall with the Stable officer and the lucky Dipper mansion. It is also a San Niang Sha day (the 7th of the 12th lunar month). Our almanac weighs that heavily against weddings but only lightly against moves, so January 14 still rates "Very good" for moving. Families who avoid San Niang days for every event can choose January 23 or 24 instead.
 4. **Check the calendar for practical needs.** If the movers only work weekends, Saturday, January 23 and Sunday, January 24 are both rated "Good" and don't clash with the Dragon.
 5. **Choose the hour.** Open the day in the [auspicious days finder](/auspicious-days/?activity=moving) and plan to carry the first items in during one of its lucky hours.
 

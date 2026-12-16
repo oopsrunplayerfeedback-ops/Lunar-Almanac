@@ -65,7 +65,7 @@ Minor Cold on January 5 starts the Chou (Ox) month, so from that day **Establish
 | Stable | 14, 26 |
 | Break | 16, 28 |
 
-Of these, January 14 (Stable) and January 20 (Open) are also Yellow Path days, and both rate "Very good" for opening a business. The full list is in [lucky days in January 2027](/blog/lucky-days-january-2027/).
+Four of these days are also Yellow Path days: January 8 and 20 (Open) and January 14 and 26 (Stable). January 14 and 20 rate "Very good" for opening a business. All three Success days, by contrast, fall on the Black Path Hooked Array, which is why even the best officer can't lift them onto the lists. The full list is in [lucky days in January 2027](/blog/lucky-days-january-2027/).
 
 ## The best officers for each activity
 

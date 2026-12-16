@@ -75,7 +75,7 @@ To find the lunar date of a Gregorian day, enter the Gregorian date in the same 
 
 ## Why families still convert lunar dates
 
-Many Chinese, Vietnamese and Korean families keep lunar birthdays for older relatives, and nearly all keep memorial days for ancestors on the lunar date of death. Festivals such as the Mid-Autumn Festival and the Lantern Festival follow the lunar calendar too. Converting once a year and adding the dates to your phone's calendar is the easiest way to keep track.
+Many Chinese, Vietnamese and Korean families keep lunar birthdays for older relatives, and many keep memorial days for ancestors on the lunar date of death. Festivals such as the Mid-Autumn Festival and the Lantern Festival follow the lunar calendar too. Converting once a year and adding the dates to your phone's calendar is the easiest way to keep track.
 
 ## Which calendar should you use?
 
