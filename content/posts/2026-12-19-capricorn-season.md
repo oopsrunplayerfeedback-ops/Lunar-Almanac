@@ -80,7 +80,7 @@ As with Chinese zodiac compatibility, these are tendencies, not verdicts. A full
 
 ## Saturn, Capricorn's ruler, in 2026–27
 
-Saturn is the ruling planet of Capricorn. Throughout this Capricorn season it is in **Aries**, where it entered in early 2026 and stays until 2028. Traditional astrology calls Aries Saturn's "fall", an uncomfortable placement: Saturn's patience meets Aries' urge to act now. For Capricorns, the lesson of these years is often to start things before every detail is perfect, and then to stay with them.
+Saturn is the ruling planet of Capricorn. Throughout this Capricorn season it is in **Aries**. Saturn first dipped into Aries in mid-2025, settled there in February 2026 and stays until April 2028. Traditional astrology calls Aries Saturn's "fall", an uncomfortable placement: Saturn's patience meets Aries' urge to act now. For Capricorns, the lesson of these years is often to start things before every detail is perfect, and then to stay with them.
 
 ## A Chinese twist: two goats in a row
 

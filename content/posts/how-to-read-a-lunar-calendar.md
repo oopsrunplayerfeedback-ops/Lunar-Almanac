@@ -57,7 +57,7 @@ Many calendars also print **大** (big) or **小** (small) next to the month nam
 
 ## Yi and Ji: what the almanac says to do
 
-Traditional almanac pages list two short columns for each day: **宜 (yí), "suitable"**, and **忌 (jì), "avoid"**. A typical entry might read 宜 嫁娶 移徙 ("suitable for weddings and moving house") and 忌 动土 ("avoid groundbreaking"). These lists come from the same factors this site uses: the day's spirit, its day officer, its clash and the taboo days. Our guide to the [Chinese almanac (Tong Shu)](/blog/chinese-almanac-tong-shu/) explains the most common terms.
+Traditional almanac pages list two short columns for each day: **宜 (yí), "suitable"**, and **忌 (jì), "avoid"**. A typical entry might read 宜 嫁娶 移徙 ("suitable for weddings and moving house") and 忌 动土 ("avoid groundbreaking"). These lists are built from the same kinds of factors this site uses, such as the day's spirit, its day officer, its clash and the taboo days, plus many minor stars that vary from one almanac to another. Our guide to the [Chinese almanac (Tong Shu)](/blog/chinese-almanac-tong-shu/) explains the most common terms.
 
 ## Reading a day on this site
 

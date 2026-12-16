@@ -49,11 +49,11 @@ Here are the nine nines for this winter, with the lines of the old "Nines Song" 
 | 8th | Feb 23 – Mar 3 | The wild geese return |
 | 9th | Mar 4 – Mar 12 | One more nine, and the oxen are out in the fields |
 
-The third and fourth nines, from January 9 to January 26, are traditionally the coldest, which matches Major Cold on January 20. Chinese New Year on February 6 falls early in the sixth nine.
+The third nine, January 9 to 17, is traditionally the coldest of all: a saying goes "the cold peaks in the third nine" (冷在三九). Major Cold, the coldest solar term, follows on January 20. Chinese New Year on February 6 falls early in the sixth nine.
 
 ## Make tangyuan at home
 
-Tangyuan are easier than they look. For about 20 small balls:
+Tangyuan are easier than they look. For 30 to 40 small balls:
 
 1. Mix 1 cup (about 120 g) of glutinous rice flour with roughly ½ cup of warm water, a little at a time, until the dough feels like soft clay.
 2. Roll it into small balls, about 2 cm (¾ inch) across. For filled tangyuan, flatten each ball, add a little black sesame paste or red bean paste, and seal it.
