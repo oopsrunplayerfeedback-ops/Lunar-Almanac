@@ -9,7 +9,7 @@ tool: "chinese-calendar"
 draft: false
 ---
 
-**The Dragon Boat Festival (端午节, *Duānwǔ Jié*) falls on Wednesday, June 9, 2027.** It is held on the **5th day of the 5th lunar month**, which is why it is also called the Double Fifth Festival. People eat **zongzi** (sticky rice dumplings wrapped in leaves), race **dragon boats**, and remember the poet **Qu Yuan**.
+**The Dragon Boat Festival (端午节, Duānwǔ Jié) falls on Wednesday, June 9, 2027.** It is held on the **5th day of the 5th lunar month**, which is why it is also called the Double Fifth Festival. People eat **zongzi** (sticky rice dumplings wrapped in leaves), race **dragon boats**, and remember the poet **Qu Yuan**.
 
 This guide covers the 2027 date, the story behind the festival, its food and customs, how it is celebrated around Asia, and the dates for other years.
 

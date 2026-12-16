@@ -1,17 +1,17 @@
 ---
-title: "Lucky Days in February 2027 for Weddings, Moving and Business"
+title: "Lucky Days in February 2027: Weddings, Moving, Business"
 slug: "lucky-days-february-2027"
 publishedAt: "2027-01-29T09:00:00+09:00"
 description: "The best days in February 2027 for weddings, moving house, opening a business, contracts, travel and construction, with each day's zodiac clash."
 image: "lucky-days-february-2027.jpg"
-imageAlt: "Title card reading “Lucky Days in February 2027 for Weddings, Moving and Business” beside a glowing moon on a starry night sky"
+imageAlt: "Title card reading “Lucky Days in February 2027: Weddings, Moving, Business” beside a glowing moon on a starry night sky"
 tool: "auspicious-days"
 draft: false
 ---
 
 February 2027 starts in the last days of the Horse year and runs into the first weeks of the Goat year, so it's a month of fresh starts: moving in for the new year, reopening a business after the holiday, signing the year's first contracts. Here are the best days, chosen with the same almanac rules as always: Yellow Path spirits, favorable day officers, lucky lunar mansions and no major taboo days.
 
-**How to read the tables:** "Very good" days score highest, and "Good" days are solid choices. The "clashes with" column shows the zodiac animal that should avoid the day, based on the birth-year animal of the main person involved.
+**About the ratings:** a "Very good" day has the strongest combination of lucky spirit, day officer and lunar mansion; a "Good" day is a safe, solid choice. Check the "clashes with" column against the birth-year animal of the person the event is for.
 
 ## Wedding & engagement
 
@@ -94,3 +94,5 @@ The next month is already out: see [lucky days in March 2027](/blog/lucky-days-m
 ## Get a personal list
 
 These tables apply to everyone. To remove the days that clash with **your** zodiac sign, open the [auspicious days finder](/auspicious-days/), choose an activity and a start date, add your birth profile and tick "Exclude zodiac clashes from recommendations". Or browse the monthly pages, such as [weddings in February 2027](/lucky-days/wedding/2027-02/) and [business opening in February 2027](/lucky-days/business-opening/2027-02/).
+
+Related reading: [Lucky days in January 2027](/blog/lucky-days-january-2027/) and [February 2027 lunar calendar](/blog/february-2027-lunar-calendar/).

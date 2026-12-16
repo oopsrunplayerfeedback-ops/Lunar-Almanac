@@ -9,7 +9,7 @@ tool: "chinese-zodiac"
 draft: false
 ---
 
-**Your Kua number (卦数, *guà shù*) is a number from 1 to 9, except 5, worked out from your birth year and gender.** In the **Eight Mansions** (八宅, *Bā Zhái*) school of feng shui, it puts you in the "East group" or the "West group" and gives you four favorable and four unfavorable compass directions. People use it to choose which way to face a desk or a bed.
+**Your Kua number (卦数, guà shù) is a number from 1 to 9, except 5, worked out from your birth year and gender.** In the **Eight Mansions** (八宅, *Bā Zhái*) school of feng shui, it puts you in the "East group" or the "West group" and gives you four favorable and four unfavorable compass directions. People use it to choose which way to face a desk or a bed.
 
 This guide shows the calculation, gives a ready-made table, and lists the four best directions for each Kua number. Like all feng shui, it is a cultural tradition, not a science: treat it as a gentle guide to arranging your space.
 

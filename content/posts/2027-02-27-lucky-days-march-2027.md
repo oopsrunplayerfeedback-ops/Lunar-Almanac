@@ -9,9 +9,9 @@ tool: "auspicious-days"
 draft: false
 ---
 
-March 2027 is a strong month for **moving house**, with five days rated "Very good", and a solid one for weddings and contracts. It's a weak month for travel. The standout day is **Wednesday, March 17** (lunar 2/10), rated "Very good" for weddings, moving, a business opening and signing contracts. Here are all the good days, chosen with the same almanac rules as always: Yellow Path spirits, favorable day officers, lucky lunar mansions and no major taboo days.
+March 2027 is a strong month for **moving house**, with five days rated "Very good", and a solid one for weddings and contracts. It's a weak month for travel. The standout day is **Wednesday, March 17** (lunar 2/10), rated "Very good" for weddings, moving, a business opening and signing contracts. The picks below come from the traditional almanac: a favorable guardian spirit, a helpful day officer, a lucky lunar mansion and none of the big taboos.
 
-**How to read the tables:** "Very good" days score highest, and "Good" days are solid choices. The "clashes with" column shows the zodiac animal that should avoid the day, based on the birth-year animal of the main person involved.
+**How the tables work:** the rating comes from the day's almanac score, with "Very good" at the top. The clash column matters just as much: a day that clashes with your own zodiac animal is best left to someone else.
 
 ## Wedding & engagement
 

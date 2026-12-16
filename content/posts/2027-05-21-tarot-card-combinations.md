@@ -9,7 +9,7 @@ tool: "tarot"
 draft: false
 ---
 
-**A tarot reading is more than a list of card meanings.** The cards talk to each other: one softens another, two repeat the same message, a third changes the direction. Learning to read combinations is what turns a beginner into a confident reader. Here's a simple method, then twenty common pairs to practise with.
+**A tarot reading is more than a list of card meanings.** The cards talk to each other: one softens another, two repeat the same message, a third changes the direction. Learning to read combinations is what turns a beginner into a confident reader. Here's a simple method, then twenty common pairs to practice with.
 
 ## Step 1: Look at the whole spread first
 
@@ -42,7 +42,7 @@ The minor arcana run from Ace to Ten, and each number has a theme across all fou
 
 ## Step 3: Read the pairs
 
-Read two neighbouring cards as one sentence: the first card is the subject, the second describes it. "The Lovers, through the Two of Cups" sounds odd, but "a choice of love, mutual and balanced" is a reading.
+Read two neighboring cards as one sentence: the first card is the subject, the second describes it. "The Lovers, through the Two of Cups" sounds odd, but "a choice of love, mutual and balanced" is a reading.
 
 ## 20 common combinations
 
@@ -73,7 +73,7 @@ Read two neighbouring cards as one sentence: the first card is the subject, the 
 
 Sometimes a positive and a negative card sit side by side, say the Sun next to the Three of Swords. Don't pick one and ignore the other. Ask how both could be true: a happy event with a painful side, or a sad moment that ends well. The position each card sits in usually settles it. In a [three-card spread](/blog/three-card-tarot-spread/), the order of past, present and future tells you which comes first.
 
-## Practise
+## Practice
 
 Draw three cards in our [free tarot reading](/tarot/) and write one sentence that links all three before you look at any meanings. Then compare with the card pages. You'll be surprised how often your sentence was right.
 

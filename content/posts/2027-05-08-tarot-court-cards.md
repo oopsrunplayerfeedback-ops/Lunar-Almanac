@@ -9,7 +9,7 @@ tool: "tarot"
 draft: false
 ---
 
-**The 16 court cards are the "people" of the tarot.** Each of the four suits has a Page, a Knight, a Queen and a King. They're often the hardest cards for beginners, because they can stand for a real person, a side of your own personality, or a way of handling the situation. Once you know what the four ranks and the four suits mean, though, you can read any of them without memorising sixteen separate meanings.
+**The 16 court cards are the "people" of the tarot.** Each of the four suits has a Page, a Knight, a Queen and a King. They're often the hardest cards for beginners, because they can stand for a real person, a side of your own personality, or a way of handling the situation. Once you know what the four ranks and the four suits mean, though, you can read any of them without memorizing sixteen separate meanings.
 
 ## The four ranks
 
@@ -62,7 +62,7 @@ In the Golden Dawn system each court card is linked to a span of zodiac signs an
 
 A reversed court card usually shows that card's energy blocked, overdone or turned inward: a reversed Queen of Cups might be overwhelmed by other people's feelings; a reversed Knight of Wands might be all talk and no follow-through. See [reversed tarot cards](/blog/reversed-tarot-cards/) for the general approach.
 
-## Practise with a reading
+## Practice with a reading
 
 Draw cards in our [free tarot reading](/tarot/). If a court card comes up, ask yourself three questions: who in my life acts like this, when do I act like this, and would acting like this help? One of the three will usually click.
 

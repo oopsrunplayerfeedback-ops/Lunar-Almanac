@@ -31,7 +31,7 @@ The *Book of Songs* has a poem set on this day, by the Zhen and Wei rivers, wher
 
 The most famous Shangsi in history took place in **353 AD**, when the calligrapher **Wang Xizhi** invited forty-one friends to the Orchid Pavilion (兰亭) near Shaoxing. They sat along a winding stream and floated cups of wine down it; whoever the cup stopped beside had to drink and compose a poem. This game is called **qū shuǐ liú shāng (曲水流觞)**, "floating cups on a winding stream".
 
-Wang Xizhi's preface to the poems, the ***Lantingji Xu***, became the most celebrated work of calligraphy in China. The original is lost, but copies are treasured in museums, and floating-cup parties are still recreated in gardens today.
+Wang Xizhi's preface to the poems, the **Lantingji Xu**, became the most celebrated work of calligraphy in China. The original is lost, but copies are treasured in museums, and floating-cup parties are still recreated in gardens today.
 
 ## Sanyuesan: the Zhuang song festival
 

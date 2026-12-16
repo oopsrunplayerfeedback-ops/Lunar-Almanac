@@ -1,10 +1,10 @@
 ---
-title: "Chinese Wedding Traditions: From Guo Da Li to the Tea Ceremony"
+title: "Chinese Wedding Traditions: Guo Da Li to the Tea Ceremony"
 slug: "chinese-wedding-traditions"
 publishedAt: "2027-02-14T15:00:00+09:00"
 description: "Chinese wedding traditions in order: choosing the date, betrothal gifts, bed setting, hair combing, door games, the tea ceremony and the return visit."
 image: "chinese-wedding-traditions.jpg"
-imageAlt: "Title card reading “Chinese Wedding Traditions: From Guo Da Li to the Tea Ceremony” beside the double-happiness character 囍 in a gold octagon"
+imageAlt: "Title card reading “Chinese Wedding Traditions: Guo Da Li to the Tea Ceremony” beside the double-happiness character 囍 in a gold octagon"
 tool: "auspicious-days"
 draft: false
 ---

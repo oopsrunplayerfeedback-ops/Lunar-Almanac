@@ -57,7 +57,7 @@ Someone with a strong Wealth Palace but a weak Property Palace may earn well but
 | [Celestial Treasury](/zi-wei-dou-shu/stars/celestial-treasury/) | The best star for keeping assets; inheritance |
 | [Moon](/zi-wei-dou-shu/stars/moon/) | Real estate and savings grow steadily; strong for property |
 | [Greedy Wolf](/zi-wei-dou-shu/stars/greedy-wolf/) | Lively home, but spending on the household |
-| [Giant Gate](/zi-wei-dou-shu/stars/giant-gate/) | Arguments at home or with neighbours |
+| [Giant Gate](/zi-wei-dou-shu/stars/giant-gate/) | Arguments at home or with neighbors |
 | [Celestial General](/zi-wei-dou-shu/stars/celestial-general/) | A peaceful home; good relations with landlords |
 | [Celestial Beam](/zi-wei-dou-shu/stars/celestial-beam/) | Property from elders; a sheltering home |
 | [Seven Killings](/zi-wei-dou-shu/stars/seven-killings/) | Ups and downs with property; build it up yourself |

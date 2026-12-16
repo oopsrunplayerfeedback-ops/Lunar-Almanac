@@ -16,15 +16,15 @@ draft: false
 | Phase | What you see | Rises / sets (roughly) | Best seen |
 | --- | --- | --- | --- |
 | **New moon** | Nothing; the Moon is near the Sun | Rises and sets with the Sun | Not visible |
-| **Waxing crescent** | A thin sliver, lit on the right* | Rises mid-morning, sets after sunset | Early evening, in the west |
-| **First quarter** | Half lit, right side* | Rises about noon, sets about midnight | Afternoon and evening |
+| **Waxing crescent** | A thin sliver, lit on the right | Rises mid-morning, sets after sunset | Early evening, in the west |
+| **First quarter** | Half lit, right side | Rises about noon, sets about midnight | Afternoon and evening |
 | **Waxing gibbous** | More than half, growing | Rises mid-afternoon | Most of the evening |
 | **Full moon** | Fully lit | Rises at sunset, sets at sunrise | All night |
 | **Waning gibbous** | More than half, shrinking | Rises mid-evening | Late night and morning |
-| **Last quarter** | Half lit, left side* | Rises about midnight, sets about noon | After midnight and morning |
-| **Waning crescent** | A thin sliver, lit on the left* | Rises before dawn | Just before sunrise, in the east |
+| **Last quarter** | Half lit, left side | Rises about midnight, sets about noon | After midnight and morning |
+| **Waning crescent** | A thin sliver, lit on the left | Rises before dawn | Just before sunrise, in the east |
 
-\*As seen from the Northern Hemisphere, including the US and UK. In the Southern Hemisphere the sides are reversed.
+Left and right are as seen from the Northern Hemisphere, including the US and UK. In the Southern Hemisphere the sides are reversed.
 
 A simple trick: if the lit side makes a **D**, the Moon is growing ("D for developing"); if it makes a **C**, it's shrinking.
 

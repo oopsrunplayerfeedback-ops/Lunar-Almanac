@@ -54,3 +54,5 @@ December 7, 2026 itself is a Black Path day of the Black Tortoise with the Balan
 | Minor Cold 小寒 | January 5, 22:10 |
 
 You can see the current solar term at any time on the [Chinese calendar](/chinese-calendar/).
+
+Related reading: [December 2026 lunar calendar](/blog/december-2026-lunar-calendar/) and [Dongzhi Festival 2026](/blog/dongzhi-festival-2026/).

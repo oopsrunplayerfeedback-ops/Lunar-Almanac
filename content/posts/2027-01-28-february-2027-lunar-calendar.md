@@ -89,3 +89,5 @@ Black Path days in February: **2, 3, 8, 10, 11, 13, 16, 17, 20, 22, 23, 25 and 2
 - **March 22:** the Worm Moon, the full moon of the 2nd lunar month.
 
 Our [March 2027 lunar calendar](/blog/march-2027-lunar-calendar/) has the full picture. See every day of the month on the [February 2027 calendar](/calendar/2027/02/), or look up any date in the [Chinese calendar](/chinese-calendar/).
+
+Related reading: [January 2027 lunar calendar](/blog/january-2027-lunar-calendar/).

@@ -85,3 +85,4 @@ Enter your birth date, time and place in our [free birth chart calculator](/birt
 - [Chinese zodiac vs Western zodiac](/blog/chinese-zodiac-vs-western-zodiac/)
 - [Tarot cards and zodiac signs](/blog/tarot-cards-zodiac-signs/)
 - [Aries season 2027](/blog/aries-season-2027/)
+- [Capricorn season](/blog/capricorn-season/)

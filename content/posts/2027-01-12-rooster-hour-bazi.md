@@ -9,7 +9,7 @@ tool: "bazi"
 draft: false
 ---
 
-**The Rooster hour (酉时, *yǒu shí*) runs from 5:00 PM to 6:59 PM.** In a BaZi chart, a birth in this window gives an hour pillar whose branch is **You (酉)**, the Rooster: yin Metal, the metal of jewelry and fine blades. Its heavenly stem depends on the stem of your birth day, so the full hour pillar is one of five possibilities.
+**The Rooster hour (酉时, yǒu shí) runs from 5:00 PM to 6:59 PM.** In a BaZi chart, a birth in this window gives an hour pillar whose branch is **You (酉)**, the Rooster: yin Metal, the metal of jewelry and fine blades. Its heavenly stem depends on the stem of your birth day, so the full hour pillar is one of five possibilities.
 
 This guide shows how to find your exact Rooster-hour pillar, what it means for each Day Master, and how the Rooster branch interacts with the rest of a chart. One thing first: the hour is read from **solar time**, so if you were born near 5 PM or 7 PM, or during daylight saving time, check the section on borderline births below.
 

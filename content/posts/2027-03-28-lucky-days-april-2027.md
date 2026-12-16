@@ -9,9 +9,9 @@ tool: "auspicious-days"
 draft: false
 ---
 
-April 2027 has one outstanding day: **Saturday, April 17** (lunar 3/11), rated "Very good" for weddings, business openings, contracts, travel and groundbreaking. It's a strong month for **business**, with three top-rated opening days, and a good one for contracts, but there's no top-rated day for moving house. Here are all the good days, chosen with the same almanac rules as always: Yellow Path spirits, favorable day officers, lucky lunar mansions and no major taboo days.
+April 2027 has one outstanding day: **Saturday, April 17** (lunar 3/11), rated "Very good" for weddings, business openings, contracts, travel and groundbreaking. It's a strong month for **business**, with three top-rated opening days, and a good one for contracts, but there's no top-rated day for moving house. Every day below passed the same almanac tests: a lucky Yellow Path spirit or strong day officer, a favorable lunar mansion, and no major taboo.
 
-**How to read the tables:** "Very good" days score highest, and "Good" days are solid choices. The "clashes with" column shows the zodiac animal that should avoid the day, based on the birth-year animal of the main person involved.
+**Key to the tables:** "Very good" marks the month's highest-scoring days and "Good" marks dependable ones. Each row also shows the animal the day clashes with, which is the one sign that should skip it, judged by the birth year of the main person involved.
 
 ## Wedding & engagement
 

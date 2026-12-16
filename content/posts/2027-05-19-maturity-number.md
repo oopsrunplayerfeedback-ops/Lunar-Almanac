@@ -62,6 +62,20 @@ Your [Personal Year number](/blog/personal-year-number/) shows the shorter cycle
 
 Enter your full birth name and birth date in our [free numerology calculator](/numerology/). It shows your Maturity Number alongside your Life Path, Expression, [Soul Urge](/blog/soul-urge-number/), [Personality](/blog/personality-number/) and more.
 
+## When does the Maturity Number start to show?
+
+Numerologists usually say the Maturity Number begins to be felt somewhere between 35 and 45, and grows stronger every decade after that. Many people only recognize it looking back: the hobby that became a second career, or the role in the family they slowly grew into.
+
+## Common questions
+
+**Are master numbers kept?** Yes. If the total reduces to 11, 22 or 33, our calculator keeps it, as it does for the Life Path and Expression numbers.
+
+**Do I add the reduced numbers or the full totals?** Most numerologists add the two reduced core numbers, as in the example above, and that's what our calculator does. Adding the unreduced totals usually gives the same single digit but can hide a master number.
+
+**Which name should I use?** The full name on your birth certificate. A married or chosen name can be read as an extra influence, but the birth name sets the Maturity Number.
+
+**What if my Maturity Number is the same as my Life Path?** Then later life tends to feel like a natural continuation rather than a change of direction. The themes you started with simply deepen.
+
 ## Where to go next
 
 - [Birthday number](/blog/birthday-number/)

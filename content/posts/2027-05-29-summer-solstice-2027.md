@@ -49,7 +49,7 @@ Xiazhi is a **middle term**, so the BaZi Horse month that began at Grain in Ear 
 ## Customs
 
 - **Summer solstice noodles.** A northern Chinese saying goes **冬至饺子夏至面**, "dumplings at the winter solstice, noodles at the summer solstice". Cold noodles are the classic Xiazhi meal, made with the newly harvested wheat.
-- **Honouring the Earth.** Imperial China made offerings to Heaven at the winter solstice and to the Earth at the summer solstice, at the Temple of Earth in Beijing.
+- **Honoring the Earth.** Imperial China made offerings to Heaven at the winter solstice and to the Earth at the summer solstice, at the Temple of Earth in Beijing.
 - **Keeping cool.** Traditional advice is to sleep a little later, rest at midday, and eat light, bitter and sour foods to calm the heat.
 
 ## The dog days begin counting

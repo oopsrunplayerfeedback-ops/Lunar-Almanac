@@ -65,3 +65,5 @@ Days in bold are rated "Very good". Each day also clashes with one zodiac animal
 3. If you must act on a weaker day, start during one of its six lucky hours. Every day has them: open the [December calendar](/calendar/2026/12/) and select a date to see its lucky hours.
 
 For a day-by-day view of the whole month, open the [Chinese calendar](/chinese-calendar/) and tap any date.
+
+Related reading: [January 2027 lunar calendar](/blog/january-2027-lunar-calendar/), [Major Snow solar term](/blog/major-snow-solar-term/) and [Dongzhi Festival 2026](/blog/dongzhi-festival-2026/).

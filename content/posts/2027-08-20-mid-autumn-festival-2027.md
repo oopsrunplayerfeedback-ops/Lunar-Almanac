@@ -9,7 +9,7 @@ tool: "moon-calendar"
 draft: false
 ---
 
-**The Mid-Autumn Festival (中秋节, *Zhōngqiū Jié*) falls on Wednesday, September 15, 2027.** It is held on the **15th day of the 8th lunar month**, the night of the harvest full moon. Families gather to admire the moon, share **mooncakes** and light lanterns, and children hear the story of **Chang'e**, the woman who lives on the Moon.
+**The Mid-Autumn Festival (中秋节, Zhōngqiū Jié) falls on Wednesday, September 15, 2027.** It is held on the **15th day of the 8th lunar month**, the night of the harvest full moon. Families gather to admire the moon, share **mooncakes** and light lanterns, and children hear the story of **Chang'e**, the woman who lives on the Moon.
 
 This guide covers the 2027 date and full moon, the festival's legends and food, how it is celebrated across East and Southeast Asia, and the dates for other years.
 

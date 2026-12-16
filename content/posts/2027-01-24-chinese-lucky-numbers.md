@@ -9,7 +9,7 @@ tool: "numerology"
 draft: false
 ---
 
-**In Chinese culture, 8 is the luckiest number because *bā* (八) sounds like *fā* (发), "to prosper". 4 is the unluckiest because *sì* (四) sounds like *sǐ* (死), "death".** Most Chinese number beliefs work the same way: a number is lucky or unlucky because of the word it sounds like. Add a few cultural associations, and you have a system that shapes phone numbers, wedding dates, prices, gifts and even building floors.
+**In Chinese culture, 8 is the luckiest number because bā (八) sounds like fā (发), "to prosper". 4 is the unluckiest because sì (四) sounds like sǐ (死), "death".** Most Chinese number beliefs work the same way: a number is lucky or unlucky because of the word it sounds like. Add a few cultural associations, and you have a system that shapes phone numbers, wedding dates, prices, gifts and even building floors.
 
 This guide explains every number from 0 to 9, why 8 and 4 matter so much, and the popular number combinations you'll see in Chinese messages and shop windows.
 

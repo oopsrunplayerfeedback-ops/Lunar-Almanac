@@ -11,7 +11,7 @@ draft: false
 
 June 2027 is a much better month than May for big plans. The top day is **Wednesday, June 23** (lunar 5/19), rated "Very good" for weddings, moving house and groundbreaking. **Thursday, June 3** scores even higher on paper, but it's a Year Breaker day for 2027, so read the note below before you book it. June is especially generous for moving house and contracts, and its one wedding Saturday is **June 5**, the first day of the 5th lunar month.
 
-**How to read the tables:** "Very good" days score highest, and "Good" days are solid choices. The "clashes with" column shows the zodiac animal that should avoid the day, based on the birth-year animal of the main person involved.
+**A quick guide to the tables:** ratings run from "Good" to "Very good", based on the almanac score for each activity. The final column gives the clashing zodiac animal. If it matches the birth year of whoever the day is for, treat the date as off-limits for them, however high its rating.
 
 ## The June 3 question
 
@@ -72,7 +72,7 @@ Good days: **June 3, 5, 8, 20, 23 and 29**, with June 3 and 8 rated "Very good".
 
 ## Groundbreaking & construction
 
-Good days: **June 3, 5, 11, 23 and 29**, with June 3 and 23 rated "Very good". Because June 3 is a Year Breaker day, **June 23** is the safer choice for breaking ground. In 2027, avoid starting work in the south-southwest (Tai Sui), the north-northeast (Year Breaker), the west (Three Killings) and the north (Five Yellow); see [best days to start construction in 2027](/blog/best-days-to-start-construction-2027/).
+Good days: **June 3, 5, 11, 23 and 29**, with June 3 and 23 rated "Very good". Because June 3 is a Year Breaker day, **June 23** is the safer choice for breaking ground. Direction matters as much as the date: in 2027 the Tai Sui sits in the south-southwest, the Year Breaker in the north-northeast, the Three Killings in the west and the Five Yellow in the north, so avoid starting work on those sides of a building. The full rules are in [best days to start construction in 2027](/blog/best-days-to-start-construction-2027/).
 
 ## Funerals & burials
 
@@ -88,4 +88,6 @@ The three Break days, **June 1, 14 and 26**, are avoided for anything important 
 
 ## Get a personal list
 
-These ratings are general. For a date checked against your own zodiac sign, use the [auspicious days finder](/auspicious-days/), or open the monthly pages for [weddings](/lucky-days/wedding/2027-06/), [moving house](/lucky-days/moving-house/2027-06/) and [business openings](/lucky-days/business-opening/2027-06/). The month's festivals, solar terms and full moon are in our [June 2027 lunar calendar](/blog/june-2027-lunar-calendar/), and last month's picks are in [lucky days in May 2027](/blog/lucky-days-may-2027/).
+Every rating here is for the general public. Enter your own birth year in the [auspicious days finder](/auspicious-days/) for a personal shortlist, or see every scored day on the monthly pages for [weddings](/lucky-days/wedding/2027-06/), [moving house](/lucky-days/moving-house/2027-06/) and [business openings](/lucky-days/business-opening/2027-06/). The month's festivals, solar terms and full moon are in our [June 2027 lunar calendar](/blog/june-2027-lunar-calendar/), and last month's picks are in [lucky days in May 2027](/blog/lucky-days-may-2027/).
+
+Related reading: [Auspicious day for moving house](/blog/auspicious-day-for-moving-house/).

@@ -1,10 +1,10 @@
 ---
-title: "The Four Transformations in Zi Wei Dou Shu (Si Hua) Explained"
+title: "Zi Wei Dou Shu Four Transformations (Si Hua) Explained"
 slug: "zi-wei-dou-shu-four-transformations"
 publishedAt: "2027-03-11T09:00:00+09:00"
 description: "The Four Transformations of Zi Wei Dou Shu: Hua Lu, Hua Quan, Hua Ke and Hua Ji, the table for all ten year stems, and the four of 2027."
 image: "zi-wei-dou-shu-four-transformations.jpg"
-imageAlt: "Title card reading “The Four Transformations in Zi Wei Dou Shu (Si Hua) Explained” beside the character 化 in a gold octagon"
+imageAlt: "Title card reading “Zi Wei Dou Shu Four Transformations (Si Hua) Explained” beside the character 化 in a gold octagon"
 tool: "zi-wei-dou-shu"
 draft: false
 ---
@@ -34,12 +34,12 @@ Each of the ten heavenly stems transforms four specific stars. The stem used for
 | **Ding 丁** | **Moon** | **Celestial Blessing** | **Celestial Mechanism** | **Giant Gate** |
 | Wu 戊 | Greedy Wolf | Moon | Right Assistant | Celestial Mechanism |
 | Ji 己 | Military Song | Greedy Wolf | Celestial Beam | Literary Melody |
-| Geng 庚 | Sun | Military Song | Celestial Blessing* | Moon* |
+| Geng 庚 | Sun | Military Song | Celestial Blessing (see note) | Moon (see note) |
 | Xin 辛 | Giant Gate | Sun | Literary Melody | Literary Glory |
 | Ren 壬 | Celestial Beam | Purple Star | Left Assistant | Military Song |
 | Gui 癸 | Army Breaker | Giant Gate | Moon | Greedy Wolf |
 
-*The stems Geng, Xin and Ren are where schools disagree. For **Geng**, our [Zi Wei Dou Shu calculator](/zi-wei-dou-shu/) uses Celestial Blessing as Hua Ke and Moon as Hua Ji, the version common in Vietnam; the classic *Quan Shu* gives Moon as Hua Ke and Celestial Blessing as Hua Ji, and other schools give Celestial Treasury as Hua Ke. If you read Chinese or Taiwanese books, check which table they use.
+**Note:** The stems Geng, Xin and Ren are where schools disagree. For **Geng**, our [Zi Wei Dou Shu calculator](/zi-wei-dou-shu/) uses Celestial Blessing as Hua Ke and Moon as Hua Ji, the version common in Vietnam; the classic Quan Shu (全书) gives Moon as Hua Ke and Celestial Blessing as Hua Ji, and other schools give Celestial Treasury as Hua Ke. If you read Chinese or Taiwanese books, check which table they use.
 
 English star names vary from book to book; the ones above are the names our calculator uses. Our guide to [the 14 major stars](/blog/zi-wei-dou-shu-14-major-stars/) describes each one.
 

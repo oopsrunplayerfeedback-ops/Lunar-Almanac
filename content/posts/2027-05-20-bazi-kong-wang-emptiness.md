@@ -39,7 +39,7 @@ Check whether either empty branch appears in your year, month or hour pillar.
 | An empty branch holds… | Traditional reading |
 | --- | --- |
 | Something helpful (your [Useful God](/blog/bazi-useful-god/), wealth, a nobleman star) | The help is weaker or slower to arrive |
-| Something harmful (an unfavourable element, a clash) | The harm is softened, which is a relief |
+| Something harmful (an unfavorable element, a clash) | The harm is softened, which is a relief |
 | The year pillar | Less support from family background or ancestors |
 | The month pillar | Career and parents' support can feel uneven |
 | The hour pillar | Children or later-life plans may take longer |

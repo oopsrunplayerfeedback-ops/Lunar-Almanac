@@ -11,7 +11,7 @@ draft: false
 
 January 2027 is a popular month for big steps: moving in before Chinese New Year, opening a business before the holiday rush, or signing contracts to start the year. Here are the best days, chosen with the traditional almanac rules: Yellow Path spirits, favorable day officers, lucky lunar mansions and no major taboo days.
 
-**How to read the tables:** "Very good" days score highest, and "Good" days are solid choices. The "clashes with" column shows the zodiac animal that should avoid that day, based on the birth-year animal of the main person involved.
+**Reading the tables:** each day is rated "Very good" or "Good" from its almanac score. The last column names the zodiac animal the day clashes with; if that is the birth-year animal of the bride, groom, business owner or head of the household, pick another date.
 
 ## Wedding & engagement
 
@@ -81,3 +81,5 @@ Black Path days with weak officers include **January 2, 4, 9, 10, 15, 16, 21, 28
 ## Get a personal list
 
 These tables apply to everyone. To remove the days that clash with **your** zodiac sign, open the [auspicious days finder](/auspicious-days/), choose an activity and a start date, add your birth profile and tick "Exclude zodiac clashes from recommendations". You can also browse the full monthly pages, for example [moving house in January 2027](/lucky-days/moving-house/2027-01/) or [business opening in January 2027](/lucky-days/business-opening/2027-01/).
+
+Related reading: [January 2027 lunar calendar](/blog/january-2027-lunar-calendar/).

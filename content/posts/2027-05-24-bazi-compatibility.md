@@ -15,7 +15,7 @@ Here are the four things a BaZi reader looks at, from most to least important.
 
 ## 1. Do your elements balance each other?
 
-Every chart has elements it needs more of, its **favourable elements** or [Useful God](/blog/bazi-useful-god/). The most supportive couples are often those where **each person's chart is strong in what the other's chart lacks**.
+Every chart has elements it needs more of, its **favorable elements** or [Useful God](/blog/bazi-useful-god/). The most supportive couples are often those where **each person's chart is strong in what the other's chart lacks**.
 
 **Example:** a Bing Fire Day Master born in summer usually has too much Fire and needs Water. A partner whose chart is full of Water brings calm and balance. If that partner's chart in turn needs Fire, the match helps both people.
 

@@ -79,3 +79,5 @@ Popular guides commonly list these for Goat-born people: lucky colors green, red
 See dates, festivals and Tai Sui details on our [Chinese New Year 2027](/chinese-new-year/2027/) page, or read more about the [Goat sign](/chinese-zodiac/goat/). Expecting a baby this year? See [Fire Goat babies born in 2027](/blog/fire-goat-babies-2027/). Getting ready for the festival? Read [Chinese New Year taboos](/blog/chinese-new-year-taboos/) and the [lucky colors for 2027](/blog/chinese-new-year-lucky-colors-2027/).
 
 Wondering how your sign fares? See the [luckiest Chinese zodiac signs in 2027](/blog/luckiest-zodiac-signs-2027/), ranked. The year after this one is the Earth Monkey: see [Chinese New Year 2028](/blog/chinese-new-year-2028/).
+
+Related reading: [Chinese horoscope 2027: Rat, Ox, Tiger and Rabbit](/blog/chinese-horoscope-2027-rat-ox-tiger-rabbit/).

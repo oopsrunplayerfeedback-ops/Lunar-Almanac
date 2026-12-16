@@ -17,9 +17,9 @@ draft: false
 | --- | --- | --- |
 | April | 17 Sat (Monkey) | 5, 6, 8, 12, 29 |
 | May | none | 2, 5, 7, 15, 19, 22, 31 |
-| June | 3 Thu (Goat)*, 23 Wed (Rabbit) | 5, 11, 29 |
+| June | 3 Thu (Goat, see note), 23 Wed (Rabbit) | 5, 11, 29 |
 | July | 7 Wed (Snake) | 11, 13, 18, 19, 23, 25, 28 |
-| August | 26 Thu (Goat)* | 6, 11, 17, 18, 25, 29 |
+| August | 26 Thu (Goat, see note) | 6, 11, 17, 18, 25, 29 |
 | September | 8 Wed (Monkey) | 1, 6, 13, 20, 25 |
 | October | 20 Wed (Tiger), 30 Sat (Rat) | 2, 5, 11, 14 |
 | November | none | 6, 9, 12, 18, 21, 24, 27, 29 |
@@ -27,7 +27,7 @@ draft: false
 
 In late March, March 28 is still rated good.
 
-*\*June 3 and August 26 are Ox days, which clash with the Goat, the animal of the year. Many feng shui practitioners call such a day a **Year Breaker day (岁破日)** and avoid it for construction even when the rest of the day scores well. August 26 also falls in the Ghost Month. If you follow these rules, use June 23 and September 8 instead.*
+**Note:** June 3 and August 26 are Ox days, which clash with the Goat, the animal of the year. Many feng shui practitioners call such a day a **Year Breaker day (岁破日)** and avoid it for construction even when the rest of the day scores well. August 26 also falls in the Ghost Month. If you follow these rules, use June 23 and September 8 instead.
 
 The "clash" animal is the sign the day opposes. The homeowner, and ideally anyone whose name is on the project, should avoid their own clash day.
 

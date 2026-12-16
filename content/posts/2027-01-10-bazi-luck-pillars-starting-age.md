@@ -9,7 +9,7 @@ tool: "bazi"
 draft: false
 ---
 
-**Your BaZi luck pillars (大运, *dà yùn*) start at an age worked out from the number of days between your birth and the nearest "sectional" solar term: every 3 days counts as 1 year of life.** Whether you count forward to the next term or backward to the previous one depends on your gender and on whether your birth year is yin or yang. Most people's luck pillars start somewhere between birth and age 10, and each pillar then lasts 10 years.
+**Your BaZi luck pillars (大运, dà yùn) start at an age worked out from the number of days between your birth and the nearest "sectional" solar term: every 3 days counts as 1 year of life.** Whether you count forward to the next term or backward to the previous one depends on your gender and on whether your birth year is yin or yang. Most people's luck pillars start somewhere between birth and age 10, and each pillar then lasts 10 years.
 
 This guide walks through the rule step by step, with a full worked example, and explains why two calculators can show starting ages a year apart. If you just want your own result, the [BaZi calculator](/bazi/) shows your luck pillars and their starting date.
 

@@ -56,6 +56,6 @@ For example, January 5 and January 6, 2027 both have the Success officer and a Y
 
 ## A shared heritage
 
-Versions of the lunar mansions appear across Asia: the Indian nakshatras, the Arabic manāzil al-qamar, and the Japanese and Korean adaptations of the Chinese system. They are among the oldest star catalogues in the world. The names of all 28 have been found on a lacquer box from the tomb of Marquis Yi of Zeng, dated to about 433 BC.
+Versions of the lunar mansions appear across Asia: the Indian nakshatras, the Arabic manāzil al-qamar, and the Japanese and Korean adaptations of the Chinese system. They are among the oldest star catalogs in the world. The names of all 28 have been found on a lacquer box from the tomb of Marquis Yi of Zeng, dated to about 433 BC.
 
 Every daily page in our [Chinese calendar](/chinese-calendar/) shows the day's mansion. See [December 25, 2026](/calendar/2026/12/25/) for today's.

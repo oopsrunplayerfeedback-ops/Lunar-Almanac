@@ -53,4 +53,4 @@ You don't need to live in Asia to mark Dongzhi. Cook a pot of tangyuan or dumpli
 
 Dongzhi falls on the [Winter Solstice solar term](/solar-terms/winter-solstice/): its page lists the exact time of the solstice every year to 2035.
 
-Related reading: [Summer Solstice 2027](/blog/summer-solstice-2027/).
+Related reading: [Summer Solstice 2027](/blog/summer-solstice-2027/), [Major Snow solar term](/blog/major-snow-solar-term/), [Laba Festival 2027](/blog/laba-festival-2027/) and [December 2026 lunar calendar](/blog/december-2026-lunar-calendar/).

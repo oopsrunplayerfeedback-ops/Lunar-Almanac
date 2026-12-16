@@ -75,4 +75,4 @@ The [auspicious days finder](/auspicious-days/) lets you pick "Wedding", enter y
 
 Month-by-month lists with each day's clash: [lucky days in April 2027](/blog/lucky-days-april-2027/) and [lucky days in May 2027](/blog/lucky-days-may-2027/).
 
-Related reading: [Lucky days in June 2027](/blog/lucky-days-june-2027/).
+Related reading: [Lucky days in June 2027](/blog/lucky-days-june-2027/) and [Lucky days in January 2027](/blog/lucky-days-january-2027/).

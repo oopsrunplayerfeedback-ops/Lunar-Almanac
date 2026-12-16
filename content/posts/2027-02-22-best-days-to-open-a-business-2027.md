@@ -62,8 +62,8 @@ May has the most good weekend days of the year. [All May days](/lucky-days/busin
 | --- | --- | --- |
 | Thu, Jun 3 | **Very good** | Goat |
 | Tue, Jun 8 | **Very good** | Rat |
-| Sat, Jun 5 | Good | Monkey |
-| Sun, Jun 20 | Good | Goat |
+| Sat, Jun 5 | Good | Rooster |
+| Sun, Jun 20 | Good | Rat |
 
 June 3 clashes with the Goat, the zodiac sign of the year, which some owners prefer to avoid. [All June days](/lucky-days/business-opening/2027-06/).
 
@@ -83,7 +83,7 @@ July has ten good days, the most of the year. [All July days](/lucky-days/busine
 | --- | --- | --- |
 | Wed, Aug 11 | **Very good** | Dragon |
 | Wed, Aug 25 | **Very good** | Horse |
-| Sun, Aug 29 | Good | Rabbit |
+| Sun, Aug 29 | Good | Dog |
 
 The 7th lunar month, the "Ghost Month", runs from August 2 to August 31, 2027. Many owners avoid opening during it, whatever the day's rating; see our [Ghost Festival](/festivals/ghost-festival/) page. If you share that view, September is the better choice. [All August days](/lucky-days/business-opening/2027-08/).
 

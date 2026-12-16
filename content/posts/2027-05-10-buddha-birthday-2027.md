@@ -53,9 +53,23 @@ May 13, 2027 is a **Ren Chen** day in the Chinese almanac, a Yellow Path day und
 
 Spring and early summer are busy on the temple calendar. [Guanyin's Birthday](/blog/guanyin-birthday-2027/) falls in the 2nd lunar month, and [Mazu's Birthday](/blog/mazu-birthday-2027/) in the 3rd. The next big festival after Buddha's Birthday is the Dragon Boat Festival on June 9, 2027.
 
+## Visiting a temple on Buddha's Birthday
+
+Temples welcome visitors on the Buddha's birthday, and many hold open days with free vegetarian meals. A few simple courtesies go a long way:
+
+- **Dress modestly**, with shoulders and knees covered.
+- **Take off your shoes** before entering a shrine hall if others do.
+- **Don't point your feet** at a Buddha image, and don't climb on statues for photos.
+- **Ask before photographing** ceremonies or monks.
+- **Wait your turn** at the bathing basin, and use the ladle to pour water gently over the statue's shoulders.
+- **Make a small donation** if you take part in the bathing or share a meal.
+
+In the US and UK, many Chinese, Korean, Vietnamese and Thai temples hold their celebrations on the nearest weekend, so check local listings: in 2027 that's likely Saturday, May 15 or Sunday, May 16 for the Buddha's birthday, and the weekend of May 22–23 for Vesak.
+
 ## Where to go next
 
 - [Start of Summer 2027](/blog/start-of-summer-2027/)
 - [Chinese almanac (Tong Shu) explained](/blog/chinese-almanac-tong-shu/)
 - [Lunar birthday: how to find yours](/blog/lunar-birthday/)
 - [Free Chinese calendar](/chinese-calendar/)
+- [How to convert a lunar date](/blog/how-to-convert-a-lunar-date/)

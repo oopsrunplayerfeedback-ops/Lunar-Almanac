@@ -59,4 +59,4 @@ The [2027 moon calendar](/moon-calendar/2027/) lists every new moon, quarter and
 
 Guides to individual full moons: the [Pink Moon](/blog/pink-moon-2027/) in April and the year's [new moon in Aries](/blog/new-moon-in-aries-2027/).
 
-Related reading: [Moon phases explained](/blog/moon-phases-meaning/).
+Related reading: [Moon phases explained](/blog/moon-phases-meaning/) and [Wolf Moon 2027](/blog/wolf-moon-2027/).
