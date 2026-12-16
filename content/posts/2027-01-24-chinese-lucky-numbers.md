@@ -85,6 +85,8 @@ Popular guides also list "lucky numbers" for each zodiac animal, such as 2 and 7
 
 The Western idea of a "life path number" works differently: it adds up the digits of your birth date. Our [numerology calculator](/numerology/) and guide to the [life path number](/blog/life-path-number/) explain that system.
 
+Western numerology reads numbers differently: it adds the digits of a date. See [numerology 2027](/blog/numerology-2027-universal-year/) for why 2027 is a master Universal Year 11. Many business owners also pick an opening date with 8 in it; our [best days to open a business in 2027](/blog/best-days-to-open-a-business-2027/) shows which of those are also good almanac days.
+
 ## A sensible approach
 
 Number customs are a form of courtesy as much as belief. When you give a gift, set a price or pick a date for Chinese friends, family or customers, avoiding 4 and favoring 8 is an easy way to show respect. Beyond that, enjoy the wordplay: it's one of the most playful parts of Chinese culture.

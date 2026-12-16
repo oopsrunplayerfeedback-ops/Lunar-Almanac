@@ -51,6 +51,8 @@ If you have changing lines (6 or 9):
 
 If you have no changing lines, the first hexagram's main text is the whole answer.
 
+The rules for several changing lines at once are explained step by step in [I Ching changing lines](/blog/i-ching-changing-lines/).
+
 ## Tips for a meaningful reading
 
 - **One question per reading.** Asking the same question again in the hope of a different answer is traditionally discouraged.

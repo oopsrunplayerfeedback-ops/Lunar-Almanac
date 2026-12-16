@@ -55,11 +55,15 @@ So 2026 and 2027 are both **Fire** years: the Fire Horse and the Fire Goat. Some
 
 Each animal also has its own fixed element: the Rat and Pig are Water, the Tiger and Rabbit Wood, the Snake and Horse Fire, the Monkey and Rooster Metal, and the Ox, Dragon, Goat and Dog Earth.
 
+For every year from 1924 to 2043 with its animal and element, see [Chinese zodiac elements by year](/blog/chinese-zodiac-elements-by-year/). Some tables give a different element for the same year; that is the Na Yin system, explained in [Na Yin elements](/blog/na-yin-elements/).
+
 ## The elements in BaZi
 
 In BaZi, your birth year, month, day and hour each contribute a heavenly stem and an earthly branch, eight characters in total, and every one of them carries an element. The stem of your birth day, called the **Day Master**, represents you. The other seven show which elements support you and which drain or challenge you.
 
 A chart with lots of Water and little Fire, for example, is often described as cool and thoughtful, and might benefit from Fire. That could mean warm colors, southern directions or Fire-related careers, depending on the astrologer. This is why two people with the same zodiac animal can have very different readings.
+
+The next question is whether your Day Master is supported or drained by the rest of the chart: see [is your Day Master strong or weak?](/blog/day-master-strong-or-weak/).
 
 ## The elements in the calendar
 

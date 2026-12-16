@@ -53,6 +53,8 @@ Stems and branches advance together, one step at a time: Jia Zi, Yi Chou, Bing Y
 
 The most recent cycle began with **Jia Zi in 1984**. The next one begins in 2044.
 
+Each of the 60 pairs also has a poetic element of its own, such as "Sky River Water" for 2027; see [Na Yin elements](/blog/na-yin-elements/).
+
 ## How to work out any year
 
 Subtract 4 from the year, then:
@@ -63,6 +65,8 @@ Subtract 4 from the year, then:
 Example for 2027: 2027 − 4 = 2023. 2023 ÷ 10 leaves 3, which is **Ding**. 2023 ÷ 12 leaves 7, which is **Wei**. So 2027 is **Ding Wei**: yin Fire plus Goat, the Fire Goat. For 2026 the same method gives Bing Wu, the Fire Horse.
 
 Remember that the Chinese year starts at Chinese New Year (or at Start of Spring in BaZi), so January dates belong to the previous year's stem and branch.
+
+Each branch also carries one to three stems inside it, which matter in BaZi; see [hidden stems in BaZi](/blog/hidden-stems-bazi/). For the year-by-year list, see [Chinese zodiac elements by year](/blog/chinese-zodiac-elements-by-year/).
 
 ## Days, months and hours
 

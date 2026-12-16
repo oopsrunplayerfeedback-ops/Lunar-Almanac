@@ -45,6 +45,8 @@ Both systems need your gender, which sets the direction of the 10-year periods.
 
 **Zi Wei** asks: which stars sit in the Life palace, and which in the Career, Spouse and Wealth palaces? How bright are they, and which carry the Four Transformations? A reading tends to sound like: *"the Purple Star and Seven Killings in the Life palace, with a bright Sun in the Career palace."* See [The 12 palaces of Zi Wei Dou Shu](/blog/zi-wei-dou-shu-palaces/) for what each palace covers.
 
+For a closer look at each side, see [the 14 major stars](/blog/zi-wei-dou-shu-14-major-stars/) in Zi Wei Dou Shu and [is your Day Master strong or weak?](/blog/day-master-strong-or-weak/) in BaZi.
+
 ## How each handles timing
 
 **BaZi** adds a new stem-and-branch pair every 10 years, the **luck pillars**, and another every year. Practitioners read each against the birth chart to see whether it brings a needed element or a clash. Our guide to [luck-pillar starting age](/blog/bazi-luck-pillars-starting-age/) shows how the periods are set.

@@ -42,6 +42,8 @@ Cross out any day that clashes with the bride's or the groom's animal. A Horse d
 
 Every day has six lucky double hours. Many couples schedule the ceremony, the tea ceremony or the moment the groom arrives to begin within one of them.
 
+Once the date is set, many couples add a few customs to the day itself. See [Chinese wedding traditions](/blog/chinese-wedding-traditions/) for the tea ceremony, door games and the meaning of red.
+
 ## Example: the best wedding days in January 2027
 
 Following these rules, our almanac rates these days as good for weddings in January 2027:

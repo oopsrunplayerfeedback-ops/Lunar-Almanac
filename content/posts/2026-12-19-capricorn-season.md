@@ -55,6 +55,8 @@ Capricorn season overlaps with the end of the Chinese Year of the Horse. A few w
 
 The Winter Solstice that starts Capricorn season is also the Chinese **Dongzhi Festival** (December 22, 2026 in China), when families share tangyuan or dumplings to welcome the returning light. You can read more in our [Dongzhi Festival 2026](/blog/dongzhi-festival-2026/) guide.
 
+After Aquarius comes [Pisces season 2027](/blog/pisces-season-2027/), from February 18 to March 20.
+
 ## Beyond your Sun sign
 
 Your Sun sign is only one part of your chart. Your **Moon sign** describes your emotional side, and your **rising sign** shapes how others see you, and both change much faster than the Sun. Enter your birth date, time and place in our [birth chart calculator](/birth-chart/) to see all three, plus your houses and major aspects. For the full Capricorn profile, see the [Capricorn page](/zodiac-signs/capricorn/).

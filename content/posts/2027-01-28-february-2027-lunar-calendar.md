@@ -45,12 +45,14 @@ Valentine's Day and the Jade Emperor's birthday land on the same Sunday this yea
 
 Korean Seollal is a day later than Chinese New Year because the Korean calendar, calculated for Seoul's time zone, starts the new month a day later. Our article on [Chinese and Korean lunar calendars](/blog/chinese-and-korean-lunar-calendars/) explains how that happens.
 
+The two terms this month are covered in depth in [Start of Spring 2027](/blog/start-of-spring-2027/) and [Rain Water 2027](/blog/rain-water-solar-term-2027/).
+
 ## Two eclipses
 
 - **February 6:** an annular solar eclipse, the "ring of fire", with a path across southern Chile, Argentina and Uruguay, out over the Atlantic and ending in West Africa. It happens on New Year's Day itself, because the new moon that opens the lunar year is the one crossing the Sun.
 - **February 20:** a penumbral lunar eclipse, peaking at 6:13 PM Eastern (11:13 PM in the UK). The dimming is subtle, but it means the Lantern Festival moon in the Americas is a slightly shaded one.
 
-More in our [full moon calendar 2027](/blog/full-moon-calendar-2027/).
+More in our [full moon calendar 2027](/blog/full-moon-calendar-2027/), our guide to the [annular solar eclipse](/blog/annular-solar-eclipse-february-2027/) and the [Snow Moon 2027](/blog/snow-moon-2027/).
 
 ## Yellow Path days in February 2027
 
@@ -80,10 +82,10 @@ Black Path days in February: **2, 3, 8, 10, 11, 13, 16, 17, 20, 22, 23, 25 and 2
 
 ## Looking ahead to March
 
-- **March 6:** Awakening of Insects at 03:39 China time; the Rabbit month begins.
+- **March 6:** [Awakening of Insects](/blog/awakening-of-insects-2027/) at 03:39 China time; the Rabbit month begins.
 - **March 8:** the 2nd lunar month begins.
 - **March 9:** Dragon Head Raising Day (2/2), the traditional day for a spring haircut.
 - **March 21:** Vernal Equinox at 04:25 China time (the evening of March 20 in the Americas).
 - **March 22:** the Worm Moon, the full moon of the 2nd lunar month.
 
-See every day of the month on the [February 2027 calendar](/calendar/2027/02/), or look up any date in the [Chinese calendar](/chinese-calendar/).
+Our [March 2027 lunar calendar](/blog/march-2027-lunar-calendar/) has the full picture. See every day of the month on the [February 2027 calendar](/calendar/2027/02/), or look up any date in the [Chinese calendar](/chinese-calendar/).

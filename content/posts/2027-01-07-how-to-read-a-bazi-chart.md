@@ -46,6 +46,8 @@ Counting isn't enough, because the month carries the most weight. She was born i
 
 So is this Day Master weak? Not entirely. It has a root in the Shen branch (Metal), a companion in the hour stem (another Geng), and the hour branch Chen is moist Earth, which nourishes Metal. On the other side, two Water stems drain Metal's energy, and two Wood branches demand effort to control. Many readers would call this a Day Master on the weaker side, helped by Earth and Metal and stretched by Water and Wood. Different schools weigh these details differently, which is why two practitioners can disagree.
 
+For a fuller method, read [is your Day Master strong or weak?](/blog/day-master-strong-or-weak/). The count also changes once you include the [hidden stems](/blog/hidden-stems-bazi/) inside each branch.
+
 ## Step 4: Name the Ten Gods
 
 The [Ten Gods](/bazi/ten-gods/) are labels for how each element relates to the Day Master. For a Metal Day Master:

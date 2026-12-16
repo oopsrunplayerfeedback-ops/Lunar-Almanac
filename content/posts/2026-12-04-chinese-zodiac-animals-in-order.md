@@ -30,6 +30,8 @@ The Chinese zodiac is a repeating cycle of 12 years, and each year is linked to 
 
 Each year starts at Chinese New Year, not on January 1. The current Year of the Horse began on February 17, 2026 and ends on February 5, 2027. The Year of the Goat begins on February 6, 2027. If you were born in January or early February, check your exact year on our [Chinese zodiac page](/chinese-zodiac/).
 
+Each animal also cycles through the five elements, so the same sign returns with a new element every 12 years. See [Chinese zodiac elements by year](/blog/chinese-zodiac-elements-by-year/) for the full table. The eighth animal causes the most translation trouble: see [Goat, Sheep or Ram?](/blog/goat-sheep-or-ram/).
+
 ## The legend of the Great Race
 
 The best-known story says the Jade Emperor, ruler of heaven, wanted a way to measure time. He invited every animal to a race across a wide river. The first twelve to reach the far bank would each get a year named after them, in the order they arrived.

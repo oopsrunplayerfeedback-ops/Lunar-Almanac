@@ -82,6 +82,8 @@ The You branch forms classic relationships with other branches. If your chart, a
 
 The 2027 year pillar is **Ding Wei** (丁未), yin Fire over the Goat. Fire controls Metal, so for a Rooster hour, 2027 brings the stem Ding as a controlling influence on the hour branch. Whether that is helpful depends on the whole chart. For the year's themes, see [Year of the Fire Goat 2027](/blog/year-of-the-fire-goat-2027/).
 
+The Rooster hour is one of twelve; see [the 12 Chinese double hours](/blog/chinese-double-hours-shichen/) for the others. The Rooster branch also holds a hidden stem, Xin Metal; see [hidden stems in BaZi](/blog/hidden-stems-bazi/).
+
 ## Borderline births: check your time
 
 The hour boundaries in BaZi follow the Sun, not the clock on the wall. Three things can move a birth across 5 PM or 7 PM:

@@ -35,6 +35,8 @@ Someone born on the 10th day of the 3rd lunar month celebrates on a different da
 
 Festivals move the same way. The Mid-Autumn Festival (the 15th day of the 8th month) falls on September 25 in 2026, September 15 in 2027 and October 3 in 2028.
 
+Families who keep a lunar birthday convert it every year like this; see [lunar birthday](/blog/lunar-birthday/) for how it works and why the date moves.
+
 ## When the date does not exist
 
 Two situations make a lunar date impossible:

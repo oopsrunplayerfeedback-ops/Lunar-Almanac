@@ -47,6 +47,8 @@ Festivals are always held in the regular month, never in the leap month. The Dra
 
 People born in a leap month have a choice in most years, because their month does not exist again for a long time. Most families celebrate on the same day of the regular month with that number.
 
+More on this in [lunar birthday](/blog/lunar-birthday/), which includes a real leap-month example.
+
 ## Converting a leap-month date
 
 When you convert a date from a leap month, you have to say so. In our [lunar date converter](/lunar-date-converter/), tick "Leap month". If that year has no leap month with that number, the converter tells you so instead of guessing, for example "The lunar year 2026 has no leap 2nd month". For the bigger picture, read [Is the Chinese calendar lunar or lunisolar?](/blog/chinese-calendar-lunar-or-lunisolar/), which shows how leap months move festivals such as [Mid-Autumn](/blog/mid-autumn-festival-2027/).

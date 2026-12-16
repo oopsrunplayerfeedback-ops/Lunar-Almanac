@@ -60,6 +60,8 @@ Chinese astrology doesn't only use the year. In BaZi, each **month** also has an
 
 For example, the **winter solstice** (Dongzhi) is the midpoint of the Rat month and the first day of Capricorn. That is why both calendars mark the same turning points, even though they label them differently. Our guide to the [24 solar terms](/blog/the-24-solar-terms/) lists every term with its date, and [Capricorn season](/blog/capricorn-season/) shows how a Western sign maps onto the Chinese calendar.
 
+For example, [Pisces season](/blog/pisces-season-2027/) straddles the end of the Tiger month and the start of the Rabbit month in the Chinese calendar.
+
 ## Elements: five against four
 
 Both systems use elements, but in different ways:
