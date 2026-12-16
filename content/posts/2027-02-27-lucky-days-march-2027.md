@@ -63,15 +63,15 @@ Good days: **March 2, 3, 5, 10, 13, 16, 17, 22, 25 and 29.** March 10, 17, 22, 2
 
 ## Travel & setting out
 
-Good days: **March 3, 13, 16, 22 and 25**, all rated "Good"; none reaches "Very good" this month. Spring-break travelers have Saturday, March 13 as the only good weekend day. For the rest of the year, see the [best days to travel in 2027](/blog/best-days-to-travel-2027/).
+Good days: **March 3, 13, 16, 22 and 25**, all rated "Good"; none reaches "Very good" this month. Spring-break travelers have Saturday, March 13 as the only good weekend day. {{For the rest of the year, see the [best days to travel in 2027](/blog/best-days-to-travel-2027/).}}
 
 ## Groundbreaking & construction
 
-Good days: **March 3, 5, 16, 17, 22, 24 and 28**, with March 3 and 16 rated "Very good". In feng shui terms, remember that 2027's [annual afflictions](/blog/feng-shui-2027-flying-stars/) sit in the North, West, NNE and SSW: traditional practice avoids starting work in those parts of a building this year. The year's best dates are in [best days to start construction in 2027](/blog/best-days-to-start-construction-2027/).
+Good days: **March 3, 5, 16, 17, 22, 24 and 28**, with March 3 and 16 rated "Very good". In feng shui terms, remember that 2027's [annual afflictions](/blog/feng-shui-2027-flying-stars/) sit in the North, West, NNE and SSW: traditional practice avoids starting work in those parts of a building this year. {{The year's best dates are in [best days to start construction in 2027](/blog/best-days-to-start-construction-2027/).}}
 
 ## Funerals & burials
 
-The almanac gives these days as suitable: **March 3, 16, 17, 19, 24, 29 and 31**, with March 24 rated "Very good". The [Qingming Festival](/blog/qingming-festival-2027/) on April 5 is the traditional time to visit and tend graves; see the April calendar for the dates.
+The almanac gives these days as suitable: **March 3, 16, 17, 19, 24, 29 and 31**, with March 24 rated "Very good". The [Qingming Festival](/blog/qingming-festival-2027/) on April 5 is the traditional time to visit and tend graves; {{see the [April 2027 lunar calendar](/blog/april-2027-lunar-calendar/) for the dates||open April in the [monthly calendar](/chinese-calendar/?d=2027-04-05) for the dates}}.
 
 ## The star of the month: March 17
 
@@ -87,4 +87,4 @@ Black Path days in March are **1, 4, 6, 8, 9, 11, 14, 15, 18, 20, 21, 23, 26, 27
 
 These tables apply to everyone. To remove the days that clash with **your** zodiac sign, open the [auspicious days finder](/auspicious-days/), choose an activity and a start date, add your birth profile and tick "Exclude zodiac clashes from recommendations". Or browse the monthly pages: [weddings in March 2027](/lucky-days/wedding/2027-03/), [moving house in March 2027](/lucky-days/moving-house/2027-03/) and [business opening in March 2027](/lucky-days/business-opening/2027-03/).
 
-For the month's festivals, solar terms and full moon, see the [March 2027 lunar calendar](/blog/march-2027-lunar-calendar/). Next month's list is [lucky days in April 2027](/blog/lucky-days-april-2027/).
+For the month's festivals, solar terms and full moon, see the [March 2027 lunar calendar](/blog/march-2027-lunar-calendar/). {{Next month's list is [lucky days in April 2027](/blog/lucky-days-april-2027/).}}

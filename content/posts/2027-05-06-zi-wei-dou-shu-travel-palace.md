@@ -24,7 +24,7 @@ The Travel Palace is six branches from the Life Palace, on the other side of the
 | Chen (Dragon) | Xu (Dog) |
 | Si (Snake) | Hai (Pig) |
 
-and the other way round. If your Life Palace is empty, with no major star, you "borrow" the stars of the Travel Palace to read it, so for many people this palace describes their character as well. See [the Life Palace](/blog/zi-wei-dou-shu-life-palace/).
+The table works both ways: a Life Palace in Wu (Horse) puts the Travel Palace in Zi (Rat), and so on. If your Life Palace is empty, with no major star, you "borrow" the stars of the Travel Palace to read it, so for many people this palace describes their character as well. See [the Life Palace](/blog/zi-wei-dou-shu-life-palace/).
 
 ## The palaces read with it
 

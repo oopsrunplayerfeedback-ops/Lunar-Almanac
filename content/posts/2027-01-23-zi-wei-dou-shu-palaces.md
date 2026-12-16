@@ -30,9 +30,9 @@ The palaces always come in the same order around the chart, starting from the Li
 11. **Fortune (福德宮).** Inner contentment, peace of mind, hobbies, and how much you can enjoy what you have. [More](/zi-wei-dou-shu/palaces/fortune/).
 12. **Parents (父母宮).** Parents, but also bosses, teachers and your relationship with authority and official paperwork.
 
-What fills a palace matters as much as which palace it is. See [the 14 major stars of Zi Wei Dou Shu](/blog/zi-wei-dou-shu-14-major-stars/) for what each star brings.
+What fills a palace matters as much as which palace it is. {{See [the 14 major stars of Zi Wei Dou Shu](/blog/zi-wei-dou-shu-14-major-stars/) for what each star brings.}}
 
-The Life Palace is where every reading starts; see [how to find and read the Life Palace](/blog/zi-wei-dou-shu-life-palace/).
+The Life Palace is where every reading starts{{; see [how to find and read the Life Palace](/blog/zi-wei-dou-shu-life-palace/)}}.
 
 ## Opposite palaces: the six axes
 
@@ -80,6 +80,6 @@ Your chart also marks a **Body palace** (身宮), which always shares a box with
 
 The free [Zi Wei Dou Shu calculator](/zi-wei-dou-shu/) places all twelve palaces, the 14 major stars and the transformations for your birth date and hour, with notes on each palace. For a walkthrough of the stars themselves, see the [Zi Wei Dou Shu guide](/zi-wei-dou-shu/guide/).
 
-Three palaces have their own guides: [the Spouse Palace](/blog/zi-wei-dou-shu-spouse-palace/) for love and marriage, [the Wealth Palace](/blog/zi-wei-dou-shu-wealth-palace/) for money, and [the Career Palace](/blog/zi-wei-dou-shu-career-palace/) for work.
+{{Three palaces have their own guides: [the Spouse Palace](/blog/zi-wei-dou-shu-spouse-palace/) for love and marriage, [the Wealth Palace](/blog/zi-wei-dou-shu-wealth-palace/) for money, and [the Career Palace](/blog/zi-wei-dou-shu-career-palace/) for work.}}
 
 Related reading: [The Travel Palace](/blog/zi-wei-dou-shu-travel-palace/) and [The Property Palace](/blog/zi-wei-dou-shu-property-palace/).

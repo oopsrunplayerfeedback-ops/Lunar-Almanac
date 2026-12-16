@@ -40,7 +40,7 @@ The sound of *bā* is close to *fā*, as in *fācái* (发财), "to get rich", a
 - **Phone numbers and car plates** with several 8s sell for high prices. In 2003, Sichuan Airlines reportedly paid about 2.3 million yuan for a phone number made up entirely of 8s.
 - **Prices** in Chinese shops often end in 8, such as 88 or 188.
 - **Wedding dates** on the 8th, 18th or 28th are popular, especially in a month with an 8.
-- **Red envelopes** often hold 88, 168 or 888. See [Red envelope etiquette](/blog/red-envelope-etiquette/) for the rest of the rules.
+- **Red envelopes** often hold 88, 168 or 888. {{See [Red envelope etiquette](/blog/red-envelope-etiquette/) for the rest of the rules.}}
 
 ## Why 4 is avoided
 
@@ -81,13 +81,13 @@ To see these dates in any year, open the [Chinese calendar](/chinese-calendar/).
 
 ## Lucky numbers and astrology
 
-Popular guides also list "lucky numbers" for each zodiac animal, such as 2 and 7 for the Goat. These come from folk tradition rather than the classical almanac. In feng shui, the numbers 1 to 9 also map onto the **Lo Shu square** and the eight directions, which is the basis of the Kua number: see [What is a feng shui Kua number?](/blog/feng-shui-kua-number/).
+Popular guides also list "lucky numbers" for each zodiac animal, such as 2 and 7 for the Goat. These come from folk tradition rather than the classical almanac. In feng shui, the numbers 1 to 9 also map onto the **Lo Shu square** and the eight directions, which is the basis of the Kua number{{: see [What is a feng shui Kua number?](/blog/feng-shui-kua-number/)}}.
 
 The Western idea of a "life path number" works differently: it adds up the digits of your birth date. Our [numerology calculator](/numerology/) and guide to the [life path number](/blog/life-path-number/) explain that system.
 
-Western numerology reads numbers differently: it adds the digits of a date. See [numerology 2027](/blog/numerology-2027-universal-year/) for why 2027 is a master Universal Year 11. Many business owners also pick an opening date with 8 in it; our [best days to open a business in 2027](/blog/best-days-to-open-a-business-2027/) shows which of those are also good almanac days.
+Western numerology reads numbers differently: it adds the digits of a date. {{See [numerology 2027](/blog/numerology-2027-universal-year/) for why 2027 is a master Universal Year 11.}} Many business owners also pick an opening date with 8 in it{{; our [best days to open a business in 2027](/blog/best-days-to-open-a-business-2027/) shows which of those are also good almanac days}}.
 
-Repeating numbers such as 111 or 888 are also popular as "angel numbers" in Western spirituality, often with very different meanings; see [angel numbers](/blog/angel-numbers/).
+Repeating numbers such as 111 or 888 are also popular as "angel numbers" in Western spirituality, often with very different meanings{{; see [angel numbers](/blog/angel-numbers/)}}.
 
 ## A sensible approach
 

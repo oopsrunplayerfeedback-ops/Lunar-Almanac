@@ -43,9 +43,9 @@ Both systems need your gender, which sets the direction of the 10-year periods.
 
 **BaZi** asks: which elements dominate, which are missing, and how strong is the Day Master in its season? From there it names the Ten Gods (resource, output, wealth, power and companions) and finds the element that brings the chart into balance. A reading tends to sound like: *"a Wood Day Master born in winter, strong in resource, who needs Fire to express itself."* See [How to read a BaZi chart](/blog/how-to-read-a-bazi-chart/) for a worked example.
 
-**Zi Wei** asks: which stars sit in the Life palace, and which in the Career, Spouse and Wealth palaces? How bright are they, and which carry the Four Transformations? A reading tends to sound like: *"the Purple Star and Seven Killings in the Life palace, with a bright Sun in the Career palace."* See [The 12 palaces of Zi Wei Dou Shu](/blog/zi-wei-dou-shu-palaces/) for what each palace covers.
+**Zi Wei** asks: which stars sit in the Life palace, and which in the Career, Spouse and Wealth palaces? How bright are they, and which carry the Four Transformations? A reading tends to sound like: *"the Purple Star and Seven Killings in the Life palace, with a bright Sun in the Career palace."* {{See [The 12 palaces of Zi Wei Dou Shu](/blog/zi-wei-dou-shu-palaces/) for what each palace covers.}}
 
-For a closer look at each side, see [the 14 major stars](/blog/zi-wei-dou-shu-14-major-stars/) in Zi Wei Dou Shu and [is your Day Master strong or weak?](/blog/day-master-strong-or-weak/) in BaZi.
+{{For a closer look at each side, see [the 14 major stars](/blog/zi-wei-dou-shu-14-major-stars/) in Zi Wei Dou Shu and [is your Day Master strong or weak?](/blog/day-master-strong-or-weak/) in BaZi.}}
 
 ## How each handles timing
 

@@ -46,7 +46,7 @@ Lunar months drift against the seasons by about 11 days a year. Farmers could no
 
 Exact dates shift by a day because the solar year is about 365.24 days long. They also depend on time zone: a term that begins early on December 22 in China begins on December 21 in the Americas.
 
-Each term has its own guide on this blog as it arrives, for example [Start of Spring 2027](/blog/start-of-spring-2027/), [Rain Water 2027](/blog/rain-water-solar-term-2027/) and [Awakening of Insects 2027](/blog/awakening-of-insects-2027/).
+{{Each term has its own guide on this blog as it arrives, for example [Start of Spring 2027](/blog/start-of-spring-2027/), [Rain Water 2027](/blog/rain-water-solar-term-2027/) and [Awakening of Insects 2027](/blog/awakening-of-insects-2027/).}}
 
 ## Four kinds of names
 

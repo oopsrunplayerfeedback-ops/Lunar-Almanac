@@ -35,7 +35,7 @@ The BaZi months start at the "jie" solar terms, not on the 1st; our [24 solar te
 
 Each earthly branch contains one to three **hidden stems**. If one of them is the same element as your Day Master, or the element that produces it, the Day Master has a **root** there. A root in the day branch or the month branch counts most; a root in the year branch counts least. A Day Master with no root at all is "floating", one of the clearest signs of weakness.
 
-Our guide to [hidden stems in BaZi](/blog/hidden-stems-bazi/) lists what's inside every branch.
+{{Our guide to [hidden stems in BaZi](/blog/hidden-stems-bazi/) lists what's inside every branch.}}
 
 ## Step 3: helpers among the stems (得势)
 

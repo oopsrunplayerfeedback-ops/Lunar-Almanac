@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import * as L from "./lib.mjs";
 import { TOOLS, STATIC_PAGES } from "./content.mjs";
 import { OLD_HEX, OLD_SIGNS, OLD_ANIMALS, OLD_STARS, OLD_PALACES, OLD_TOOLS, OLD_ACTIVITIES } from "./redirects.mjs";
-import { loadPosts, markdown, TOOL_PATHS } from "./blog.mjs";
+import { loadPosts, markdown, liveText, TOOL_PATHS } from "./blog.mjs";
 import { pairSlug, pairPath, relations, pairText, plural, factLine } from "./compat.mjs";
 import { PAIR_NOTES } from "./compat-notes/index.mjs";
 import { buildGuides, WHAT_YEAR_PATH, ASTRO_PATH } from "./guides.mjs";
@@ -259,6 +259,9 @@ function page(o) { if (!o.noindex) PAGE_DESC.set(o.p, nm(o.desc)); write(o.p, re
 // BLOG_NOW lets you preview the blog as it will look on a later date, e.g. BLOG_NOW=2027-01-01T00:00:00+09:00
 const BLOG_TIME = process.env.BLOG_NOW ? new Date(process.env.BLOG_NOW) : new Date();
 const BLOG = loadPosts(ROOT, BLOG_TIME);
+// A published post shows only the links and "see …" sentences whose articles are live too (see liveText in blog.mjs).
+const LIVE_SLUGS = new Set(BLOG.published.map((P) => P.slug));
+for (const P of BLOG.published) { P.body = liveText(P.body, (s) => LIVE_SLUGS.has(s)); P.words = P.body.split(/\s+/).filter(Boolean).length; }
 // When a post last changed: its updatedAt if that is after publishedAt and not in the future, otherwise publishedAt.
 // Used for the sitemap <lastmod>, the "Updated" line, article:modified_time and dateModified, so all four always agree.
 const postModified = (P) => { const t = P.updatedAt ? Date.parse(P.updatedAt) : NaN; return t > P.time && t <= BLOG_TIME.getTime() ? String(P.updatedAt) : P.publishedAt; };
@@ -1153,8 +1156,14 @@ function postBuildChecks() {
     if (got.join() !== dates.join()) errors.push(`${f}: the calendar file does not match the days on its page`);
   }
   for (const P of BLOG.published) for (const m of P.body.matchAll(/\]\((\/[^)\s#?]*)/g)) {
-    if (scheduledTarget(m[1])) continue; // shown as plain text until that post is published
+    if (scheduledTarget(m[1])) continue; // shown as plain text until that post is published (warned about below if it invites the reader)
     const h = m[1].slice(1); if (!exists(h === "" || h.endsWith("/") || /\.[a-z0-9]+$/i.test(h) ? h : h + "/")) warnings.push(`${P.file}: link ${m[1]} leads to no page`);
+  }
+  // A sentence that sends the reader to an article that is not live yet ("see …", "our guide to …") would show as plain
+  // text with no link: it belongs in {{double braces}}, so it stays hidden until that article is published.
+  for (const P of BLOG.published) for (const s of P.body.split(/(?<=[.!?])\s+|\n/)) {
+    const dead = [...s.matchAll(/\]\((\/blog\/[a-z0-9-]+\/?)\)/g)].map((m) => m[1]).filter(scheduledTarget);
+    if (dead.length && /\b(see|read|guide|explains?|learn|compare|lists?|covers?|ranked|more (on|in|about))\b/i.test(s.replace(/\[[^\]]*\]\([^)]*\)/g, (l) => l.replace(/\(.*$/, "")))) warnings.push(`${P.file}: "${s.slice(0, 70)}…" points to ${dead.join(", ")}, which is not published yet; put the sentence in {{ }}`);
   }
   // Scheduled posts too: a link to an article that does not exist at all (a typo in the slug).
   const allSlugs = new Set([...BLOG.published, ...BLOG.scheduled].map((P) => P.slug));

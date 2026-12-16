@@ -82,7 +82,7 @@ The You branch forms classic relationships with other branches. If your chart, a
 
 The 2027 year pillar is **Ding Wei** (丁未), yin Fire over the Goat. Fire controls Metal, so for a Rooster hour, 2027 brings the stem Ding as a controlling influence on the hour branch. Whether that is helpful depends on the whole chart. For the year's themes, see [Year of the Fire Goat 2027](/blog/year-of-the-fire-goat-2027/).
 
-The Rooster hour is one of twelve; see [the 12 Chinese double hours](/blog/chinese-double-hours-shichen/) for the others. The Rooster branch also holds a hidden stem, Xin Metal; see [hidden stems in BaZi](/blog/hidden-stems-bazi/).
+The Rooster hour is one of twelve{{; see [the 12 Chinese double hours](/blog/chinese-double-hours-shichen/) for the others}}. The Rooster branch also holds a hidden stem, Xin Metal{{; see [hidden stems in BaZi](/blog/hidden-stems-bazi/)}}.
 
 ## Borderline births: check your time
 
@@ -92,7 +92,7 @@ The hour boundaries in BaZi follow the Sun, not the clock on the wall. Three thi
 2. **Longitude.** Clock time is set for the center of a time zone. In places far east or west of that line, the Sun is early or late by up to an hour or more.
 3. **The equation of time.** The Sun runs up to about 16 minutes fast or 14 minutes slow against the clock, depending on the time of year.
 
-Practitioners disagree on whether to correct for longitude and the equation of time, but most agree that daylight saving time should be removed. Our guide to [true solar time and daylight saving in BaZi](/blog/bazi-true-solar-time-daylight-saving/) shows how to work it out step by step, with examples.
+Practitioners disagree on whether to correct for longitude and the equation of time, but most agree that daylight saving time should be removed. {{Our guide to [true solar time and daylight saving in BaZi](/blog/bazi-true-solar-time-daylight-saving/) shows how to work it out step by step, with examples.}}
 
 ## Find your hour pillar
 

@@ -29,7 +29,7 @@ Rain Water is a **zhongqi** (中气), a "middle" term. These are the terms that 
 
 In northern China, mid-February is the time when snow starts to turn to rain and the ground begins to thaw. The term doesn't promise a downpour: it marks the change from snow to rain, and the rise in humidity that comes with it. In southern China, it often brings the first misty spring drizzle.
 
-The same moment is also when the **Sun enters Pisces** in Western astrology, as it does every year. The two systems divide the sky at the same points, which is why every "middle" solar term coincides with the start of a zodiac sign; see our [Pisces season 2027](/blog/pisces-season-2027/) guide and [Chinese Zodiac vs Western Zodiac](/blog/chinese-zodiac-vs-western-zodiac/).
+The same moment is also when the **Sun enters Pisces** in Western astrology, as it does every year. The two systems divide the sky at the same points, which is why every "middle" solar term coincides with the start of a zodiac sign{{; see our [Pisces season 2027](/blog/pisces-season-2027/) guide and [Chinese Zodiac vs Western Zodiac](/blog/chinese-zodiac-vs-western-zodiac/)}}.
 
 ## The three pentads
 
@@ -51,7 +51,7 @@ Traditional Chinese medicine treats this time as the start of **spring dampness*
 
 ## The almanac around Rain Water
 
-February 19, 2027, the day of the term, is a **Yellow Path day of Precious Light** with the Balance officer, rated "Good" for weddings, moving house and groundbreaking, though it's also a moon taboo day (the 14th of the lunar month). It clashes with the Pig. The next day, February 20, is the Lantern Festival and the full moon, with a penumbral lunar eclipse in the evening for the Americas; see [Snow Moon 2027](/blog/snow-moon-2027/).
+February 19, 2027, the day of the term, is a **Yellow Path day of Precious Light** with the Balance officer, rated "Good" for weddings, moving house and groundbreaking, though it's also a moon taboo day (the 14th of the lunar month). It clashes with the Pig. The next day, February 20, is the Lantern Festival and the full moon, with a penumbral lunar eclipse in the evening for the Americas{{; see [Snow Moon 2027](/blog/snow-moon-2027/)}}.
 
 The best days of the Rain Water period for big plans are **February 24** (Very good for nearly everything) and **February 26** (Good). Our [Lucky Days in February 2027](/blog/lucky-days-february-2027/) has the full tables, and the [solar month calendar](/calendar/2027/02/) shows every day.
 

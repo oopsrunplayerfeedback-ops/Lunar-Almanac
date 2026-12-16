@@ -56,7 +56,7 @@ The total is 56, and 5 + 6 = **11**, a master number.
 
 The Maturity Number isn't a new personality. It shows where your Life Path and Expression meet. If it matches one of your other core numbers, that theme gets stronger as you get older. If it's very different, people often describe a noticeable shift in their forties, for example a cautious 4 who finds freedom as a 5.
 
-Your [Personal Year number](/blog/personal-year-number/) shows the shorter cycles along the way, and the [Pinnacles](/blog/numerology-pinnacles-and-challenges/) mark the bigger life chapters.
+{{Your [Personal Year number](/blog/personal-year-number/) shows the shorter cycles along the way, and the [Pinnacles](/blog/numerology-pinnacles-and-challenges/) mark the bigger life chapters.}}
 
 ## Calculate yours
 

@@ -65,7 +65,7 @@ Four birthdays carry a **karmic debt number**, a traditional idea that a lesson 
 | 16th | 7 | Humility; rebuilding after a fall in pride |
 | 19th | 1 | Independence that still accepts help |
 
-Our calculator flags these days when you enter your birth date. They aren't bad birthdays: plenty of successful people were born on them. The idea is simply that the gift of the reduced number comes through effort. We cover all four, including how they appear in your other numbers, in our guide to [karmic debt numbers](/blog/karmic-debt-numbers/).
+Our calculator flags these days when you enter your birth date. They aren't bad birthdays: plenty of successful people were born on them. The idea is simply that the gift of the reduced number comes through effort. {{We cover all four, including how they appear in your other numbers, in our guide to [karmic debt numbers](/blog/karmic-debt-numbers/).}}
 
 ## Birthday number vs. Life Path
 

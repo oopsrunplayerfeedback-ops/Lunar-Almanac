@@ -64,7 +64,7 @@ Times are US Eastern (ET), with UTC in brackets where the date can change.
 | Sun, Jan 10 | Mars turns retrograde in Virgo, until April 1 |
 | Wed, Jan 20, 2:30 am ET (07:30 UTC) | Sun enters Aquarius; Major Cold solar term |
 
-The **Cold Moon of December 23–24** is worth a look. At about 356,700 km (221,700 miles) from Earth, it is the closest full moon of 2026, a supermoon on the first nights of Capricorn season. The Wolf Moon a month later is almost as close; see [Wolf Moon 2027](/blog/wolf-moon-2027/).
+The **Cold Moon of December 23–24** is worth a look. At about 356,700 km (221,700 miles) from Earth, it is the closest full moon of 2026, a supermoon on the first nights of Capricorn season. The Wolf Moon a month later is almost as close{{; see [Wolf Moon 2027](/blog/wolf-moon-2027/)}}.
 
 The **New Moon in Capricorn on January 7** is the traditional moment to set intentions for the season. In the Chinese calendar it also starts the 12th lunar month, the La month, on January 8 China time.
 

@@ -59,7 +59,7 @@ Many readers split the 21 numbered cards into three rows:
 ## Tips for reading the Major Arcana
 
 - **Count them.** In a three-card reading, two or three Major Arcana mean a significant life event. None at all means the matter is mostly in your own hands.
-- **Read reversals gently.** A reversed Major card often means its lesson is still in progress, rather than the opposite meaning; see [reversed tarot cards](/blog/reversed-tarot-cards/).
+- **Read reversals gently.** A reversed Major card often means its lesson is still in progress, rather than the opposite meaning{{; see [reversed tarot cards](/blog/reversed-tarot-cards/)}}.
 - **Don't fear the "scary" cards.** Death rarely means physical death; it's about endings that make room for something new. The Tower clears away what wasn't built to last.
 - **Look for pairs.** The Empress and Emperor, the Sun and Moon, the Tower and Star often comment on each other when they appear together.
 

@@ -63,7 +63,7 @@ Without the birth hour it's impossible to give a final verdict, but a common rea
 Once it's known, people use the Useful God in practical ways:
 
 - **Timing:** luck pillars and years that bring the Useful element are good times for big moves.
-- **Colors:** wearing or decorating with the element's colors; see [five elements colors](/blog/five-elements-colors/).
+- **Colors:** wearing or decorating with the element's colors{{; see [five elements colors](/blog/five-elements-colors/)}}.
 - **Directions:** each element has a direction (Wood east, Fire south, Metal west, Water north, Earth center).
 - **Careers:** industries linked to the Useful element are said to suit you.
 - **Names:** Chinese parents sometimes choose a character for a child's name with the radical of the needed element.

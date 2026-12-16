@@ -38,7 +38,7 @@ For Western astrology fans, the Sun moves from Capricorn into Aquarius at the sa
 | Full moon (Wolf Moon) | Friday, January 22, 7:18 AM | January 22, 8:18 PM |
 | Last quarter | Friday, January 29, 5:56 AM | January 29, 6:56 PM |
 
-The new moon falls on January 7 in the Americas but on January 8 in China, and the Chinese calendar counts by China time. That is why the 12th lunar month begins on January 8. The Wolf Moon is also the closest full moon of 2027; see [Wolf Moon 2027](/blog/wolf-moon-2027/) for moonrise times. Phases for your own time zone are on the [2027 moon calendar](/moon-calendar/2027/).
+The new moon falls on January 7 in the Americas but on January 8 in China, and the Chinese calendar counts by China time. That is why the 12th lunar month begins on January 8. The Wolf Moon is also the closest full moon of 2027{{; see [Wolf Moon 2027](/blog/wolf-moon-2027/) for moonrise times}}. Phases for your own time zone are on the [2027 moon calendar](/moon-calendar/2027/).
 
 ## Festivals and traditions
 
@@ -83,7 +83,7 @@ The La month is when the real preparation starts. A simple plan for January 2027
 - **January 16–29:** shop for red envelopes, decorations and gifts, and get a haircut before New Year (many families avoid cutting hair in the first lunar month).
 - **January 30–31 (Little New Year):** farewell to the Kitchen God, then the big spring clean. Sweeping is traditionally avoided on New Year's Day itself, so it all needs to be done beforehand.
 
-The [Chinese New Year preparation timeline](/blog/chinese-new-year-preparation-timeline/) has the full week-by-week checklist, and [Chinese New Year taboos](/blog/chinese-new-year-taboos/) explains the customs behind it.
+{{The [Chinese New Year preparation timeline](/blog/chinese-new-year-preparation-timeline/) has the full week-by-week checklist, and [Chinese New Year taboos](/blog/chinese-new-year-taboos/) explains the customs behind it.}}
 
 ## Looking ahead to February
 

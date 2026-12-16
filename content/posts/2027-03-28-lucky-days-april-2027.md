@@ -80,4 +80,4 @@ The two Break days, **April 13 and 25**, are avoided for anything important. Bla
 
 These ratings are general. For a date checked against your own zodiac sign, use the [auspicious days finder](/auspicious-days/), or open the monthly pages for [weddings](/lucky-days/wedding/2027-04/), [moving house](/lucky-days/moving-house/2027-04/) and [business openings](/lucky-days/business-opening/2027-04/). The month's festivals, solar terms and full moon are in our [April 2027 lunar calendar](/blog/april-2027-lunar-calendar/).
 
-Planning further ahead? See [lucky days in May 2027](/blog/lucky-days-may-2027/) and the [May 2027 lunar calendar](/blog/may-2027-lunar-calendar/).
+{{Planning further ahead? See [lucky days in May 2027](/blog/lucky-days-may-2027/) and the [May 2027 lunar calendar](/blog/may-2027-lunar-calendar/).}}

@@ -38,7 +38,7 @@ There's a pun as well: in Hokkien, sugarcane (甘蔗, *kam-chià*) sounds like �
 
 February 14, 2027 is a busy day. It's Valentine's Day, the ninth day of New Year, a Sunday, and a decent day in the almanac: a **Yellow Path day of the Azure Dragon** with the **Open** officer, rated "Good" for weddings, opening a business, signing contracts and travel. The day clashes with the Horse. Open the [day page for February 14, 2027](/calendar/2027/02/14/) to see its lucky hours.
 
-If you're planning a proposal or a wedding, our [Lucky Days in February 2027](/blog/lucky-days-february-2027/) has the full tables, and [Chinese Wedding Traditions](/blog/chinese-wedding-traditions/) explains the customs from betrothal gifts to the tea ceremony. For a lighter take on love, there are our [love tarot spreads](/blog/love-tarot-spreads/) and the [Peach Blossom star](/blog/peach-blossom-star-bazi/) in BaZi.
+{{If you're planning a proposal or a wedding, our [Lucky Days in February 2027](/blog/lucky-days-february-2027/) has the full tables, and [Chinese Wedding Traditions](/blog/chinese-wedding-traditions/) explains the customs from betrothal gifts to the tea ceremony.}} For a lighter take on love, there are our [love tarot spreads](/blog/love-tarot-spreads/) and the [Peach Blossom star](/blog/peach-blossom-star-bazi/) in BaZi.
 
 ## The ninth day in the festival calendar
 

@@ -87,7 +87,7 @@ In BaZi the three meetings are the strongest of all combinations, stronger even 
 
 "Most challenging" lists the clash first, then the harm.
 
-The trines also decide your Peach Blossom animal, the sign tied to romance in your chart; see [the Peach Blossom star in BaZi](/blog/peach-blossom-star-bazi/).
+The trines also decide your Peach Blossom animal, the sign tied to romance in your chart{{; see [the Peach Blossom star in BaZi](/blog/peach-blossom-star-bazi/)}}.
 
 ## Compatibility in the Goat year 2027
 
@@ -111,6 +111,6 @@ Year animals are only one-eighth of a full chart. Astrologers who match couples 
 
 Enter two birth dates or two animals in the [zodiac compatibility tool](/chinese-zodiac-compatibility/) to see how their signs relate. For a deeper look at either person, try the [BaZi calculator](/bazi/).
 
-Trines are one of seven branch relationships; see [BaZi clashes and combinations](/blog/bazi-clashes-and-combinations/) for the rest.
+Trines are one of seven branch relationships{{; see [BaZi clashes and combinations](/blog/bazi-clashes-and-combinations/) for the rest}}.
 
 Related reading: [BaZi compatibility](/blog/bazi-compatibility/).

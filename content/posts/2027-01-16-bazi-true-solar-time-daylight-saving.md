@@ -27,7 +27,7 @@ These hours were defined by the Sun, at a time when every town kept its own sola
 | **Local mean time** | Clock time corrected for how far east or west you are from the center of your time zone |
 | **True (apparent) solar time** | Local mean time corrected for the equation of time: the time a sundial would show |
 
-For what each two-hour block means, see [the 12 Chinese double hours](/blog/chinese-double-hours-shichen/).
+{{For what each two-hour block means, see [the 12 Chinese double hours](/blog/chinese-double-hours-shichen/).}}
 
 ## Step 1: Remove daylight saving time
 
@@ -99,7 +99,7 @@ Practice varies:
 
 If you use more than one calculator, settle on one method and stick with it. For other reasons calculators differ, see [Why do BaZi calculators give different results?](/blog/why-bazi-calculators-differ/).
 
-For this year's clock changes, see [daylight saving time 2027](/blog/daylight-saving-time-2027/).
+{{For this year's clock changes, see [daylight saving time 2027](/blog/daylight-saving-time-2027/).}}
 
 ## How to use this with our calculator
 

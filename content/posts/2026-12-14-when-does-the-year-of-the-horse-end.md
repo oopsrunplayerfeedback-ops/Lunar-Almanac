@@ -83,7 +83,7 @@ The two years share the Fire element but feel different. 2026 is a **Bing Wu** y
 
 **Which date counts if I was born outside China?** For the zodiac animal, use your local date of birth: a baby born in New York on February 5, 2027 is a Horse, and one born on February 6 is a Goat. BaZi is different, because it uses the exact moment of Start of Spring converted to your time zone, as in the table above.
 
-**When should I start using Goat-year greetings?** From New Year's Day, February 6, 2027. Our list of [Lunar New Year greetings](/blog/lunar-new-year-greetings/) includes a few made for the Goat year.
+**When should I start using Goat-year greetings?** From New Year's Day, February 6, 2027. {{Our list of [Lunar New Year greetings](/blog/lunar-new-year-greetings/) includes a few made for the Goat year.}}
 
 ## Plan the switch
 

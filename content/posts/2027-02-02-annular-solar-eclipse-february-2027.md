@@ -55,7 +55,7 @@ The path is narrow, and a few kilometers can decide between a ring and a partial
 
 The whole eclipse happens during daytime in the southern Atlantic, which is night in China (it peaks just before midnight, China time) and too far south for Europe and North America. If you're in New York or London, you'll have to watch a live stream.
 
-You won't wait long for the next one, though. On **August 2, 2027**, a long total solar eclipse crosses southern Spain, Gibraltar, North Africa and Egypt, and from the UK it's a partial eclipse, with about 40% of the Sun covered in London on the morning of August 2. Times and places are in our guide to the [total solar eclipse of August 2, 2027](/blog/total-solar-eclipse-august-2027/).
+You won't wait long for the next one, though. On **August 2, 2027**, a long total solar eclipse crosses southern Spain, Gibraltar, North Africa and Egypt, and from the UK it's a partial eclipse, with about 40% of the Sun covered in London on the morning of August 2. {{Times and places are in our guide to the [total solar eclipse of August 2, 2027](/blog/total-solar-eclipse-august-2027/).}}
 
 ## Eclipses in Chinese tradition
 
@@ -65,7 +65,7 @@ Today nobody treats a New Year eclipse as an omen for ordinary families, and the
 
 ## The two eclipses of the Lantern Festival month
 
-Two weeks after the solar eclipse, the full moon of the Lantern Festival brings a **penumbral lunar eclipse** on the evening of February 20 in the Americas. We cover it in [Snow Moon 2027](/blog/snow-moon-2027/). Every full moon, supermoon and eclipse of the year is in our [full moon calendar 2027](/blog/full-moon-calendar-2027/).
+Two weeks after the solar eclipse, the full moon of the Lantern Festival brings a **penumbral lunar eclipse** on the evening of February 20 in the Americas. {{We cover it in [Snow Moon 2027](/blog/snow-moon-2027/).}} Every full moon, supermoon and eclipse of the year is in our [full moon calendar 2027](/blog/full-moon-calendar-2027/).
 
 ## Where to go next
 

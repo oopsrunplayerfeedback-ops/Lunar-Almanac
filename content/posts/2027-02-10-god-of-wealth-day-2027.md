@@ -54,7 +54,7 @@ That's why many shop owners pick a different day for the official reopening, or 
 | **Wed, Feb 24** | 1/19 | **Very good** | Dragon |
 | Fri, Feb 26 | 1/21 | Good | Horse |
 
-February 24 is the standout of the month for almost every activity. Skip the days that clash with the owner's zodiac sign: put the owner's birth year into the [auspicious days finder](/auspicious-days/) to filter them out automatically. Our [best days to open a business in 2027](/blog/best-days-to-open-a-business-2027/) lists the top days for the rest of the year, and [Lucky Days in February 2027](/blog/lucky-days-february-2027/) covers weddings, moving and contracts.
+February 24 is the standout of the month for almost every activity. Skip the days that clash with the owner's zodiac sign: put the owner's birth year into the [auspicious days finder](/auspicious-days/) to filter them out automatically. {{Our [best days to open a business in 2027](/blog/best-days-to-open-a-business-2027/) lists the top days for the rest of the year, and [Lucky Days in February 2027](/blog/lucky-days-february-2027/) covers weddings, moving and contracts.}}
 
 ## The rest of the first week
 

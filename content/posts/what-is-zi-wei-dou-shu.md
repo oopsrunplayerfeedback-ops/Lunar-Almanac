@@ -29,7 +29,7 @@ Each palace stands for one area of life. The most important is the Life palace, 
 
 The heart of a chart is 14 major stars, such as the Purple Star (authority), the Celestial Mechanism (strategy), the Military Song (money and willpower), the Greedy Wolf (desire and social life) and the Seven Killings (boldness and risk). Each star has a brightness, from exalted to weak, that shows whether its good or difficult side comes through more. Dozens of minor stars and the Four Transformations (prosperity, power, fame and obstacle) add detail.
 
-Each star has its own character and favorite palaces; our guide to [the 14 major stars](/blog/zi-wei-dou-shu-14-major-stars/) covers them one by one.
+Each star has its own character and favorite palaces{{; our guide to [the 14 major stars](/blog/zi-wei-dou-shu-14-major-stars/) covers them one by one}}.
 
 ## How to read your Life palace in three steps
 
@@ -39,7 +39,7 @@ Each star has its own character and favorite palaces; our guide to [the 14 major
 
 If the Life palace has no major star, it is called "empty". Practitioners then borrow the stars from the opposite palace. That's not a bad sign, just a more flexible personality.
 
-For a full walk-through, see [the Life Palace in Zi Wei Dou Shu](/blog/zi-wei-dou-shu-life-palace/).
+{{For a full walk-through, see [the Life Palace in Zi Wei Dou Shu](/blog/zi-wei-dou-shu-life-palace/).}}
 
 ## Zi Wei Dou Shu or BaZi?
 
@@ -50,13 +50,13 @@ For a full walk-through, see [the Life Palace in Zi Wei Dou Shu](/blog/zi-wei-do
 | Strength | Detailed picture of each life area | Elemental balance and timing |
 | Birth time | Essential | Recommended (6 characters without it) |
 
-Many practitioners use both: BaZi to understand the elemental balance, and Zi Wei to see how it plays out in career, relationships and wealth. You can read about the other system in [What is BaZi?](/blog/what-is-bazi/). For a deeper side-by-side comparison, see [Zi Wei Dou Shu vs BaZi](/blog/zi-wei-dou-shu-vs-bazi/). For the elements both systems share, see [the five elements in Chinese astrology](/blog/five-elements-chinese-astrology/).
+Many practitioners use both: BaZi to understand the elemental balance, and Zi Wei to see how it plays out in career, relationships and wealth. You can read about the other system in [What is BaZi?](/blog/what-is-bazi/). {{For a deeper side-by-side comparison, see [Zi Wei Dou Shu vs BaZi](/blog/zi-wei-dou-shu-vs-bazi/).}} For the elements both systems share, see [the five elements in Chinese astrology](/blog/five-elements-chinese-astrology/).
 
 ## Luck periods and yearly readings
 
 A chart is not only a portrait. It also moves through 10-year luck periods, each tied to one palace, and every year activates another palace and a new set of the Four Transformations. That is how practitioners talk about "your 2027".
 
-Each year stem also activates four stars; see [the Four Transformations](/blog/zi-wei-dou-shu-four-transformations/).
+Each year stem also activates four stars{{; see [the Four Transformations](/blog/zi-wei-dou-shu-four-transformations/)}}.
 
 ## Try it
 

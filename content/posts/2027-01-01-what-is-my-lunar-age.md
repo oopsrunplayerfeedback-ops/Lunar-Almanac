@@ -68,12 +68,12 @@ Most people only meet lunar age at family gatherings, but it shows up in a few p
 
 Lunar age changes at New Year, but many families also celebrate the **lunar birthday**: the same lunar month and day each year, which lands on a different Gregorian date every time. The person born August 10, 1995 was born on lunar 7/15, and their lunar birthday in 2027 falls on **August 16**. The calculator shows yours, and it handles the tricky cases, such as birthdays in a leap month or on the 30th of a month.
 
-Our guide to the [lunar birthday](/blog/lunar-birthday/) shows how to find it each year.
+{{Our guide to the [lunar birthday](/blog/lunar-birthday/) shows how to find it each year.}}
 
 ## Try it
 
 Enter your birth date in the [lunar age calculator](/lunar-age-calculator/) to see your lunar, Western and traditional Korean ages, the date your lunar age goes up next, and your next lunar birthday.
 
-Lunar age is also used in Chinese face reading, where every year of life has its own point on the face; see [Chinese face reading](/blog/chinese-face-reading/).
+Lunar age is also used in Chinese face reading, where every year of life has its own point on the face{{; see [Chinese face reading](/blog/chinese-face-reading/)}}.
 
 Related reading: [Chinese gender calendar 2027](/blog/chinese-gender-calendar-2027/).

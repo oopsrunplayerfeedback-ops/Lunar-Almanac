@@ -83,7 +83,7 @@ So: a Horse to the world, a Snake at home, and a Monkey at heart. An outgoing, i
 
 ## "Secret animal" vs. "secret friend"
 
-Don't confuse the two. Your **secret friend** is the animal that forms a six-harmony pair with your year sign: Rat–Ox, Tiger–Pig, Rabbit–Dog, Dragon–Rooster, Snake–Monkey and Horse–Goat. It's about compatibility with other people, not about your own chart. The six harmonies and the other relationships are explained in [BaZi clashes and combinations](/blog/bazi-clashes-and-combinations/).
+Don't confuse the two. Your **secret friend** is the animal that forms a six-harmony pair with your year sign: Rat–Ox, Tiger–Pig, Rabbit–Dog, Dragon–Rooster, Snake–Monkey and Horse–Goat. It's about compatibility with other people, not about your own chart. {{The six harmonies and the other relationships are explained in [BaZi clashes and combinations](/blog/bazi-clashes-and-combinations/).}}
 
 ## Where the animals come from
 

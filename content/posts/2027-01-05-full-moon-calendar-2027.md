@@ -47,7 +47,7 @@ The Harvest Moon is the full moon closest to the September equinox, which falls 
 - **July 18 and August 17: penumbral lunar eclipses.** The July 18 eclipse is extremely slight, effectively imperceptible to most observers; the August 17 one is subtle too, a faint shading at best.
 - **August 2: [total solar eclipse](/blog/total-solar-eclipse-august-2027/).** The path of totality crosses southern Spain, North Africa and the Middle East, with more than six minutes of darkness near Luxor in Egypt, one of the longest totalities of the century. If you travel to see it, use proper eclipse glasses for every partial phase.
 
-For maps, times and viewing safety, read our guides to the [annular solar eclipse of February 6](/blog/annular-solar-eclipse-february-2027/) and the [Snow Moon and penumbral eclipse of February 20](/blog/snow-moon-2027/).
+{{For maps, times and viewing safety, read our guides to the [annular solar eclipse of February 6](/blog/annular-solar-eclipse-february-2027/) and the [Snow Moon and penumbral eclipse of February 20](/blog/snow-moon-2027/).}}
 
 ## Full moons and the lunar calendar
 
@@ -57,6 +57,6 @@ Each month of the Chinese calendar starts at the new moon, so the full moon land
 
 The [2027 moon calendar](/moon-calendar/2027/) lists every new moon, quarter and full moon of the year, with times for New York and Toronto, Los Angeles, London, Sydney and your own time zone. Two festivals fall on full-moon nights later in the year: the [Mid-Autumn Festival](/blog/mid-autumn-festival-2027/) and, close to the June full moon, the [Dragon Boat Festival](/blog/dragon-boat-festival-2027/).
 
-Guides to individual full moons: the [Pink Moon](/blog/pink-moon-2027/) in April and the year's [new moon in Aries](/blog/new-moon-in-aries-2027/).
+{{Guides to individual full moons: the [Pink Moon](/blog/pink-moon-2027/) in April and the year's [new moon in Aries](/blog/new-moon-in-aries-2027/).}}
 
 Related reading: [Moon phases explained](/blog/moon-phases-meaning/) and [Wolf Moon 2027](/blog/wolf-moon-2027/).

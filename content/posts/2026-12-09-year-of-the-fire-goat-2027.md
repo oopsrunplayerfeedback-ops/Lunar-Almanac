@@ -15,7 +15,7 @@ The Chinese Year of the Horse ends on February 5, 2027. The next day, **Saturday
 
 All three are correct. The Chinese character 羊 (yáng) covers goats, sheep and rams alike, so English sources use them interchangeably. Many Chinese households picture a sheep, and many Vietnamese and Korean ones a goat. The astrology is the same either way.
 
-The longer answer, with the Chinese character and how other countries translate it, is in [Goat, Sheep or Ram?](/blog/goat-sheep-or-ram/).
+{{The longer answer, with the Chinese character and how other countries translate it, is in [Goat, Sheep or Ram?](/blog/goat-sheep-or-ram/).}}
 
 ## Why "Fire" Goat?
 
@@ -37,7 +37,7 @@ The 2026 Horse year was yang Fire, bold and fast. The 2027 Goat year carries the
 
 Born in January or early February? You may belong to the year before. Check the exact dates on pages such as [1991](/chinese-zodiac/1991/) or [2003](/chinese-zodiac/2003/).
 
-To find the element of any birth year, see the [Chinese zodiac elements by year](/blog/chinese-zodiac-elements-by-year/) table.
+{{To find the element of any birth year, see the [Chinese zodiac elements by year](/blog/chinese-zodiac-elements-by-year/) table.}}
 
 ## Goat personality
 
@@ -70,14 +70,14 @@ Four signs are said to be in conflict with the year's Tai Sui, the "Grand Duke" 
 
 The **Pig, Rabbit and Horse** are the Goat's natural allies and are expected to have a smooth year.
 
-For the house rather than the person, see [feng shui 2027](/blog/feng-shui-2027-flying-stars/), which maps the year's flying stars to each direction. Numerologists call 2027 a master Universal Year 11; see [numerology 2027](/blog/numerology-2027-universal-year/).
+{{For the house rather than the person, see [feng shui 2027](/blog/feng-shui-2027-flying-stars/), which maps the year's flying stars to each direction.}} Numerologists call 2027 a master Universal Year 11{{; see [numerology 2027](/blog/numerology-2027-universal-year/)}}.
 
 ## Traditional lucky symbols
 
 Popular guides commonly list these for Goat-born people: lucky colors green, red and purple; lucky numbers 2 and 7; and lucky flowers carnation and primrose. These come from folk tradition rather than the classical almanac, so treat them as fun extras.
 
-See dates, festivals and Tai Sui details on our [Chinese New Year 2027](/chinese-new-year/2027/) page, or read more about the [Goat sign](/chinese-zodiac/goat/). Expecting a baby this year? See [Fire Goat babies born in 2027](/blog/fire-goat-babies-2027/). Getting ready for the festival? Read [Chinese New Year taboos](/blog/chinese-new-year-taboos/) and the [lucky colors for 2027](/blog/chinese-new-year-lucky-colors-2027/).
+See dates, festivals and Tai Sui details on our [Chinese New Year 2027](/chinese-new-year/2027/) page, or read more about the [Goat sign](/chinese-zodiac/goat/). {{Expecting a baby this year? See [Fire Goat babies born in 2027](/blog/fire-goat-babies-2027/).}} {{Getting ready for the festival? Read [Chinese New Year taboos](/blog/chinese-new-year-taboos/) and the [lucky colors for 2027](/blog/chinese-new-year-lucky-colors-2027/).}}
 
-Wondering how your sign fares? See the [luckiest Chinese zodiac signs in 2027](/blog/luckiest-zodiac-signs-2027/), ranked. The year after this one is the Earth Monkey: see [Chinese New Year 2028](/blog/chinese-new-year-2028/).
+{{Wondering how your sign fares? See the [luckiest Chinese zodiac signs in 2027](/blog/luckiest-zodiac-signs-2027/), ranked.}} The year after this one is the Earth Monkey{{: see [Chinese New Year 2028](/blog/chinese-new-year-2028/)}}.
 
 Related reading: [Chinese horoscope 2027: Rat, Ox, Tiger and Rabbit](/blog/chinese-horoscope-2027-rat-ox-tiger-rabbit/).

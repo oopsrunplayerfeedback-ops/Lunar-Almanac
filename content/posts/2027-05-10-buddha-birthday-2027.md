@@ -19,7 +19,7 @@ draft: false
 | Vesak (full moon, lunar 4/15) | Thu, May 20 | Vietnam and many South and Southeast Asian communities |
 | Hanamatsuri | Thu, April 8 | Japan (solar calendar date) |
 
-Countries that set Vesak by their own calendars, such as Thailand, Sri Lanka and Myanmar, can fall on a different full moon in some years, so check local dates. The full moon itself peaks at 7:00 AM EDT and 12:00 BST on May 20; see the [Flower Moon 2027](/blog/flower-moon-2027/).
+Countries that set Vesak by their own calendars, such as Thailand, Sri Lanka and Myanmar, can fall on a different full moon in some years, so check local dates. The full moon itself peaks at 7:00 AM EDT and 12:00 BST on May 20{{; see the [Flower Moon 2027](/blog/flower-moon-2027/)}}.
 
 ## Why the date changes every year
 

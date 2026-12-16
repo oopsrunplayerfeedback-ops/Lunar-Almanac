@@ -65,12 +65,12 @@ You may hear older relatives call the 2027 lunar year a "blind year" or "widow y
 3. Check the lucky hours of your favorite day on its calendar page, and try to start the ceremony or the tea ceremony in one of them.
 4. Then let the venue, the weather and your guests decide.
 
-For the customs that go with the date, see [Chinese wedding traditions](/blog/chinese-wedding-traditions/).
+{{For the customs that go with the date, see [Chinese wedding traditions](/blog/chinese-wedding-traditions/).}}
 
 ## Find your own day
 
 The [auspicious days finder](/auspicious-days/) lets you pick "Wedding", enter your birth year and skip every day that clashes with you, so you get a shortlist made for your sign.
 
-Month-by-month lists with each day's clash: [lucky days in April 2027](/blog/lucky-days-april-2027/) and [lucky days in May 2027](/blog/lucky-days-may-2027/).
+{{Month-by-month lists with each day's clash: [lucky days in April 2027](/blog/lucky-days-april-2027/) and [lucky days in May 2027](/blog/lucky-days-may-2027/).}}
 
 Related reading: [Lucky days in June 2027](/blog/lucky-days-june-2027/) and [Lucky days in January 2027](/blog/lucky-days-january-2027/).

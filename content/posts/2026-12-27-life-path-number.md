@@ -64,13 +64,13 @@ Numerologists also give each calendar year a number. **2027 adds up to 2 + 0 + 2
 
 Your **personal year** combines your birth month and day with the current year. It's one of the readings our numerology tool calculates for you.
 
-To see what the calendar year itself brings, read [numerology 2027: Universal Year 11](/blog/numerology-2027-universal-year/).
+{{To see what the calendar year itself brings, read [numerology 2027: Universal Year 11](/blog/numerology-2027-universal-year/).}}
 
 ## A note on numerology and Chinese numbers
 
 Western numerology comes from the Pythagorean tradition, not from Chinese astrology. Chinese culture has its own number lore: 8 sounds like "prosper", 4 sounds like "death", and 9 like "long-lasting". The two systems are separate, so a "lucky 4" in numerology isn't a contradiction.
 
-Your name gives a second key number; see [how to calculate your Expression number](/blog/expression-number/). To compare two Life Paths, see [Life Path number compatibility](/blog/life-path-number-compatibility/).
+{{Your name gives a second key number; see [how to calculate your Expression number](/blog/expression-number/).}} {{To compare two Life Paths, see [Life Path number compatibility](/blog/life-path-number-compatibility/).}}
 
 ## Calculate yours
 

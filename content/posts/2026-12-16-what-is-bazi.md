@@ -40,7 +40,7 @@ If the stems and branches are new to you, start with our [beginner's guide to he
 
 These images are a classic shorthand for character. A Jia Wood person is often described as upright and steady, and a Gui Water person as sensitive and intuitive.
 
-Whether the Day Master is strong or weak shapes everything else; our guide to [Day Master strength](/blog/day-master-strong-or-weak/) shows how to judge it.
+{{Whether the Day Master is strong or weak shapes everything else; our guide to [Day Master strength](/blog/day-master-strong-or-weak/) shows how to judge it.||Whether the Day Master is strong or weak shapes everything else. Our guide to [the 10 Day Masters](/bazi/day-master/) describes each one.}}
 
 ## Reading the balance
 
@@ -56,9 +56,9 @@ The relationships between the Day Master and the other characters are named as t
 
 Each branch "hides" one to three stems inside it. The Goat branch Wei, for instance, contains Ji Earth, Ding Fire and Yi Wood. Hidden stems add depth: a chart that looks short of Wood on the surface may hold Wood inside its branches.
 
-Our guide to [hidden stems in BaZi](/blog/hidden-stems-bazi/) lists the stems inside all twelve branches.
+{{Our guide to [hidden stems in BaZi](/blog/hidden-stems-bazi/) lists the stems inside all twelve branches.||The [BaZi calculator](/bazi/) lists the hidden stems of every branch in your chart.}}
 
-Every character is named by its relationship to the Day Master; see [the Ten Gods in BaZi](/blog/ten-gods-bazi/).
+{{Every character is named by its relationship to the Day Master; see [the Ten Gods in BaZi](/blog/ten-gods-bazi/).||Like the visible characters, each hidden stem is named by its relationship to the Day Master, using the [Ten Gods](/bazi/ten-gods/).}}
 
 ## Luck pillars: BaZi over time
 
@@ -66,11 +66,11 @@ A chart also produces **10-year luck pillars** (大运), new stem-and-branch pai
 
 ## BaZi vs. the zodiac animal
 
-Your zodiac animal is just one character of eight: the branch of the year pillar. That is why two people born in the same year can have completely different BaZi charts. The day and hour pillars change every day and every two hours.
+In BaZi, the animal of your year pillar comes from its earthly branch. The popular Chinese zodiac changes at Lunar New Year, while the BaZi year pillar changes at Start of Spring (Li Chun). For births between those two dates, the animals can differ. People born in the same year can also have different BaZi charts because the month, day and hour pillars depend on when they were born.
 
 ## Try it yourself
 
-Enter your birth date, time and place in our [BaZi calculator](/bazi/). It shows your four pillars, Day Master, hidden stems, Ten Gods, element balance and 10-year luck pillars, all calculated in your browser. Next, learn [when your luck pillars start](/blog/bazi-luck-pillars-starting-age/), [why calculators can disagree](/blog/why-bazi-calculators-differ/) and [how daylight saving affects the hour pillar](/blog/bazi-true-solar-time-daylight-saving/). Curious about the other main system? Compare [Zi Wei Dou Shu and BaZi](/blog/zi-wei-dou-shu-vs-bazi/).
+Enter your birth date, time and place in our [BaZi calculator](/bazi/). It shows your four pillars, Day Master, hidden stems, Ten Gods, element balance and 10-year luck pillars, all calculated in your browser. {{Next, learn [when your luck pillars start](/blog/bazi-luck-pillars-starting-age/), [why calculators can disagree](/blog/why-bazi-calculators-differ/) and [how daylight saving affects the hour pillar](/blog/bazi-true-solar-time-daylight-saving/).}} {{Curious about the other main system? Compare [Zi Wei Dou Shu and BaZi](/blog/zi-wei-dou-shu-vs-bazi/).||Curious about the other main system? Try our [Zi Wei Dou Shu chart](/zi-wei-dou-shu/).}}
 
 BaZi also has symbolic stars, such as the [Nobleman star](/blog/nobleman-star-bazi/) for help from others and the [Travelling Horse](/blog/travelling-horse-star-bazi/) for travel, and its branches interact through [clashes and combinations](/blog/bazi-clashes-and-combinations/).
 

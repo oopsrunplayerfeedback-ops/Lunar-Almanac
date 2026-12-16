@@ -85,4 +85,4 @@ In Korea, many people prefer to move on *son-eomneun-nal*, days when wandering s
 
 Checking all of this by hand takes time. The [auspicious days finder](/auspicious-days/?activity=moving) scores every day for moving house, shows the reasons for each score and the lucky hours, and can leave out the days that clash with your zodiac sign once you add a birth profile. Treat the result as cultural guidance alongside practical needs such as the weather, your lease and the movers' schedule.
 
-Planning further ahead? Our list of the [best days to move house in 2027](/blog/best-days-to-move-house-2027/) covers every month of the year, weekends included.
+{{Planning further ahead? Our list of the [best days to move house in 2027](/blog/best-days-to-move-house-2027/) covers every month of the year, weekends included.}}

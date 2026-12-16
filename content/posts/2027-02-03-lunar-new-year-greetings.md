@@ -56,7 +56,7 @@ Korean Lunar New Year, **Seollal**, falls on **Sunday, February 7, 2027**, a day
 - **새해 복 많이 받으세요 (saehae bok mani badeuseyo)**, "receive many blessings in the new year". This is the standard greeting, said to elders before the deep New Year bow, sebae.
 - **새해 복 많이 받아 (saehae bok mani bada)**, the casual version for friends and younger people.
 
-More in our guide to [Seollal 2027](/blog/seollal-2027/).
+{{More in our guide to [Seollal 2027](/blog/seollal-2027/).}}
 
 ## Vietnamese greetings for Tết
 
@@ -66,7 +66,7 @@ Vietnamese Tết falls on **February 6, 2027**, the same day as Chinese New Year
 - **An khang thịnh vượng**, "security, health and prosperity".
 - **Vạn sự như ý**, "may everything go as you wish", the Vietnamese form of 万事如意.
 
-Our guide to [Tết 2027](/blog/tet-2027/) covers the holiday itself.
+{{Our guide to [Tết 2027](/blog/tet-2027/) covers the holiday itself.}}
 
 ## What not to say
 
