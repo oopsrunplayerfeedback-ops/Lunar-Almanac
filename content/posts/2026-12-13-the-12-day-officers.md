@@ -2,6 +2,7 @@
 title: "The 12 Day Officers (Jian Chu) in the Chinese Almanac"
 slug: "the-12-day-officers"
 publishedAt: "2026-12-13T09:00:00+09:00"
+updatedAt: "2026-12-16T09:00:00+09:00"
 description: "Establish, Remove, Full, Balance, Stable, Hold, Break, Danger, Success, Receive, Open and Close: what each day officer favors and how almanacs use them."
 image: "the-12-day-officers.jpg"
 imageAlt: "Twelve small lanterns in a ring under a winter moon"
@@ -51,6 +52,36 @@ Because of this, the officer depends on the solar calendar, while lunar dates fo
 | Break | 10, 22 |
 
 The Winter Solstice on December 22 falls on a Break day, so it is a day for family gatherings rather than for signing contracts.
+
+## Officers in January 2027
+
+Minor Cold on January 5 starts the Chou (Ox) month, so from that day **Establish** falls on Ox days. January 4 and 5 are both Danger days, the one-day repeat that realigns the cycle.
+
+| Officer | Days in January 2027 (from Jan 5) |
+| --- | --- |
+| Establish | 10, 22 |
+| Success | 6, 18, 30 |
+| Open | 8, 20 |
+| Stable | 14, 26 |
+| Break | 16, 28 |
+
+Of these, January 14 (Stable) and January 20 (Open) are also Yellow Path days, and both rate "Very good" for opening a business. The full list is in [lucky days in January 2027](/blog/lucky-days-january-2027/).
+
+## The best officers for each activity
+
+This is how our almanac uses the officers when it scores a day. An officer that isn't listed for an activity is neutral for it.
+
+| Activity | Favorable officers | Officers to avoid |
+| --- | --- | --- |
+| Wedding | Balance, Stable, Success, Open | Remove, Break, Danger, Close |
+| Moving house | Full, Balance, Stable, Success, Receive | Hold, Break, Danger |
+| Business opening | Establish, Full, Stable, Success, Open | Hold, Break, Danger, Receive, Close |
+| Signing contracts | Establish, Full, Stable, Hold, Success, Receive, Open | Remove, Break, Close |
+| Travel | Establish, Success, Open | Remove, Stable, Hold, Break, Danger, Close |
+| Groundbreaking | Balance, Hold, Success, Open | Establish, Break, Danger |
+| Funeral | Close | Establish, Full, Receive, Open |
+
+Two patterns stand out. **Success** helps every activity except funerals, and **Break** hurts all of them. A favorable officer adds two points to a day's score, and an unfavorable one takes away three, so a bad officer weighs a little more than a good one.
 
 ## Officers are one factor among several
 

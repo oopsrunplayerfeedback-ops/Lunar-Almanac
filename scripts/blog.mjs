@@ -57,7 +57,13 @@ export function markdown(md, { link = (u) => u, img = (u) => u } = {}) {
       const rows = []; while (i < lines.length && isRow(lines[i])) rows.push(lines[i++]);
       const cells = (r) => r.trim().replace(/^\|/, "").replace(/\|\s*$/, "").split("|").map((c) => c.trim());
       const head = cells(rows[0]), body = rows.slice(/^\s*\|\s*:?-{2,}/.test(rows[1] || "") ? 2 : 1);
-      out.push(`<div class="tscroll"><table class="tbl"><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${cells(r).map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+      // A header row with no text ("| | |") marks a key-value table: no header row, and the
+      // first cell of each row becomes a row header, so screen readers get no empty headers.
+      if (head.every((c) => !c)) {
+        out.push(`<div class="tscroll"><table class="tbl"><tbody>${body.map((r) => `<tr>${cells(r).map((c, j) => j === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+        continue;
+      }
+      out.push(`<div class="tscroll"><table class="tbl"><thead><tr>${head.map((c) => c ? `<th>${inline(c)}</th>` : "<td></td>").join("")}</tr></thead><tbody>${body.map((r) => `<tr>${cells(r).map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
       continue;
     }
     if (/^!\[[^\]]*\]\([^)]+\)\s*$/.test(l)) { out.push(`<figure>${inline(l.trim())}</figure>`); i++; continue; }

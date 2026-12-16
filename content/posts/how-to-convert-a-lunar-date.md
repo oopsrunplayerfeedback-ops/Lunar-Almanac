@@ -2,6 +2,7 @@
 title: "How to Convert a Lunar Date to the Gregorian Calendar"
 slug: "how-to-convert-a-lunar-date"
 publishedAt: "2026-12-01T15:00:00+09:00"
+updatedAt: "2026-12-16T09:00:00+09:00"
 description: "Convert a lunar birthday or festival date to the Gregorian calendar step by step, including leap months and dates that do not exist."
 image: "how-to-convert-a-lunar-date.jpg"
 imageAlt: "Two calendar pages linked by arrows"
@@ -45,6 +46,36 @@ Two situations make a lunar date impossible:
 - **A leap month that is not there.** Leap months appear only about every three years, and each time with a different number. If you were born in a leap month, most families celebrate in the regular month of the same number in other years.
 
 A good converter tells you which of the two happened instead of returning a wrong date.
+
+## Example: a leap-month birthday
+
+2025 had a leap 6th month, so the 6th lunar month happened twice. That makes the leap box matter:
+
+| Lunar date | Gregorian date |
+| --- | --- |
+| 10th day of the 6th month, 2025 | July 4, 2025 |
+| 10th day of the **leap** 6th month, 2025 | August 3, 2025 |
+| 10th day of the 6th month, 2026 (no leap month) | July 23, 2026 |
+
+A baby born on August 3, 2025 has a leap-month birthday. In 2026 there is no leap 6th month, so the family celebrates on the regular 10th day of the 6th month, July 23. The next leap month is the leap 5th month of 2028, and a leap 6th month won't come back for years, so most leap-month birthdays are kept in the regular month.
+
+The same goes for the "30th day" problem. The 12th lunar month of 2026 has only 29 days, so the lunar 30th of that month doesn't exist this year. A family that marks the 30th will use the 29th, February 5, 2027, which is also New Year's Eve. More on how leap months are added is in [what is a leap month](/blog/what-is-a-leap-month/).
+
+## Converting the other way
+
+To find the lunar date of a Gregorian day, enter the Gregorian date in the same converter. For example, December 16, 2026 is the **8th day of the 11th lunar month** of the Horse year. You can also tap any day on the [Chinese calendar](/chinese-calendar/): the small number under each date is the lunar day.
+
+## Common mistakes
+
+- **Picking the wrong lunar year for a January or February date.** A date in the 12th lunar month of 2026 falls in early 2027, but it still belongs to lunar year 2026.
+- **Forgetting the leap box.** Family records sometimes leave out the word "leap", so if a result looks a month off, try the leap month.
+- **Mixing calendars.** A date written in a Vietnamese or Korean family record should be converted with that calendar selected.
+- **Using the lunar date for BaZi.** Four Pillars astrology does not use lunar months. Convert the lunar birthday to a Gregorian date first, then enter that date and the birth time in the [BaZi calculator](/bazi/), which works out the solar-term months for you.
+- **Converting once and reusing the result.** A lunar birthday or memorial day moves every year, so convert it again each year. The [lunar age calculator](/lunar-age-calculator/) also shows the date of your next lunar birthday.
+
+## Why families still convert lunar dates
+
+Many Chinese, Vietnamese and Korean families keep lunar birthdays for older relatives, and nearly all keep memorial days for ancestors on the lunar date of death. Festivals such as the Mid-Autumn Festival and the Lantern Festival follow the lunar calendar too. Converting once a year and adding the dates to your phone's calendar is the easiest way to keep track.
 
 ## Which calendar should you use?
 

@@ -338,6 +338,7 @@ input,select{border-radius:12px}input:focus,select:focus{outline:2px solid var(-
 .t-verdict{display:inline-block;margin:6px 0 2px;padding:6px 12px;border-radius:999px;font-size:.92rem}.t-verdict b{font-family:var(--serif);font-size:1.05rem}
 .t-verdict.good{background:rgba(63,143,90,.22);color:#bfe8c9}.t-verdict.bad{background:rgba(200,69,47,.24);color:#ffd0c4}
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tscroll:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .card,.two>*{min-width:0}
 @media (max-width:600px){.bz tr.big td:not(.lbl){font-size:1.15rem}.bz th,.bz td{padding:5px 3px}.bz td.small,.bz .small{font-size:.72rem}.bz td.lbl{white-space:normal;font-size:.72rem}}
 /* Hero lucky hours */

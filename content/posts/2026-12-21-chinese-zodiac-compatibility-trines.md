@@ -55,6 +55,19 @@ The classics add a few subtler patterns:
 - **Six harms (六害):** Rat–Goat, Ox–Horse, Tiger–Snake, Rabbit–Dragon, Monkey–Pig, Rooster–Dog. These suggest small misunderstandings and hidden friction.
 - **Punishments (刑):** for example Ox, Goat and Dog together, or Tiger, Snake and Monkey. These suggest tension that needs patience.
 
+## 5. The three meetings (三会)
+
+A less famous group links animals that sit side by side on the circle. Three neighbors make up one season and one direction, and together they form a "meeting" of that season's element:
+
+| Meeting | Animals | Season & direction |
+| --- | --- | --- |
+| Wood | Tiger, Rabbit, Dragon | Spring, east |
+| Fire | Snake, Horse, Goat | Summer, south |
+| Metal | Monkey, Rooster, Dog | Autumn, west |
+| Water | Pig, Rat, Ox | Winter, north |
+
+In BaZi the three meetings are the strongest of all combinations, stronger even than the trines. In everyday compatibility they suggest people who share a rhythm and an outlook, like neighbors who grew up on the same street. Each sign is in exactly one meeting, so it has two "neighbors" as well as its trine partners and its secret friend.
+
 ## Compatibility quick guide
 
 | Your sign | Best matches | Most challenging |
@@ -75,6 +88,20 @@ The classics add a few subtler patterns:
 "Most challenging" lists the clash first, then the harm.
 
 The trines also decide your Peach Blossom animal, the sign tied to romance in your chart; see [the Peach Blossom star in BaZi](/blog/peach-blossom-star-bazi/).
+
+## Compatibility in the Goat year 2027
+
+The year itself has an animal, and the same patterns apply between your sign and the year. In 2027, the Year of the Fire Goat:
+
+- **Rabbit and Pig** share the Wood trine with the Goat, and the **Horse** is its secret friend. These three signs are traditionally expected to find the year supportive, and it is a good year to team up with Goat-born friends and colleagues.
+- **Snake and Horse** belong to the Goat's Fire meeting, another friendly link.
+- **Ox** clashes with the Goat, **Dog** forms a punishment with it, and **Rat** a harm. Together with the Goat itself, these are the signs that "offend Tai Sui" this year; see [Tai Sui 2027](/blog/tai-sui-2027/) for what that means and how people respond.
+
+For couples, the year's animal matters less than how the two charts fit together. A Rat–Ox couple, secret friends, is still a good match in a Goat year, even if each partner has their own year to manage.
+
+## Beyond romance
+
+The same relationships are used for business partners, teams and families. Trines are said to make good partnerships, because the three animals want the same things in different ways. Secret friends make loyal allies and good confidants. Clashing signs can work well together when their roles are clearly separated: one plans while the other acts, or one handles clients while the other handles numbers.
 
 ## Don't take it too literally
 
