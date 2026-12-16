@@ -31,7 +31,7 @@ You can toss three coins six times, the classic method in our guide to [the thre
 
 Every hexagram has two layers:
 
-1. **The judgment** describes the overall situation and whether the time is favourable.
+1. **The judgment** describes the overall situation and whether the time is favorable.
 2. **The image** gives the attitude to take, usually framed as what "the superior person" does.
 
 Ask: does this describe my situation? It usually does, often surprisingly well, and that's where the insight starts.
@@ -61,7 +61,7 @@ The answer isn't always "pick the positive one". A hard hexagram can describe a 
 | [29 The Abysmal](/i-ching/hexagrams/29-the-abysmal/) | Danger, but sincerity carries you through |
 | [64 Before Completion](/i-ching/hexagrams/64-before-completion/) | Nearly there; careful with the last step |
 
-All 64 are summarised in [the 64 hexagrams list](/blog/i-ching-64-hexagrams/).
+All 64 are summarized in [the 64 hexagrams list](/blog/i-ching-64-hexagrams/).
 
 ## Don't keep asking
 

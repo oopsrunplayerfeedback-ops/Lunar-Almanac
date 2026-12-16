@@ -65,3 +65,5 @@ Red is the color of luck and protection, and the envelopes are often printed in 
 ## More for the New Year
 
 See the dates and customs of each day of the festival in our guide to [Chinese New Year 2027](/blog/chinese-new-year-2027/), or check the year's details on the [Chinese New Year 2027](/chinese-new-year/2027/) page. For the customs to skip, from gifts to unlucky words, read [Chinese New Year taboos](/blog/chinese-new-year-taboos/).
+
+Related reading: [Chinese New Year preparation timeline](/blog/chinese-new-year-preparation-timeline/).

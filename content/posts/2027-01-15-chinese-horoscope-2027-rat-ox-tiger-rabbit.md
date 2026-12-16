@@ -78,3 +78,5 @@ See every month of 2027 for the Rabbit, with its clash days, on the [Rabbit horo
 The Ox's clash year and the Rabbit's trine year sound like opposites, but in practice both depend on what you bring to them. Plenty of people have their best year when their sign is "clashing", and a trine year still needs you to act. If you'd like to see how two signs get along, the [compatibility checker](/chinese-zodiac-compatibility/) explains each pair.
 
 Part two (Dragon, Snake, Horse and Goat) follows on January 17, and part three (Monkey, Rooster, Dog and Pig) on January 19. In the meantime, each sign has a full profile page: [Rat](/chinese-zodiac/rat/), [Ox](/chinese-zodiac/ox/), [Tiger](/chinese-zodiac/tiger/) and [Rabbit](/chinese-zodiac/rabbit/).
+
+Related reading: [Chinese horoscope 2027: Monkey, Rooster, Dog and Pig](/blog/chinese-horoscope-2027-monkey-rooster-dog-pig/).

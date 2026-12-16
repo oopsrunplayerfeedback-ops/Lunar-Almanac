@@ -1,10 +1,10 @@
 ---
-title: "Renri 2027: Why the 7th Day of New Year Is Everyone's Birthday"
+title: "Renri 2027: Why New Year's 7th Day Is Everyone's Birthday"
 slug: "renri-human-day"
 publishedAt: "2027-02-12T09:00:00+09:00"
 description: "Renri, the seventh day of Chinese New Year, falls on February 12, 2027. The creation legend, the 'birthday' of every person, yusheng, seven-vegetable soup."
 image: "renri-human-day.jpg"
-imageAlt: "Title card reading “Renri 2027: Why the 7th Day of New Year Is Everyone's Birthday” beside the character 人 in a gold octagon"
+imageAlt: "Title card reading “Renri 2027: Why New Year's 7th Day Is Everyone's Birthday” beside the character 人 in a gold octagon"
 tool: "chinese-new-year"
 draft: false
 ---

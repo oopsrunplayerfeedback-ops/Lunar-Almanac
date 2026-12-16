@@ -9,7 +9,7 @@ tool: "birth-chart"
 draft: false
 ---
 
-**Your Moon sign is the zodiac sign the Moon was in at the moment you were born.** Your Sun sign, the one in horoscope columns, describes your core identity. Your Moon sign describes your inner world: how you feel, what makes you feel safe, and what you need from the people close to you. Many people who don't "feel like" their Sun sign recognise themselves straight away in their Moon sign.
+**Your Moon sign is the zodiac sign the Moon was in at the moment you were born.** Your Sun sign, the one in horoscope columns, describes your core identity. Your Moon sign describes your inner world: how you feel, what makes you feel safe, and what you need from the people close to you. Many people who don't "feel like" their Sun sign recognize themselves straight away in their Moon sign.
 
 ## Why your birthday isn't enough
 

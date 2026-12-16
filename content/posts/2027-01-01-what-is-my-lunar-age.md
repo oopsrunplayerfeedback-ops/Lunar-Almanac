@@ -75,3 +75,5 @@ Our guide to the [lunar birthday](/blog/lunar-birthday/) shows how to find it ea
 Enter your birth date in the [lunar age calculator](/lunar-age-calculator/) to see your lunar, Western and traditional Korean ages, the date your lunar age goes up next, and your next lunar birthday.
 
 Lunar age is also used in Chinese face reading, where every year of life has its own point on the face; see [Chinese face reading](/blog/chinese-face-reading/).
+
+Related reading: [Chinese gender calendar 2027](/blog/chinese-gender-calendar-2027/).

@@ -36,7 +36,7 @@ For the five **yang** stems (in bold above) every school agrees. For the five **
 
 - **Our calculator** uses the branch right after the Prosperity Star, the same rule as for yang stems.
 - **Another school** takes one branch *before* the Prosperity Star (so Yi → Yin, Ding → Si, Ji → Si, Xin → Shen, Gui → Hai).
-- **The classic *Sanming Tonghui*** says that only yang stems have a Yang Blade at all, and yin stems don't.
+- **The classic Sanming Tonghui** says that only yang stems have a Yang Blade at all, and yin stems don't.
 
 If you have a yin Day Master, read the star lightly. It's one reason [BaZi calculators differ](/blog/why-bazi-calculators-differ/).
 

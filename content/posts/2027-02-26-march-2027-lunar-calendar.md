@@ -94,3 +94,5 @@ Black Path days in March: **1, 4, 6, 7, 8, 9, 11, 14, 15, 18, 20, 21, 23, 26, 27
 - **April 20:** Grain Rain at 15:17 China time, and the Pink Moon on the evening of April 20 in the Americas.
 
 See every day of the month on the [March 2027 calendar](/calendar/2027/03/), or look up any date in the [Chinese calendar](/chinese-calendar/).
+
+Related reading: [February 2027 lunar calendar](/blog/february-2027-lunar-calendar/).

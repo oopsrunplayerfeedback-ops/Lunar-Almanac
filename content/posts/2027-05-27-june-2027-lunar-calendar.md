@@ -46,7 +46,7 @@ The **summer solstice** is the longest day of the year in the Northern Hemispher
 | Sun, Jun 20 | 5/16 | Father's Day (US and UK) |
 | Mon, Jun 21 | 5/17 | Summer solstice |
 
-**The Dragon Boat Festival** falls on the 5th day of the 5th lunar month: zongzi, dragon boat races, mugwort on the door and five-colour threads against summer illness. It's a public holiday in China, Hong Kong, Macau and Taiwan. Full details are in [Dragon Boat Festival 2027](/blog/dragon-boat-festival-2027/). In the almanac, June 9 itself is a Black Path day and a moon-taboo day, so families celebrate but don't pick it for weddings.
+**The Dragon Boat Festival** falls on the 5th day of the 5th lunar month: zongzi, dragon boat races, mugwort on the door and five-color threads against summer illness. It's a public holiday in China, Hong Kong, Macau and Taiwan. Full details are in [Dragon Boat Festival 2027](/blog/dragon-boat-festival-2027/). In the almanac, June 9 itself is a Black Path day and a moon-taboo day, so families celebrate but don't pick it for weddings.
 
 ## New moon and full moon
 

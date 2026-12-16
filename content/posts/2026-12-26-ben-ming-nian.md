@@ -9,7 +9,7 @@ tool: "chinese-zodiac"
 draft: false
 ---
 
-**Ben Ming Nian (本命年, *běn mìng nián*) is the year of your own zodiac sign**, which comes around every 12 years. In 2027, the Year of the Fire Goat, it applies to everyone born in a **Goat year**: 1943, 1955, 1967, 1979, 1991, 2003 and 2015, plus babies born in 2027 itself.
+**Ben Ming Nian (本命年, běn mìng nián) is the year of your own zodiac sign**, which comes around every 12 years. In 2027, the Year of the Fire Goat, it applies to everyone born in a **Goat year**: 1943, 1955, 1967, 1979, 1991, 2003 and 2015, plus babies born in 2027 itself.
 
 Many Chinese families treat a Ben Ming Nian as a year that calls for care, and wear red to protect themselves. It is a folk tradition rather than a prediction, and plenty of people simply see it as a year of change. This guide explains where the idea comes from, who is affected in 2027, the customs involved and a sensible way to approach the year whether or not you believe in it.
 

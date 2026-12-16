@@ -78,3 +78,5 @@ Naming the holiday raises a similar question; see [Lunar New Year or Chinese New
 Open the [Chinese calendar](/chinese-calendar/) to see today's lunar date, solar term and the day's stem and branch, or convert any date with the [lunar date converter](/lunar-date-converter/).
 
 For a real example of the calendar at work, see [Chinese New Year 2028](/blog/chinese-new-year-2028/), which falls early, on January 26, and has a leap month.
+
+Related reading: [How to convert a lunar date](/blog/how-to-convert-a-lunar-date/).

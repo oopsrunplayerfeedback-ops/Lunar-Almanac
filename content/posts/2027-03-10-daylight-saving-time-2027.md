@@ -1,10 +1,10 @@
 ---
-title: "Daylight Saving Time 2027: When Clocks Change in the US and UK"
+title: "Daylight Saving Time 2027: When Clocks Change, US and UK"
 slug: "daylight-saving-time-2027"
 publishedAt: "2027-03-10T09:00:00+09:00"
 description: "Daylight saving time 2027 starts March 14 in the US and March 28 in the UK, and ends November 7 and October 31. Exact times and what it means for charts."
 image: "daylight-saving-time-2027.jpg"
-imageAlt: "Title card reading “Daylight Saving Time 2027: When Clocks Change in the US and UK” beside a golden sun on a starry night sky"
+imageAlt: "Title card reading “Daylight Saving Time 2027: When Clocks Change, US and UK” beside a golden sun on a starry night sky"
 tool: "bazi"
 draft: false
 ---

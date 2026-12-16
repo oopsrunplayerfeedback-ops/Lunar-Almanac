@@ -42,7 +42,7 @@ Some numerologists count Y as a vowel when it sounds like one, as in Mary. That 
 | **1** | Confident, independent, a natural leader |
 | **2** | Gentle, tactful, easy to talk to |
 | **3** | Lively, funny, expressive, the life of the room |
-| **4** | Solid, reliable, practical, organised |
+| **4** | Solid, reliable, practical, organized |
 | **5** | Energetic, adventurous, a little unpredictable |
 | **6** | Warm, responsible, caring, someone people trust |
 | **7** | Reserved, thoughtful, a bit mysterious |
@@ -69,6 +69,16 @@ Numerology traditionally uses your full birth name. A married name or nickname c
 ## Calculate yours
 
 Type your full name and birth date into our [free numerology calculator](/numerology/). It shows your Personality Number with your [Life Path](/blog/life-path-number/), Expression, Soul Urge and other core numbers.
+
+## Common questions
+
+**Does my Personality Number change if I change my name?** Your birth-name number stays the same for life. A new name, after marriage or a legal change, can be read as a second layer: the impression you give in the new chapter. Many numerologists look at both.
+
+**What if my Personality Number matches my Life Path?** Then people see you much as you really are. What you show the world and the road you're walking point the same way, which usually makes first impressions easy.
+
+**Is a "bad" Personality Number something to fix?** No number is bad. A 7, for example, can seem distant at a party, but the same reserve reads as calm and trustworthy in a job interview. Knowing your number just helps you notice how you come across and adjust when you need to.
+
+**Why do some sites give me a different number?** Usually because of the letter Y, or because they use a nickname instead of the full birth name. Check which rule a calculator uses before comparing results.
 
 ## Where to go next
 

@@ -45,8 +45,8 @@ So 14B is 1 + 4 + 2 = **7**. A house with a name and no number can be worked out
 | **2** | Peaceful, cooperative | Couples, quiet partnership |
 | **3** | Lively, social, creative | Entertaining, artists, families with young children |
 | **4** | Stable, practical, secure | Putting down roots, saving money |
-| **5** | Busy, changeable, full of visitors | Travellers, people who like variety |
-| **6** | Warm, nurturing, family-centred | Raising a family, caring for others |
+| **5** | Busy, changeable, full of visitors | Travelers, people who like variety |
+| **6** | Warm, nurturing, family-centered | Raising a family, caring for others |
 | **7** | Quiet, reflective, private | Study, writing, retreat and recovery |
 | **8** | Ambitious, prosperous | A home office, building wealth |
 | **9** | Generous, open, welcoming | Big-hearted households, creative and humanitarian work |
@@ -66,6 +66,16 @@ Chinese tradition also cares about when you move in. Our guide to the [best days
 ## Find your personal numbers
 
 Our [free numerology calculator](/numerology/) works out your Life Path, Expression and Personal Year, so you can compare them with your home's number.
+
+## What if you don't like your number?
+
+You don't have to move. Numerologists suggest a few gentle fixes:
+
+- **Add a number or letter inside the door.** Writing a small "A" or a digit on the inside of the front door changes the home's number for you, without changing the postal address. For example, a 4 home with an inside "A" (1) becomes a 5.
+- **Balance it with decor.** A busy 5 home can feel calmer with grounding colors and fewer objects; a quiet 7 home can be livened up with music and guests.
+- **Use the rooms that suit the number.** A home office makes sense in an 8 house, and a reading nook in a 7.
+
+These are traditions, not rules: the people living in a house shape its atmosphere far more than the number on the door.
 
 ## Where to go next
 

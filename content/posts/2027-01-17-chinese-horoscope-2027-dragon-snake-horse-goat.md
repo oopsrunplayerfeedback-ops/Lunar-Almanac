@@ -74,3 +74,5 @@ See every month of 2027 for the Goat, with its clash days, on the [Goat horoscop
 ## Coming next
 
 Part three, on January 19, covers the Monkey, Rooster, Dog and Pig. Each sign also has a full profile: [Dragon](/chinese-zodiac/dragon/), [Snake](/chinese-zodiac/snake/), [Horse](/chinese-zodiac/horse/) and [Goat](/chinese-zodiac/goat/).
+
+Related reading: [Chinese horoscope 2027: Monkey, Rooster, Dog and Pig](/blog/chinese-horoscope-2027-monkey-rooster-dog-pig/).

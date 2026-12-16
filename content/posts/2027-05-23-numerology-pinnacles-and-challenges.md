@@ -112,6 +112,16 @@ Your current Pinnacle sets the backdrop for years at a time; your [Personal Year
 
 Our [free numerology calculator](/numerology/) shows all four Pinnacles with the age each one ends, and all four Challenges, from your birth date.
 
+## Common questions
+
+**Do I feel the change on my birthday?** Rarely overnight. Most people notice a gradual shift in the year or two around a Pinnacle change, often in the [Personal Year](/blog/personal-year-number/) 9 that closes a cycle or the Personal Year 1 that opens one.
+
+**What if a Pinnacle is a master number?** Our calculator keeps 11, 22 and 33 in the Pinnacles. A master-number Pinnacle is read as a period of extra potential and extra pressure: big opportunities that ask a lot of you.
+
+**What does a Challenge of 0 mean?** It's the "choice" challenge. You aren't pushed toward one specific lesson; instead you may meet all of them at once, or none, depending on the choices you make.
+
+**What if my Pinnacle and Challenge seem to contradict?** They usually do, a little. The Pinnacle is the opportunity on offer, and the Challenge is what you need to work on to take it. A Pinnacle 8 with a Challenge 8, for example, brings career rewards along with lessons about money and power.
+
 ## Where to go next
 
 - [Karmic debt numbers](/blog/karmic-debt-numbers/)

@@ -81,3 +81,5 @@ That is why your BaZi chart can differ from your lunar birth date. A baby born o
 - Start of Spring: February 4, 2027, 09:46
 
 All times are China Standard Time (UTC+8). Every day page on our [Chinese calendar](/chinese-calendar/) shows the current term and the next one, and each term has its own page with its dates to 2035, customs and three pentads: see [all 24 solar terms](/solar-terms/).
+
+Related reading: [Major Snow solar term](/blog/major-snow-solar-term/).

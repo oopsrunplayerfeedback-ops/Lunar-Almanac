@@ -66,3 +66,5 @@ For every good day with its lucky hours and clash, open the monthly pages for [w
 - **February 20:** Lantern Festival.
 
 See every day of the month on the [January 2027 calendar](/calendar/2027/01/), or look up any date in the [Chinese calendar](/chinese-calendar/).
+
+Related reading: [Laba Festival 2027](/blog/laba-festival-2027/), [Lucky days in January 2027](/blog/lucky-days-january-2027/) and [December 2026 lunar calendar](/blog/december-2026-lunar-calendar/).
