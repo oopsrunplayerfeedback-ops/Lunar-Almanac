@@ -47,17 +47,17 @@
     <ul class="dr-why">${a.why.map(o=>`<li class="${o.n>0?"p":o.n<0?"n":""}">${o.n>0?"+":o.n<0?"−":"·"} ${E(o.t)}</li>`).join("")}</ul>
     <a class="small" href="#lucky-days?activity=${a.a.id}">Find better days for ${a.a.short.toLowerCase()} →</a></details>`}).join("")}</div>`}function nd(){let e=X(),t=Ne(),n=et(e)?ki(e,t):null,a=Math.floor((new Date().getHours()+1)%24/2),i=i0();return{html:`
     <h1>Today</h1>
-    <div class="cal-pick"><label>Calendar ${Di("cal-country",t)}</label><span class="muted small">Date follows your device's local time · ${tn[t]}</span></div>
+    ${typeof document<"u"&&!!document.getElementById("tc-hero")?"":`<div class="cal-pick"><label>Calendar ${Di("cal-country",t)}</label><span class="muted small">Date follows your device's local time · ${tn[t]}</span></div>`}
     ${n?I?`<details class="today-more"><summary><span>More about today <small>pillars, officer, mansion, hexagram</small></span></summary>${Mr(e,!0)}</details>`:Mr(e,!0):"<p>Outside the supported range (1901–2099).</p>"}
     ${n?`<h2>Is today good for…</h2>${Ip(n,i)}
     ${i==null?qh("Add your birth date to flag days that clash with your zodiac sign, here and in every tool."):'<p class="muted small">Scores include days that clash with the zodiac sign of your active profile.</p>'}
     <h2>The 12 double hours</h2>
-    <div class="hours">${n.hours.map((o,r)=>`<div class="hour ${o.auspicious?"good":""} ${r===a?"now":""}">${r===a?'<i class="nowtag">Now</i>':""}<b>${o.animal}</b><span>${o.range.replace("-","–")}</span><em>${o.spiritName}</em></div>`).join("")}</div>
+    <div class="hours">${n.hours.map((r,s)=>`<div class="hour ${r.auspicious?"good":""} ${s===a?"now":""}">${s===a?'<i class="nowtag">Now</i>':""}<b>${r.animal}</b><span>${r.range.replace("-","–")}</span><em>${r.spiritName}</em></div>`).join("")}</div>
     <p class="muted small">Highlighted hours are Yellow Path (lucky) hours. The double hours follow local clock time wherever you are.</p>`:""}
     ${I?"":`<div class="quick">
       <a href="#convert" class="qbtn"><i>⇄</i>Convert a lunar date</a><a href="#calendar" class="qbtn"><i>曆</i>Look up another date</a>
       <a href="#lucky-days" class="qbtn"><i>吉</i>Lucky days by activity</a><a href="#zi-wei" class="qbtn"><i>紫</i>Zi Wei Dou Shu chart</a>
-    </div>`}`,mount(o){let r=v("#cal-country",o);r&&(r.onchange=()=>wn(r.value)),Jh(o)}}}var Ie=null;function ad(e=new URLSearchParams){let t=e.get("d");if(t&&Qn(t)&&et(t)&&(!Ie||Ie.from!==t)){let i=ge(t);Ie={y:i.y,m:i.m,sel:t,from:t}}else if(t&&(!Ie||Ie.from!==t)){let i=ge(X());Ie={y:i.y,m:i.m,sel:X(),from:t,note:Qn(t)?`${t} is outside the supported range (1901–2099), so today is shown instead.`:`“${t}” is not a valid date, so today is shown instead.`}}if(!Ie){let i=ge(X());Ie={y:i.y,m:i.m,sel:X()}}let n=()=>{let{y:i,m:o,sel:r}=Ie,s=Ne(),h=X(),c=Ou(i,o);return`
+    </div>`}`,mount(r){let s=v("#cal-country",r);s&&(s.onchange=()=>wn(s.value)),Jh(r)}}}var Ie=null;function ad(e=new URLSearchParams){let t=e.get("d");if(t&&Qn(t)&&et(t)&&(!Ie||Ie.from!==t)){let i=ge(t);Ie={y:i.y,m:i.m,sel:t,from:t}}else if(t&&(!Ie||Ie.from!==t)){let i=ge(X());Ie={y:i.y,m:i.m,sel:X(),from:t,note:Qn(t)?`${t} is outside the supported range (1901–2099), so today is shown instead.`:`“${t}” is not a valid date, so today is shown instead.`}}if(!Ie){let i=ge(X());Ie={y:i.y,m:i.m,sel:X()}}let n=()=>{let{y:i,m:o,sel:r}=Ie,s=Ne(),h=X(),c=Ou(i,o);return`
     <h1>Chinese calendar</h1>${Ie.note?`<div class="card warn" role="status">${E(Ie.note)}</div>`:""}
     <div class="calbar">
       <button class="btn ghost" data-nav="-1" aria-label="Previous month">‹</button>
