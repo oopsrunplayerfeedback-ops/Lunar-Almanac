@@ -102,7 +102,7 @@ export function buildReference(ctx) {
   const nayinOf = (i) => { const F = yearInfo(1984 + i); return { name: F.naYin, element: F.naYinElement }; };
   const elRel = (from, to) => from === to ? "same" : L.GENERATES[from] === to ? "feeds" : L.CONTROLS[from] === to ? "controls" : L.GENERATES[to] === from ? "fed" : "controlled";
   const andList = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs.join(""));
-  const pager = (prev, mid, next) => `<nav class="pager"><span>${prev || ""}</span>${mid}<span>${next || ""}</span></nav>`;
+  const pager = (prev, mid, next) => `<nav class="pager" aria-label="Previous and next"><span>${prev || ""}</span>${mid}<span>${next || ""}</span></nav>`;
 
   // ================= Day Masters =================
   function dayMasterPage(s) {

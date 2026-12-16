@@ -88,7 +88,7 @@ ${card("i-ching/", "I Ching", "Cast a hexagram with three coins and read the Boo
 <li><b>Planning an event?</b> The <a href="${u("auspicious-days/")}">auspicious days finder</a> and the <a href="${u("lucky-days/")}">lucky days by month</a> apply the almanac rules for you.</li></ul>
 ${postSentence([["what-is-bazi", "What is BaZi?"], ["what-is-zi-wei-dou-shu", "What is Zi Wei Dou Shu?"], ["zi-wei-dou-shu-vs-bazi", "Zi Wei Dou Shu vs BaZi"]])}</section>
 <section class="card"><h2>Chinese and Western astrology compared</h2>
-${tblRegion("Chinese and Western astrology compared", `<table class="tbl"><thead><tr><th scope="col"></th><th scope="col">Chinese astrology</th><th scope="col">Western astrology</th></tr></thead><tbody>
+${tblRegion("Chinese and Western astrology compared", `<table class="tbl"><thead><tr><th scope="col"><span class="sr-only">Aspect</span></th><th scope="col">Chinese astrology</th><th scope="col">Western astrology</th></tr></thead><tbody>
 <tr><th scope="row">Based on</th><td>The Chinese calendar: cycles of stems, branches and elements</td><td>The positions of the Sun, Moon and planets</td></tr>
 <tr><th scope="row">Best-known sign</th><td>Your animal, from your birth year</td><td>Your Sun sign, from your birth month and day</td></tr>
 <tr><th scope="row">Signs</th><td>12 animals, each with 5 elements: a 60-year cycle</td><td>12 signs, each with 1 element</td></tr>

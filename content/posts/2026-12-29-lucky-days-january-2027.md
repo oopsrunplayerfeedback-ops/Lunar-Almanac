@@ -17,7 +17,6 @@ January 2027 is a popular month for big steps: moving in before Chinese New Year
 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
-| Tue, Jan 5 | Good | Tiger |
 | Wed, Jan 6 | **Very good** | Rabbit |
 | Fri, Jan 8 | Good | Snake |
 | Thu, Jan 14 | Good | Pig |
@@ -31,7 +30,6 @@ January 14 and 20 are San Niang Sha days (lunar 7th and 13th), which stricter fa
 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
-| Tue, Jan 5 | Good | Tiger |
 | Wed, Jan 6 | **Very good** | Rabbit |
 | Tue, Jan 12 | Good | Rooster |
 | Thu, Jan 14 | **Very good** | Pig |
@@ -48,7 +46,6 @@ Good news for weekend movers: January 23, 24 and 31 all make the list.
 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
-| Tue, Jan 5 | Good | Tiger |
 | Wed, Jan 6 | **Very good** | Rabbit |
 | Fri, Jan 8 | Good | Snake |
 | Tue, Jan 12 | Good | Rooster |
@@ -60,19 +57,21 @@ Good news for weekend movers: January 23, 24 and 31 all make the list.
 
 ## Signing contracts & deals
 
-Good days: **January 5, 6, 8, 12, 14, 19, 20, 24, 26 and 31.** January 6, 14, 19 and 20 are rated "Very good".
+Good days: **January 6, 8, 12, 14, 19, 20, 24, 26 and 31.** January 6, 14, 19 and 20 are rated "Very good".
 
 ## Travel & setting out
 
-Good days: **January 5, 6, 8, 19 and 20**, with January 6 the best. Travel has fewer good days than other activities because six of the twelve day officers, including Hold, Danger and Close, count against journeys.
+Good days: **January 6, 8, 19 and 20**, with January 6 the best. Travel has fewer good days than other activities because six of the twelve day officers, including Hold, Danger and Close, count against journeys.
 
 ## Groundbreaking & construction
 
-Good days: **January 5, 6, 8, 19, 20 and 23.**
+Good days: **January 6, 8, 19, 20 and 23.**
 
 ## The star of the month: January 6
 
-Wednesday, January 6, 2027 is rated "Very good" for every activity above. It is a Yellow Path day of the Bright Hall, with the Success officer and the lucky Chariot mansion. The catch: it clashes with the **Rabbit**. If the main person was born in a Rabbit year (1975, 1987, 1999, 2011), choose January 5 instead. January 8 also works for a wedding, a business opening, groundbreaking, travel or a contract, but not for moving house, where it scores too low.
+Wednesday, January 6, 2027 is rated "Very good" for every activity above. It is a Yellow Path day of the Bright Hall, with the Success officer and the lucky Chariot mansion. The catch: it clashes with the **Rabbit**. If the main person was born in a Rabbit year (1975, 1987, 1999, 2011), choose January 8 instead: it works for a wedding, a business opening, groundbreaking, travel or a contract, but not for moving house, where it scores too low. For a move, January 14 and 19 are both rated "Very good".
+
+January 5 misses every list even though it is a Yellow Path day. It is the day Minor Cold starts the Ox month, and on that first day the almanac repeats the previous day's officer, Danger, which counts against big events.
 
 ## Days to approach with caution
 

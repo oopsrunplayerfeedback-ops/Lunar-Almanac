@@ -21,7 +21,7 @@ Like all solar terms, Major Snow follows the Sun rather than the Moon. That is w
 
 Ancient calendars split each solar term into three five-day "pentads", each named after a sign in nature:
 
-1. **The mountain bird stops calling.** The heshan bird (鹖鴠), a bird of the northern mountains, falls silent in the cold.
+1. **The mountain bird stops calling.** The hedan bird (鹖鴠, hé dàn), a bird of the northern mountains, falls silent in the cold.
 2. **Tigers begin to court.** Yang energy is at its lowest and is about to return. Tigers, symbols of strength, were said to sense this first.
 3. **The orchid shoots appear.** The lithe grass (荔挺), a hardy orchid-like plant, sends up new shoots under the snow.
 

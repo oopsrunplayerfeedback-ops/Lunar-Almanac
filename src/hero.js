@@ -1,6 +1,6 @@
 // The "Today" widget on the home page: moon phase from the lunar day, a live clock with the
 // current double hour, and a countdown to the next lunar festival. Elements with data-h="..." come from the generator.
-import * as AL from "@nhatnguyet/am-lich";
+import * as AL from "./al.js";
 import { dayDetail, todayIso, parseIso, pad, inRange, WEEKDAYS, MONTHS, lunarMonthName, yearInfo } from "./core.js";
 import { FESTIVALS, lunarFestivalName } from "./data/almanac.js";
 import { calendarCountry, setCalendar, fmtDate, dayHref, CAL_NAMES } from "./ui.js";

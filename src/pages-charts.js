@@ -127,7 +127,7 @@ export function pageBaZi() {
   const html = `
     <h1>BaZi (Four Pillars of Destiny)</h1>${profileBar()}
     <div class="card"><div class="tscroll"><table class="bz">
-      <tr><th></th>${keys.map(([, n]) => `<th>${n} pillar</th>`).join("")}</tr>
+      <tr><th><span class="sr-only">Part</span></th>${keys.map(([, n]) => `<th>${n} pillar</th>`).join("")}</tr>
       <tr><td class="lbl">Ten God</td>${keys.map(([k]) => `<td>${bz.pillars[k] ? (k === "day" ? "<b>Day Master</b>" : bz.pillars[k].tenGod || "") : ""}</td>`).join("")}</tr>
       <tr class="big"><td class="lbl">Stem</td>${keys.map(([k]) => { const P = bz.pillars[k]; return `<td>${P ? `<span class="elem" style="--c:${ELEMENTS[P.stemElement].color}">${P.stem}</span><small>${P.stemElement}</small>` : "<span class='muted'>?</span>"}</td>`; }).join("")}</tr>
       <tr class="big"><td class="lbl">Branch</td>${keys.map(([k]) => { const P = bz.pillars[k]; return `<td>${P ? `<span class="elem" style="--c:${ELEMENTS[P.branchElement].color}">${P.branch}</span><small>${P.branchElement}</small>` : "<span class='muted'>?</span>"}</td>`; }).join("")}</tr>

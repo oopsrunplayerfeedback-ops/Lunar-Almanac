@@ -1,4 +1,4 @@
-import * as AL from "@nhatnguyet/am-lich";
+import * as AL from "./al.js";
 import { pad, dayDetail, dayInfo, monthGrid, todayIso, WEEKDAYS, MONTHS, iso, parseIso, scoreDay, verdict, findDays, inRange, daysIn, ordinal, lunarMonthName, yearInfo, newYearOf, zoneOffset, zoneTimeInfo, gapClock, isValidIso, termSince } from "./core.js";
 import { ACTIVITIES, MAIN_ACTIVITIES, CALENDARS } from "./data/almanac.js";
 import { ANIMALS, TRINES, TRINE_NAMES, SIX_HARMONY, SIX_HARM, FOUR_CLASHES, GENERATES, CONTROLS, ELEMENTS } from "./data/bazi.js";
