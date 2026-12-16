@@ -2,6 +2,7 @@
 title: "Dongzhi Festival 2026: Winter Solstice Traditions"
 slug: "dongzhi-festival-2026"
 publishedAt: "2026-12-15T09:00:00+09:00"
+updatedAt: "2026-12-16T09:00:00+09:00"
 description: "Dongzhi, the Winter Solstice Festival, is on December 22, 2026: its meaning, tangyuan and dumplings, counting the nines, and how Korea and Japan mark it."
 image: "dongzhi-festival-2026.jpg"
 imageAlt: "Bowls of sweet rice balls under a winter moon"
@@ -33,6 +34,33 @@ In the lunar calendar, December 22, 2026 is the 14th day of the 11th month. The 
 Dongzhi starts the **"Shu Jiu" (数九)**, nine periods of nine days, 81 days in all, that count down the coldest part of winter. In 2026–27 they run from December 22 to March 12, 2027.
 
 Families once kept a "nine-nines chart to dispel the cold" (九九消寒图): a picture of a plum branch with 81 blank petals, one colored in each day. When every petal was filled, spring had arrived. It's a lovely activity to do with children.
+
+Here are the nine nines for this winter, with the lines of the old "Nines Song" (九九歌) that northern Chinese children learn:
+
+| Nine | Dates | What the song says |
+| --- | --- | --- |
+| 1st | Dec 22 – Dec 30, 2026 | Hands stay in your sleeves |
+| 2nd | Dec 31 – Jan 8, 2027 | Hands stay in your sleeves |
+| 3rd | Jan 9 – Jan 17 | You can walk on the ice |
+| 4th | Jan 18 – Jan 26 | You can walk on the ice |
+| 5th | Jan 27 – Feb 4 | Look for willows by the river |
+| 6th | Feb 5 – Feb 13 | Look for willows by the river |
+| 7th | Feb 14 – Feb 22 | The rivers thaw |
+| 8th | Feb 23 – Mar 3 | The wild geese return |
+| 9th | Mar 4 – Mar 12 | One more nine, and the oxen are out in the fields |
+
+The third and fourth nines, from January 9 to January 26, are traditionally the coldest, which matches Major Cold on January 20. Chinese New Year on February 6 falls early in the sixth nine.
+
+## Make tangyuan at home
+
+Tangyuan are easier than they look. For about 20 small balls:
+
+1. Mix 1 cup (about 120 g) of glutinous rice flour with roughly ½ cup of warm water, a little at a time, until the dough feels like soft clay.
+2. Roll it into small balls, about 2 cm (¾ inch) across. For filled tangyuan, flatten each ball, add a little black sesame paste or red bean paste, and seal it.
+3. Drop them into boiling water and stir gently so they don't stick. When they float, cook one or two minutes more.
+4. Serve in a light syrup of water, rock sugar and a few slices of ginger.
+
+Use glutinous rice flour, sometimes sold as "sweet rice flour", not regular rice flour, which won't hold together. Many families make pink and white balls for good luck. The same tangyuan appear again at the [Lantern Festival](/blog/lantern-festival-2027/) on February 20, 2027.
 
 ## Dongzhi around East Asia
 

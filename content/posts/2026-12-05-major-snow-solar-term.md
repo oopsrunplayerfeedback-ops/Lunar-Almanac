@@ -2,6 +2,7 @@
 title: "Major Snow Solar Term 2026: Dates, Meaning and Customs"
 slug: "major-snow-solar-term"
 publishedAt: "2026-12-05T09:00:00+09:00"
+updatedAt: "2026-12-16T09:00:00+09:00"
 description: "Major Snow (Daxue) begins on December 7, 2026. What this solar term means, its three pentads, and the winter customs that go with it."
 image: "major-snow-solar-term.jpg"
 imageAlt: "Snow falling under a winter moon"
@@ -43,6 +44,38 @@ So a person born on December 10, 2026 has a Rat month pillar, even though the lu
 ## Major Snow in the almanac
 
 December 7, 2026 itself is a good day: a Yellow Path day of the Jade Hall with the Balance officer and the lucky Extended Net mansion, rated "Very good" for weddings, moving house and groundbreaking. See the details on the [December 7, 2026 calendar page](/calendar/2026/12/07/).
+
+## The best days of the Major Snow term
+
+Major Snow lasts from December 7 to December 21, 2026. These are the days our almanac rates "Good" or better in that window, with the "Very good" ones in bold:
+
+| Activity | Good days, December 7–21, 2026 |
+| --- | --- |
+| Wedding | **7**, 12, 16, 19 |
+| Moving house | **7**, 12, 13, 16, 17, 19 |
+| Business opening | 7, 12, **16**, 17 |
+| Signing contracts | 7, 12, 13, **16** |
+| Travel | 7, 12, **16** |
+
+**December 16** is the standout of the second week: a Yellow Path day of the Golden Coffer with the Establish officer, rated "Very good" for openings, contracts and travel. It clashes with the Horse, so Horse-born readers should look at December 12, which is "Good" for all three. For lucky hours and the full monthly lists, see [lucky days by month](/lucky-days/).
+
+## Major Snow in the Southern Hemisphere
+
+The solar terms were named for the climate of the Yellow River plain in northern China. In Sydney, Melbourne or Auckland, Major Snow falls in early summer, so the name doesn't fit the weather at all. The astronomy still holds everywhere, though: the Sun is at 255° and two weeks from the solstice. In the south that solstice brings the longest day of the year instead of the shortest.
+
+Chinese communities in Australia and New Zealand usually keep the calendar as it is, festivals included. Dongzhi dumplings in a heat wave are part of the fun.
+
+## Major Snow in the coming years
+
+| Year | Major Snow begins (China time) |
+| --- | --- |
+| 2026 | Monday, December 7, 10:52 |
+| 2027 | Tuesday, December 7, 16:38 |
+| 2028 | Wednesday, December 6, 22:25 |
+| 2029 | Friday, December 7, 04:14 |
+| 2030 | Saturday, December 7, 10:07 |
+
+The [Major Snow solar term page](/solar-terms/major-snow/) lists the exact start time for every year, along with its meaning and pentads.
 
 ## The solar terms around it
 

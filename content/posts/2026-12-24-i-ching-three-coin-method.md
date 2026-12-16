@@ -55,6 +55,46 @@ If you have no changing lines, the first hexagram's main text is the whole answe
 
 The rules for several changing lines at once are explained step by step in [I Ching changing lines](/blog/i-ching-changing-lines/).
 
+## A worked example
+
+Say the question is "What should I keep in mind as I start a new job?", and the six tosses give these totals, from the first toss to the sixth:
+
+| Toss | Total | Line | Position |
+| --- | --- | --- | --- |
+| 6th | 6 | Old yin, changing | Top |
+| 5th | 8 | Young yin | |
+| 4th | 7 | Young yang | |
+| 3rd | 9 | Old yang, changing | |
+| 2nd | 8 | Young yin | |
+| 1st | 7 | Young yang | Bottom |
+
+The table is written top-down, the way the hexagram looks on paper, so the first toss sits at the bottom.
+
+1. **Lower trigram** (tosses 1–3): yang, yin, yang. That is **Fire** ☲.
+2. **Upper trigram** (tosses 4–6): yang, yin, yin, counted from the bottom. That is **Thunder** ☳.
+3. Thunder over Fire is [Hexagram 55, Abundance](/i-ching/hexagrams/55-abundance/): a time of fullness and high energy, with the advice to make the most of it while it lasts.
+4. Lines 3 and 6 are changing, so read those two line texts as well.
+5. Flip both changing lines. The lower trigram becomes yang, yin, yin (Thunder), and the upper becomes yang, yin, yang (Fire). Fire over Thunder is [Hexagram 21, Biting Through](/i-ching/hexagrams/21-biting-through/), about tackling an obstacle head-on.
+
+Read together, the answer suggests a strong start that will soon meet a problem worth facing directly rather than working around.
+
+## Which side is heads?
+
+With modern coins, any consistent rule works: heads 3, tails 2 is the usual choice. With traditional Chinese coins, which have characters on one side, the inscribed side is counted as yin (2) and the plain side as yang (3), the convention given in Richard Wilhelm's well-known translation. Some teachers reverse it. Pick one rule and keep it.
+
+## Coins or yarrow stalks?
+
+The oldest method uses 50 yarrow stalks, sorted by hand in a slow process that takes 15 to 20 minutes. The two methods give the same four line types, but not with the same odds:
+
+| Line | Three coins | Yarrow stalks |
+| --- | --- | --- |
+| 6, old yin | 1 in 8 | 1 in 16 |
+| 7, young yang | 3 in 8 | 5 in 16 |
+| 8, young yin | 3 in 8 | 7 in 16 |
+| 9, old yang | 1 in 8 | 3 in 16 |
+
+With yarrow, an old yang line is three times as likely as an old yin line, so yang lines change more often than yin lines. With coins, both are equally likely. Most people today use coins for convenience, and the readings are just as traditional in spirit.
+
 ## Tips for a meaningful reading
 
 - **One question per reading.** Asking the same question again in the hope of a different answer is traditionally discouraged.

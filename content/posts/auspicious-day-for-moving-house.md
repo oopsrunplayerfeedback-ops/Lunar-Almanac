@@ -48,6 +48,24 @@ Even on a good day, tradition suggests carrying the first items in, or arriving 
 
 Days in bold are rated "Very good". Remember to check each one against your zodiac sign: December 25 clashes with the Rabbit, and January 7 clashes with the Dragon. Our guide to [zodiac clash days](/blog/zodiac-clash-days/) explains why.
 
+## A worked example
+
+Suppose the head of the household was born in May 1988, a Dragon year, and the family wants to move in January 2027.
+
+1. **Start with the good days:** January 7, 12, 14, 19, 20, 23, 24, 26 and 31.
+2. **Remove the clashes.** January 7, 19 and 31 are Dragon-clash days, so they're out. That leaves six days.
+3. **Pick the strongest of the rest.** January 14, a Thursday, is the only "Very good" day left: a Yellow Path day of the Jade Hall with the Stable officer and the lucky Dipper mansion.
+4. **Check the calendar for practical needs.** If the movers only work weekends, Saturday, January 23 and Sunday, January 24 are both rated "Good" and don't clash with the Dragon.
+5. **Choose the hour.** Open the day in the [auspicious days finder](/auspicious-days/?activity=moving) and plan to carry the first items in during one of its lucky hours.
+
+The whole process takes a few minutes, and it leaves room for the real-world constraints that usually decide a move.
+
+## When you can't move on a lucky day
+
+Leases, movers and school terms don't always line up with the almanac. Many families use a **symbolic move**: on a good day and in a lucky hour, they carry a few meaningful items into the new home, such as a bag of rice, a pot or a lamp, and switch on the lights. The furniture can follow on whatever day the movers are free. In the traditional view, the household "moves" when it first brings its belongings, and its fire, into the new place.
+
+Some families instead count the **first night** spent in the new home as the moving day. Either way, it's the start of living there that matters, not the day the boxes leave the old address.
+
 ## Traditional move-in customs
 
 Families who follow these customs often do several of them on moving day:
@@ -66,3 +84,5 @@ In Korea, many people prefer to move on *son-eomneun-nal*, days when wandering s
 ## Let the tool do the counting
 
 Checking all of this by hand takes time. The [auspicious days finder](/auspicious-days/?activity=moving) scores every day for moving house, shows the reasons for each score and the lucky hours, and can leave out the days that clash with your zodiac sign once you add a birth profile. Treat the result as cultural guidance alongside practical needs such as the weather, your lease and the movers' schedule.
+
+Planning further ahead? Our list of the [best days to move house in 2027](/blog/best-days-to-move-house-2027/) covers every month of the year, weekends included.

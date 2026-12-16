@@ -29,6 +29,17 @@ The 12th month has only **29 days** this time, so it ends on February 5. That ma
 
 For Western astrology fans, the Sun moves from Capricorn into Aquarius at the same moment as Major Cold.
 
+## Moon phases in January 2027
+
+| Phase | Date and time (US Eastern) | China time |
+| --- | --- | --- |
+| New moon | Thursday, January 7, 3:25 PM | January 8, 4:25 AM |
+| First quarter | Friday, January 15, 3:35 PM | January 16, 4:35 AM |
+| Full moon (Wolf Moon) | Friday, January 22, 7:18 AM | January 22, 8:18 PM |
+| Last quarter | Friday, January 29, 5:56 AM | January 29, 6:56 PM |
+
+The new moon falls on January 7 in the Americas but on January 8 in China, and the Chinese calendar counts by China time. That is why the 12th lunar month begins on January 8. The Wolf Moon is also the closest full moon of 2027; see [Wolf Moon 2027](/blog/wolf-moon-2027/) for moonrise times. Phases for your own time zone are on the [2027 moon calendar](/moon-calendar/2027/).
+
 ## Festivals and traditions
 
 | Date | Occasion |
@@ -55,7 +66,24 @@ As always, a Yellow Path day is only the first filter. The day officer, the luna
 
 Bold days are rated "Very good". **January 7 and 19**, both Azure Dragon days, make four of the five lists. They clash with the Dragon, though, so Dragon-born people should look at January 8 instead, or January 14 for a move.
 
+## Days to keep free of big plans
+
+Almanacs avoid **Break** days for nearly every important event. In January 2027 these are **January 3, 16 and 28**. January 16, the day after Laba, is also a Black Path day of the Black Tortoise.
+
+The **San Niang Sha** days, the 3rd, 7th, 13th, 18th, 22nd and 27th of each lunar month, are avoided for weddings in particular. This month they fall on January 4, 10, 14, 20, 25 and 29. Our almanac lowers their score for weddings, which is why January 14 and 20 rate "Very good" for moving or business but not for a wedding.
+
 For every good day with its lucky hours and clash, open the monthly pages for [weddings](/lucky-days/wedding/2027-01/) or [moving house](/lucky-days/moving-house/2027-01/), or browse all activities in [lucky days by month](/lucky-days/).
+
+## Getting ready for New Year in January
+
+The La month is when the real preparation starts. A simple plan for January 2027:
+
+- **January 8–15:** write the guest list for the reunion dinner and book travel. Flights and trains fill up early in the weeks before New Year.
+- **January 15 (Laba):** cook Laba congee and start a jar of Laba garlic for the New Year's Eve dumplings.
+- **January 16–29:** shop for red envelopes, decorations and gifts, and get a haircut before New Year (many families avoid cutting hair in the first lunar month).
+- **January 30–31 (Little New Year):** farewell to the Kitchen God, then the big spring clean. Sweeping is traditionally avoided on New Year's Day itself, so it all needs to be done beforehand.
+
+The [Chinese New Year preparation timeline](/blog/chinese-new-year-preparation-timeline/) has the full week-by-week checklist, and [Chinese New Year taboos](/blog/chinese-new-year-taboos/) explains the customs behind it.
 
 ## Looking ahead to February
 

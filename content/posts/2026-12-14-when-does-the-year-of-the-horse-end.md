@@ -2,6 +2,7 @@
 title: "When Does the Year of the Horse End? (February 5, 2027)"
 slug: "when-does-the-year-of-the-horse-end"
 publishedAt: "2026-12-14T09:00:00+09:00"
+updatedAt: "2026-12-16T09:00:00+09:00"
 description: "The Chinese Year of the Fire Horse ends on February 5, 2027. Why it is not December 31, how BaZi uses February 4, and which sign a January baby gets."
 image: "when-does-the-year-of-the-horse-end.jpg"
 imageAlt: "A galloping horse silhouette fading into a starry sky"
@@ -57,7 +58,32 @@ The 12th lunar month has only 29 days this time, so New Year's Eve falls on the 
 
 ## Horse years, for reference
 
-People born in these lunar years are Horses: 1942, 1954, 1966, 1978, 1990, 2002, 2014 and 2026, each from that year's Chinese New Year. 1966 and 2026 are Fire Horse years. In Japan, 1966 is remembered for a sharp drop in births, linked to an old superstition about Fire Horse women. Most people today treat it as a historical curiosity.
+Each Horse year runs from one Chinese New Year to the next New Year's Eve, so the exact dates matter if your birthday is in January or February:
+
+| Horse year | Element | Begins | Ends |
+| --- | --- | --- | --- |
+| 1942 | Water | February 15, 1942 | February 4, 1943 |
+| 1954 | Wood | February 3, 1954 | January 23, 1955 |
+| 1966 | Fire | January 21, 1966 | February 8, 1967 |
+| 1978 | Earth | February 7, 1978 | January 27, 1979 |
+| 1990 | Metal | January 27, 1990 | February 14, 1991 |
+| 2002 | Water | February 12, 2002 | January 31, 2003 |
+| 2014 | Wood | January 31, 2014 | February 18, 2015 |
+| 2026 | Fire | February 17, 2026 | February 5, 2027 |
+
+So someone born on February 10, 1991 is a Horse, while someone born on February 10, 1979 is a Goat. 1966 and 2026 are Fire Horse years. In Japan, 1966 is remembered for a sharp drop in births, linked to an old superstition about Fire Horse women. Most people today treat it as a historical curiosity.
+
+## From Fire Horse to Fire Goat
+
+The two years share the Fire element but feel different. 2026 is a **Bing Wu** year: yang Fire over the Horse, a Fire animal, often called the most fiery combination in the 60-year cycle. 2027 is a **Ding Wei** year: yin Fire over the Goat, an Earth animal. Astrologers expect a calmer, more cooperative year, with more focus on home, health and steady work than on bold leaps. Our [Year of the Fire Goat 2027](/blog/year-of-the-fire-goat-2027/) guide covers what it means for each sign.
+
+## Common questions
+
+**Is a baby born on January 20, 2027 a Horse or a Goat?** A Horse. Every birth from January 1 to February 5, 2027 is in the Horse year by the lunar calendar, and up to February 4 at 09:46 China time in BaZi too.
+
+**Which date counts if I was born outside China?** For the zodiac animal, use your local date of birth: a baby born in New York on February 5, 2027 is a Horse, and one born on February 6 is a Goat. BaZi is different, because it uses the exact moment of Start of Spring converted to your time zone, as in the table above.
+
+**When should I start using Goat-year greetings?** From New Year's Day, February 6, 2027. Our list of [Lunar New Year greetings](/blog/lunar-new-year-greetings/) includes a few made for the Goat year.
 
 ## Plan the switch
 

@@ -36,6 +36,57 @@ Each mansion is classed as lucky or unlucky. In our almanac, the lucky ones are:
 
 The other 14 are considered unlucky: Neck, Root, Heart, Ox, Girl, Emptiness, Rooftop, Legs, Hairy Head, Turtle Beak, Ghost, Willow, Star and Wings. Classical verses describe each one, for example praising Room for weddings and warning that Turtle Beak brings lawsuits.
 
+## All 28 mansions at a glance
+
+| # | Mansion | Chinese | Western stars | Lucky? |
+| --- | --- | --- | --- | --- |
+| 1 | Horn | 角 Jiǎo | Spica, in Virgo | Yes |
+| 2 | Neck | 亢 Kàng | Virgo | No |
+| 3 | Root | 氐 Dǐ | Libra | No |
+| 4 | Room | 房 Fáng | Head of Scorpius | Yes |
+| 5 | Heart | 心 Xīn | Antares, in Scorpius | No |
+| 6 | Tail | 尾 Wěi | Tail of Scorpius | Yes |
+| 7 | Winnowing Basket | 箕 Jī | Sagittarius | Yes |
+| 8 | Dipper | 斗 Dǒu | The "Teapot" of Sagittarius | Yes |
+| 9 | Ox | 牛 Niú | Capricornus | No |
+| 10 | Girl | 女 Nǚ | Aquarius | No |
+| 11 | Emptiness | 虚 Xū | Aquarius | No |
+| 12 | Rooftop | 危 Wēi | Aquarius and Pegasus | No |
+| 13 | Encampment | 室 Shì | Pegasus | Yes |
+| 14 | Wall | 壁 Bì | Pegasus and Andromeda | Yes |
+| 15 | Legs | 奎 Kuí | Andromeda | No |
+| 16 | Bond | 娄 Lóu | Aries | Yes |
+| 17 | Stomach | 胃 Wèi | Aries | Yes |
+| 18 | Hairy Head | 昴 Mǎo | The Pleiades, in Taurus | No |
+| 19 | Net | 毕 Bì | The Hyades, in Taurus | Yes |
+| 20 | Turtle Beak | 觜 Zī | Head of Orion | No |
+| 21 | Three Stars | 参 Shēn | Orion's Belt | Yes |
+| 22 | Well | 井 Jǐng | Gemini | Yes |
+| 23 | Ghost | 鬼 Guǐ | Cancer, with the Beehive Cluster | No |
+| 24 | Willow | 柳 Liǔ | Head of Hydra | No |
+| 25 | Star | 星 Xīng | Alphard, in Hydra | No |
+| 26 | Extended Net | 张 Zhāng | Hydra | Yes |
+| 27 | Wings | 翼 Yì | Crater | No |
+| 28 | Chariot | 轸 Zhěn | Corvus | Yes |
+
+Several are easy to find on a winter evening. Look for the Pleiades (Hairy Head), the V-shaped Hyades next to them (Net), and the three stars of Orion's Belt, which are the Three Stars mansion.
+
+## Mansions and the days of the week
+
+Because the 28-day cycle is exactly four weeks, each weekday always gets the same four mansions:
+
+| Weekday | Mansions |
+| --- | --- |
+| Monday | Heart, Rooftop, Net, Extended Net |
+| Tuesday | Tail, Encampment, Turtle Beak, Wings |
+| Wednesday | Winnowing Basket, Wall, Three Stars, Chariot |
+| Thursday | Horn, Dipper, Legs, Well |
+| Friday | Neck, Ox, Bond, Ghost |
+| Saturday | Root, Girl, Stomach, Willow |
+| Sunday | Room, Emptiness, Hairy Head, Star |
+
+A curious result: in our almanac, **every Wednesday falls on a lucky mansion**, while Saturday has only one lucky mansion in four. That doesn't make every Wednesday a good day, because the spirit and the officer count for more, but it gives Wednesdays a small, steady boost.
+
 ## How much does the mansion matter?
 
 The mansion is a tie-breaker rather than a deciding factor. In our scoring, a lucky mansion adds a point and an unlucky one subtracts a point. That is less weight than a Yellow Path spirit or a good day officer. It can still make the difference between two otherwise similar days.

@@ -49,6 +49,39 @@ Capricorn season covers the turn of the year, so it suits Capricorn themes for e
 3. **Review money and commitments** before new ones arrive.
 4. **Rest on purpose.** Saturn rewards steady effort, not burnout.
 
+## Key dates in Capricorn season 2026–27
+
+Times are US Eastern (ET), with UTC in brackets where the date can change.
+
+| Date | What happens |
+| --- | --- |
+| Mon, Dec 21, 3:50 pm ET (20:50 UTC) | Sun enters Capricorn: the Winter Solstice |
+| Tue, Dec 22 | Dongzhi Festival in China, Korea and Japan |
+| Wed, Dec 23, 8:28 pm ET (Dec 24, 01:28 UTC) | Full Moon in Cancer, the Cold Moon |
+| Fri, Dec 25 | Mercury enters Capricorn, until January 13 |
+| Tue, Jan 5 | Minor Cold solar term: the Ox month begins in Chinese astrology |
+| Thu, Jan 7, 3:25 pm ET | New Moon in Capricorn |
+| Sun, Jan 10 | Mars turns retrograde in Virgo, until April 1 |
+| Wed, Jan 20, 2:30 am ET (07:30 UTC) | Sun enters Aquarius; Major Cold solar term |
+
+The **Cold Moon of December 23–24** is worth a look. At about 356,700 km (221,700 miles) from Earth, it is the closest full moon of 2026, a supermoon on the first nights of Capricorn season. The Wolf Moon a month later is almost as close; see [Wolf Moon 2027](/blog/wolf-moon-2027/).
+
+The **New Moon in Capricorn on January 7** is the traditional moment to set intentions for the season. In the Chinese calendar it also starts the 12th lunar month, the La month, on January 8 China time.
+
+## Capricorn in love and friendship
+
+In Western astrology, compatibility starts with the elements and the angles between signs:
+
+- **Easy matches:** the Earth signs Taurus and Virgo share Capricorn's practical outlook. The Water signs Scorpio and Pisces add the warmth and depth Capricorn often keeps hidden.
+- **Opposite sign:** Cancer. Opposites attract here: Cancer brings home and feeling, Capricorn brings structure and ambition. It works when both respect the other's way.
+- **Challenging matches:** Aries and Libra sit at right angles (a square) to Capricorn. Aries wants speed, Libra wants harmony, and Capricorn wants a plan.
+
+As with Chinese zodiac compatibility, these are tendencies, not verdicts. A full chart comparison looks at the Moon, Venus and Mars as well.
+
+## Saturn, Capricorn's ruler, in 2026–27
+
+Saturn is the ruling planet of Capricorn. Throughout this Capricorn season it is in **Aries**, where it entered in early 2026 and stays until 2028. Traditional astrology calls Aries Saturn's "fall", an uncomfortable placement: Saturn's patience meets Aries' urge to act now. For Capricorns, the lesson of these years is often to start things before every detail is perfect, and then to stay with them.
+
 ## A Chinese twist: two goats in a row
 
 Capricorn season overlaps with the end of the Chinese Year of the Horse. A few weeks later, on February 6, 2027, the **Year of the Fire Goat** begins. Western astrology's goat climbs mountains with ambition, while the Chinese Goat is gentle, artistic and cooperative. Together they make a nice pairing for 2027: steady effort with a softer, creative heart.

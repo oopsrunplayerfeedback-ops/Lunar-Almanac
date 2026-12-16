@@ -902,6 +902,8 @@ function relatedPosts(P, all, skip, n = 3) {
   return all.filter((x) => x !== P && !skip.includes(x)).map((x) => ({ x, s: score(x), gap: Math.abs(Date.parse(x.publishedAt) - when) }))
     .sort((a, b) => b.s - a.s || a.gap - b.gap).slice(0, n).map((r) => r.x);
 }
+// A table wider than the screen scrolls sideways: let keyboard users focus it and scroll it with the arrow keys.
+const SCROLL_FOCUS = `<script>document.querySelectorAll(".prose .tscroll").forEach(function(d){if(d.scrollWidth>d.clientWidth+1){d.tabIndex=0;d.setAttribute("role","region");d.setAttribute("aria-label","Table, scrolls sideways")}})</script>`;
 // "On this page": a box that can be folded away, listing the sections of articles with four or more of them.
 function tocBox(html) {
   const hs = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, t]) => [id, t.replace(/<[^>]+>/g, "")]);
@@ -938,7 +940,7 @@ function blogPages() {
     const body = `<article class="card prose post">
 <p class="post-meta"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time> · ${mins} min read${updated ? ` · Updated <time datetime="${esc(mod)}">${fmtLong(mod.slice(0, 10))}</time>` : ""}</p>
 ${P.image ? `<figure class="post-cover">${picture(P.image, `alt="${esc(P.imageAlt)}" width="1200" height="630" fetchpriority="high" decoding="async"`, "(max-width: 900px) 92vw, 840px")}</figure>` : ""}
-${tocBox(html)}${html}
+${tocBox(html)}${html}${html.includes("tscroll") ? SCROLL_FOCUS : ""}
 <p class="post-method">Dates, lucky days and hours in this article come from the same almanac calculations used across ${esc(NAME)}. <a href="${u("methodology/")}">How we calculate</a></p>
 ${tp != null ? `<aside class="post-cta"><b>Try it yourself</b><a class="btn gold" href="${u(tp)}">Open ${esc(TOOL_NAME[tp] || "the tool")} →</a></aside>` : ""}
 </article>

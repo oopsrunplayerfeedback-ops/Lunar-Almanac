@@ -2,7 +2,7 @@
 title: "How to Read a Lunar Calendar"
 slug: "how-to-read-a-lunar-calendar"
 publishedAt: "2026-12-01T09:00:00+09:00"
-updatedAt: "2026-12-07T09:00:00+09:00"
+updatedAt: "2026-12-16T09:00:00+09:00"
 description: "What lunar dates, leap months, solar terms and stem-branch names mean, and how to read them on a Chinese calendar page."
 image: "how-to-read-a-lunar-calendar.jpg"
 imageAlt: "A crescent moon inside a calendar wheel"
@@ -33,6 +33,31 @@ Alongside the lunar months, the calendar marks 24 solar terms, one roughly every
 ## Stem-branch names label every day
 
 Each day, month and year also has a two-part name from the 60-day cycle of 10 heavenly stems and 12 earthly branches, such as "Ji You". The branch links each day to a zodiac animal (You is the Rooster), and the stem links it to one of the five elements. These names are what almanacs use to judge whether a day is auspicious.
+
+## Reading the Chinese numbers on a printed calendar
+
+Calendars sold in Chinese supermarkets, and the red ones restaurants hand out at New Year, print the lunar day in Chinese characters under each date. They follow a simple pattern:
+
+| Chinese | Lunar day | How to read it |
+| --- | --- | --- |
+| 初一 – 初十 | 1st – 10th | 初 (chū) means "beginning" |
+| 十一 – 十九 | 11th – 19th | "ten-one" to "ten-nine" |
+| 二十 | 20th | "two-ten" |
+| 廿一 – 廿九 | 21st – 29th | 廿 (niàn) is a short way to write 20 |
+| 三十 | 30th | Only in 30-day months |
+
+On the first day of a month, the calendar shows the month's name instead of 初一. Most months are simply numbered (二月 is the 2nd month), with a few exceptions:
+
+- **正月 (Zhēngyuè):** the 1st month, the month of Chinese New Year.
+- **冬月 (Dōngyuè):** the 11th month, the "winter month" that contains the Winter Solstice.
+- **腊月 (Làyuè):** the 12th month, the "La month" of Laba and New Year preparations.
+- **闰 (rùn):** "leap". 闰六月 is the leap 6th month.
+
+Many calendars also print **大** (big) or **小** (small) next to the month name: a big month has 30 days, a small month 29.
+
+## Yi and Ji: what the almanac says to do
+
+Traditional almanac pages list two short columns for each day: **宜 (yí), "suitable"**, and **忌 (jì), "avoid"**. A typical entry might read 宜 嫁娶 移徙 ("suitable for weddings and moving house") and 忌 动土 ("avoid groundbreaking"). These lists come from the same factors this site uses: the day's spirit, its day officer, its clash and the taboo days. Our guide to the [Chinese almanac (Tong Shu)](/blog/chinese-almanac-tong-shu/) explains the most common terms.
 
 ## Reading a day on this site
 
