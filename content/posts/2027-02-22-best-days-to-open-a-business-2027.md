@@ -148,3 +148,4 @@ Some owners also like a date with lucky numbers, 8 especially; our [Chinese luck
 - [Business opening lucky days for 2027](/lucky-days/business-opening/2027/): the whole year on one page
 - [Auspicious days finder](/auspicious-days/): filter by the owner's zodiac sign
 - [Lucky Days in March 2027](/blog/lucky-days-march-2027/): weddings, moving and contracts
+- [The Wealth Palace in Zi Wei Dou Shu](/blog/zi-wei-dou-shu-wealth-palace/)

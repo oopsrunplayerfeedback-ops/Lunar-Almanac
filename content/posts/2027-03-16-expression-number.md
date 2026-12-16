@@ -93,3 +93,5 @@ Enter your full birth name and birth date in our [numerology calculator](/numero
 - [Life Path number compatibility](/blog/life-path-number-compatibility/)
 - [Chinese lucky numbers](/blog/chinese-lucky-numbers/)
 - [Angel numbers](/blog/angel-numbers/): what repeating numbers mean
+- [Birthday number meaning](/blog/birthday-number/)
+- [Soul Urge number](/blog/soul-urge-number/)

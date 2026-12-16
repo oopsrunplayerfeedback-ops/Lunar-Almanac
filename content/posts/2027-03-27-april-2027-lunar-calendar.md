@@ -45,13 +45,13 @@ The 2nd lunar month has 30 days this year. The Korean and Vietnamese calendars a
 
 All the details of the tomb-sweeping festival are in our [Qingming Festival 2027](/blog/qingming-festival-2027/) guide.
 
-**Shangsi**, the "3rd of the 3rd", is one of China's oldest festivals: people once bathed in rivers to wash away bad luck, and poets held drinking parties by the water. It's still celebrated by the Zhuang people of Guangxi as the **Sanyuesan** song festival.
+**Shangsi**, the "3rd of the 3rd", is one of China's oldest festivals: people once bathed in rivers to wash away bad luck, and poets held drinking parties by the water. It's still celebrated by the Zhuang people of Guangxi as the **Sanyuesan** song festival; see [Shangsi Festival 2027](/blog/shangsi-festival-2027/).
 
-**Mazu (妈祖)**, the goddess of the sea, is the patron of fishermen and sailors. Taiwan's great Mazu pilgrimages, such as the Dajia procession, take place in the weeks around her birthday and draw hundreds of thousands of followers.
+**Mazu (妈祖)**, the goddess of the sea, is the patron of fishermen and sailors. Taiwan's great Mazu pilgrimages, such as the Dajia procession, take place in the weeks around her birthday and draw hundreds of thousands of followers; see [Mazu's birthday 2027](/blog/mazu-birthday-2027/).
 
 ## The Pink Moon
 
-April's full moon, the **Pink Moon**, is exactly full on **Tuesday, April 20, at 6:28 PM EDT** (3:28 PM PDT; 11:28 PM BST), a few hours after the Sun enters Taurus. In the US it rises around sunset that evening. In China it's full at 06:28 on April 21, the 15th of the 3rd lunar month. The name comes from the pink wild phlox that blooms in North America in early spring. See every phase on the [moon calendar 2027](/moon-calendar/2027/).
+April's full moon, the **Pink Moon**, is exactly full on **Tuesday, April 20, at 6:28 PM EDT** (3:28 PM PDT; 11:28 PM BST), a few hours after the Sun enters Taurus. In the US it rises around sunset that evening. In China it's full at 06:28 on April 21, the 15th of the 3rd lunar month. The name comes from the pink wild phlox that blooms in North America in early spring; see [Pink Moon 2027](/blog/pink-moon-2027/). See every phase on the [moon calendar 2027](/moon-calendar/2027/).
 
 ## Yellow Path days in April 2027
 
@@ -92,5 +92,7 @@ Many families also avoid weddings and parties in the days just around Qingming.
 - **May 13:** the Buddha's birthday (8th day of the 4th lunar month).
 - **May 20:** the Flower Moon.
 - **May 21:** Grain Buds.
+
+The full month is in the [May 2027 lunar calendar](/blog/may-2027-lunar-calendar/).
 
 See every day of the month on the [April 2027 calendar](/calendar/2027/04/), or look up any date in the [Chinese calendar](/chinese-calendar/).

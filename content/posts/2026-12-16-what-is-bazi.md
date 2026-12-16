@@ -71,3 +71,5 @@ Your zodiac animal is just one character of eight: the branch of the year pillar
 ## Try it yourself
 
 Enter your birth date, time and place in our [BaZi calculator](/bazi/). It shows your four pillars, Day Master, hidden stems, Ten Gods, element balance and 10-year luck pillars, all calculated in your browser. Next, learn [when your luck pillars start](/blog/bazi-luck-pillars-starting-age/), [why calculators can disagree](/blog/why-bazi-calculators-differ/) and [how daylight saving affects the hour pillar](/blog/bazi-true-solar-time-daylight-saving/). Curious about the other main system? Compare [Zi Wei Dou Shu and BaZi](/blog/zi-wei-dou-shu-vs-bazi/).
+
+BaZi also has symbolic stars, such as the [Nobleman star](/blog/nobleman-star-bazi/) for help from others and the [Travelling Horse](/blog/travelling-horse-star-bazi/) for travel, and its branches interact through [clashes and combinations](/blog/bazi-clashes-and-combinations/).

@@ -60,3 +60,5 @@ The branches are paired with ten heavenly stems, which carry the five elements. 
 ## Find your animal
 
 Enter your birth date in the [Chinese zodiac tool](/chinese-zodiac/) to see your animal, its element and its personality. Or jump straight to an animal, such as the [Horse](/chinese-zodiac/horse/) or the [Goat](/chinese-zodiac/goat/). To see how the animals compare with the Western signs, read [Chinese zodiac vs Western zodiac](/blog/chinese-zodiac-vs-western-zodiac/).
+
+Your birth month and hour have animals too: see [your inner and secret animal](/blog/chinese-zodiac-secret-animal/).

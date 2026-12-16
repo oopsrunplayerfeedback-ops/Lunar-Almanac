@@ -86,3 +86,5 @@ Our [Zi Wei Dou Shu calculator](/zi-wei-dou-shu/) places the Life and Body Palac
 - [The 12 palaces](/blog/zi-wei-dou-shu-palaces/)
 - [The 12 Chinese double hours](/blog/chinese-double-hours-shichen/)
 - [Free Zi Wei Dou Shu chart](/zi-wei-dou-shu/)
+- [The Spouse Palace](/blog/zi-wei-dou-shu-spouse-palace/)
+- [The Career Palace](/blog/zi-wei-dou-shu-career-palace/)

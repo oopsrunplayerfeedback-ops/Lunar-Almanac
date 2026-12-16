@@ -84,3 +84,4 @@ The I Ching is a book of advice, not a fortune for the other person. It's at its
 - [All 64 hexagrams](/i-ching/hexagrams/)
 - [The Peach Blossom star in BaZi](/blog/peach-blossom-star-bazi/)
 - [Life Path number compatibility](/blog/life-path-number-compatibility/)
+- [The 64 I Ching hexagrams](/blog/i-ching-64-hexagrams/)

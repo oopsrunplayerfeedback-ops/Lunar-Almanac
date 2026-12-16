@@ -118,3 +118,5 @@ The [BaZi calculator](/bazi/) labels every stem and hidden stem in your chart wi
 - [The ten Day Masters](/bazi/day-master/)
 - [Free BaZi calculator](/bazi/)
 - [BaZi career guide](/blog/bazi-career-five-elements/)
+- [The Nobleman star in BaZi](/blog/nobleman-star-bazi/)
+- [BaZi clashes and combinations](/blog/bazi-clashes-and-combinations/)

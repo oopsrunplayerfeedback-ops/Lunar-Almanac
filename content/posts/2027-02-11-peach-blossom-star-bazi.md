@@ -90,3 +90,5 @@ Zi Wei Dou Shu, the other great Chinese astrology system, has Peach Blossom star
 - [Love tarot spreads](/blog/love-tarot-spreads/): five layouts for relationship questions
 - [The 14 major stars of Zi Wei Dou Shu](/blog/zi-wei-dou-shu-14-major-stars/)
 - [Chinese zodiac love compatibility](/chinese-zodiac-compatibility/)
+- [The Nobleman star (Heavenly Noble)](/blog/nobleman-star-bazi/)
+- [The Travelling Horse star](/blog/travelling-horse-star-bazi/)

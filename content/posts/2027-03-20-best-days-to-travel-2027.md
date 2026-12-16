@@ -66,3 +66,4 @@ A move isn't "travel" in the almanac: it has its own entry, 移徙 or 入宅, wi
 - [Lucky days in March 2027](/blog/lucky-days-march-2027/)
 - [Auspicious days finder](/auspicious-days/)
 - [Chinese calendar today](/)
+- [The Travelling Horse star in BaZi](/blog/travelling-horse-star-bazi/)

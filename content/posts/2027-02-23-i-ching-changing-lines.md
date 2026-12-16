@@ -87,3 +87,5 @@ That's the general method: the primary hexagram describes the situation, the lin
 - [The Chinese almanac's hexagram of the day](/calendar/2027/02/23/)
 - [The eight trigrams](/blog/i-ching-eight-trigrams/): the building blocks of every hexagram
 - [I Ching love reading](/blog/i-ching-love-reading/)
+- [Plum Blossom I Ching](/blog/plum-blossom-i-ching/)
+- [All 64 hexagrams in one list](/blog/i-ching-64-hexagrams/)

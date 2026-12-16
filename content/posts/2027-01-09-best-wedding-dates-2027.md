@@ -72,3 +72,5 @@ For the customs that go with the date, see [Chinese wedding traditions](/blog/ch
 ## Find your own day
 
 The [auspicious days finder](/auspicious-days/) lets you pick "Wedding", enter your birth year and skip every day that clashes with you, so you get a shortlist made for your sign.
+
+Month-by-month lists with each day's clash: [lucky days in April 2027](/blog/lucky-days-april-2027/) and [lucky days in May 2027](/blog/lucky-days-may-2027/).

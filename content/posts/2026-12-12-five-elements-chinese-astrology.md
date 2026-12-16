@@ -71,6 +71,8 @@ The almanac uses the elements every day. Each day has a stem and branch, and its
 
 The elements also give each person a set of lucky colors and suitable careers; see [five elements colors](/blog/five-elements-colors/) and the [BaZi career guide](/blog/bazi-career-five-elements/).
 
+The five elements also shape Chinese face reading, where every face shape is matched to an element; see [Chinese face reading](/blog/chinese-face-reading/). Western palmistry has a similar idea with four hand types; see [palm reading lines](/blog/palm-reading-lines/).
+
 ## Find your elements
 
 The [BaZi calculator](/bazi/) shows all eight characters of your chart and counts how many of each element you have. For a quick look at your year animal and element, use the [Chinese zodiac](/chinese-zodiac/) tool. The elements also decide the [lucky colors for 2027](/blog/chinese-new-year-lucky-colors-2027/) and the element of each [feng shui Kua number](/blog/feng-shui-kua-number/).

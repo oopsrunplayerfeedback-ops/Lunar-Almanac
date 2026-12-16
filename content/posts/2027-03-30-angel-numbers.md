@@ -66,3 +66,4 @@ Our brains are wired to spot patterns, so once you start looking for 11:11 on th
 - [Chinese lucky numbers](/blog/chinese-lucky-numbers/)
 - [Life Path number compatibility](/blog/life-path-number-compatibility/)
 - [Number 11 meaning](/numerology/number-11/)
+- [Personal Year number](/blog/personal-year-number/)

@@ -57,3 +57,5 @@ For the element as well as the animal, see [Chinese zodiac elements by year](/bl
 ## Check yours in seconds
 
 Enter your full birth date in the [lunar age calculator](/lunar-age-calculator/) or the [lunar date converter](/lunar-date-converter/). Both apply the exact New Year date for your year and show your lunar birth year and zodiac sign, so you don't have to look anything up. If you want the BaZi answer as well, the [BaZi calculator](/bazi/) uses Start of Spring.
+
+Your year animal is only one of three: find your month and hour animals in [your inner and secret animal](/blog/chinese-zodiac-secret-animal/).

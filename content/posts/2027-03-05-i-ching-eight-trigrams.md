@@ -109,3 +109,5 @@ You'll find the text becomes much easier to remember once you see the picture be
 - [All 64 hexagrams](/i-ching/hexagrams/)
 - [How to use the three-coin method](/blog/i-ching-three-coin-method/)
 - [The five elements](/blog/five-elements-chinese-astrology/)
+- [Plum Blossom I Ching](/blog/plum-blossom-i-ching/)
+- [The 64 hexagrams: names and chart](/blog/i-ching-64-hexagrams/)

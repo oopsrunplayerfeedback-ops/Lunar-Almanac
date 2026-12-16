@@ -83,3 +83,5 @@ Year animals are only one-eighth of a full chart. Astrologers who match couples 
 ## Check two signs
 
 Enter two birth dates or two animals in the [zodiac compatibility tool](/chinese-zodiac-compatibility/) to see how their signs relate. For a deeper look at either person, try the [BaZi calculator](/bazi/).
+
+Trines are one of seven branch relationships; see [BaZi clashes and combinations](/blog/bazi-clashes-and-combinations/) for the rest.

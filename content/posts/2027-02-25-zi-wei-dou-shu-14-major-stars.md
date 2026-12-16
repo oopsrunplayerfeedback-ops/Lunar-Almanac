@@ -90,3 +90,4 @@ The fourteen major stars are only the start. Six lucky stars (Left and Right Ass
 - [What Is Zi Wei Dou Shu?](/blog/what-is-zi-wei-dou-shu/): the system in brief
 - [Zi Wei Dou Shu vs BaZi](/blog/zi-wei-dou-shu-vs-bazi/): which one to use
 - [The Life Palace](/blog/zi-wei-dou-shu-life-palace/): how it is found and read
+- [The Wealth Palace](/blog/zi-wei-dou-shu-wealth-palace/)
