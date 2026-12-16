@@ -24,7 +24,7 @@ The 28 mansions are divided into four groups of seven. Each group belongs to a d
 
 The Dragon's mansions trace a dragon across the spring sky. The Horn is its horn, Heart contains the red star Antares, and Tail curls through Scorpius.
 
-These four animals also appear in feng shui and in the Yellow/Black Path spirits, though there the White Tiger and Black Tortoise are Black Path spirits.
+These four animals also appear in feng shui and among the twelve Yellow/Black Path spirits. There the Azure Dragon is a Yellow Path spirit, while the Vermilion Bird, White Tiger and Black Tortoise are Black Path spirits.
 
 ## Mansions in the almanac
 
@@ -42,12 +42,12 @@ The other 14 are considered unlucky: Neck, Root, Heart, Ox, Girl, Emptiness, Roo
 | --- | --- | --- | --- | --- |
 | 1 | Horn | 角 Jiǎo | Spica, in Virgo | Yes |
 | 2 | Neck | 亢 Kàng | Virgo | No |
-| 3 | Root | 氐 Dǐ | Libra | No |
+| 3 | Root | 氐 Dī | Libra | No |
 | 4 | Room | 房 Fáng | Head of Scorpius | Yes |
 | 5 | Heart | 心 Xīn | Antares, in Scorpius | No |
 | 6 | Tail | 尾 Wěi | Tail of Scorpius | Yes |
 | 7 | Winnowing Basket | 箕 Jī | Sagittarius | Yes |
-| 8 | Dipper | 斗 Dǒu | The "Teapot" of Sagittarius | Yes |
+| 8 | Dipper | 斗 Dǒu | The "Milk Dipper" in Sagittarius | Yes |
 | 9 | Ox | 牛 Niú | Capricornus | No |
 | 10 | Girl | 女 Nǚ | Aquarius | No |
 | 11 | Emptiness | 虚 Xū | Aquarius | No |
@@ -60,7 +60,7 @@ The other 14 are considered unlucky: Neck, Root, Heart, Ox, Girl, Emptiness, Roo
 | 18 | Hairy Head | 昴 Mǎo | The Pleiades, in Taurus | No |
 | 19 | Net | 毕 Bì | The Hyades, in Taurus | Yes |
 | 20 | Turtle Beak | 觜 Zī | Head of Orion | No |
-| 21 | Three Stars | 参 Shēn | Orion's Belt | Yes |
+| 21 | Three Stars | 参 Shēn | Orion: the Belt and the four stars around it | Yes |
 | 22 | Well | 井 Jǐng | Gemini | Yes |
 | 23 | Ghost | 鬼 Guǐ | Cancer, with the Beehive Cluster | No |
 | 24 | Willow | 柳 Liǔ | Head of Hydra | No |
@@ -69,7 +69,7 @@ The other 14 are considered unlucky: Neck, Root, Heart, Ox, Girl, Emptiness, Roo
 | 27 | Wings | 翼 Yì | Crater | No |
 | 28 | Chariot | 轸 Zhěn | Corvus | Yes |
 
-Several are easy to find on a winter evening. Look for the Pleiades (Hairy Head), the V-shaped Hyades next to them (Net), and the three stars of Orion's Belt, which are the Three Stars mansion.
+Several are easy to find on a winter evening. Look for the Pleiades (Hairy Head), the V-shaped Hyades next to them (Net), and the three stars of Orion's Belt, which give the Three Stars mansion its name.
 
 ## Mansions and the days of the week
 
