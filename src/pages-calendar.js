@@ -72,7 +72,7 @@ export function pageToday() {
   return { html: `
     <h1>Today</h1>
     <div class="cal-pick"><label>Calendar ${calSelect("cal-country", c)}</label><span class="muted small">Date follows your device's local time · ${CAL_NAMES[c]}</span></div>
-    ${D ? (TC ? `<details class="today-more"><summary>More about today <small>pillars, officer, mansion, hexagram</small></summary>${dayCard(s, true)}</details>` : dayCard(s, true)) : "<p>Outside the supported range (1901–2099).</p>"}
+    ${D ? (TC ? `<details class="today-more"><summary><span>More about today <small>pillars, officer, mansion, hexagram</small></span></summary>${dayCard(s, true)}</details>` : dayCard(s, true)) : "<p>Outside the supported range (1901–2099).</p>"}
     ${D ? `<h2>Is today good for…</h2>${activityTable(D, yb)}
     ${yb == null ? quickProfile("Add your birth date to flag days that clash with your zodiac sign, here and in every tool.") : `<p class="muted small">Scores include days that clash with the zodiac sign of your active profile.</p>`}
     <h2>The 12 double hours</h2>

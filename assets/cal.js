@@ -48,7 +48,7 @@
     <a class="small" href="#lucky-days?activity=${a.a.id}">Find better days for ${a.a.short.toLowerCase()} →</a></details>`}).join("")}</div>`}function Wi(){let e=B(),n=F(),t=ae(e)?Dn(e,n):null,a=Math.floor((new Date().getHours()+1)%24/2),o=Ba();return{html:`
     <h1>Today</h1>
     <div class="cal-pick"><label>Calendar ${Kn("cal-country",n)}</label><span class="muted small">Date follows your device's local time · ${Ee[n]}</span></div>
-    ${t?A?`<details class="today-more"><summary>More about today <small>pillars, officer, mansion, hexagram</small></summary>${Gt(e,!0)}</details>`:Gt(e,!0):"<p>Outside the supported range (1901–2099).</p>"}
+    ${t?A?`<details class="today-more"><summary><span>More about today <small>pillars, officer, mansion, hexagram</small></span></summary>${Gt(e,!0)}</details>`:Gt(e,!0):"<p>Outside the supported range (1901–2099).</p>"}
     ${t?`<h2>Is today good for…</h2>${Ec(t,o)}
     ${o==null?Ma("Add your birth date to flag days that clash with your zodiac sign, here and in every tool."):'<p class="muted small">Scores include days that clash with the zodiac sign of your active profile.</p>'}
     <h2>The 12 double hours</h2>
