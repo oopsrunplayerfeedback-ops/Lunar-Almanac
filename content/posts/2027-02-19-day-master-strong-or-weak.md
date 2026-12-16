@@ -90,3 +90,4 @@ Our step-by-step guide [How to Read a BaZi Chart](/blog/how-to-read-a-bazi-chart
 - [The Useful God in BaZi](/blog/bazi-useful-god/): the next step after judging strength
 - [The Ten Gods in BaZi](/blog/ten-gods-bazi/)
 - [Chinese face reading](/blog/chinese-face-reading/)
+- [The Yang Blade star](/blog/yang-blade-bazi/)

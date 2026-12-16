@@ -83,3 +83,4 @@ Our [free BaZi calculator](/bazi/) shows a **Symbolic stars** row under each pil
 - [Hidden stems in BaZi](/blog/hidden-stems-bazi/)
 - [How to read a BaZi chart](/blog/how-to-read-a-bazi-chart/)
 - [Free BaZi calculator](/bazi/)
+- [The Yang Blade star](/blog/yang-blade-bazi/)

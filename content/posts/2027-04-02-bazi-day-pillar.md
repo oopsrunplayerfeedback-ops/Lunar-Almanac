@@ -75,3 +75,5 @@ Enter your birth date and time in our [free BaZi calculator](/bazi/) and the day
 - [The Useful God in BaZi](/blog/bazi-useful-god/)
 - [Five elements and careers in BaZi](/blog/bazi-career-five-elements/)
 - [Free BaZi calculator](/bazi/)
+- [The hour pillar in BaZi](/blog/bazi-hour-pillar/)
+- [Kong Wang: the empty branches](/blog/bazi-kong-wang-emptiness/)

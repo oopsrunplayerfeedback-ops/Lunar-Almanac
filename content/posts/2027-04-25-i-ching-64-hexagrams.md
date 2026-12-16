@@ -134,3 +134,4 @@ Our [free I Ching reading](/i-ching/) casts a hexagram with virtual coins or fro
 - [The I Ching three-coin method](/blog/i-ching-three-coin-method/)
 - [Free I Ching reading](/i-ching/)
 - [The five elements in Chinese astrology](/blog/five-elements-chinese-astrology/)
+- [Using the I Ching for decisions](/blog/i-ching-for-decisions/)

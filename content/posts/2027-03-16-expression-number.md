@@ -95,3 +95,5 @@ Enter your full birth name and birth date in our [numerology calculator](/numero
 - [Angel numbers](/blog/angel-numbers/): what repeating numbers mean
 - [Birthday number meaning](/blog/birthday-number/)
 - [Soul Urge number](/blog/soul-urge-number/)
+- [Personality number](/blog/personality-number/)
+- [Maturity number](/blog/maturity-number/)

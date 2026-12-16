@@ -88,3 +88,4 @@ Some elders call 2027 a **"blind year"**, because the Goat year has no Start of 
 - [Auspicious days finder](/auspicious-days/): find a wedding day that doesn't clash with your signs
 - [Wedding lucky days in March 2027](/lucky-days/wedding/2027-03/)
 - [Red envelope etiquette](/blog/red-envelope-etiquette/): the rules of giving hong bao
+- [BaZi compatibility](/blog/bazi-compatibility/)

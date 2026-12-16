@@ -89,3 +89,4 @@ Our [free numerology calculator](/numerology/) shows your Life Path, Birthday an
 - [Life Path number compatibility](/blog/life-path-number-compatibility/)
 - [Angel numbers](/blog/angel-numbers/)
 - [Major Arcana meanings](/blog/major-arcana-meanings/)
+- [Pinnacles and Challenges](/blog/numerology-pinnacles-and-challenges/)

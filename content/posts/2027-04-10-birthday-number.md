@@ -91,3 +91,4 @@ Enter your date of birth in our [free numerology calculator](/numerology/) to se
 - [Numerology 2027: Universal Year 11](/blog/numerology-2027-universal-year/)
 - [Angel numbers](/blog/angel-numbers/)
 - [Free numerology calculator](/numerology/)
+- [Personality number](/blog/personality-number/)

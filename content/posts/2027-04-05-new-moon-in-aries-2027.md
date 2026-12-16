@@ -70,7 +70,7 @@ The **solar** Dragon month began two days earlier, at Clear and Bright on April 
 | [Full moon (Pink Moon)](/moon-calendar/2027/) | Apr 20, 6:28 PM |
 | New moon in Taurus | May 6, 6:59 AM |
 
-Every phase, with times for your own location, is on the [moon calendar](/moon-calendar/). The year's full moons, with their names, are in the [full moon calendar 2027](/blog/full-moon-calendar-2027/).
+Every new and full moon, with times for your own time zone, is on the [moon calendar](/moon-calendar/). The year's full moons, with their names, are in the [full moon calendar 2027](/blog/full-moon-calendar-2027/).
 
 ## Where to go next
 
@@ -78,3 +78,4 @@ Every phase, with times for your own location, is on the [moon calendar](/moon-c
 - [Mercury retrograde 2027](/blog/mercury-retrograde-2027/)
 - [Total solar eclipse of August 2027](/blog/total-solar-eclipse-august-2027/)
 - [What is a leap month?](/blog/what-is-a-leap-month/)
+- [Moon phases explained](/blog/moon-phases-meaning/)

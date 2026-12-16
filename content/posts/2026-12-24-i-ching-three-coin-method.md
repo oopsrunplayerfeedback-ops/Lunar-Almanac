@@ -72,3 +72,5 @@ Our calendar also shows a "hexagram of the day" based on the traditional Gua Qi 
 The [I Ching reading tool](/i-ching/) tosses three virtual coins six times, draws your hexagram from the bottom up, highlights changing lines and shows the second hexagram. You can browse every hexagram's meaning in the [64 hexagrams](/i-ching/hexagrams/) list, starting with [Hexagram 1, The Creative](/i-ching/hexagrams/1-the-creative/).
 
 No coins to hand? [Plum Blossom numerology](/blog/plum-blossom-i-ching/) casts a hexagram from the date and hour instead. To identify a hexagram from its two trigrams, use the chart in [the 64 I Ching hexagrams](/blog/i-ching-64-hexagrams/).
+
+Related reading: [How to use the I Ching for decisions](/blog/i-ching-for-decisions/).

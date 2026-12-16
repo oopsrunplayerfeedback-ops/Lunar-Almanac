@@ -103,3 +103,4 @@ Enter your birth date, time and place in the [BaZi calculator](/bazi/). It finds
 - [How to read a BaZi chart](/blog/how-to-read-a-bazi-chart/), step by step
 - [Awakening of Insects 2027](/blog/awakening-of-insects-2027/), the start of the Rabbit month
 - [All solar terms](/solar-terms/) with dates and times
+- [The year pillar in BaZi](/blog/bazi-year-pillar/)

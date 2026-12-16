@@ -81,3 +81,5 @@ Your chart also marks a **Body palace** (身宮), which always shares a box with
 The free [Zi Wei Dou Shu calculator](/zi-wei-dou-shu/) places all twelve palaces, the 14 major stars and the transformations for your birth date and hour, with notes on each palace. For a walkthrough of the stars themselves, see the [Zi Wei Dou Shu guide](/zi-wei-dou-shu/guide/).
 
 Three palaces have their own guides: [the Spouse Palace](/blog/zi-wei-dou-shu-spouse-palace/) for love and marriage, [the Wealth Palace](/blog/zi-wei-dou-shu-wealth-palace/) for money, and [the Career Palace](/blog/zi-wei-dou-shu-career-palace/) for work.
+
+Related reading: [The Travel Palace](/blog/zi-wei-dou-shu-travel-palace/) and [The Property Palace](/blog/zi-wei-dou-shu-property-palace/).

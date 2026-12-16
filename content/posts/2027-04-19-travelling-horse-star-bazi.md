@@ -83,3 +83,5 @@ Our [free BaZi calculator](/bazi/) shows a **Symbolic stars** row under each pil
 - [Hidden stems in BaZi](/blog/hidden-stems-bazi/)
 - [Zodiac clash days](/blog/zodiac-clash-days/)
 - [Free BaZi calculator](/bazi/)
+- [The Travel Palace in Zi Wei Dou Shu](/blog/zi-wei-dou-shu-travel-palace/)
+- [The Yang Blade star](/blog/yang-blade-bazi/)

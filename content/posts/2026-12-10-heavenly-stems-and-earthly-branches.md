@@ -83,3 +83,5 @@ Put the year, month, day and hour together and you get eight characters, the **F
 Stems and branches are not just labels. Almanacs read the elements and animals in them to judge days: a day whose branch clashes with your birth-year branch is a "clash day" for you. Astrologers read them to describe personality and timing.
 
 To see the stems and branches of your own birth date, try the [BaZi calculator](/bazi/). Every page of the [Chinese calendar](/chinese-calendar/) also shows the day, month and year pillars.
+
+Related reading: [Kong Wang: the empty branches in BaZi](/blog/bazi-kong-wang-emptiness/).

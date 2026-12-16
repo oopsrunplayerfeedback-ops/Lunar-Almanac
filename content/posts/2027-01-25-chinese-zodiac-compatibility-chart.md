@@ -64,3 +64,5 @@ Year signs are a fun starting point, not a verdict. Millions of happy couples ar
 Choose two signs in the [Chinese zodiac compatibility checker](/chinese-zodiac-compatibility/) to see the score, the traditional relations behind it, and the full reading for that pair.
 
 The traditional relationships behind the scores are explained in [BaZi clashes and combinations](/blog/bazi-clashes-and-combinations/).
+
+Related reading: [BaZi compatibility](/blog/bazi-compatibility/).

@@ -95,3 +95,4 @@ Tarot has no traditional links to the Chinese zodiac, which follows a 12-year cy
 - [Yes or no tarot](/blog/yes-or-no-tarot/)
 - [Palm reading lines](/blog/palm-reading-lines/)
 - [Minor Arcana meanings](/blog/minor-arcana-meanings/)
+- [Your rising sign](/blog/rising-sign-meaning/)
