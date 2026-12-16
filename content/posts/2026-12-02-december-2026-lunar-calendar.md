@@ -41,7 +41,7 @@ Because solar terms follow the Sun, they land on nearly the same Gregorian dates
 
 The traditional almanac marks each day as Yellow Path (auspicious) or Black Path (inauspicious). In December 2026, the Yellow Path days are:
 
-**December 2, 3, 5, 8, 10, 12, 13, 16, 17, 19, 22, 24, 25, 28, 29 and 31.**
+**December 2, 3, 5, 7, 10, 12, 13, 16, 17, 19, 22, 24, 25, 28, 29 and 31.**
 
 A Yellow Path day is only the first filter. The almanac also weighs the day officer, the lunar mansion and taboo days, and it judges each activity separately. That is why a Yellow Path day can still score poorly for a wedding, while some Black Path days have lucky hours that soften them.
 
@@ -51,10 +51,10 @@ These are the strongest days in our almanac for common events this month:
 
 | Activity | Best days in December 2026 |
 | --- | --- |
-| Wedding & engagement | 3, 8, 12, 16, 19, 24, 25, 28, 31 |
-| Moving house | 2, 3, 5, 8, 12, 13, 16, 17, 19, 24, **25**, 28, 31 |
-| Business opening | **3**, 5, 8, 12, **16**, 17, 24, **28** |
-| Travel | **3**, 12, **16**, 24, 25, **28** |
+| Wedding & engagement | 3, **7**, 12, 16, 19, 24, 25, 28, 31 |
+| Moving house | 2, 3, 5, **7**, 12, 13, 16, 17, 19, 24, **25**, 28, 31 |
+| Business opening | **3**, 5, 7, 12, **16**, 17, 24, **28** |
+| Travel | **3**, 7, 12, **16**, 24, 25, **28** |
 
 Days in bold are rated "Very good". Each day also clashes with one zodiac animal. December 25 is excellent for moving house, for example, but it clashes with the Rabbit, so people born in a Rabbit year usually choose another date. You can check this for your own sign in the [auspicious days finder](/auspicious-days/), or browse the monthly lists for [weddings](/lucky-days/wedding/2026-12/) and [moving house](/lucky-days/moving-house/2026-12/).
 

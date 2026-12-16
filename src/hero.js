@@ -36,7 +36,7 @@ export function mountHero(el, base, y0, y1) {
   set("lmonth", `${lunarMonthName(L)} · Year of the ${Y.title}`);
   set("cal", `Date follows your device's local time · ${CAL_NAMES[country] || CAL_NAMES.CN}`);
   set("hours", `<b>Lucky hours:</b> ${D.hours.filter((h) => h.auspicious).map((h) => `${h.animal} ${h.range.replace("-", "–")}`).join(" · ")}`);
-  set("canchi", `${D.dp.label} day · ${L.monthName} month · ${L.yearName} year`);
+  set("canchi", `${D.dp.label} day · ${D.mp.label} month · ${L.yearName} year`);
   set("verdict", `<b>${D.spirit.good ? "Auspicious day" : "Inauspicious day"}</b> · ${D.spirit.good ? "Yellow Path" : "Black Path"} (${D.spirit.name})`);
   el.querySelectorAll('[data-h="verdict"]').forEach((n) => { n.className = "t-verdict " + (D.spirit.good ? "good" : "bad"); });
   set("than", `<span class="tag">${D.officer.name} officer</span><span class="tag">Clashes with ${D.clash.name}</span><span class="tag">${D.term.current.name}</span>`);

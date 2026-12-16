@@ -55,18 +55,18 @@ April's full moon, the **Pink Moon**, is exactly full on **Tuesday, April 20, at
 
 ## Yellow Path days in April 2027
 
-**April 3, 5, 6, 7, 8, 11, 12, 14, 17, 19, 20, 23, 24, 26 and 29** are Yellow Path days, ruled by one of the six lucky spirits. Our guide to [Yellow Path and Black Path days](/blog/yellow-path-and-black-path-days/) explains how they work.
+**April 3, 5, 7, 8, 11, 12, 14, 17, 19, 20, 23, 24, 26 and 29** are Yellow Path days, ruled by one of the six lucky spirits. Our guide to [Yellow Path and Black Path days](/blog/yellow-path-and-black-path-days/) explains how they work.
 
 ## Best days for big plans
 
 | Activity | Best days in April 2027 |
 | --- | --- |
 | Wedding & engagement | 5, 7, **17**, 23, 29 |
-| Moving house | 3, 6, 7, 8, 17, 19, 23 |
+| Moving house | 3, 7, 8, 17, 19, 23 |
 | Business opening | 5, **7**, 8, **17**, **19**, 23, 29 |
 | Signing contracts | 3, 5, **7**, 12, 14, **17**, **19**, 23, 24, 26, 29 |
 | Travel | 5, **7**, **17**, 19, 29 |
-| Groundbreaking | 5, 6, 8, 12, **17**, 29 |
+| Groundbreaking | 5, 8, 12, **17**, 29 |
 
 Bold days are rated "Very good". **April 17**, a Saturday (lunar 3/11), is the best day of the month: a Yellow Path day of the Life Governor with the Open officer and the lucky Stomach mansion, rated "Very good" for weddings, openings, contracts, travel and groundbreaking. It clashes with the Monkey. April 7 and 19 are the best weekdays for business.
 
@@ -74,7 +74,7 @@ Our [Lucky Days in April 2027](/blog/lucky-days-april-2027/) has the full tables
 
 ## Days to approach with caution
 
-Black Path days in April: **1, 2, 4, 9, 10, 13, 15, 16, 18, 21, 22, 25, 27, 28 and 30.** The two Break days are **April 13 and 25**. San Niang Sha days, avoided especially for weddings, fall on April 3, 9, 13, 19, 24 and 28, and the moon-taboo days on April 11, 20 and 29. Note that Mazu's birthday, April 29, is a moon-taboo day, a reminder that festival dates come from tradition, not from the almanac's choices.
+Black Path days in April: **1, 2, 4, 6, 9, 10, 13, 15, 16, 18, 21, 22, 25, 27, 28 and 30.** The two Break days are **April 13 and 25**. San Niang Sha days, avoided especially for weddings, fall on April 3, 9, 13, 19, 24 and 28, and the moon-taboo days on April 11, 20 and 29. Note that Mazu's birthday, April 29, is a moon-taboo day, a reminder that festival dates come from tradition, not from the almanac's choices.
 
 Many families also avoid weddings and parties in the days just around Qingming.
 

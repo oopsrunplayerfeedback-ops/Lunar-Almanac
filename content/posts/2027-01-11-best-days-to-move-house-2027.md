@@ -19,18 +19,18 @@ These days scored **Very good** for moving house. The sign in brackets is the zo
 
 | Month | Very good days |
 | --- | --- |
-| January | Wed 6 (Rabbit), Thu 14 (Pig), Tue 19 (Dragon) |
+| January | Thu 7 (Dragon), Thu 14 (Pig), Tue 19 (Dragon) |
 | February | **Sun 7** (Pig), Wed 24 (Dragon) |
 | March | Wed 3 (Pig), Wed 10 (Horse), Tue 16 (Rat), Wed 17 (Ox), Mon 22 (Horse), Mon 29 (Ox) |
 | April | none; best are the "Good" days, such as **Sat 17** (Monkey) |
 | May | Wed 5 (Tiger) |
 | June | Thu 3 (Goat), Fri 11 (Rabbit), Thu 17 (Rooster), Wed 23 (Rabbit), Tue 29 (Rooster) |
-| July | Tue 6 (Dragon), Mon 19 (Snake) |
-| August | Wed 11 (Dragon), Wed 18 (Pig), Wed 25 (Horse), all in Ghost Month |
-| September | Mon 6 (Horse) |
-| October | Thu 14 (Monkey), Tue 26 (Monkey), **Sat 30** (Rat) |
+| July | Wed 7 (Snake), Mon 19 (Snake) |
+| August | Wed 4 (Rooster), Wed 11 (Dragon), Wed 18 (Pig), Wed 25 (Horse), all in Ghost Month |
+| September | **Sat 4** (Dragon), Mon 6 (Horse) |
+| October | Wed 6 (Rat), Thu 14 (Monkey), Tue 26 (Monkey) |
 | November | Thu 18 (Goat), Wed 24 (Ox) |
-| December | Wed 8 (Rabbit), Tue 14 (Rooster) |
+| December | Mon 6 (Ox), Wed 8 (Rabbit), Tue 14 (Rooster) |
 
 March and June are the richest months, with six and five top-rated days. Most of them fall midweek, which is often easier to book anyway.
 
@@ -44,9 +44,8 @@ If you're moving yourself with friends and a rented van, you probably need a Sat
 - **April:** Sat 17
 - **May:** Sun 2, Sat 15, Sun 16, Sat 22
 - **July:** Sun 4, Sun 11, Sun 18, Sat 31
-- **September:** Sun 12
-- **October:** Sat 30 (Very good)
-- **November:** Sat 6, Sat 27
+- **September:** Sat 4 (Very good), Sun 12
+- **November:** Sat 27
 - **December:** Sun 12, Sun 26
 
 February 6, Chinese New Year's Day, also scores "Good" for moving, but few families would choose to move on the first day of the year, when the tradition is to rest, visit relatives and avoid sweeping.
@@ -57,11 +56,11 @@ In the UK, most house sales complete on a Friday, and in many places Friday is t
 
 ## When many families avoid moving
 
-**Ghost Month, August 2–31, 2027.** The 7th lunar month is a time when many Chinese families don't move, buy property or start renovations. Three August days score "Very good" on paper, but if your family follows this custom, aim for late July or early September instead.
+**Ghost Month, August 2–31, 2027.** The 7th lunar month is a time when many Chinese families don't move, buy property or start renovations. Four August days score "Very good" on paper, but if your family follows this custom, aim for late July or early September instead.
 
 **The days around Chinese New Year.** Moving in the last week of the old year (late January) is very popular, because you start the new year in a new home. Moving in the first days of the new year is the opposite: many families wait until after the 5th day, February 10, when shops traditionally reopen.
 
-**Your clash days.** Each day clashes with one zodiac sign. If you were born in a Rabbit year, for example, January 6 isn't for you, however well it scores for everyone else.
+**Your clash days.** Each day clashes with one zodiac sign. If you were born in a Dragon year, for example, January 7 isn't for you, however well it scores for everyone else.
 
 ## How to use this list
 

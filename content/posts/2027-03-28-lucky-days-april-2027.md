@@ -30,14 +30,13 @@ April 2027 has one outstanding day: **Saturday, April 17** (lunar 3/11), rated "
 | Date | Rating | Clashes with |
 | --- | --- | --- |
 | Sat, Apr 3 | Good | Horse |
-| Tue, Apr 6 | Good | Rooster |
 | Wed, Apr 7 | Good | Dog |
 | Thu, Apr 8 | Good | Pig |
 | Sat, Apr 17 | Good | Monkey |
 | Mon, Apr 19 | Good | Dog |
 | Fri, Apr 23 | Good | Tiger |
 
-No day is rated "Very good" for moving this month. April 6, 7 and 8 are three good days in a row at the start of the new lunar month, and April 17 gives a weekend option. April 3 and 19 are San Niang Sha days. For the strongest moving days of the year, see the [best days to move house in 2027](/blog/best-days-to-move-house-2027/).
+No day is rated "Very good" for moving this month. April 7 and 8 are two good days in a row at the start of the new lunar month, and April 17 gives a weekend option. April 3 and 19 are San Niang Sha days. For the strongest moving days of the year, see the [best days to move house in 2027](/blog/best-days-to-move-house-2027/).
 
 ## Business opening
 
@@ -63,11 +62,11 @@ Good days: **April 5, 7, 17, 19 and 29.** April 7 and 17 are rated "Very good". 
 
 ## Groundbreaking & construction
 
-Good days: **April 5, 6, 8, 12, 17 and 29**, with April 17 rated "Very good". In 2027, avoid starting work in the south-southwest (Tai Sui), the west (Three Killings) and the north (Five Yellow); see the [best days to start construction in 2027](/blog/best-days-to-start-construction-2027/).
+Good days: **April 5, 8, 12, 17 and 29**, with April 17 rated "Very good". In 2027, avoid starting work in the south-southwest (Tai Sui), the west (Three Killings) and the north (Five Yellow); see the [best days to start construction in 2027](/blog/best-days-to-start-construction-2027/).
 
 ## Funerals & burials
 
-Good days: **April 6, 8, 14 and 26**, with April 6 rated "Very good".
+Good days: **April 8, 14 and 26.**
 
 ## The star of the month: April 17
 
@@ -75,7 +74,7 @@ April 17, 2027 is a Yellow Path day of the **Life Governor**, with the **Open** 
 
 ## Days to approach with caution
 
-The two Break days, **April 13 and 25**, are avoided for anything important. Black Path days are April 1, 2, 4, 9, 10, 13, 15, 16, 18, 21, 22, 25, 27, 28 and 30. San Niang Sha days fall on April 3, 9, 13, 19, 24 and 28, and moon-taboo days on April 11, 20 and 29.
+The two Break days, **April 13 and 25**, are avoided for anything important. Black Path days are April 1, 2, 4, 6, 9, 10, 13, 15, 16, 18, 21, 22, 25, 27, 28 and 30. San Niang Sha days fall on April 3, 9, 13, 19, 24 and 28, and moon-taboo days on April 11, 20 and 29.
 
 ## Get a personal list
 

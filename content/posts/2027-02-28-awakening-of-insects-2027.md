@@ -61,7 +61,7 @@ Since thunder starts the season, the old custom was to beat drums and mend leath
 
 ## The almanac on March 6
 
-March 6, 2027 is a **Black Path day** of the Heavenly Prison, with the Hold officer, so it's not a day the almanac would choose for a big event. It clashes with the Tiger. For the best days of the coming weeks, see [Lucky Days in March 2027](/blog/lucky-days-march-2027/): March 16 and 17 are the strongest. Open the [day page for March 6, 2027](/calendar/2027/03/06/) for its lucky hours.
+March 6, 2027 is a **Black Path day** of the White Tiger, with the Hold officer, so it's not a day the almanac would choose for a big event. It clashes with the Tiger. For the best days of the coming weeks, see [Lucky Days in March 2027](/blog/lucky-days-march-2027/): March 16 and 17 are the strongest. Open the [day page for March 6, 2027](/calendar/2027/03/06/) for its lucky hours.
 
 ## Coming up next
 

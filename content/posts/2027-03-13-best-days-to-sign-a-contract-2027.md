@@ -18,24 +18,24 @@ draft: false
 | March (from the 13th) | 17 Wed (Ox), 22 Mon (Horse), 25 Thu (Rooster), 29 Mon (Ox) | 16 |
 | April | 7 Wed (Dog), 17 Sat (Monkey), 19 Mon (Dog) | 3, 5, 12, 14, 23, 24, 26, 29 |
 | May | 5 Wed (Tiger) | 1, 7, 16, 19, 22, 31 |
-| June | 3 Thu (Goat), 8 Tue (Rat), 17 Thu (Rooster), 29 Tue (Rooster) | 5, 10, 11, 20, 22, 23 |
-| July | 6 Tue (Dragon), 7 Wed (Snake), 19 Mon (Snake), 25 Sun (Pig) | 2, 4, 10, 11, 13, 22, 23, 31 |
-| August | 11 Wed (Dragon), 18 Wed (Pig), 25 Wed (Horse), 26 Thu (Goat) | 5, 6, 13, 14, 17, 23, 29, 30 |
-| September | 6 Mon (Horse), 8 Wed (Monkey), 13 Mon (Ox), 15 Wed (Rabbit) | 12, 20, 24, 25, 27 |
-| October | 2 Sat (Monkey), 14 Thu (Monkey), 20 Wed (Tiger), 26 Tue (Monkey), 30 Sat (Rat) | 5, 17, 31 |
-| November | 3 Wed (Dragon), 16 Tue (Snake), 18 Thu (Goat), 24 Wed (Ox) | 9, 12, 21, 23, 30 |
-| December | 8 Wed (Rabbit) | 2, 7, 14, 19, 23, 28, 31 |
+| June | 3 Thu (Goat), 8 Tue (Rat), 17 Thu (Rooster), 29 Tue (Rooster) | 10, 11, 20, 22, 23 |
+| July | 7 Wed (Snake), 19 Mon (Snake), 25 Sun (Pig) | 2, 4, 10, 11, 13, 22, 23, 31 |
+| August | 4 Wed (Rooster), 11 Wed (Dragon), 18 Wed (Pig), 25 Wed (Horse), 26 Thu (Goat) | 3, 6, 13, 14, 17, 23, 29, 30 |
+| September | 4 Sat (Dragon), 6 Mon (Horse), 8 Wed (Monkey), 13 Mon (Ox), 15 Wed (Rabbit) | 7, 12, 20, 24, 25, 27 |
+| October | 2 Sat (Monkey), 6 Wed (Rat), 7 Thu (Ox), 14 Thu (Monkey), 20 Wed (Tiger), 26 Tue (Monkey) | 8, 17, 29 |
+| November | 1 Mon (Tiger), 16 Tue (Snake), 18 Thu (Goat), 24 Wed (Ox) | 9, 12, 21, 23, 28, 30 |
+| December | 6 Mon (Ox), 8 Wed (Rabbit) | 3, 7, 14, 19, 23, 31 |
 
 "Clash" is the zodiac animal that the day is said to oppose. If you were born in that animal's year, choose another date. If several people sign, check each of them; see [zodiac clash days](/blog/zodiac-clash-days/) for why.
 
 ## The best contract days by season
 
 - **Spring:** March 17 and 29, April 7, 17 and 19. April 17 is a Saturday, useful for personal agreements such as a lease, and it's also one of the best days of the month for weddings and openings.
-- **Summer:** June 3 and 8, July 6, 7 and 19. May has only one "Very good" day, May 5.
-- **Autumn:** September 6, 8, 13 and 15, plus October 2 and 30.
-- **Winter:** November 3, 16, 18 and 24. December has just December 8.
+- **Summer:** June 3 and 8, July 7 and 19. May has only one "Very good" day, May 5.
+- **Autumn:** September 4, 6, 8, 13 and 15, plus October 2 and 6.
+- **Winter:** November 1, 16, 18 and 24, and December 6 and 8.
 
-For ordinary business days, the Wednesdays stand out: March 17, April 7, July 7, August 11, 18 and 25, September 8 and 15, October 20, November 3 and 24 and December 8 are all rated "Very good".
+For ordinary business days, the Wednesdays stand out: March 17, April 7, July 7, August 4, 11, 18 and 25, September 8 and 15, October 6 and 20, November 24 and December 8 are all rated "Very good".
 
 ## How the days were chosen
 
@@ -47,9 +47,9 @@ The almanac rules are explained in [Yellow Path and Black Path days](/blog/yello
 
 Two other calendars shape when people like to sign:
 
-**Mercury retrograde.** In Western astrology, Mercury retrograde is a poor time for contracts. In 2027 it runs **June 10 – July 4** and **October 7 – October 28**, which overlap the almanac's June 17 and 29 and October 14, 20 and 26. If you follow both systems, June 3 and 8 and October 2 and 30 are the safe "Very good" choices. Dates and times are in [Mercury retrograde 2027](/blog/mercury-retrograde-2027/).
+**Mercury retrograde.** In Western astrology, Mercury retrograde is a poor time for contracts. In 2027 it runs **June 10 – July 4** and **October 7 – October 28**, which overlap the almanac's June 17 and 29 and October 7, 14, 20 and 26. If you follow both systems, June 3 and 8 and October 2 and 6 are the safe "Very good" choices. Dates and times are in [Mercury retrograde 2027](/blog/mercury-retrograde-2027/).
 
-**Ghost Month.** The 7th lunar month, **August 2 to August 31, 2027**, is traditionally avoided for big commitments in many Chinese communities. That rules out all four of August's "Very good" days for people who keep the custom; the alternatives are late July or early September.
+**Ghost Month.** The 7th lunar month, **August 2 to August 31, 2027**, is traditionally avoided for big commitments in many Chinese communities. That rules out all five of August's "Very good" days for people who keep the custom; the alternatives are late July or early September.
 
 ## Tips for signing on a lucky day
 

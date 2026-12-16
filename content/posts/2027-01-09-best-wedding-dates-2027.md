@@ -17,20 +17,20 @@ Every day below scored **Very good** for weddings on our almanac: a Yellow Path 
 
 | Month | Very good days | Clashes with |
 | --- | --- | --- |
-| January | Wed, Jan 6 | Rabbit |
+| January | none rated Very good | |
 | February | Mon, Feb 1 · Sun, Feb 7 · Wed, Feb 24 | Snake · Pig · Dragon |
 | March | Wed, Mar 3 · Tue, Mar 16 · Wed, Mar 17 | Pig · Rat · Ox |
 | April | **Sat, Apr 17** | Monkey |
 | May | Wed, May 5 | Tiger |
 | June | Thu, Jun 3 · Wed, Jun 23 | Goat · Rabbit |
-| July | Mon, Jul 19 | Snake |
+| July | Wed, Jul 7 · Mon, Jul 19 | Snake · Snake |
 | August | Wed, Aug 25 (see the Ghost Month note) | Horse |
 | September | Mon, Sep 6 | Horse |
-| October | Thu, Oct 14 · Wed, Oct 20 · **Sat, Oct 30** | Monkey · Tiger · Rat |
-| November | none rated Very good | |
-| December | Tue, Dec 14 | Rooster |
+| October | Thu, Oct 7 · Thu, Oct 14 · Wed, Oct 20 | Ox · Monkey · Tiger |
+| November | Mon, Nov 1 | Tiger |
+| December | Mon, Dec 6 · Tue, Dec 14 | Ox · Rooster |
 
-Only three of these fall on a weekend: **Sunday, February 7**, **Saturday, April 17** and **Saturday, October 30**. Expect those to book up early with venues that serve Chinese families.
+Only two of these fall on a weekend: **Sunday, February 7** and **Saturday, April 17**. Expect both to book up early with venues that serve Chinese families.
 
 ## Good weekend days
 
@@ -39,11 +39,9 @@ If you need a Saturday or Sunday, these days scored **Good** and avoid the San N
 - **February:** Sun, Feb 14 (Valentine's Day, clashes with Horse)
 - **March:** Sun, Mar 28 (Rat)
 - **May:** Sat, May 22 (Goat)
-- **June:** Sat, Jun 5 (Rooster)
 - **July:** Sun, Jul 11 (Rooster), Sun, Jul 18 (Dragon), Sat, Jul 31 (Snake)
 - **August:** Sun, Aug 29 (Dog), though it falls in Ghost Month (see below)
-- **September:** Sat, Sep 25 (Ox)
-- **November:** Sat, Nov 6 (Goat)
+- **September:** Sat, Sep 4 (Dragon), Sat, Sep 25 (Ox)
 - **December:** Sun, Dec 26 (Rooster)
 
 For the full list in any month, with every day's rating and reasons, open the [lucky days by month](/lucky-days/) pages, for example [weddings in October 2027](/lucky-days/wedding/2027-10/).
