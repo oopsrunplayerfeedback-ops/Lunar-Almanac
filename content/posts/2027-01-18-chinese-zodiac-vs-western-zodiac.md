@@ -80,6 +80,8 @@ The two traditions agree more than you might expect:
 
 The Chinese system adds **six harmony pairs**, the "secret friends", and other relationships such as harm and punishment. Explore them in [Chinese zodiac compatibility: trines, harmonies and clashes](/blog/chinese-zodiac-compatibility-trines/) or check any two signs in the [compatibility calculator](/chinese-zodiac-compatibility/).
 
+Western signs also have tarot cards, from the Emperor for Aries to the Moon for Pisces; see [tarot cards and zodiac signs](/blog/tarot-cards-zodiac-signs/).
+
 ## Can you combine them?
 
 Popular astrology sometimes pairs the two into 144 combinations, such as a "Leo Goat" or a "Capricorn Dragon". These blends are a modern invention rather than part of either tradition, but they can be a fun way to describe someone. A more traditional way to compare the two is to look at a full chart in each system: a [BaZi chart](/bazi/) for the Chinese side, and a [natal birth chart](/birth-chart/) for the Western side.

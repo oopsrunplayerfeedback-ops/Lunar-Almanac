@@ -37,6 +37,8 @@ The chances are not equal: 7 and 8 come up three times as often as 6 and 9, so m
 
 The first toss gives the **bottom** line, and the sixth toss gives the **top** line. This is the most common beginner mistake, so draw each line above the previous one as you go.
 
+The six lines form two trigrams, a lower and an upper one; our guide to [the eight trigrams](/blog/i-ching-eight-trigrams/) explains what each means.
+
 ## Step 4: Find your hexagram
 
 The bottom three lines form the lower trigram, and the top three the upper trigram. There are eight trigrams: Heaven, Earth, Thunder, Water, Mountain, Wind, Fire and Lake. Their pairing gives one of the 64 hexagrams. All six yang lines, for example, make Hexagram 1, The Creative. All six yin lines make Hexagram 2, The Receptive.
@@ -58,6 +60,8 @@ The rules for several changing lines at once are explained step by step in [I Ch
 - **One question per reading.** Asking the same question again in the hope of a different answer is traditionally discouraged.
 - **Read the image, not just the verdict.** Each hexagram pairs two natural forces, such as Water over Fire, and the image often says more than the words "good" or "bad".
 - **Keep a journal.** Note the date, question and hexagram, then look back a few weeks later.
+
+For relationship questions, see our [I Ching love reading](/blog/i-ching-love-reading/) guide.
 
 ## Hexagram of the day
 

@@ -74,3 +74,4 @@ Feng shui is a traditional practice, not a science, and different schools disagr
 - [Year of the Fire Goat 2027](/blog/year-of-the-fire-goat-2027/): what the year is said to bring
 - [Auspicious days finder](/auspicious-days/): choose a good day for a move or renovation
 - [Best days to move house in 2027](/blog/best-days-to-move-house-2027/)
+- [Best days to start construction in 2027](/blog/best-days-to-start-construction-2027/)

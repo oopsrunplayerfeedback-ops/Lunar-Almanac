@@ -106,6 +106,8 @@ For envelope amounts and etiquette, see [Red envelope etiquette](/blog/red-envel
 
 For gift ideas to avoid, see the gift table in [Chinese New Year taboos](/blog/chinese-new-year-taboos/).
 
+Chinese astrologers usually go one step further and pick colors from the BaZi chart; see [five elements colors by Day Master](/blog/five-elements-colors/).
+
 ## A balanced approach
 
 You don't have to dress head to toe in red. One red item, a warm accent in your home and the right color on your envelopes are enough to take part in the tradition. If you're curious about the deeper logic, learn about the elements first, then pick your colors, and have fun with it.

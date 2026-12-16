@@ -58,6 +58,8 @@ Each branch "hides" one to three stems inside it. The Goat branch Wei, for insta
 
 Our guide to [hidden stems in BaZi](/blog/hidden-stems-bazi/) lists the stems inside all twelve branches.
 
+Every character is named by its relationship to the Day Master; see [the Ten Gods in BaZi](/blog/ten-gods-bazi/).
+
 ## Luck pillars: BaZi over time
 
 A chart also produces **10-year luck pillars** (大运), new stem-and-branch pairs that change every decade. On top of those, each year brings its own pillar. 2027 is Ding Wei, yin Fire over the Goat. Astrologers read how these interact with your chart to talk about timing.

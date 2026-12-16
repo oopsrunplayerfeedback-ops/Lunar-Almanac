@@ -87,3 +87,5 @@ Our step-by-step guide [How to Read a BaZi Chart](/blog/how-to-read-a-bazi-chart
 - [BaZi calculator](/bazi/): your four pillars, hidden stems and Ten Gods
 - [Geng Metal Day Master](/bazi/day-master/geng-metal/): the example's Day Master in depth
 - [The Five Elements](/blog/five-elements-chinese-astrology/): the cycles behind every judgment
+- [The Useful God in BaZi](/blog/bazi-useful-god/): the next step after judging strength
+- [The Ten Gods in BaZi](/blog/ten-gods-bazi/)

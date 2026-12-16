@@ -64,6 +64,8 @@ Two well-known festivals are set by solar terms rather than lunar dates:
 - **Qingming (Tomb-Sweeping Day)** falls on Clear and Bright, around April 5.
 - **Dongzhi (Winter Solstice Festival)** falls on the Winter Solstice. In 2026 that is December 22 in China.
 
+The best known of them in 2027 is [Qingming, on April 5](/blog/qingming-festival-2027/), the tomb-sweeping festival that takes its name and date from the solar term Clear and Bright.
+
 ## Solar terms in astrology
 
 BaZi astrology uses the solar terms, not lunar months, to set the year and month pillars. The year changes at **Start of Spring**, which is February 4, 2027 at 09:46 China time. Each month starts at one of the 12 **sectional terms** (jie): Start of Spring, Awakening of Insects, Clear and Bright and so on, every other term. The other 12, the **principal terms** (zhongqi) such as the Winter Solstice, are the ones that decide where a leap month goes.

@@ -69,6 +69,8 @@ Good days: **February 1, 4, 6, 7, 9, 12, 14, 18, 21, 24 and 26.** February 1, 4,
 
 ## Travel & setting out
 
+Planning ahead? See the [best days to travel in 2027](/blog/best-days-to-travel-2027/).
+
 Good days: **February 1, 4, 7, 14, 24 and 26**, with February 1, 4 and 24 rated "Very good". If you're heading home for the New Year, February 4 is the best day to set out; for the return trip, February 7 or 14.
 
 ## Groundbreaking & construction

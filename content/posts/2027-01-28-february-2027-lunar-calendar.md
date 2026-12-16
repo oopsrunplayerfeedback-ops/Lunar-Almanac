@@ -84,7 +84,7 @@ Black Path days in February: **2, 3, 8, 10, 11, 13, 16, 17, 20, 22, 23, 25 and 2
 
 - **March 6:** [Awakening of Insects](/blog/awakening-of-insects-2027/) at 03:39 China time; the Rabbit month begins.
 - **March 8:** the 2nd lunar month begins.
-- **March 9:** Dragon Head Raising Day (2/2), the traditional day for a spring haircut.
+- **March 9:** [Dragon Head Raising Day](/blog/dragon-head-raising-day-2027/) (2/2), the traditional day for a spring haircut.
 - **March 21:** Vernal Equinox at 04:25 China time (the evening of March 20 in the Americas).
 - **March 22:** the Worm Moon, the full moon of the 2nd lunar month.
 

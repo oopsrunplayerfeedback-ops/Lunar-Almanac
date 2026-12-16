@@ -69,6 +69,8 @@ The next question is whether your Day Master is supported or drained by the rest
 
 The almanac uses the elements every day. Each day has a stem and branch, and its element interacts with yours. A day whose branch clashes with your birth-year branch is treated as a "clash day". The elements also explain the rhythm of the year. Winter, now under way with Major Snow and the Winter Solstice, belongs to Water, and Spring Wood begins at Start of Spring on February 4, 2027.
 
+The elements also give each person a set of lucky colors and suitable careers; see [five elements colors](/blog/five-elements-colors/) and the [BaZi career guide](/blog/bazi-career-five-elements/).
+
 ## Find your elements
 
 The [BaZi calculator](/bazi/) shows all eight characters of your chart and counts how many of each element you have. For a quick look at your year animal and element, use the [Chinese zodiac](/chinese-zodiac/) tool. The elements also decide the [lucky colors for 2027](/blog/chinese-new-year-lucky-colors-2027/) and the element of each [feng shui Kua number](/blog/feng-shui-kua-number/).
