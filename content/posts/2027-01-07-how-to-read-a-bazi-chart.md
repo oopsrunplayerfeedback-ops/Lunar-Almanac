@@ -46,7 +46,7 @@ Counting isn't enough, because the month carries the most weight. She was born i
 
 So is this Day Master weak? Not entirely. It has a root in the Shen branch (Metal), a companion in the hour stem (another Geng), and the hour branch Chen is moist Earth, which nourishes Metal. On the other side, two Water stems drain Metal's energy, and two Wood branches demand effort to control. Many readers would call this a Day Master on the weaker side, helped by Earth and Metal and stretched by Water and Wood. Different schools weigh these details differently, which is why two practitioners can disagree.
 
-For a fuller method, read [is your Day Master strong or weak?](/blog/day-master-strong-or-weak/). The count also changes once you include the [hidden stems](/blog/hidden-stems-bazi/) inside each branch.
+{{For a fuller method, read [is your Day Master strong or weak?](/blog/day-master-strong-or-weak/).}} The count also changes once you include the [hidden stems](/blog/hidden-stems-bazi/) inside each branch.
 
 ## Step 4: Name the Ten Gods
 
@@ -80,6 +80,6 @@ These five steps give you the frame: who you are in the chart, what's strong, wh
 
 ## Read your own chart
 
-Enter your birth date, time and place in the [BaZi calculator](/bazi/). It shows your four pillars, hidden stems, Ten Gods and luck pillars with plain-English notes, so you can follow the same five steps on your own chart. For the arithmetic behind step 5, see [how to calculate the luck-pillar starting age](/blog/bazi-luck-pillars-starting-age/), and check your birth time first with [true solar time and daylight saving in BaZi](/blog/bazi-true-solar-time-daylight-saving/).
+Enter your birth date, time and place in the [BaZi calculator](/bazi/). It shows your four pillars, hidden stems, Ten Gods and luck pillars with plain-English notes, so you can follow the same five steps on your own chart. {{For the arithmetic behind step 5, see [how to calculate the luck-pillar starting age](/blog/bazi-luck-pillars-starting-age/), and check your birth time first with [true solar time and daylight saving in BaZi](/blog/bazi-true-solar-time-daylight-saving/).}}
 
 Related reading: [The year pillar in BaZi](/blog/bazi-year-pillar/).

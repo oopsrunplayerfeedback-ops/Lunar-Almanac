@@ -50,7 +50,7 @@ Time zones have changed over the decades. China observed daylight saving time fr
 
 ## 8. True solar time
 
-Some calculators correct the birth time to **true solar time**, using the longitude of the birth place and the equation of time. Others use clock time. For a birth in western Spain, western China or at the edge of any large time zone, the difference can be an hour or more. Read [True solar time and daylight saving in BaZi](/blog/bazi-true-solar-time-daylight-saving/) for how this works.
+Some calculators correct the birth time to **true solar time**, using the longitude of the birth place and the equation of time. Others use clock time. For a birth in western Spain, western China or at the edge of any large time zone, the difference can be an hour or more. {{Read [True solar time and daylight saving in BaZi](/blog/bazi-true-solar-time-daylight-saving/) for how this works.}}
 
 ## 9. Luck-pillar rounding
 

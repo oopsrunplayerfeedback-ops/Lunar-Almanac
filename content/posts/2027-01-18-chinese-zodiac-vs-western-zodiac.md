@@ -80,7 +80,7 @@ The two traditions agree more than you might expect:
 
 The Chinese system adds **six harmony pairs**, the "secret friends", and other relationships such as harm and punishment. Explore them in [Chinese zodiac compatibility: trines, harmonies and clashes](/blog/chinese-zodiac-compatibility-trines/) or check any two signs in the [compatibility calculator](/chinese-zodiac-compatibility/).
 
-Western signs also have tarot cards, from the Emperor for Aries to the Moon for Pisces; see [tarot cards and zodiac signs](/blog/tarot-cards-zodiac-signs/).
+Western signs also have tarot cards, from the Emperor for Aries to the Moon for Pisces{{; see [tarot cards and zodiac signs](/blog/tarot-cards-zodiac-signs/)}}.
 
 ## Can you combine them?
 
@@ -92,4 +92,4 @@ Neither is a science, and neither has shown predictive power in controlled studi
 
 Find your animal on the [Chinese zodiac](/chinese-zodiac/) page, and see your Western chart with the [birth chart](/birth-chart/) tool.
 
-Both traditions also read the body: see [Chinese face reading](/blog/chinese-face-reading/) and the Western [palm reading lines](/blog/palm-reading-lines/).
+{{Both traditions also read the body: see [Chinese face reading](/blog/chinese-face-reading/) and the Western [palm reading lines](/blog/palm-reading-lines/).}}

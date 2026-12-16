@@ -37,7 +37,7 @@ The chances are not equal: 7 and 8 come up three times as often as 6 and 9, so m
 
 The first toss gives the **bottom** line, and the sixth toss gives the **top** line. This is the most common beginner mistake, so draw each line above the previous one as you go.
 
-The six lines form two trigrams, a lower and an upper one; our guide to [the eight trigrams](/blog/i-ching-eight-trigrams/) explains what each means.
+The six lines form two trigrams, a lower and an upper one{{; our guide to [the eight trigrams](/blog/i-ching-eight-trigrams/) explains what each means}}.
 
 ## Step 4: Find your hexagram
 
@@ -53,7 +53,7 @@ If you have changing lines (6 or 9):
 
 If you have no changing lines, the first hexagram's main text is the whole answer.
 
-The rules for several changing lines at once are explained step by step in [I Ching changing lines](/blog/i-ching-changing-lines/).
+{{The rules for several changing lines at once are explained step by step in [I Ching changing lines](/blog/i-ching-changing-lines/).}}
 
 ## A worked example
 
@@ -101,7 +101,7 @@ With yarrow, an old yang line is three times as likely as an old yin line, so ya
 - **Read the image, not just the verdict.** Each hexagram pairs two natural forces, such as Water over Fire, and the image often says more than the words "good" or "bad".
 - **Keep a journal.** Note the date, question and hexagram, then look back a few weeks later.
 
-For relationship questions, see our [I Ching love reading](/blog/i-ching-love-reading/) guide.
+{{For relationship questions, see our [I Ching love reading](/blog/i-ching-love-reading/) guide.}}
 
 ## Hexagram of the day
 
@@ -111,6 +111,6 @@ Our calendar also shows a "hexagram of the day" based on the traditional Gua Qi 
 
 The [I Ching reading tool](/i-ching/) tosses three virtual coins six times, draws your hexagram from the bottom up, highlights changing lines and shows the second hexagram. You can browse every hexagram's meaning in the [64 hexagrams](/i-ching/hexagrams/) list, starting with [Hexagram 1, The Creative](/i-ching/hexagrams/1-the-creative/).
 
-No coins to hand? [Plum Blossom numerology](/blog/plum-blossom-i-ching/) casts a hexagram from the date and hour instead. To identify a hexagram from its two trigrams, use the chart in [the 64 I Ching hexagrams](/blog/i-ching-64-hexagrams/).
+No coins to hand? [Plum Blossom numerology](/blog/plum-blossom-i-ching/) casts a hexagram from the date and hour instead. {{To identify a hexagram from its two trigrams, use the chart in [the 64 I Ching hexagrams](/blog/i-ching-64-hexagrams/).}}
 
 Related reading: [How to use the I Ching for decisions](/blog/i-ching-for-decisions/).

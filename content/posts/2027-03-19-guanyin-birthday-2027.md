@@ -56,7 +56,7 @@ The almanac rates it a modest day, which is typical for festivals: their date co
 
 ## Guanyin and the lunar calendar
 
-Because the festivals follow the lunar calendar, their Western dates change every year. Our [lunar date converter](/lunar-date-converter/) finds 2/19, 6/19 and 9/19 for any year, and the [Chinese calendar](/chinese-calendar/) shows them as they come up. For other temple days this spring, see the [March 2027 lunar calendar](/blog/march-2027-lunar-calendar/) and the [April 2027 lunar calendar](/blog/april-2027-lunar-calendar/), which includes Mazu's birthday on April 29.
+Because the festivals follow the lunar calendar, their Western dates change every year. Our [lunar date converter](/lunar-date-converter/) finds 2/19, 6/19 and 9/19 for any year, and the [Chinese calendar](/chinese-calendar/) shows them as they come up. {{For other temple days this spring, see the [March 2027 lunar calendar](/blog/march-2027-lunar-calendar/) and the [April 2027 lunar calendar](/blog/april-2027-lunar-calendar/), which includes Mazu's birthday on April 29.}}
 
 ## Where to go next
 

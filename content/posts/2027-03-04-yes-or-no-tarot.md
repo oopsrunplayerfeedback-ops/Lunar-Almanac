@@ -62,7 +62,7 @@ The court cards, the Pages, Knights, Queens and Kings, often describe a person r
 
 ## Reversed cards
 
-If you read [reversals](/tarot/), most readers treat a reversed yes card as **"yes, but delayed or blocked"**, and a reversed no card as **"the problem is easing"**. A reversed Tower, for example, can mean a crisis you have avoided. Our guide to [reversed tarot cards](/blog/reversed-tarot-cards/) covers five ways to read them. If that makes the answer too vague, switch reversed cards off in our tarot tool and read everything upright.
+If you read [reversals](/tarot/), most readers treat a reversed yes card as **"yes, but delayed or blocked"**, and a reversed no card as **"the problem is easing"**. A reversed Tower, for example, can mean a crisis you have avoided. {{Our guide to [reversed tarot cards](/blog/reversed-tarot-cards/) covers five ways to read them.}} If that makes the answer too vague, switch reversed cards off in our tarot tool and read everything upright.
 
 ## A short example
 

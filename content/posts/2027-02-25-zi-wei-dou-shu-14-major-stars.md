@@ -82,7 +82,7 @@ Most charts have two or more palaces with no major star at all. An **empty Life 
 
 ## Minor stars and transformations
 
-The fourteen major stars are only the start. Six lucky stars (Left and Right Assistant, Literary Glory and Literary Melody, Celestial Leader and Celestial Halberd), six malefic stars, dozens of minor ones, and the **Four Transformations** of your birth year stem (Prosperity, Power, Fame and Obstacle) change how each major star behaves; see [the Four Transformations](/blog/zi-wei-dou-shu-four-transformations/). The [12 palaces guide](/blog/zi-wei-dou-shu-palaces/) explains where all of them are read.
+The fourteen major stars are only the start. Six lucky stars (Left and Right Assistant, Literary Glory and Literary Melody, Celestial Leader and Celestial Halberd), six malefic stars, dozens of minor ones, and the **Four Transformations** of your birth year stem (Prosperity, Power, Fame and Obstacle) change how each major star behaves{{; see [the Four Transformations](/blog/zi-wei-dou-shu-four-transformations/)}}. The [12 palaces guide](/blog/zi-wei-dou-shu-palaces/) explains where all of them are read.
 
 ## Where to go next
 

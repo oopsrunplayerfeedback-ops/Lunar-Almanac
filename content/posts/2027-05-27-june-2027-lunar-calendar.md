@@ -31,7 +31,7 @@ The 4th lunar month is a long one, with 30 days. The 5th month, traditionally th
 
 **Grain in Ear** is the busiest farming term of the year in China: wheat is harvested and rice is planted at the same time. It ends the Snake month and starts the **Horse month (Bing Wu)** in BaZi. In the US and UK it happens on the evening of June 5, so a baby born that day can have a Snake or a Horse month pillar; see [the month pillar in BaZi](/blog/bazi-month-pillar/).
 
-The **summer solstice** is the longest day of the year in the Northern Hemisphere. See [Summer Solstice 2027](/blog/summer-solstice-2027/).
+The **summer solstice** is the longest day of the year in the Northern Hemisphere. {{See [Summer Solstice 2027](/blog/summer-solstice-2027/).}}
 
 ## Festivals and special days
 
@@ -70,7 +70,7 @@ All four phases are on the [moon calendar 2027](/moon-calendar/2027/), and what 
 | Travel | **3**, **8**, 20, 23, 29 |
 | Groundbreaking | **3**, 11, **23**, 29 |
 
-Bold days are rated "Very good". **June 23**, a Wednesday (lunar 5/19), is a Yellow Path day of the Bright Hall with the Balance officer, very good for weddings, moving and groundbreaking; it clashes with the Rabbit. **June 3** scores highly too, but it's an **Ox day**, which clashes with the Goat year: many almanacs call it a Year Breaker day (岁破日). The full tables with each day's clash are in [Lucky Days in June 2027](/blog/lucky-days-june-2027/).
+Bold days are rated "Very good". **June 23**, a Wednesday (lunar 5/19), is a Yellow Path day of the Bright Hall with the Balance officer, very good for weddings, moving and groundbreaking; it clashes with the Rabbit. **June 3** scores highly too, but it's an **Ox day**, which clashes with the Goat year: many almanacs call it a Year Breaker day (岁破日). {{The full tables with each day's clash are in [Lucky Days in June 2027](/blog/lucky-days-june-2027/).}}
 
 ## Days to approach with caution
 

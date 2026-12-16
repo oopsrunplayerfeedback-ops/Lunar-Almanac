@@ -36,7 +36,7 @@ Someone born on the 10th day of the 3rd lunar month celebrates on a different da
 
 Festivals move the same way. The Mid-Autumn Festival (the 15th day of the 8th month) falls on September 25 in 2026, September 15 in 2027 and October 3 in 2028.
 
-Families who keep a lunar birthday convert it every year like this; see [lunar birthday](/blog/lunar-birthday/) for how it works and why the date moves.
+Families who keep a lunar birthday convert it every year like this{{; see [lunar birthday](/blog/lunar-birthday/) for how it works and why the date moves}}.
 
 ## When the date does not exist
 
@@ -59,7 +59,7 @@ A good converter tells you which of the two happened instead of returning a wron
 
 A baby born on August 3, 2025 has a leap-month birthday. In 2026 there is no leap 6th month, so the family celebrates on the regular 10th day of the 6th month, July 23. The next leap month is the leap 5th month of 2028, and a leap 6th month won't come back for years, so most leap-month birthdays are kept in the regular month.
 
-The same goes for the "30th day" problem. The 12th lunar month of 2026 has only 29 days, so the lunar 30th of that month doesn't exist this year. A family that marks the 30th will use the 29th, February 5, 2027, which is also New Year's Eve. More on how leap months are added is in [what is a leap month](/blog/what-is-a-leap-month/).
+The same goes for the "30th day" problem. The 12th lunar month of 2026 has only 29 days, so the lunar 30th of that month doesn't exist this year. A family that marks the 30th will use the 29th, February 5, 2027, which is also New Year's Eve. {{More on how leap months are added is in [what is a leap month](/blog/what-is-a-leap-month/).}}
 
 ## Converting the other way
 

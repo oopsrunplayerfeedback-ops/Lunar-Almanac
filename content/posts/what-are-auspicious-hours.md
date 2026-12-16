@@ -30,7 +30,7 @@ Traditional timekeeping divides the day into twelve periods of two hours each. T
 | Dog | 7 – 9 pm |
 | Pig | 9 – 11 pm |
 
-Each double hour has its own animal, organ and traditional activity. Read [the 12 Chinese double hours](/blog/chinese-double-hours-shichen/) for the full guide.
+Each double hour has its own animal, organ and traditional activity. {{Read [the 12 Chinese double hours](/blog/chinese-double-hours-shichen/) for the full guide.}}
 
 ## Why six hours are lucky each day
 
@@ -71,4 +71,4 @@ The double hours follow local clock time wherever you are. If you live in London
 
 To see how lucky hours fit into the rest of the month, read our guide to the [December 2026 lunar calendar](/blog/december-2026-lunar-calendar/), and if the terms on a calendar page are new to you, start with [how to read a lunar calendar](/blog/how-to-read-a-lunar-calendar/).
 
-Our [Chinese calendar today](/) page shows the lucky hours under today's lunar date and highlights the hour you are in right now. Open any other date in the [monthly calendar](/chinese-calendar/) to see its hours, and use the [auspicious days finder](/auspicious-days/) when you need to choose the day first. Each hour also has a meaning in BaZi, where it forms the hour pillar: see, for example, [born in the Rooster hour](/blog/rooster-hour-bazi/), and why [daylight saving time](/blog/bazi-true-solar-time-daylight-saving/) can move a birth into a different hour.
+Our [Chinese calendar today](/) page shows the lucky hours under today's lunar date and highlights the hour you are in right now. Open any other date in the [monthly calendar](/chinese-calendar/) to see its hours, and use the [auspicious days finder](/auspicious-days/) when you need to choose the day first. Each hour also has a meaning in BaZi, where it forms the hour pillar{{: see, for example, [born in the Rooster hour](/blog/rooster-hour-bazi/), and why [daylight saving time](/blog/bazi-true-solar-time-daylight-saving/) can move a birth into a different hour}}.

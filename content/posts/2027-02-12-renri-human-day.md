@@ -65,7 +65,7 @@ That makes Renri one of the better choices for reopening a shop after the holida
 
 ## Turning a year older: lunar age
 
-Renri's "everyone has a birthday" idea fits the traditional Chinese way of counting age, in which everyone gains a year together at New Year rather than on their own birthday. A baby born on New Year's Eve is two "years" old the next morning. Our guide [What Is My Lunar Age?](/blog/what-is-my-lunar-age/) explains the system, and the [lunar age calculator](/lunar-age-calculator/) works it out for you. To celebrate your own birthday the traditional way, see [How to Find Your Lunar Birthday](/blog/lunar-birthday/).
+Renri's "everyone has a birthday" idea fits the traditional Chinese way of counting age, in which everyone gains a year together at New Year rather than on their own birthday. A baby born on New Year's Eve is two "years" old the next morning. Our guide [What Is My Lunar Age?](/blog/what-is-my-lunar-age/) explains the system, and the [lunar age calculator](/lunar-age-calculator/) works it out for you. {{To celebrate your own birthday the traditional way, see [How to Find Your Lunar Birthday](/blog/lunar-birthday/).}}
 
 ## Where to go next
 

@@ -102,11 +102,11 @@ Four signs are said to conflict with the year's Tai Sui: the **Goat, Ox, Dog and
 - **Gift wrap** in red, gold or orange. Avoid white or black wrapping and plain, dark paper.
 - **Fruit baskets** with oranges and tangerines in pairs or eights.
 
-For envelope amounts and etiquette, see [Red envelope etiquette](/blog/red-envelope-etiquette/), and for the festival menu, [lucky foods for Chinese New Year](/blog/chinese-new-year-lucky-foods/).
+{{For envelope amounts and etiquette, see [Red envelope etiquette](/blog/red-envelope-etiquette/), and for the festival menu, [lucky foods for Chinese New Year](/blog/chinese-new-year-lucky-foods/).}}
 
 For gift ideas to avoid, see the gift table in [Chinese New Year taboos](/blog/chinese-new-year-taboos/).
 
-Chinese astrologers usually go one step further and pick colors from the BaZi chart; see [five elements colors by Day Master](/blog/five-elements-colors/).
+Chinese astrologers usually go one step further and pick colors from the BaZi chart{{; see [five elements colors by Day Master](/blog/five-elements-colors/)}}.
 
 ## A balanced approach
 

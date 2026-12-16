@@ -22,7 +22,7 @@ draft: false
 
 Korea celebrates a day later in 2027 because the new moon falls just before midnight China time, which is already the next day in Korea's time zone. We explained how this happens in [Chinese and Korean lunar calendars](/blog/chinese-and-korean-lunar-calendars/).
 
-The same day is Seollal in Korea and Tết in Vietnam this year, which is not always the case. See [Tết 2027](/blog/tet-2027/) and [Seollal 2027](/blog/seollal-2027/) for how each country celebrates, and [Lunar New Year or Chinese New Year?](/blog/lunar-new-year-vs-chinese-new-year/) for which name to use. New Year's Day also coincides with an [annular solar eclipse](/blog/annular-solar-eclipse-february-2027/) visible from South America and West Africa.
+The same day is Seollal in Korea and Tết in Vietnam this year, which is not always the case. {{See [Tết 2027](/blog/tet-2027/) and [Seollal 2027](/blog/seollal-2027/) for how each country celebrates, and [Lunar New Year or Chinese New Year?](/blog/lunar-new-year-vs-chinese-new-year/) for which name to use.}} New Year's Day also coincides with an [annular solar eclipse](/blog/annular-solar-eclipse-february-2027/) visible from South America and West Africa.
 
 ## Why the date changes every year
 
@@ -55,7 +55,7 @@ These are folk customs, and many families keep only a few for fun. For the full 
 - **Yángnián dàjí (羊年大吉):** Great luck in the Year of the Goat.
 - **Sān yáng kāi tài (三阳开泰):** "Three yangs bring prosperity", a classic Goat-year pun on *yáng* (goat) and *yáng* (yang energy).
 
-Need the right words? Our guide to [Lunar New Year greetings](/blog/lunar-new-year-greetings/) has Mandarin, Cantonese, Korean and Vietnamese phrases with pronunciation.
+{{Need the right words? Our guide to [Lunar New Year greetings](/blog/lunar-new-year-greetings/) has Mandarin, Cantonese, Korean and Vietnamese phrases with pronunciation.}}
 
 ## The 15 days of the festival in 2027
 
@@ -78,6 +78,6 @@ Goat, Ox, Dog and Rat are the signs said to be in conflict with the 2027 Tai Sui
 
 See the live countdown, Tai Sui signs and festival dates on [Chinese New Year 2027](/chinese-new-year/2027/), or compare other years on the [Chinese New Year dates](/chinese-new-year/) page.
 
-Already thinking ahead? The next New Year is on January 26: see [Chinese New Year 2028](/blog/chinese-new-year-2028/), the Year of the Earth Monkey.
+Already thinking ahead? The next New Year is on January 26{{: see [Chinese New Year 2028](/blog/chinese-new-year-2028/), the Year of the Earth Monkey}}.
 
 Related reading: [February 2027 lunar calendar](/blog/february-2027-lunar-calendar/).

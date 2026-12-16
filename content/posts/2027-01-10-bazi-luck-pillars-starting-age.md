@@ -91,7 +91,7 @@ If two tools give you starting ages a year apart, one of these is usually the re
 - **Time zone and exact term times.** A calculator that compares your local birth time with solar-term times in a different time zone counts the wrong number of hours.
 - **A missing birth time.** Without the hour, a tool can only count whole days, which can shift the result by up to 4 months.
 
-We cover the wider list in [Why do BaZi calculators give different results?](/blog/why-bazi-calculators-differ/).
+{{We cover the wider list in [Why do BaZi calculators give different results?](/blog/why-bazi-calculators-differ/).}}
 
 ## The changeover year
 

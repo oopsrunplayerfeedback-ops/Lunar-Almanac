@@ -71,12 +71,12 @@ The name *nónglì* is itself a clue: a calendar that farmers relied on had to t
 - **Vietnamese and Korean lunar calendars** use the same rules but calculate the new moon for their own time zones, so dates can differ by a day. See [Chinese and Korean lunar calendars](/blog/chinese-and-korean-lunar-calendars/).
 - **The Hebrew calendar** is also lunisolar, but follows a fixed 19-year cycle of leap months instead of solar terms.
 
-Naming the holiday raises a similar question; see [Lunar New Year or Chinese New Year?](/blog/lunar-new-year-vs-chinese-new-year/). For Vietnam's version, see [Tết 2027](/blog/tet-2027/).
+{{Naming the holiday raises a similar question; see [Lunar New Year or Chinese New Year?](/blog/lunar-new-year-vs-chinese-new-year/).}} {{For Vietnam's version, see [Tết 2027](/blog/tet-2027/).}}
 
 ## See it for yourself
 
 Open the [Chinese calendar](/chinese-calendar/) to see today's lunar date, solar term and the day's stem and branch, or convert any date with the [lunar date converter](/lunar-date-converter/).
 
-For a real example of the calendar at work, see [Chinese New Year 2028](/blog/chinese-new-year-2028/), which falls early, on January 26, and has a leap month.
+{{For a real example of the calendar at work, see [Chinese New Year 2028](/blog/chinese-new-year-2028/), which falls early, on January 26, and has a leap month.}}
 
 Related reading: [How to convert a lunar date](/blog/how-to-convert-a-lunar-date/).

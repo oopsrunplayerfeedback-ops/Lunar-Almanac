@@ -24,7 +24,7 @@ The first lunar month has 30 days this time, so March 7 is its 30th day. The Kor
 
 ## Solar terms
 
-- **Awakening of Insects (惊蛰)** begins on **March 6, 2027 at 03:39** China time: March 5 at 2:39 PM Eastern and 7:39 PM in the UK. In BaZi, the month pillar changes from Ren Yin (Tiger) to **Gui Mao, the Rabbit month**. Our guide to [Awakening of Insects 2027](/blog/awakening-of-insects-2027/) covers the customs, including Hong Kong's "villain hitting".
+- **Awakening of Insects (惊蛰)** begins on **March 6, 2027 at 03:39** China time: March 5 at 2:39 PM Eastern and 7:39 PM in the UK. In BaZi, the month pillar changes from Ren Yin (Tiger) to **Gui Mao, the Rabbit month**. {{Our guide to [Awakening of Insects 2027](/blog/awakening-of-insects-2027/) covers the customs, including Hong Kong's "villain hitting".}}
 - **Vernal Equinox (春分)** begins on **March 21 at 04:25** China time, which is **March 20 at 4:25 PM Eastern Daylight Time** and 8:25 PM in the UK. Day and night are about equal, and the Sun enters Aries.
 
 Both terms have reference pages with the exact time for every year: [Awakening of Insects](/solar-terms/awakening-of-insects/) and [Vernal Equinox](/solar-terms/vernal-equinox/).
@@ -46,11 +46,11 @@ Both terms have reference pages with the exact time for every year: [Awakening o
 
 ### Dragon Head Raising Day: March 9
 
-The second day of the second month is when the Dragon "raises its head" from its winter sleep, bringing the spring rains. In northern China it's the traditional day for a **haircut**, a "dragon's head" cut for good luck, especially for children, since cutting hair in the first lunar month was long considered unlucky. Families eat "dragon" foods: noodles are "dragon whiskers", dumplings "dragon ears" and spring pancakes "dragon scales". In the almanac, March 9, 2027 is a Black Path day with the Success officer. More in [Dragon Head Raising Day 2027](/blog/dragon-head-raising-day-2027/).
+The second day of the second month is when the Dragon "raises its head" from its winter sleep, bringing the spring rains. In northern China it's the traditional day for a **haircut**, a "dragon's head" cut for good luck, especially for children, since cutting hair in the first lunar month was long considered unlucky. Families eat "dragon" foods: noodles are "dragon whiskers", dumplings "dragon ears" and spring pancakes "dragon scales". In the almanac, March 9, 2027 is a Black Path day with the Success officer. {{More in [Dragon Head Raising Day 2027](/blog/dragon-head-raising-day-2027/).}}
 
 ### Guanyin's birthday: March 26
 
-The 19th day of the second month is celebrated as the birthday of **Guanyin**, the bodhisattva of compassion, with temple visits and a vegetarian diet. Two more Guanyin days follow later in the year, on the 19th of the 6th and 9th months; see [Guanyin's birthday 2027](/blog/guanyin-birthday-2027/).
+The 19th day of the second month is celebrated as the birthday of **Guanyin**, the bodhisattva of compassion, with temple visits and a vegetarian diet. Two more Guanyin days follow later in the year, on the 19th of the 6th and 9th months{{; see [Guanyin's birthday 2027](/blog/guanyin-birthday-2027/)}}.
 
 ## The Worm Moon and the new moon
 
@@ -81,7 +81,7 @@ Bold days are rated "Very good". **March 17** (lunar 2/10) is the standout of th
 
 March is a good month for moving house, with five "Very good" days. It's a weaker month for travel, with no top-rated days.
 
-Our [Lucky Days in March 2027](/blog/lucky-days-march-2027/) has the full tables with each day's clash, and the monthly pages for [weddings](/lucky-days/wedding/2027-03/) and [moving house](/lucky-days/moving-house/2027-03/) show the lucky hours.
+{{Our [Lucky Days in March 2027](/blog/lucky-days-march-2027/) has the full tables with each day's clash, and the monthly pages for [weddings](/lucky-days/wedding/2027-03/) and [moving house](/lucky-days/moving-house/2027-03/) show the lucky hours.}}
 
 ## Days to approach with caution
 
@@ -90,7 +90,7 @@ Black Path days in March: **1, 4, 6, 8, 9, 11, 14, 15, 18, 20, 21, 23, 26, 27 an
 ## Looking ahead to April
 
 - **April 5:** Clear and Bright (Qingming) at 08:17 China time; the Dragon month begins. It's also the [Qingming Festival](/blog/qingming-festival-2027/), when families sweep their ancestors' graves.
-- **April 7:** the 3rd lunar month begins. Full details in our [April 2027 lunar calendar](/blog/april-2027-lunar-calendar/) and [lucky days in April 2027](/blog/lucky-days-april-2027/).
+- **April 7:** the 3rd lunar month begins. {{Full details in our [April 2027 lunar calendar](/blog/april-2027-lunar-calendar/) and [lucky days in April 2027](/blog/lucky-days-april-2027/).}}
 - **April 20:** Grain Rain at 15:17 China time, and the Pink Moon on the evening of April 20 in the Americas.
 
 See every day of the month on the [March 2027 calendar](/calendar/2027/03/), or look up any date in the [Chinese calendar](/chinese-calendar/).

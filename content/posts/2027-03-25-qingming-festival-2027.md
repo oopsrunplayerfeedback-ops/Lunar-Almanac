@@ -71,7 +71,7 @@ Its legend tells of **Jie Zitui (介子推)**, a loyal follower of the exiled Du
 
 ## Qingming and the almanac
 
-April 5, 2027 is a **Yellow Path day** of the Life Governor, with the officer **Open**, and it clashes with the Monkey. On paper it's a good day; the almanac even rates it "Good" for weddings and business openings. Even so, many families avoid weddings and parties in the days around Qingming, because it's a time of mourning and remembrance. If you're planning a celebration, early April's other good days, April 7 and 17, are on our [lucky days in April 2027](/blog/lucky-days-april-2027/) list.
+April 5, 2027 is a **Yellow Path day** of the Life Governor, with the officer **Open**, and it clashes with the Monkey. On paper it's a good day; the almanac even rates it "Good" for weddings and business openings. Even so, many families avoid weddings and parties in the days around Qingming, because it's a time of mourning and remembrance. If you're planning a celebration, early April's other good days are April 7 and 17{{; see our [lucky days in April 2027](/blog/lucky-days-april-2027/) list}}.
 
 In **BaZi**, Clear and Bright starts the **Dragon month (Jia Chen)**, so a birth on April 5 can have a Rabbit or a Dragon month pillar depending on the hour; see [the month pillar in BaZi](/blog/bazi-month-pillar/). The term's reference page has dates for every year: [Clear and Bright](/solar-terms/clear-and-bright/).
 

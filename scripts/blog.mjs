@@ -94,6 +94,47 @@ function realDateTime(v) {
 };
 
 /**
+ * Links to articles that are not published yet, so a live page never invites the reader to "see" an article
+ * that is not there. isLive(slug) says whether an article is published.
+ * - Text in {{double braces}} is shown only once every /blog/ article it links to is published.
+ *   "{{text||fallback}}" shows the fallback until then (for example a link to a tool page); without one, nothing.
+ * - A "Related reading:" line leaves out the articles that are not published yet, and disappears if none is left.
+ * Both come back by themselves in the first build after the article's publish time.
+ */
+export function liveText(md, isLive) {
+  const slugs = (t) => [...t.matchAll(/\]\(\/blog\/([a-z0-9-]+)\/?\)/g)].map((m) => m[1]);
+  const braces = (line) => line.replace(/(^| ?)\{\{(.*?)\}\}( ?)/g, (_, pre, inner, post) => {
+    const [text, fallback = ""] = inner.split("||"), shown = slugs(text).every(isLive) ? text : fallback;
+    return shown ? pre + shown + post : pre && post ? " " : ""; // hidden: keep one space between the sentences around it
+  });
+  const LINK = /\[[^\]]+\]\([^)\s]+\)/g;
+  const lines = md.split("\n").map((line) => {
+    if (/^\s*\|/.test(line) && line.includes("{{")) line = braces(line);
+    const rel = /^(Related reading:\s*)(.*?)\.?\s*$/.exec(line);
+    if (rel && rel[2].replace(LINK, "").replace(/,\s*and\s+|,\s*|\s+and\s+/g, "").trim() === "") {
+      const items = (rel[2].match(LINK) || []).filter((l) => slugs(l).every(isLive));
+      if (!items.length) return null;
+      return rel[1] + (items.length === 1 ? items[0] : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`) + ".";
+    }
+    // A list item that leads with a link to an article that is not live ("- [Title](/blog/…/): what it covers") goes.
+    const item = /^\s*(?:[-*]|\d+\.)\s+\[[^\]]+\]\(\/blog\/([a-z0-9-]+)\/?\)/.exec(line);
+    if (item && !isLive(item[1])) return null;
+    if (!line.includes("{{")) return line;
+    // Tidy what a removed sentence leaves behind: doubled spaces, a space before punctuation, an empty line or list item.
+    const t = braces(line).replace(/(\S) {2,}/g, "$1 ").replace(/ +([.,;:])/g, "$1").replace(/\s+$/, "");
+    return /^\s*(?:(?:[-*]|\d+\.)\s*)?$/.test(t) ? null : t;
+  });
+  // A heading left with nothing under it (only blank lines before the next heading of the same or higher level) goes too.
+  const kept = lines.filter((l) => l !== null), level = (l) => (/^(#{2,6}) /.exec(l) || [])[1]?.length || 0;
+  const out = kept.filter((l, i) => {
+    const h = level(l); if (!h) return true;
+    for (let j = i + 1; j < kept.length; j++) { if (!kept[j].trim()) continue; const n = level(kept[j]); return !n || n > h; }
+    return false;
+  });
+  return out.join("\n").replace(/\n{3,}/g, "\n\n");
+}
+
+/**
  * Load every post. Returns published posts (newest first), the number of drafts and scheduled posts,
  * warnings, and errors. A problem in a post that would be published is an error (the build stops),
  * so a broken page never goes live; a problem in a draft is only a warning.
@@ -123,6 +164,7 @@ export function loadPosts(root, now = new Date()) {
     if (data.tool && !(String(data.tool) in TOOL_PATHS)) problems.push(`tool "${data.tool}" is unknown (use one of: ${Object.keys(TOOL_PATHS).join(", ")})`);
     if (!body.trim()) problems.push("the article has no text");
     for (const m of body.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)) if (!/^https?:\/\//.test(m[1]) && !fs.existsSync(path.join(imgDir, m[1].replace(/^\/?(blog\/)?images\//, "")))) problems.push(`image "${m[1]}" in the text was not found in content/images/`);
+    body.split("\n").forEach((ln, n) => { if (/\{\{(?:(?!\}\}).)*\{\{/.test(ln) || ln.split("{{").length !== ln.split("}}").length) problems.push(`line ${n + 1} of the text: every "{{" needs a "}}" on the same line, and one may not sit inside another`); });
     if (slug && seen.has(slug)) problems.push(`slug "${slug}" is already used by ${seen.get(slug)}`);
     body.split("\n").forEach((ln, n) => { if (/^\s*\|.*\|/.test(ln) && !/\|\s*$/.test(ln)) res.warnings.push(`${rel}: table row on line ${n + 1} of the text does not end with "|" (it still works, but check the table).`); });
     if (title.length > 62) res.warnings.push(`${rel}: the title is ${title.length} characters; search results show about 60.`);

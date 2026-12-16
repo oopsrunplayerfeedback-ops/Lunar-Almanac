@@ -30,7 +30,7 @@ The Chinese zodiac is a repeating cycle of 12 years, and each year is linked to 
 
 Each year starts at Chinese New Year, not on January 1. The current Year of the Horse began on February 17, 2026 and ends on February 5, 2027. The Year of the Goat begins on February 6, 2027. If you were born in January or early February, check your exact year on our [Chinese zodiac page](/chinese-zodiac/).
 
-Each animal also cycles through the five elements, so the same sign returns with a new element every 12 years. See [Chinese zodiac elements by year](/blog/chinese-zodiac-elements-by-year/) for the full table. The eighth animal causes the most translation trouble: see [Goat, Sheep or Ram?](/blog/goat-sheep-or-ram/).
+Each animal also cycles through the five elements, so the same sign returns with a new element every 12 years. {{See [Chinese zodiac elements by year](/blog/chinese-zodiac-elements-by-year/) for the full table.}} {{The eighth animal causes the most translation trouble: see [Goat, Sheep or Ram?](/blog/goat-sheep-or-ram/).}}
 
 ## The legend of the Great Race
 
@@ -59,6 +59,6 @@ The branches are paired with ten heavenly stems, which carry the five elements. 
 
 ## Find your animal
 
-Enter your birth date in the [Chinese zodiac tool](/chinese-zodiac/) to see your animal, its element and its personality. Or jump straight to an animal, such as the [Horse](/chinese-zodiac/horse/) or the [Goat](/chinese-zodiac/goat/). To see how the animals compare with the Western signs, read [Chinese zodiac vs Western zodiac](/blog/chinese-zodiac-vs-western-zodiac/).
+Enter your birth date in the [Chinese zodiac tool](/chinese-zodiac/) to see your animal, its element and its personality. Or jump straight to an animal, such as the [Horse](/chinese-zodiac/horse/) or the [Goat](/chinese-zodiac/goat/). {{To see how the animals compare with the Western signs, read [Chinese zodiac vs Western zodiac](/blog/chinese-zodiac-vs-western-zodiac/).}}
 
-Your birth month and hour have animals too: see [your inner and secret animal](/blog/chinese-zodiac-secret-animal/).
+Your birth month and hour have animals too{{: see [your inner and secret animal](/blog/chinese-zodiac-secret-animal/)}}.

@@ -49,7 +49,7 @@ The countries share the date (usually), the twelve-animal zodiac and the core id
 
 ## What the zodiac animal is called
 
-China calls the 2027 animal 羊 (yáng), which covers both goats and sheep. English sources say Goat, Sheep or Ram; Korea says sheep, Vietnam says goat. It's the same sign. We sort out the names in [Goat, Sheep or Ram?](/blog/goat-sheep-or-ram/).
+China calls the 2027 animal 羊 (yáng), which covers both goats and sheep. English sources say Goat, Sheep or Ram; Korea says sheep, Vietnam says goat. It's the same sign. {{We sort out the names in [Goat, Sheep or Ram?](/blog/goat-sheep-or-ram/).}}
 
 ## A polite rule of thumb
 

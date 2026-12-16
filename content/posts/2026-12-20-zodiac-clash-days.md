@@ -79,7 +79,7 @@ Each animal's clash day comes around every 12 days. Here is when each sign meets
 | Dog | January 1, 13, 25 |
 | Pig | January 2, 14, 26 |
 
-Notice that the two strongest days of the month, **January 7 and 19**, both clash with the Dragon. People born in Dragon years (1976, 1988, 2000, from each year's Chinese New Year) should pick from the other good days. The month's full list of good days is in [lucky days in January 2027](/blog/lucky-days-january-2027/).
+Notice that the two strongest days of the month, **January 7 and 19**, both clash with the Dragon. People born in Dragon years (1976, 1988, 2000, from each year's Chinese New Year) should pick from the other good days. {{The month's full list of good days is in [lucky days in January 2027](/blog/lucky-days-january-2027/).}}
 
 ## Hours can clash too
 
@@ -101,4 +101,4 @@ If you have to use a day that clashes with you, some practitioners suggest at le
 
 The [auspicious days finder](/auspicious-days/) can do this automatically. Add a birth profile, tick **"Exclude zodiac clashes from recommendations"**, and clash days will be skipped in the best-day list and marked in the full calendar. Open the [December calendar](/calendar/2026/12/) and select a date to see its clash.
 
-Clashes are one of several branch relationships; the full set, from harmonies to punishments, is in [BaZi clashes and combinations](/blog/bazi-clashes-and-combinations/).
+Clashes are one of several branch relationships{{; the full set, from harmonies to punishments, is in [BaZi clashes and combinations](/blog/bazi-clashes-and-combinations/)}}.

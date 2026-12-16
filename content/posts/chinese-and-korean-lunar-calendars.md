@@ -32,7 +32,7 @@ If the new moon happens at 11:30 pm in Beijing, it is already 12:30 am the next 
 
 The 1985 case is the most striking. Vietnam celebrated Tet a whole month before China: a new moon that fell on different calendar days in UTC+7 and UTC+8 changed how the winter months of 1984–85 were numbered, so the New Year itself moved by a month.
 
-2027 is one of those rare years: see [Seollal 2027](/blog/seollal-2027/) for why Korea's New Year falls on February 7 while China's is on February 6.
+2027 is one of those rare years: Korea's New Year falls on February 7, while China's is on February 6{{; see [Seollal 2027](/blog/seollal-2027/) for why}}.
 
 ## Leap months can differ too
 
@@ -63,4 +63,4 @@ You can also convert dates in any of the three calendars with the [lunar date co
 
 **Why is Seollal on February 7, 2027?** The new moon that starts the year falls just before midnight on February 6 in China time (around 23:56), which is already after midnight on February 7 in Korea.
 
-**Does my Chinese zodiac animal change?** Only if you were born between two different New Year dates, as in early 1985 for Vietnam. Our guide to the [12 zodiac animals](/blog/chinese-zodiac-animals-in-order/) explains how the years are counted. For how both calendars combine the Moon and the Sun, see [Is the Chinese calendar lunar or lunisolar?](/blog/chinese-calendar-lunar-or-lunisolar/).
+**Does my Chinese zodiac animal change?** Only if you were born between two different New Year dates, as in early 1985 for Vietnam. Our guide to the [12 zodiac animals](/blog/chinese-zodiac-animals-in-order/) explains how the years are counted. {{For how both calendars combine the Moon and the Sun, see [Is the Chinese calendar lunar or lunisolar?](/blog/chinese-calendar-lunar-or-lunisolar/).}}

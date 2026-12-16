@@ -176,7 +176,7 @@ So the Goat is always an Earth animal, but a person born in 2027 is a *Fire* Goa
 
 ## A third element: Na Yin
 
-Old almanacs add yet another element to each of the sixty years, the **Na Yin** or "sound" element, with poetic names. 2027 is "Water of the Milky Way", 1990 is "Earth by the Roadside", 1984 is "Gold in the Sea". It doesn't follow the last-digit rule, and it's used mostly in traditional compatibility readings. We explain it in [Na Yin: The Sound Element of Your Birth Year](/blog/na-yin-elements/).
+Old almanacs add yet another element to each of the sixty years, the **Na Yin** or "sound" element, with poetic names. 2027 is "Water of the Milky Way", 1990 is "Earth by the Roadside", 1984 is "Gold in the Sea". It doesn't follow the last-digit rule, and it's used mostly in traditional compatibility readings. {{We explain it in [Na Yin: The Sound Element of Your Birth Year](/blog/na-yin-elements/).}}
 
 ## And your BaZi elements
 
