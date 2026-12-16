@@ -43,7 +43,7 @@ Many practitioners weigh them roughly in that order, for example as 60%, 30% and
 The table isn't random. It follows the seasons:
 
 - **The four "pure" branches**, Zi, Mao, Wu (mostly) and You, sit at the peaks of winter, spring, summer and autumn. They hold almost only their own element.
-- **The four "growth" branches**, Yin, Si, Shen and Hai, open each season. Each holds its season's element plus the element that's being born: the Tiger holds Bing Fire because Fire is "born" in spring, and the Pig holds Jia Wood because Wood is born in winter. These four are also the Travelling Horse branches.
+- **The four "growth" branches**, Yin, Si, Shen and Hai, open each season. Each holds its season's element plus the element that's being born: the Tiger holds Bing Fire because Fire is "born" in spring, and the Pig holds Jia Wood because Wood is born in winter. These four are also the [Travelling Horse](/blog/travelling-horse-star-bazi/) branches.
 - **The four "storage" branches**, Chen, Wei, Xu and Chou, close each season. Each is Earth on the outside and stores the season's leftovers: Chen (late spring) stores Water and Wood, Wei (late summer) stores Wood and Fire, Xu (late autumn) stores Fire and Metal, Chou (late winter) stores Metal and Water.
 
 That's why the Earth branches are often called "storehouses" or "tombs" (库), and why a clash between two of them, such as the Ox and the Goat, is said to "open" the stored elements.

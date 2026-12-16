@@ -70,3 +70,5 @@ The days to avoid for weddings this month include January 2, 4, 9, 10, 15, 16, 2
 4. If your favorite date isn't on the list, choose a lucky hour on that day instead.
 
 See all January options at once on [lucky wedding days in January 2027](/lucky-days/wedding/2027-01/).
+
+If you follow Zi Wei Dou Shu, the [Spouse Palace](/blog/zi-wei-dou-shu-spouse-palace/) is the part of the chart read for marriage timing. For dates later in spring, see [lucky days in May 2027](/blog/lucky-days-may-2027/).

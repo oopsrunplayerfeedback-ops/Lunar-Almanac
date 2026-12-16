@@ -75,3 +75,4 @@ Open the [day page for February 10, 2027](/calendar/2027/02/10/) for the pillars
 - [Red envelope etiquette](/blog/red-envelope-etiquette/): the other kind of New Year money
 - [Chinese lucky numbers](/blog/chinese-lucky-numbers/): why 8 is good for business
 - [Chinese New Year 2027 dates](/chinese-new-year/2027/)
+- [The Wealth Palace in Zi Wei Dou Shu](/blog/zi-wei-dou-shu-wealth-palace/)

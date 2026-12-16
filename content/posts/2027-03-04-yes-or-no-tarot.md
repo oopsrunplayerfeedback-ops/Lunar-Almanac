@@ -84,3 +84,4 @@ Use our [free tarot reading](/tarot/) with a one-card or three-card spread, then
 - [All 78 tarot card meanings](/tarot/cards/)
 - [Love tarot spreads](/blog/love-tarot-spreads/)
 - [I Ching changing lines](/blog/i-ching-changing-lines/)
+- [Three-card tarot spread](/blog/three-card-tarot-spread/)

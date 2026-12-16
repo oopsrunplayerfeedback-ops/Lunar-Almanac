@@ -75,3 +75,5 @@ Your name gives a second key number; see [how to calculate your Expression numbe
 ## Calculate yours
 
 Enter your birth date, and optionally your full name, in the [numerology calculator](/numerology/). It shows your Life Path, Birthday and Attitude numbers. Add your name and you also get Expression and Soul Urge. Read more about each number, for example [Life Path 1](/numerology/number-1/) or [master number 11](/numerology/number-11/).
+
+Your birth date gives three more numbers: the [Birthday number](/blog/birthday-number/), the [Personal Year number](/blog/personal-year-number/) for the year ahead, and any [karmic debt numbers](/blog/karmic-debt-numbers/).

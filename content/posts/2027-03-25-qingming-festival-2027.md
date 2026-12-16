@@ -81,3 +81,4 @@ In **BaZi**, Clear and Bright starts the **Dragon month (Jia Chen)**, so a birth
 - [The 24 solar terms](/blog/the-24-solar-terms/)
 - [Chinese calendar for April 5, 2027](/calendar/2027/04/05/)
 - [Ghost Festival](/festivals/ghost-festival/), the other great festival for ancestors
+- [Shangsi Festival 2027](/blog/shangsi-festival-2027/)

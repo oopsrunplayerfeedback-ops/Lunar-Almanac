@@ -90,3 +90,4 @@ To see what this means for you, find these four stars in your own chart and note
 - [The 14 major stars](/blog/zi-wei-dou-shu-14-major-stars/)
 - [The 12 palaces](/blog/zi-wei-dou-shu-palaces/)
 - [Zi Wei Dou Shu stars and palaces guide](/zi-wei-dou-shu/guide/)
+- [The Career Palace](/blog/zi-wei-dou-shu-career-palace/)

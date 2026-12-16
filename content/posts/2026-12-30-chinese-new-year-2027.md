@@ -77,3 +77,5 @@ Goat, Ox, Dog and Rat are the signs said to be in conflict with the 2027 Tai Sui
 ## Count down with us
 
 See the live countdown, Tai Sui signs and festival dates on [Chinese New Year 2027](/chinese-new-year/2027/), or compare other years on the [Chinese New Year dates](/chinese-new-year/) page.
+
+Already thinking ahead? The next New Year is on January 26: see [Chinese New Year 2028](/blog/chinese-new-year-2028/), the Year of the Earth Monkey.

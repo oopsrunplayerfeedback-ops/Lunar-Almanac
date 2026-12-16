@@ -80,3 +80,5 @@ Pull one card a day from our [free tarot reading](/tarot/) and note which Major 
 - [Yes or no tarot](/blog/yes-or-no-tarot/)
 - [Love tarot spreads](/blog/love-tarot-spreads/)
 - [Tarot cards and zodiac signs](/blog/tarot-cards-zodiac-signs/)
+- [Minor Arcana meanings](/blog/minor-arcana-meanings/)
+- [Celtic Cross tarot spread](/blog/celtic-cross-tarot-spread/)

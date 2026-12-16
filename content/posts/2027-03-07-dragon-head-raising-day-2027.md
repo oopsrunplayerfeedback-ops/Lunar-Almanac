@@ -74,3 +74,4 @@ It's not a Yellow Path day, so the almanac wouldn't pick it for a wedding or an 
 - [Chinese calendar today](/)
 - [All Chinese festivals](/festivals/)
 - [The 28 lunar mansions](/blog/the-28-lunar-mansions/)
+- [Shangsi Festival 2027 (the Double Third)](/blog/shangsi-festival-2027/)

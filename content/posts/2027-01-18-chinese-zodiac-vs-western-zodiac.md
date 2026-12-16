@@ -91,3 +91,5 @@ Popular astrology sometimes pairs the two into 144 combinations, such as a "Leo 
 Neither is a science, and neither has shown predictive power in controlled studies. They are two cultural traditions, each with its own logic and history. Many people enjoy both: the Chinese animal as a link to family and festivals, and the Western sign for everyday horoscopes.
 
 Find your animal on the [Chinese zodiac](/chinese-zodiac/) page, and see your Western chart with the [birth chart](/birth-chart/) tool.
+
+Both traditions also read the body: see [Chinese face reading](/blog/chinese-face-reading/) and the Western [palm reading lines](/blog/palm-reading-lines/).

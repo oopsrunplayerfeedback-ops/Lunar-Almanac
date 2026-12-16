@@ -73,3 +73,5 @@ In the UK, most house sales complete on a Friday, and in many places Friday is t
 ## Find a day that suits you
 
 Open the [auspicious days finder](/auspicious-days/), choose "Moving house", enter your start date and birth year, and tick the option to exclude zodiac clashes. You'll get a list made for you, with each day's lucky hours.
+
+For May, see [lucky days in May 2027](/blog/lucky-days-may-2027/): May 15 and 16 make a good moving weekend.

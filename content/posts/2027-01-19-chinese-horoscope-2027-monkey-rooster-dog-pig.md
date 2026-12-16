@@ -106,3 +106,5 @@ The month dates for every sign:
 ## Beyond your year sign
 
 A year-sign outlook is shared by everyone born in the same twelve-year slot, so it can only go so far. Your full chart adds your month, day and hour, and those often matter more. Cast yours with the [BaZi calculator](/bazi/), or see the profiles for the [Monkey](/chinese-zodiac/monkey/), [Rooster](/chinese-zodiac/rooster/), [Dog](/chinese-zodiac/dog/) and [Pig](/chinese-zodiac/pig/).
+
+To see all twelve signs ranked in one list, read [luckiest zodiac signs in 2027](/blog/luckiest-zodiac-signs-2027/). Your month and hour animals are explained in [your inner and secret animal](/blog/chinese-zodiac-secret-animal/).

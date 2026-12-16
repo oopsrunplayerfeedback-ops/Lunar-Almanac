@@ -88,3 +88,5 @@ The Dragon Boat Festival was inscribed on UNESCO's list of the intangible cultur
 ## Plan the day
 
 See the lunar dates and lucky days of the month on the [June 2027 calendar](/calendar/2027/06/), or look up any day in the [Chinese calendar](/chinese-calendar/). The full moon closest to the festival is on June 19, 2027: see the [2027 moon calendar](/moon-calendar/2027/).
+
+The month before the festival is covered in the [May 2027 lunar calendar](/blog/may-2027-lunar-calendar/).

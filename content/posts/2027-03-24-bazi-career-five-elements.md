@@ -76,3 +76,4 @@ A BaZi career reading is best used to understand your strengths and the conditio
 - [The ten Day Masters](/bazi/day-master/)
 - [The five elements](/blog/five-elements-chinese-astrology/)
 - [The Ten Gods reference pages](/bazi/ten-gods/)
+- [The Career Palace in Zi Wei Dou Shu](/blog/zi-wei-dou-shu-career-palace/)
