@@ -104,3 +104,5 @@ For this year's clock changes, see [daylight saving time 2027](/blog/daylight-sa
 ## How to use this with our calculator
 
 Our [BaZi calculator](/bazi/) reads the hour and day pillars from the **clock time you enter** and works out the time zone, including historical daylight saving time, from the birth place. It doesn't apply true solar time automatically. To use a corrected time, work it out with the three steps above and enter that as the birth time. The year and month pillars depend on the solar terms, and a shift of an hour or so only matters for a birth on the day of a term. For the basics of the chart, read [What is BaZi?](/blog/what-is-bazi/).
+
+Related reading: [The hour pillar in BaZi](/blog/bazi-hour-pillar/).

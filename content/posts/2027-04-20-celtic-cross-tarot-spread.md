@@ -86,3 +86,4 @@ Our [free tarot reading](/tarot/) offers one-card, three-card and five-card spre
 - [Tarot birth card](/blog/tarot-birth-card/)
 - [Tarot cards and zodiac signs](/blog/tarot-cards-zodiac-signs/)
 - [Free tarot reading](/tarot/)
+- [Tarot timing](/blog/tarot-timing/)

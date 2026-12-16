@@ -78,3 +78,4 @@ A reversed Major Arcana card usually means its life lesson is still in progress.
 - [Tarot cards and zodiac signs](/blog/tarot-cards-zodiac-signs/)
 - [Love tarot spreads](/blog/love-tarot-spreads/)
 - [Minor Arcana meanings](/blog/minor-arcana-meanings/)
+- [Tarot card combinations](/blog/tarot-card-combinations/)

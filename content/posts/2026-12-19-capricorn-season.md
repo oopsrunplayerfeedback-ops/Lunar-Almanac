@@ -60,3 +60,5 @@ After Aquarius comes [Pisces season 2027](/blog/pisces-season-2027/), from Febru
 ## Beyond your Sun sign
 
 Your Sun sign is only one part of your chart. Your **Moon sign** describes your emotional side, and your **rising sign** shapes how others see you, and both change much faster than the Sun. Enter your birth date, time and place in our [birth chart calculator](/birth-chart/) to see all three, plus your houses and major aspects. For the full Capricorn profile, see the [Capricorn page](/zodiac-signs/capricorn/).
+
+Related reading: [Your rising sign](/blog/rising-sign-meaning/).

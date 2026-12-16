@@ -154,3 +154,4 @@ The best way to learn the Minor Arcana is to draw them. Start with one card a da
 - [Love tarot spreads](/blog/love-tarot-spreads/)
 - [Tarot birth card](/blog/tarot-birth-card/)
 - [Free tarot reading](/tarot/)
+- [Tarot court cards](/blog/tarot-court-cards/)

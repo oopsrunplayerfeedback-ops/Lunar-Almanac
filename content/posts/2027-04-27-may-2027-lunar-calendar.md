@@ -48,14 +48,14 @@ The 3rd lunar month is a short one this year, with 29 days. The 4th month ends o
 | Fri, May 21 | 4/16 | Grain Buds; the Sun enters Gemini |
 | Mon, May 31 | 4/26 | Memorial Day (US); UK spring bank holiday |
 
-**The Buddha's birthday** is celebrated on the 8th day of the 4th lunar month across China, Taiwan and Korea, and it's a public holiday in Hong Kong, Macau and South Korea. Temples hold the ceremony of **bathing the Buddha** (浴佛), pouring scented water over a small statue of the infant Buddha, and many people eat vegetarian food for the day. Some countries celebrate **Vesak** on the full moon instead: in Vietnam, that's May 20 (4/15). Hong Kong's **Cheung Chau Bun Festival**, with its towers of buns and floating children's parade, falls on the same day as the Buddha's birthday.
+**The Buddha's birthday** is celebrated on the 8th day of the 4th lunar month across China, Taiwan and Korea, and it's a public holiday in Hong Kong, Macau and South Korea. Temples hold the ceremony of **bathing the Buddha** (浴佛), pouring scented water over a small statue of the infant Buddha, and many people eat vegetarian food for the day; see [Buddha's Birthday 2027](/blog/buddha-birthday-2027/). Some countries celebrate **Vesak** on the full moon instead: in Vietnam, that's May 20 (4/15). Hong Kong's **Cheung Chau Bun Festival**, with its towers of buns and floating children's parade, falls on the same day as the Buddha's birthday.
 
 ## New moon and full moon
 
 - **New moon:** May 6 at 6:59 AM EDT (11:59 AM BST), 15°42′ Taurus. In China it's 18:59, the 1st of the 4th lunar month.
-- **Full moon, the Flower Moon:** **Thursday, May 20, at 7:00 AM EDT** (12:00 PM BST; 19:00 in China, on the 15th of the 4th month). It's a distant full moon, about 394,000 km away, though July's Buck Moon will be farther still. Look for it rising on the evening of May 19 or May 20.
+- **Full moon, the Flower Moon:** **Thursday, May 20, at 7:00 AM EDT** (12:00 PM BST; 19:00 in China, on the 15th of the 4th month). It's a distant full moon, about 394,000 km away, though July's Buck Moon will be farther still. Look for it rising on the evening of May 19 or May 20; moonrise times are in [Flower Moon 2027](/blog/flower-moon-2027/).
 
-See every phase on the [moon calendar 2027](/moon-calendar/2027/), and the year's full moons in the [full moon calendar 2027](/blog/full-moon-calendar-2027/).
+See every new and full moon on the [moon calendar 2027](/moon-calendar/2027/), and the year's full moons in the [full moon calendar 2027](/blog/full-moon-calendar-2027/).
 
 ## Yellow Path days in May 2027
 
@@ -96,6 +96,8 @@ May 10 and 22 are **Ox days**, which clash with the year's Goat. Many almanacs c
 - **June 9:** the [Dragon Boat Festival](/blog/dragon-boat-festival-2027/) (5th day of the 5th lunar month).
 - **June 10:** [Mercury retrograde](/blog/mercury-retrograde-2027/) begins, until July 4.
 - **June 18:** the Strawberry Moon (8:45 PM EDT).
-- **June 21:** the summer solstice.
+- **June 21:** the [summer solstice](/blog/summer-solstice-2027/).
 
 See every day of the month on the [May 2027 calendar](/calendar/2027/05/), or look up any date in the [Chinese calendar](/chinese-calendar/).
+
+Related reading: [June 2027 lunar calendar](/blog/june-2027-lunar-calendar/).

@@ -101,3 +101,4 @@ Tarot works best as a mirror: a way to look at your situation from a new angle a
 - [Reversed tarot cards](/blog/reversed-tarot-cards/): how to read upside-down cards
 - [The 22 Major Arcana](/blog/major-arcana-meanings/)
 - [Celtic Cross tarot spread](/blog/celtic-cross-tarot-spread/)
+- [Tarot court cards](/blog/tarot-court-cards/)

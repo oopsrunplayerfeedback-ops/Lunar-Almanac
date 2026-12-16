@@ -92,3 +92,5 @@ Repeating numbers such as 111 or 888 are also popular as "angel numbers" in West
 ## A sensible approach
 
 Number customs are a form of courtesy as much as belief. When you give a gift, set a price or pick a date for Chinese friends, family or customers, avoiding 4 and favoring 8 is an easy way to show respect. Beyond that, enjoy the wordplay: it's one of the most playful parts of Chinese culture.
+
+Related reading: [House number numerology](/blog/house-number-numerology/).

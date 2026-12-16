@@ -52,3 +52,5 @@ See every detail on the [December 22, 2026 calendar page](/calendar/2026/12/22/)
 You don't need to live in Asia to mark Dongzhi. Cook a pot of tangyuan or dumplings, call your family, and light a candle for the returning sun. The [Chinese calendar](/chinese-calendar/) will show you the next festival: Laba, on January 15, 2027.
 
 Dongzhi falls on the [Winter Solstice solar term](/solar-terms/winter-solstice/): its page lists the exact time of the solstice every year to 2035.
+
+Related reading: [Summer Solstice 2027](/blog/summer-solstice-2027/).

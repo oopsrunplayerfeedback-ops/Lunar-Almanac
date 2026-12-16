@@ -79,3 +79,4 @@ March 21, 2027 is a **Black Path day** (Black Tortoise) with the officer Success
 - [The 24 solar terms](/blog/the-24-solar-terms/)
 - [March 2027 lunar calendar](/blog/march-2027-lunar-calendar/)
 - [Moon calendar 2027](/moon-calendar/2027/)
+- [Summer Solstice 2027](/blog/summer-solstice-2027/)

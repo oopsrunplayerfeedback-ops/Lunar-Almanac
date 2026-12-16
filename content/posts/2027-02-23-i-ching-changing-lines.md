@@ -89,3 +89,4 @@ That's the general method: the primary hexagram describes the situation, the lin
 - [I Ching love reading](/blog/i-ching-love-reading/)
 - [Plum Blossom I Ching](/blog/plum-blossom-i-ching/)
 - [All 64 hexagrams in one list](/blog/i-ching-64-hexagrams/)
+- [Using the I Ching for decisions](/blog/i-ching-for-decisions/)

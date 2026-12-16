@@ -101,3 +101,4 @@ Cast your chart in our [free Zi Wei Dou Shu calculator](/zi-wei-dou-shu/) and ta
 - [What is Zi Wei Dou Shu?](/blog/what-is-zi-wei-dou-shu/)
 - [Zi Wei stars and palaces guide](/zi-wei-dou-shu/guide/)
 - [The Ten Gods in BaZi](/blog/ten-gods-bazi/)
+- [The Travel Palace](/blog/zi-wei-dou-shu-travel-palace/)

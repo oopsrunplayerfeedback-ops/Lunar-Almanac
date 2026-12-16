@@ -100,3 +100,4 @@ Cast your chart in our [free Zi Wei Dou Shu calculator](/zi-wei-dou-shu/) and ta
 - [What is Zi Wei Dou Shu?](/blog/what-is-zi-wei-dou-shu/)
 - [Chinese zodiac compatibility chart](/blog/chinese-zodiac-compatibility-chart/)
 - [Love tarot spreads](/blog/love-tarot-spreads/)
+- [BaZi compatibility](/blog/bazi-compatibility/)

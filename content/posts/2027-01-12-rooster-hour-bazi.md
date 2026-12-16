@@ -97,3 +97,5 @@ Practitioners disagree on whether to correct for longitude and the equation of t
 ## Find your hour pillar
 
 Enter your birth date, time and place in the [BaZi calculator](/bazi/). It uses the clock time you enter for the day and hour pillars, so if you want to apply a correction for daylight saving or solar time, enter the corrected time. Then look at the hour pillar, its Ten God and how it sits with the other three pillars. BaZi is a cultural tradition, so use it for reflection rather than for decisions about health, money or the law.
+
+Related reading: [The hour pillar in BaZi](/blog/bazi-hour-pillar/).

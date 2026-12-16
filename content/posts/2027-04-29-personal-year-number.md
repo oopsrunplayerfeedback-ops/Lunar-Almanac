@@ -90,3 +90,5 @@ Enter your date of birth in our [free numerology calculator](/numerology/) to se
 - [Karmic debt numbers](/blog/karmic-debt-numbers/)
 - [Life Path number compatibility](/blog/life-path-number-compatibility/)
 - [Angel numbers](/blog/angel-numbers/)
+- [Maturity number](/blog/maturity-number/)
+- [Pinnacles and Challenges](/blog/numerology-pinnacles-and-challenges/)

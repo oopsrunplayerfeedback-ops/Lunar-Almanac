@@ -80,3 +80,4 @@ So the year carries Fire, Earth and Wood, but no Metal or Water at all. Someone 
 - [BaZi calculator](/bazi/): your chart with every hidden stem and its Ten God
 - [Heavenly stems and earthly branches](/blog/heavenly-stems-and-earthly-branches/): a beginner's guide
 - [The 60 pillars](/bazi/pillars/): each pillar with its hidden stems explained
+- [Kong Wang: the empty branches](/blog/bazi-kong-wang-emptiness/)

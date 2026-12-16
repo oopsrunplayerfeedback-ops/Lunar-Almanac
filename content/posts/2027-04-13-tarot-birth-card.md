@@ -80,3 +80,4 @@ Your birth card stays the same for life; a daily card changes. Our [free tarot r
 - [Yes or no tarot](/blog/yes-or-no-tarot/)
 - [Reversed tarot cards](/blog/reversed-tarot-cards/)
 - [Free tarot reading](/tarot/)
+- [Tarot timing](/blog/tarot-timing/)

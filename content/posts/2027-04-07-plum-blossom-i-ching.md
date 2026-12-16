@@ -109,3 +109,4 @@ Our [free I Ching reading](/i-ching/) has a **Plum Blossom (numbers)** mode: ent
 - [I Ching love reading](/blog/i-ching-love-reading/)
 - [Free I Ching reading](/i-ching/)
 - [The Chinese almanac (Tong Shu)](/blog/chinese-almanac-tong-shu/)
+- [Using the I Ching for decisions](/blog/i-ching-for-decisions/)

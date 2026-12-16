@@ -92,3 +92,4 @@ Zi Wei Dou Shu, the other great Chinese astrology system, has Peach Blossom star
 - [Chinese zodiac love compatibility](/chinese-zodiac-compatibility/)
 - [The Nobleman star (Heavenly Noble)](/blog/nobleman-star-bazi/)
 - [The Travelling Horse star](/blog/travelling-horse-star-bazi/)
+- [BaZi compatibility](/blog/bazi-compatibility/)

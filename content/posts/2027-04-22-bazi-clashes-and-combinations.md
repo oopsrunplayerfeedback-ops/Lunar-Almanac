@@ -134,3 +134,4 @@ Our [free BaZi calculator](/bazi/) shows your four pillars with hidden stems, Te
 - [Heavenly stems and earthly branches](/blog/heavenly-stems-and-earthly-branches/)
 - [Chinese zodiac compatibility chart](/blog/chinese-zodiac-compatibility-chart/)
 - [How to read a BaZi chart](/blog/how-to-read-a-bazi-chart/)
+- [Kong Wang: the empty branches](/blog/bazi-kong-wang-emptiness/)

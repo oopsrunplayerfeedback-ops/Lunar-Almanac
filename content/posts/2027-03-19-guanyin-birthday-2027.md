@@ -65,3 +65,4 @@ Because the festivals follow the lunar calendar, their Western dates change ever
 - [Jade Emperor's birthday 2027](/blog/jade-emperor-birthday-2027/)
 - [How to convert a lunar date](/blog/how-to-convert-a-lunar-date/)
 - [Mazu's birthday 2027](/blog/mazu-birthday-2027/)
+- [Buddha's Birthday 2027](/blog/buddha-birthday-2027/)

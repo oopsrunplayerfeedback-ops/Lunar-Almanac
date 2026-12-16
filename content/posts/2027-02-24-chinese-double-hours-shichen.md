@@ -85,3 +85,4 @@ Every day has six **auspicious** and six **inauspicious** double hours, dependin
 - [Lunar calendar today](/): today's lucky and unlucky hours
 - [Heavenly stems and earthly branches](/blog/heavenly-stems-and-earthly-branches/)
 - [Your secret animal (birth hour)](/blog/chinese-zodiac-secret-animal/)
+- [The hour pillar in BaZi](/blog/bazi-hour-pillar/)

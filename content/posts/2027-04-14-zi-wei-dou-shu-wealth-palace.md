@@ -98,3 +98,4 @@ Cast your chart in our [free Zi Wei Dou Shu calculator](/zi-wei-dou-shu/) and ta
 - [The 12 palaces](/blog/zi-wei-dou-shu-palaces/)
 - [Zi Wei Dou Shu vs BaZi](/blog/zi-wei-dou-shu-vs-bazi/)
 - [God of Wealth Day 2027](/blog/god-of-wealth-day-2027/)
+- [The Property Palace](/blog/zi-wei-dou-shu-property-palace/)
