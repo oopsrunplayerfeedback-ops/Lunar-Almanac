@@ -47,7 +47,7 @@ The second tier of difficult pairs are the **harms**, such as Rat and Goat or Ti
 
 ## A few surprises in the chart
 
-**Snake and Monkey are secret friends but score only 52.** The pair also forms a punishment and a destruction, so the friendly bond is cancelled out by friction. It's a good example of why one rule alone doesn't decide compatibility.
+**Snake and Monkey are secret friends but score only 52.** The pair also forms a punishment and a destruction, so the friendly bond is canceled out by friction. It's a good example of why one rule alone doesn't decide compatibility.
 
 **Tiger and Pig are secret friends with a twist.** They score a high 83 rather than 93, because the same pair is also a "destruction" in the old texts. Warm, but with the odd fierce argument.
 

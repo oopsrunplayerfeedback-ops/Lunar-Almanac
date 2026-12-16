@@ -76,7 +76,7 @@ Wednesday, January 6, 2027 is rated "Very good" for every activity above. It is 
 
 ## Days to approach with caution
 
-Black Path days with weak officers include **January 2, 4, 9, 10, 15, 16, 21, 28, 29 and 30**. Most almanacs would not choose them for weddings or other major events. If you must act on one of them, start during a lucky hour. Each daily page lists six of them.
+The lowest-scoring days of the month for a wedding are **January 2, 4, 9, 10, 15, 16, 21, 28, 29 and 30**, and most of them score poorly for other big events too. All but one are Black Path days; the exception, January 29, is a Yellow Path day pulled down by the Danger officer and a San Niang Sha date. Most almanacs would not choose any of them for weddings or other major events. If you must act on one of them, start during a lucky hour. Each daily page lists six of them.
 
 ## Get a personal list
 

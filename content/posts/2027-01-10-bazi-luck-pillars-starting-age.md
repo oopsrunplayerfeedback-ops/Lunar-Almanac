@@ -1,5 +1,5 @@
 ---
-title: "BaZi Luck Pillars (Da Yun): How to Calculate the Starting Age"
+title: "BaZi Luck Pillars (Da Yun): Calculating the Starting Age"
 slug: "bazi-luck-pillars-starting-age"
 publishedAt: "2027-01-10T09:00:00+09:00"
 description: "When do your BaZi luck pillars (Da Yun) begin? The direction rule, counting days to the solar term, the 3-days-per-year rule and a worked example."

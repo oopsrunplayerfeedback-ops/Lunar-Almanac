@@ -4,7 +4,7 @@ slug: "year-of-the-fire-goat-2027"
 publishedAt: "2026-12-09T09:00:00+09:00"
 description: "2027 is the Year of the Fire Goat (Ding Wei), from February 6, 2027 to January 25, 2028. Dates, Goat years, personality and what the year favors."
 image: "year-of-the-fire-goat-2027.jpg"
-imageAlt: "A stylised goat under a full moon with fire-red stars"
+imageAlt: "A stylized goat under a full moon with fire-red stars"
 tool: "chinese-new-year"
 draft: false
 ---
