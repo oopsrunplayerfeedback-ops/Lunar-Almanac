@@ -17,7 +17,7 @@ This guide lists the ten common causes, shows how to spot each one, and explains
 
 BaZi starts the year at **Start of Spring (立春)**, around February 4, not at Chinese New Year. Some simple tools, and many zodiac apps, change the year at Chinese New Year instead. For births between late January and mid-February, the two methods can give different year pillars.
 
-In 2027, Start of Spring is on **February 4 at 09:47 China time**, while Chinese New Year is on February 6. A baby born on February 5, 2027 is a Horse by the everyday zodiac but has a Ding Wei (Goat) year pillar in BaZi. See [When does the Year of the Horse end?](/blog/when-does-the-year-of-the-horse-end/) for details.
+In 2027, Start of Spring is on **February 4 at 09:46 China time**, while Chinese New Year is on February 6. A baby born on February 5, 2027 is a Horse by the everyday zodiac but has a Ding Wei (Goat) year pillar in BaZi. See [When does the Year of the Horse end?](/blog/when-does-the-year-of-the-horse-end/) for details.
 
 ## 2. The month follows the lunar month instead of the solar terms
 

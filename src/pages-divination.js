@@ -1,5 +1,5 @@
 import * as IC from "@nhatnguyet/iching";
-import * as AL from "@nhatnguyet/am-lich";
+import * as AL from "./al.js";
 import * as TV from "@nhatnguyet/tu-vi";
 import * as NS from "@nhatnguyet/than-so-hoc";
 import * as AE from "astronomy-engine";
@@ -47,7 +47,7 @@ function castResult(cast) {
 export function pageIChing() {
   const html = `<h1>I Ching reading</h1>
     <p class="muted">Calm your mind and hold a clear question. Each toss of three coins makes one line, from the bottom up.</p>
-    <div class="tabs" id="ic-tabs" role="tablist"><button data-t="coins" class="on">Toss coins</button><button data-t="num">Plum Blossom (numbers)</button><button data-t="list">All 64</button><button data-t="day">Hexagram of the day</button></div>
+    <div class="tabs" id="ic-tabs" role="tablist" aria-label="I Ching methods"><button type="button" role="tab" aria-selected="true" data-t="coins" class="on">Toss coins</button><button type="button" role="tab" aria-selected="false" data-t="num">Plum Blossom (numbers)</button><button type="button" role="tab" aria-selected="false" data-t="list">All 64</button><button type="button" role="tab" aria-selected="false" data-t="day">Hexagram of the day</button></div>
     <div id="ic-pane"></div><div id="ic-out" aria-live="polite"></div>`;
   return { html, mount(root) {
     const out = $("#ic-out", root), pane = $("#ic-pane", root);
@@ -92,7 +92,7 @@ export function pageIChing() {
         out.innerHTML = castResult({ primary: d.hexagram, changed: null, moving: [] });
       },
     };
-    $$("#ic-tabs button", root).forEach((b) => b.onclick = () => { $$("#ic-tabs button", root).forEach((x) => x.classList.toggle("on", x === b)); out.innerHTML = ""; panes[b.dataset.t](); });
+    $$("#ic-tabs button", root).forEach((b) => b.onclick = () => { $$("#ic-tabs button", root).forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", String(x === b)); }); out.innerHTML = ""; panes[b.dataset.t](); });
     panes.coins();
   } };
 }
@@ -156,7 +156,7 @@ export function pageAbout() {
   const html = `<h1>About & sources</h1>
     <div class="card"><p><b>${esc((TC && TC.name) || "Lucky Almanac")}</b> is a lunar calendar and astrology site that runs entirely in your browser: nothing you type is sent to a server, and birth profiles are stored only on your own device.</p>
     <p>Everything here is for cultural interest and reflection. It is not a substitute for professional advice on health, money or legal matters.</p></div>
-    <div class="card"><h2 class="h3">Automatic self-test: ${pass}/${rows.length} passed</h2><table class="tbl"><tr><th>Check</th><th>Expected</th><th>Result</th><th></th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3] ? "✅" : "❌"}</td></tr>`).join("")}</table>
+    <div class="card"><h2 class="h3">Automatic self-test: ${pass}/${rows.length} passed</h2><table class="tbl"><tr><th>Check</th><th>Expected</th><th>Result</th><th><span class="sr-only">Status</span></th></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3] ? "✅" : "❌"}</td></tr>`).join("")}</table>
     <p class="muted small">These checks run again every time this page opens.</p></div>
     <div class="card"><h2 class="h3">How it works</h2><p>Lunar dates, solar terms, BaZi and Zi Wei charts and I Ching texts are computed with open-source libraries released under the MIT license; planet positions use Astronomy Engine. ${TC ? `See the <a href="${TC.base}THIRD-PARTY-LICENSES.txt">open-source licenses</a>.` : ""}</p></div>
     <div class="card"><h2 class="h3">Classical sources behind the explanations</h2><ul>

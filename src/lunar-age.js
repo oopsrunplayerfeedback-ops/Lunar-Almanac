@@ -1,6 +1,6 @@
 // Lunar (East Asian) age, lunar birthdays and the Chinese gender chart lookup.
 // Shared by the browser tools and the site generator.
-import * as AL from "@nhatnguyet/am-lich";
+import * as AL from "./al.js";
 import { newYearOf, addDays, parseIso, ordinal } from "./core.js";
 import { genderOf } from "./data/gender.js";
 

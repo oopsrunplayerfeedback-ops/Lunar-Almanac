@@ -36,7 +36,7 @@ The cycle is linked to the solar months:
 
 1. Each month, the **Establish** officer falls on days whose earthly branch matches the month's branch. In the Zi (Rat) month, which runs from Major Snow on December 7, 2026 to Minor Cold on January 5, 2027, Establish falls on Rat (Zi) days.
 2. The other officers follow in order, one per day.
-3. When a new solar month begins, the officer **repeats** for one day so the cycle can realign. That is why December 6 and December 7, 2026 are both Balance days, and January 5 and 6, 2027 are both Success days.
+3. When a new solar month begins, the officer **repeats** for one day so the cycle can realign. The repeat falls on the day the new solar term begins, whatever the hour. That is why December 6 and December 7, 2026 are both Balance days, and January 4 and 5, 2027 are both Danger days.
 
 Because of this, the officer depends on the solar calendar, while lunar dates follow the Moon. The two systems combine on every almanac page.
 

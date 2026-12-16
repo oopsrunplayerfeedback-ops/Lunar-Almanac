@@ -40,7 +40,7 @@ The other 14 are considered unlucky: Neck, Root, Heart, Ox, Girl, Emptiness, Roo
 
 The mansion is a tie-breaker rather than a deciding factor. In our scoring, a lucky mansion adds a point and an unlucky one subtracts a point. That is less weight than a Yellow Path spirit or a good day officer. It can still make the difference between two otherwise similar days.
 
-For example, January 5 and January 6, 2027 both have the Success officer and a Yellow Path spirit. January 5 falls on the unlucky Wings mansion, while January 6 falls on the lucky Chariot. So our almanac rates January 6 "Very good" for weddings and January 5 only "Good".
+For example, January 8 and February 1, 2027 are both Yellow Path days of the Bright Hall with the Open officer. January 8 falls on the unlucky Neck mansion, while February 1 falls on the lucky Extended Net. So our almanac rates February 1 "Very good" for weddings and January 8 only "Good".
 
 ## Mansions this week
 

@@ -66,6 +66,7 @@ Each post is a Markdown file in `content/posts/`; cover images go in `content/im
 - **Tables**: every table row starts with `|`. A row missing its closing `|` still displays correctly, and the build log warns you so you can fix it.
 - **If a post has an error** (missing title, empty description, duplicate slug, invalid date, missing image, unknown tool name), the build stops and the Cloudflare build log names the file and the problem; the live website keeps the previous version. Errors in drafts only give a warning.
 - Images used only by drafts are not uploaded until the post is published.
+- Faster pictures: after adding or replacing a cover image, run `python3 scripts/webp.py` (needs Pillow) to make its small WebP copies in `content/images/webp/`. Phones then download a picture about a fifth the size. A picture without WebP copies still works, as JPEG only.
 
 All December 2026 posts are set to `draft: false`. December 1 has three posts (09:00, 15:00 and 20:30 Korea time); from December 2 to 31 there is one post a day at 09:00. Builds run from 15:07 to 20:07 Korea time (01:07 to 06:07 New York), so a post set for 20:30 Korea time appears with the next day's first build. The full schedule is in `DECEMBER-2026-POSTING-SCHEDULE.txt`. Post file names start with the publishing date (for example `2026-12-24-...md`) so they are easy to find. The file name does not affect the post address; the address comes from `slug`.
 

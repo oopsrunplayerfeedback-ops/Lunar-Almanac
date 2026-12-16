@@ -1,5 +1,5 @@
 // Lunar age calculator and Chinese gender calendar (light calendar bundle).
-import * as AL from "@nhatnguyet/am-lich";
+import * as AL from "./al.js";
 import { todayIso, inRange, isValidIso, lunarMonthName, yearInfo, ordinal } from "./core.js";
 import { CALENDARS } from "./data/almanac.js";
 import { ANIMALS } from "./data/bazi.js";

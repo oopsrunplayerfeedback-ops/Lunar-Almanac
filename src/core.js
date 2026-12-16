@@ -1,5 +1,4 @@
-import * as AL from "@nhatnguyet/am-lich";
-import * as BT from "@nhatnguyet/bat-tu";
+import * as AL from "./al.js";
 import * as IC from "@nhatnguyet/iching";
 import * as AE from "astronomy-engine";
 import { SPIRITS, SPIRIT_BY_PINYIN, AZURE_DRAGON_START, OFFICERS, LUCKY_MANSIONS, SAN_NIANG, YUE_JI, FESTIVALS, TERM_MEANING, ACTIVITIES, lunarFestivalName } from "./data/almanac.js";
@@ -45,10 +44,19 @@ export function leapMonthOf(y, country = "CN") { for (let m = 1; m <= 12; m++) {
 
 // ---------- Days ----------
 const monthBranchCache = new Map();
-/** Branch of the solar month (used by the 12 day officers): the month pillar of BaZi at noon. */
+/**
+ * Branch of the solar month (used by the 12 day officers). A solar month begins on the day of its "jie" solar term
+ * in China time (UTC+8), and that whole day already belongs to the new month: the almanac rule that makes the
+ * term day repeat the previous day's officer.
+ */
+function jieStarts(y) {
+  if (!monthBranchCache.has(y)) monthBranchCache.set(y, AL.solarTerms(y, { lang: "en", country: "CN" }).filter((t) => t.kind === "jie").map((t) => [t.date, ((t.longitude + 45) % 360 / 30 + 2) % 12]));
+  return monthBranchCache.get(y);
+}
 function solarMonthBranch(s) {
-  if (!monthBranchCache.has(s)) monthBranchCache.set(s, BT.castBaZi({ date: s, time: "12:00", gender: "male" }).pillars.month.branchIndex);
-  return monthBranchCache.get(s);
+  const y = +s.slice(0, 4); let b = null;
+  for (const [d, br] of [...jieStarts(y - 1), ...jieStarts(y)]) if (d <= s) b = br;
+  return b;
 }
 const termFestCache = new Map();
 function termFestivals(y, country) {

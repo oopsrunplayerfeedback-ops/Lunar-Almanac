@@ -7,7 +7,7 @@
 //   - day and hour pillars from the local clock,
 //   - year pillar, month pillar and luck timing from the real moment of birth.
 // For a birth in UTC+7 the result is identical to the library's own chart.
-import * as CAL from "@nhatnguyet/am-lich";
+import * as CAL from "./al.js";
 import * as BZ from "@nhatnguyet/bat-tu";
 
 // ---------- Library helpers under English names ----------

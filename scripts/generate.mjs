@@ -52,6 +52,7 @@ const MOON0 = cfg.moonFrom, MOON1 = cfg.moonTo;
 const TARGET_Y = new Date().getMonth() >= 9 ? NOW_Y + 1 : NOW_Y;
 const ADS = /^ca-pub-\d{10,20}$/.test(String(cfg.adsenseClient || "").trim()) ? String(cfg.adsenseClient).trim() : "";
 // Microsoft Clarity project id (site.config.json "clarityId"). Left out of preview builds so test visits are not recorded.
+// Its script is fetched 1.5 s after the page has loaded, so it does not compete with the page itself (calls made before that are queued).
 const CLARITY = /^[a-z0-9]{6,20}$/.test(String(cfg.clarityId || "").trim()) ? String(cfg.clarityId).trim() : "";
 const CAL_NAME = { CN: "Chinese calendar (UTC+8)", VN: "Vietnamese calendar (UTC+7)", KR: "Korean calendar (UTC+9)" }[CAL] || "Chinese calendar (UTC+8)";
 const CAL_TZ = { CN: 8, VN: 7, KR: 9 }[CAL] || 8;
@@ -76,6 +77,9 @@ const { fmtLong, fmtShort, ordinal, lunarMonthName, yearInfo, WEEKDAYS, MONTHS, 
 const hash = (f) => crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
 // Required files: say clearly which one is missing instead of failing with a stack trace.
 for (const f of ["assets/site.css", "assets/app.js", "assets/cal.js", "scripts/lib.mjs"]) if (!fs.existsSync(path.join(ROOT, f))) { console.error(`Missing required file: ${f}. Run "node scripts/build.mjs" (needs esbuild) or restore it from the full project.`); process.exit(1); }
+// Both fonts are preloaded: the serif one draws the page title (usually the largest text on screen), DM Sans the body.
+// The ?v= hash matches the one scripts/build.mjs writes into site.css, so the preload is reused.
+const FONT_PRELOAD = ["almanac-serif", "dm-sans"].map((n) => `<link rel="preload" href="${u(`assets/fonts/${n}.woff2`)}?v=${hash(`assets/fonts/${n}.woff2`)}" as="font" type="font/woff2" crossorigin>`).join("");
 const V_CSS = hash("assets/site.css"), V_JS = hash("assets/app.js"), V_CAL = hash("assets/cal.js");
 // Per-page bundles built by scripts/build.mjs (assets/p/<page>.js); a page without one loads the full app.js.
 const PAGE_JS = Object.fromEntries((fs.existsSync(path.join(ROOT, "assets/p")) ? fs.readdirSync(path.join(ROOT, "assets/p")) : []).filter((f) => f.endsWith(".js")).map((f) => [f.slice(0, -3), hash(`assets/p/${f}`)]));
@@ -208,10 +212,10 @@ function render({ p, title, desc, h1, lead = "", body = "", crumbs = [], crumbNa
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${u("assets/favicon.svg")}" type="image/svg+xml"><link rel="apple-touch-icon" href="${u("assets/apple-touch-icon.png")}">
 <link rel="manifest" href="${u("manifest.webmanifest")}"><meta name="theme-color" content="#0e1330">
-${home && cfg.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(cfg.googleSiteVerification)}">\n` : ""}<link rel="preload" href="${u("assets/fonts/dm-sans.woff")}" as="font" type="font/woff" crossorigin>
+${home && cfg.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(cfg.googleSiteVerification)}">\n` : ""}${FONT_PRELOAD}
 <link rel="stylesheet" href="${u("assets/site.css")}?v=${V_CSS}">
 <script>try{var S=localStorage,O="thienco:",N="luckyalmanac:",K=[],i,k;for(i=0;i<S.length;i++){k=S.key(i);if(k&&k.indexOf(O)===0)K.push(k)}for(i=0;i<K.length;i++){k=N+K[i].slice(O.length);if(S.getItem(k)==null)S.setItem(k,S.getItem(K[i]));S.removeItem(K[i])}var t=S.getItem("luckyalmanac:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
-${CLARITY && !PREVIEW ? `<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${CLARITY}");</script>\n` : ""}${ADS ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ADS)}" crossorigin="anonymous"></script>\n` : ""}${ld.map(ldJson).join("\n")}
+${CLARITY && !PREVIEW ? `<script>(function(c,l,a,r,i){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};function g(){var t=l.createElement(r),y=l.getElementsByTagName(r)[0];t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y.parentNode.insertBefore(t,y)}function w(){setTimeout(g,1500)}l.readyState==="complete"?w():c.addEventListener("load",w)})(window,document,"clarity","script","${CLARITY}");</script>\n` : ""}${ADS ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ADS)}" crossorigin="anonymous"></script>\n` : ""}${ld.map(ldJson).join("\n")}
 </head><body>
 <a class="skip" href="#page-title">Skip to content</a>
 <header class="site-h"><div class="wrap hb">
@@ -220,12 +224,12 @@ ${CLARITY && !PREVIEW ? `<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){
 <details class="mnav"><summary aria-label="Open menu">☰</summary><div class="mnav-in"><div class="mnav-top">${MNAV_TOP.map(([h, i, t]) => `<a href="${u(h)}"${navAttr(h, p, h && p.startsWith(h) ? h : null)}><span aria-hidden="true">${i}</span> ${t}</a>`).join("")}</div>${FOOT.map(([g, items]) => `<div><b>${g}</b>${items.filter(([h]) => !MNAV_TOP.some(([x]) => x === h)).map(([h, t]) => `<a href="${u(h)}"${h === p ? ' aria-current="page" class="on"' : ""}>${t}</a>`).join("")}</div>`).join("")}</div></details>
 <button class="theme-btn" type="button" aria-label="Switch light or dark theme" onclick="var d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('luckyalmanac:theme',JSON.stringify(t))}catch(e){}">☾</button>
 </div></header>
-<div class="hero${home ? " hero-home" : ""}"><div class="stars" aria-hidden="true"></div>${WHEEL}
+<section class="hero${home ? " hero-home" : ""}" aria-labelledby="page-title"><div class="stars" aria-hidden="true"></div>${WHEEL}
 <div class="wrap hero-in"><div class="hero-text">
 ${bc.length ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${bc.map(([cp, nm]) => `<li><a href="${u(cp)}">${esc(nm)}</a></li>`).join("")}<li aria-current="page">${esc(here)}</li></ol></nav>` : ""}
 <h1 id="page-title" tabindex="-1">${home && h1.includes(": ") ? `${esc(h1.split(": ")[0])}: <span class="h1-tail">${esc(h1.split(": ").slice(1).join(": "))}</span>` : esc(h1)}</h1>
 ${lead ? `<p class="lead">${lead}</p>` : ""}
-</div>${home ? HERO_WIDGET() + HERO_QUICK() : ""}</div></div>
+</div>${home ? HERO_WIDGET() + HERO_QUICK() : ""}</div></section>
 <main id="main-content" class="wrap"${app && CLARITY ? ` data-clarity-mask="true"` : ""}>
 ${home ? `<h2 class="sec-h">Today in detail</h2>` : ""}
 ${app ? `<div id="tc-app" class="tc-app" data-app="${esc(app)}"><noscript><p class="card">This tool needs JavaScript.</p></noscript><p class="muted">Loading the tool…</p></div>` : ""}
@@ -321,8 +325,8 @@ function dayPage(y, m, d) {
 <section class="card" id="solar-term"><h2>Solar term and hexagram of the day</h2>
 <p>Current solar term: <b>${refLink(termPath(D.term.current.name), D.term.current.name)}</b>, which began on ${fmtLong(D.term.current.date)} at ${D.term.current.time} (UTC+${D.term.current.timeZone}). Next: <b>${refLink(termPath(D.term.next.name), D.term.next.name)}</b> on ${fmtLong(D.term.next.date)} at ${D.term.next.time}.</p>
 <p>Ruling hexagram (Gua Qi method): <a href="${u(hexPath(D.hex.hexagram.number))}">${D.hex.hexagram.symbol} ${D.hex.hexagram.number}. ${D.hex.hexagram.name}</a> – ${esc(L.HEX_GIST[D.hex.hexagram.number])}</p>
-<p class="small muted">Lunar dates follow the ${CAL_NAME}.${others.map(([n, o]) => ` In the ${n} calendar this day is lunar ${lunarShort(o)}.`).join("")}</p></section>
-<nav class="pager"><span>${inCal(py) ? `<a href="${u(dayPath(py, pm, pd))}">← ${fmtShort(prev)}</a>` : ""}</span><a href="${u(`calendar/${y}/${pad(m)}/`)}">${MONTHS[m - 1]} ${y}</a><span>${inCal(ny) ? `<a href="${u(dayPath(ny, nm, nd))}">${fmtShort(next)} →</a>` : ""}</span></nav>`;
+<p class="small muted">Lunar dates follow the ${CAL_NAME}.${others.map(([n, o]) => ` In the ${n} calendar this day is lunar ${o.leap ? "leap " : ""}${o.month}/${o.day}.`).join("")}</p></section>
+<nav class="pager" aria-label="Previous and next"><span>${inCal(py) ? `<a href="${u(dayPath(py, pm, pd))}">← ${fmtShort(prev)}</a>` : ""}</span><a href="${u(`calendar/${y}/${pad(m)}/`)}">${MONTHS[m - 1]} ${y}</a><span>${inCal(ny) ? `<a href="${u(dayPath(ny, nm, nd))}">${fmtShort(next)} →</a>` : ""}</span></nav>`;
   page({ p: dayPath(y, m, d), title, desc, h1: `Chinese Calendar for ${nice}`, body, map: "calendar-days", noindex: y < IX0 || y > IX1,
     lead: `${wd}, ${nice} is <b>day ${Ln.day} of the ${lunarMonthName(Ln)}</b>, Year of the ${Y.title}.`,
     crumbs: [["calendar/", "Calendar"], [`calendar/${y}/`, `${y}`], [`calendar/${y}/${pad(m)}/`, MONTHS[m - 1]]] });
@@ -350,10 +354,11 @@ function monthPage(y, m) {
   const pv = m === 1 ? [y - 1, 12] : [y, m - 1], nx = m === 12 ? [y + 1, 1] : [y, m + 1];
   const mn = MONTHS[m - 1];
   const body = `
-<div class="calstatic" role="table" aria-label="Calendar for ${mn} ${y}">
- <div class="cs-row cs-head" role="row">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((x) => `<div role="columnheader">${x}</div>`).join("")}</div>
- ${Array.from({ length: cells.length / 7 }, (_, r) => `<div class="cs-row" role="row">${cells.slice(r * 7, r * 7 + 7).map((s) => { if (!s) return `<div class="cs-c empty" role="cell"></div>`; const I = L.dayInfo(s, CAL), f = I.lunar.day === 1;
-   return `<a role="cell" class="cs-c ${I.wd === 0 ? "sun" : ""} ${I.spirit.good ? "hd" : ""}" href="${u(dayPath(y, m, I.d))}"><b>${I.d}</b><span class="${f ? "first" : I.lunar.day === 15 ? "full" : ""}">${f ? lunarShort(I.lunar) : I.lunar.day}</span>${I.fest.length ? `<i title="${esc(I.fest.join(", "))}">★</i>` : ""}</a>`; }).join("")}</div>`).join("")}
+<div class="calstatic">
+ <div class="cs-row cs-head" aria-hidden="true">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((x) => `<div>${x}</div>`).join("")}</div>
+ ${Array.from({ length: cells.length / 7 }, (_, r) => `<div class="cs-row">${cells.slice(r * 7, r * 7 + 7).map((s) => { if (!s) return `<div class="cs-c empty"></div>`; const I = L.dayInfo(s, CAL), f = I.lunar.day === 1;
+   const label = `${WEEKDAYS[I.wd]}, ${mn} ${I.d}: lunar ${I.lunar.leap ? "leap " : ""}${I.lunar.month}/${I.lunar.day}${I.spirit.good ? ", Yellow Path day" : ""}${I.fest.length ? `, ${I.fest.join(", ")}` : ""}`;
+   return `<a class="cs-c ${I.wd === 0 ? "sun" : ""} ${I.spirit.good ? "hd" : ""}" href="${u(dayPath(y, m, I.d))}" aria-label="${esc(label)}"><b>${I.d}</b><span class="${f ? "first" : I.lunar.day === 15 ? "full" : ""}">${f ? lunarShort(I.lunar) : I.lunar.day}</span>${I.fest.length ? `<i title="${esc(I.fest.join(", "))}">★</i>` : ""}</a>`; }).join("")}</div>`).join("")}
 </div>
 <p class="small muted">Gold dot: Yellow Path (auspicious) day. ★: festival. Small number: lunar day; on the 1st it shows month/day (“L” = leap month). ${CAL_NAME}.</p>
 <div class="two">
@@ -365,7 +370,7 @@ function monthPage(y, m) {
  <h3>Festivals</h3><ul>${fest.map((I) => `<li>${dayLink(y, m, I.d, `${mn} ${I.d}`)}: ${esc(I.fest.join(", "))}</li>`).join("") || "<li>No major festivals</li>"}</ul></section>
 </div>
 <section class="card"><h2>Lucky days by activity in ${mn} ${y}</h2><p>${ldInRange(y, m) ? L.ACTIVITIES.map((a) => `<a href="${u(`lucky-days/${a.slug}/${y}-${pad(m)}/`)}">${a.short}</a>`).join(" · ") : `Use the <a href="${u("auspicious-days/")}">auspicious days finder</a> to pick a day by activity and zodiac sign.`}</p></section>
-<nav class="pager"><span>${inCal(pv[0]) ? `<a href="${u(`calendar/${pv[0]}/${pad(pv[1])}/`)}">← ${MONTHS[pv[1] - 1]} ${pv[0]}</a>` : ""}</span><a href="${u(`calendar/${y}/`)}">${y} calendar</a><span>${inCal(nx[0]) ? `<a href="${u(`calendar/${nx[0]}/${pad(nx[1])}/`)}">${MONTHS[nx[1] - 1]} ${nx[0]} →</a>` : ""}</span></nav>`;
+<nav class="pager" aria-label="Previous and next"><span>${inCal(pv[0]) ? `<a href="${u(`calendar/${pv[0]}/${pad(pv[1])}/`)}">← ${MONTHS[pv[1] - 1]} ${pv[0]}</a>` : ""}</span><a href="${u(`calendar/${y}/`)}">${y} calendar</a><span>${inCal(nx[0]) ? `<a href="${u(`calendar/${nx[0]}/${pad(nx[1])}/`)}">${MONTHS[nx[1] - 1]} ${nx[0]} →</a>` : ""}</span></nav>`;
   page({ p: `calendar/${y}/${pad(m)}/`, title: `Chinese Calendar ${mn} ${y}: Lunar Dates & Lucky Days`, h1: `Chinese Calendar: ${mn} ${y}`,
     desc: `Chinese lunar calendar for ${mn} ${y}: auspicious Yellow Path days, new and full moons, solar terms, festivals and lucky days by activity. Tap a day for details.`,
     lead: `${mn} ${y} runs from lunar ${lunarShort(infos[0].lunar)} to lunar ${lunarShort(infos.at(-1).lunar)} (month/day).`,
@@ -387,7 +392,7 @@ function yearPage(y) {
 <section class="card"><h2>The 24 solar terms in ${y}</h2><table class="tbl"><thead><tr><th>Solar term</th><th>Date and time (UTC+${CAL_TZ})</th></tr></thead><tbody>${terms.map((t) => `<tr><td>${t.name}</td><td>${isoLink(t.date, fmtShort(t.date))}, ${t.time}</td></tr>`).join("")}</tbody></table></section>
 </div>
 <p>People born from ${fmtLong(ny)} until the next Chinese New Year belong to the ${F.label} year, the Year of the ${F.title}. ${zyLink(y, `Read about the ${y} Chinese zodiac`)}${y >= NY0 && y <= NY1 ? ` · ${nyLink(y, `Chinese New Year ${y}`)}` : ""}.</p>
-<nav class="pager"><span>${inCal(y - 1) ? `<a href="${u(`calendar/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u("calendar/")}">All years</a><span>${inCal(y + 1) ? `<a href="${u(`calendar/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>`;
+<nav class="pager" aria-label="Previous and next"><span>${inCal(y - 1) ? `<a href="${u(`calendar/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u("calendar/")}">All years</a><span>${inCal(y + 1) ? `<a href="${u(`calendar/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>`;
   page({ p: `calendar/${y}/`, title: `${y} Chinese Calendar: New Year, Festivals & Solar Terms`, h1: `${y} Chinese Calendar (${F.label})`,
     desc: `Chinese calendar ${y}, Year of the ${F.title}: Chinese New Year on ${fmtLong(ny)}, ${leap ? `a leap ${ordinal(leap)} month` : "no leap month"}, lunar festivals and all 24 solar terms.`,
     lead: `${y} is the <b>${F.label}</b> year, the Year of the ${F.title}. Chinese New Year falls on ${fmtLong(ny)}.`,
@@ -430,7 +435,7 @@ ${good.length ? `<div class="daylist">${good.map((x) => { const I = x.info, v = 
 <p class="addall"><a class="btn ghost" href="${u(icsMonthFile(A, y, m, good.map((x) => luckyEvent(A, x.info, L.AL.auspiciousHours(x.info.date, { lang: "en" }).hours.filter((h) => h.auspicious).map(range).join(", ")))))}" rel="nofollow">Download all ${good.length} days (.ics)</a> <span class="small muted">One file for Apple Calendar or Outlook; Google Calendar can import it under Settings → Import. Dates follow the ${CAL_NAME}.</span></p>` : `<p class="card">No day reaches “Good” this month. Try the month before or after.</p>`}
 <section class="card"><h2>Days to avoid</h2><p>${bad.length ? bad.map((x) => dayLink(y, m, x.info.d, `${mn} ${x.info.d}`)).join(", ") : "No strongly unfavorable days."}</p></section>
 <section class="card"><h2>How these days were chosen</h2><p>Points are added for Yellow Path days, day officers that favor ${low} and lucky lunar mansions, and taken away for Black Path days, unfavorable officers, unlucky mansions, San Niang Sha and moon taboo days. The list <b>does not include your zodiac sign</b>: use the <a href="${u("auspicious-days/")}">auspicious days finder</a> to skip days that clash with the person the event is for.</p></section>
-<nav class="pager"><span>${ldInRange(...pm) ? `<a href="${u(`lucky-days/${A.slug}/${pm[0]}-${pad(pm[1])}/`)}">← ${MONTHS[pm[1] - 1]} ${pm[0]}</a>` : ""}</span><a href="${u(`lucky-days/${A.slug}/${ldYears().includes(y) ? `${y}/` : ""}`)}">${ldYears().includes(y) ? `All of ${y}` : "Other months"}</a><span>${ldInRange(...nm) ? `<a href="${u(`lucky-days/${A.slug}/${nm[0]}-${pad(nm[1])}/`)}">${MONTHS[nm[1] - 1]} ${nm[0]} →</a>` : ""}</span></nav>`;
+<nav class="pager" aria-label="Previous and next"><span>${ldInRange(...pm) ? `<a href="${u(`lucky-days/${A.slug}/${pm[0]}-${pad(pm[1])}/`)}">← ${MONTHS[pm[1] - 1]} ${pm[0]}</a>` : ""}</span><a href="${u(`lucky-days/${A.slug}/${ldYears().includes(y) ? `${y}/` : ""}`)}">${ldYears().includes(y) ? `All of ${y}` : "Other months"}</a><span>${ldInRange(...nm) ? `<a href="${u(`lucky-days/${A.slug}/${nm[0]}-${pad(nm[1])}/`)}">${MONTHS[nm[1] - 1]} ${nm[0]} →</a>` : ""}</span></nav>`;
   page({ p: `lucky-days/${A.slug}/${y}-${pad(m)}/`, title: `Lucky Days for ${tcase(A.short)}: ${mn} ${y} (${good.length} Days)`, h1: `Auspicious Days for ${A.name} in ${mn} ${y}`,
     desc: `The ${good.length} auspicious days for ${low} in ${mn} ${y} by the Chinese almanac, with lunar dates, lucky hours, the reasons for each day and days to avoid.`,
     body, crumbs: [["lucky-days/", "Lucky days"], [`lucky-days/${A.slug}/`, A.short]] });
@@ -487,7 +492,7 @@ ${act !== "funeral" ? `<li>Many families avoid the seventh lunar month, the <a h
 </div>
 <section class="card"><h2>Questions</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}</section>
 <section class="card"><h2>How these days were chosen</h2><p>Points are added for Yellow Path days, day officers that favor ${low} and lucky lunar mansions, and taken away for Black Path days, unfavorable officers, unlucky mansions, San Niang Sha and moon taboo days. A day needs +2 or more to be listed. The rules are those of the traditional Tong Shu almanac; they are a cultural guide, not a guarantee.</p></section>
-<nav class="pager"><span>${ldYears().includes(y - 1) ? `<a href="${u(`lucky-days/${A.slug}/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u(`lucky-days/${A.slug}/`)}">All months</a><span>${ldYears().includes(y + 1) ? `<a href="${u(`lucky-days/${A.slug}/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>`;
+<nav class="pager" aria-label="Previous and next"><span>${ldYears().includes(y - 1) ? `<a href="${u(`lucky-days/${A.slug}/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u(`lucky-days/${A.slug}/`)}">All months</a><span>${ldYears().includes(y + 1) ? `<a href="${u(`lucky-days/${A.slug}/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>`;
   const desc = `${n} ${what} in ${y} by the Chinese almanac: the top-scoring dates, every month at a glance, weekend picks, zodiac clashes and customs to keep in mind.`;
   const P = `lucky-days/${A.slug}/${y}/`;
   page({ p: P, title: `${h1}: ${n} Days, Month by Month`.length <= 56 ? `${h1}: ${n} Days, Month by Month` : `${h1} (${n} Days)`, h1, desc,
@@ -519,7 +524,7 @@ function zodiacYearPage(y) {
 <section class="card"><h2>Lucky colors for the ${F.element} ${F.animal.name}</h2><ul><li><b>Your element's colors:</b> ${E.colors}</li><li><b>Supporting colors (${gen} feeds ${F.element}):</b> ${L.ELEMENTS[gen].colors}</li><li><b>Colors to use sparingly (${ctl} controls ${F.element}):</b> ${L.ELEMENTS[ctl].colors}</li></ul>
 <p class="small muted">Based on the five elements cycle. The Na Yin element of the year (${F.naYinElement}) is used in some traditions instead.</p></section>
 <section class="card"><h2>How old is someone born in ${y}?</h2><p>In ${NOW_Y}, a person born in ${y} turns ${NOW_Y - y} (Western age) and is ${NOW_Y - y + 1} by the traditional Chinese count, which starts at one at birth. Want more detail? Try a <a href="${u("zi-wei-dou-shu/")}">Zi Wei Dou Shu chart</a> or a <a href="${u("bazi/")}">BaZi chart</a> from your exact birth time.</p></section>
-<nav class="pager"><span>${y > AGE0 ? `<a href="${u(`chinese-zodiac/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u("chinese-zodiac/")}">All years</a><span>${y < AGE1 ? `<a href="${u(`chinese-zodiac/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>`;
+<nav class="pager" aria-label="Previous and next"><span>${y > AGE0 ? `<a href="${u(`chinese-zodiac/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u("chinese-zodiac/")}">All years</a><span>${y < AGE1 ? `<a href="${u(`chinese-zodiac/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>`;
   page({ p: `chinese-zodiac/${y}/`, title: `${y} Chinese Zodiac: Year of the ${F.title} (${F.label})`, h1: `${y} Chinese Zodiac: Year of the ${F.title}`,
     desc: `People born in ${y} (from ${fmtShort(ny)}) are ${F.polarity} ${F.element} ${plural(F.animal.name)}, ${F.label}. Personality, compatibility, lucky colors and the exact New Year date.`,
     lead: `If you were born between ${fmtLong(ny)} and ${fmtLong(end)}, your Chinese zodiac sign is the <b>${F.title}</b>.`,
@@ -582,7 +587,7 @@ function pairPage(a, b) {
 <details class="card score-why"><summary>How the score is worked out</summary><ul class="dr-why"><li>Starting point: 60</li>${r.points.map(([x, n]) => `<li class="${n > 0 ? "p" : "n"}">${n > 0 ? "+" : "−"}${Math.abs(n)} ${esc(x)}</li>`).join("")}</ul>
 <p class="small">Total: <b>${r.raw}</b>${r.raw !== r.score ? `, shown as <b>${r.score}</b>: scores are kept between 12 and 96, because the year sign alone never makes a match certain either way` : ""}.</p>
 <p class="small muted">This page compares the two zodiac signs only. The <a href="${u("chinese-zodiac-compatibility/")}">compatibility calculator</a> also compares the Na Yin elements of two exact birth years, so its result for two people can add more detail.</p></details>
-<table class="tbl"><thead><tr><th></th><th>${X.name}</th>${a === b ? "" : `<th>${Y.name}</th>`}</tr></thead><tbody>
+<table class="tbl"><thead><tr><th><span class="sr-only">Aspect</span></th><th>${X.name}</th>${a === b ? "" : `<th>${Y.name}</th>`}</tr></thead><tbody>
 <tr><td>Earthly branch</td><td>${L.BRANCHES[a]} (${L.BRANCHES_HAN[a]})</td>${a === b ? "" : `<td>${L.BRANCHES[b]} (${L.BRANCHES_HAN[b]})</td>`}</tr>
 <tr><td>Fixed element</td><td>${X.element} · ${X.yang ? "Yang" : "Yin"}</td>${a === b ? "" : `<td>${Y.element} · ${Y.yang ? "Yang" : "Yin"}</td>`}</tr>
 <tr><td>Recent years</td><td>${years(a)}</td>${a === b ? "" : `<td>${years(b)}</td>`}</tr></tbody></table>
@@ -664,7 +669,7 @@ function moonYearPage(y) {
 </div>
 <section class="card"><h2>Full moons and the Chinese calendar</h2><p>A month of the Chinese lunar calendar starts on the day of the new moon, so the full moon usually falls on the 15th or 16th day, sometimes the 14th or 17th. The festivals themselves are fixed lunar dates, not the moment of the full moon: the <b>Lantern Festival</b> is always lunar 1/15 (${isoLink(lantern)} in ${y}) and the <b>Mid-Autumn Festival</b> is always lunar 8/15 (${isoLink(midAutumn)}), even when the exact full moon comes a day later. See the <a href="${u("lunar-date-converter/")}">lunar date converter</a> for any other date.</p></section>
 <p class="small muted">Moon phases, distances and eclipses are calculated with Astronomy Engine; published almanacs can differ by a minute because of rounding. <a href="${u("methodology/")}">How we calculate</a></p>
-<nav class="pager"><span>${moonInRange(y - 1) ? `<a href="${u(`moon-calendar/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u("moon-calendar/")}">All years</a><span>${moonInRange(y + 1) ? `<a href="${u(`moon-calendar/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>
+<nav class="pager" aria-label="Previous and next"><span>${moonInRange(y - 1) ? `<a href="${u(`moon-calendar/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u("moon-calendar/")}">All years</a><span>${moonInRange(y + 1) ? `<a href="${u(`moon-calendar/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>
 ${LOCAL_TIMES}`;
   page({ p: `moon-calendar/${y}/`, title: `Full Moon Calendar ${y}: Dates, Names & Moon Phases`, h1: `Full Moon Calendar ${y}`,
     desc: `All ${M.fulls.length} full moons of ${y}${blue ? ", including a Blue Moon," : ""} with names, calculated times for the US, UK and Australia, every moon phase, supermoons and eclipses.`,
@@ -707,7 +712,7 @@ function newYearPage(y) {
 <section class="card"><h2>How the year gets its name</h2><p>Each year combines one of the 10 heavenly stems with one of the 12 earthly branches, making a 60-year cycle. ${y} is ${F.label}: the stem ${F.label.split(" ")[0]} carries ${F.polarity.toLowerCase()} ${F.element.toLowerCase()} and the branch ${F.label.split(" ")[1]} is the ${F.animal.name}. The same combination last came in ${prev60} and returns in ${next60}.</p>
 <h3>Traditions</h3><ul><li>Clean the house before New Year's Eve to sweep away bad luck, and avoid sweeping on New Year's Day.</li><li>Gather for a reunion dinner on New Year's Eve.</li><li>Give red envelopes with crisp new notes to children and unmarried relatives.</li><li>Wear red and decorate with spring couplets and the character 福 (fortune).</li></ul></section>
 ${y === HORO_Y ? `<p>How does your sign fare? Read the <a href="${u(horoPath())}">Chinese horoscope ${HORO_Y}</a> for all 12 animals, and see the year's <a href="${u("festivals/")}">festival dates</a>.</p>\n` : ""}<p>See the full ${F.label} year in the <a href="${u(`calendar/${y}/`)}">${y} Chinese calendar</a>${y >= AGE0 && y <= AGE1 ? ` or read about people <a href="${u(`chinese-zodiac/${y}/`)}">born in ${y}</a>` : ""}.</p>
-<nav class="pager"><span>${y > NY0 ? `<a href="${u(`chinese-new-year/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u("chinese-new-year/")}">All dates</a><span>${y < NY1 ? `<a href="${u(`chinese-new-year/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>`;
+<nav class="pager" aria-label="Previous and next"><span>${y > NY0 ? `<a href="${u(`chinese-new-year/${y - 1}/`)}">← ${y - 1}</a>` : ""}</span><a href="${u("chinese-new-year/")}">All dates</a><span>${y < NY1 ? `<a href="${u(`chinese-new-year/${y + 1}/`)}">${y + 1} →</a>` : ""}</span></nav>`;
   page({ p: `chinese-new-year/${y}/`, title: `Chinese New Year ${y}: ${fmtShort(ny)}, Year of the ${F.title}`, h1: `Chinese New Year ${y}: Year of the ${F.title}`,
     desc: `Chinese New Year ${y} is on ${WEEKDAYS[L.weekday(ny)]}, ${fmtLong(ny)}: the Year of the ${F.title}. Lantern Festival date, Tai Sui signs, lucky signs and festival dates.`,
     lead: `Chinese New Year ${y} falls on <b>${fmtLong(ny)}</b>, starting the Year of the ${F.title} (${F.label}).`,
@@ -732,7 +737,7 @@ function hexPage(n) {
 <section class="card"><h2>Related hexagrams</h2><ul><li>Nuclear hexagram (the hidden core): <a href="${u(hexPath(mu.number))}">${mu.symbol} ${mu.number}. ${mu.name}</a></li><li>Opposite (every line reversed): <a href="${u(hexPath(op.number))}">${op.symbol} ${op.number}. ${op.name}</a></li><li>Inverse (turned upside down): <a href="${u(hexPath(re.number))}">${re.symbol} ${re.number}. ${re.name}</a></li></ul>
 <p><a class="btn" href="${u("i-ching/")}">Cast a hexagram</a></p></section>
 <p class="small muted">Classical Chinese text and the English translation by James Legge (1882), both in the public domain. Text segmentation: Nhat Nguyet classical-parallel dataset (CC BY 4.0). The gist is ${esc(NAME)}'s own summary.</p>
-<nav class="pager"><span>${n > 1 ? `<a href="${u(hexPath(n - 1))}">← Hexagram ${n - 1}</a>` : ""}</span><a href="${u("i-ching/hexagrams/")}">All 64</a><span>${n < 64 ? `<a href="${u(hexPath(n + 1))}">Hexagram ${n + 1} →</a>` : ""}</span></nav>`;
+<nav class="pager" aria-label="Previous and next"><span>${n > 1 ? `<a href="${u(hexPath(n - 1))}">← Hexagram ${n - 1}</a>` : ""}</span><a href="${u("i-ching/hexagrams/")}">All 64</a><span>${n < 64 ? `<a href="${u(hexPath(n + 1))}">Hexagram ${n + 1} →</a>` : ""}</span></nav>`;
   page({ p: hexPath(n), title: `I Ching Hexagram ${n}: ${H.name} (${H.nameHan} ${H.pinyin})`, h1: `Hexagram ${n}: ${H.name}`,
     desc: `I Ching hexagram ${n}, ${H.name} (${H.nameHan}): ${L.HEX_GIST[n]} With the Judgment, the six lines and the Legge translation.`,
     body, crumbs: [["i-ching/", "I Ching"], ["i-ching/hexagrams/", "64 hexagrams"]] });
@@ -752,7 +757,7 @@ function cardPage(c, i) {
 <div class="two"><section class="card"><h2>Upright meaning</h2><p>${esc(cap(c.up))}.</p></section><section class="card"><h2>Reversed meaning</h2><p>${esc(cap(c.rev))}.</p></section></div>
 <p><a class="btn" href="${u("tarot/")}">Draw a tarot card</a></p>
 <p class="small muted">Rider–Waite–Smith system (A. E. Waite and Pamela Colman Smith, 1909). Keywords are ${esc(NAME)}'s own summary.</p>
-<nav class="pager"><span>${prev ? `<a href="${u(cardPath(prev))}">← ${esc(prev.name)}</a>` : ""}</span><a href="${u("tarot/cards/")}">All 78 cards</a><span>${next ? `<a href="${u(cardPath(next))}">${esc(next.name)} →</a>` : ""}</span></nav>`;
+<nav class="pager" aria-label="Previous and next"><span>${prev ? `<a href="${u(cardPath(prev))}">← ${esc(prev.name)}</a>` : ""}</span><a href="${u("tarot/cards/")}">All 78 cards</a><span>${next ? `<a href="${u(cardPath(next))}">${esc(next.name)} →</a>` : ""}</span></nav>`;
   page({ p: cardPath(c), title: `${c.name} Tarot Card Meaning: Upright & Reversed`, h1: `${c.name} Tarot Card`,
     desc: `${c.name} tarot card meaning. Upright: ${c.up}. Reversed: ${c.rev}.`, body, crumbs: [["tarot/", "Tarot"], ["tarot/cards/", "78 tarot cards"]] });
 }
@@ -851,7 +856,21 @@ const PER_PAGE = 12;
 const postPath = (P) => `blog/${P.slug}/`;
 const postDate = (P) => fmtLong(P.publishedAt.slice(0, 10));
 const imgFile = (f) => `blog/images/${String(f).replace(/^\/?(blog\/)?images\//, "")}`;
-const imgUrl = (f) => u(imgFile(f));
+const IMG_DIR = path.join(ROOT, "content", "images");
+const imgVer = new Map();
+const imgV = (rel) => { if (!imgVer.has(rel)) imgVer.set(rel, crypto.createHash("sha1").update(fs.readFileSync(path.join(IMG_DIR, rel))).digest("hex").slice(0, 8)); return imgVer.get(rel); };
+// Article pictures are linked with ?v=<content hash>, so a replaced picture gets a new address and they can be cached for a year.
+const imgRel = (f) => String(f).replace(/^\/?(blog\/)?images\//, "");
+const imgUrl = (f) => `${u(imgFile(f))}?v=${imgV(imgRel(f))}`;
+// Smaller WebP copies made by scripts/webp.py (content/images/webp/<name>-<width>.webp); a picture without them stays JPEG only.
+const WEBP_W = [480, 800, 1200];
+const webpRel = (f, w) => `webp/${imgRel(f).replace(/\.[a-z]+$/i, "")}-${w}.webp`;
+const hasWebp = (f) => WEBP_W.every((w) => fs.existsSync(path.join(IMG_DIR, webpRel(f, w))));
+function picture(f, imgAttrs, sizes) {
+  const img = `<img src="${imgUrl(f)}" ${imgAttrs}>`;
+  if (!hasWebp(f)) return img;
+  return `<picture><source type="image/webp" srcset="${WEBP_W.map((w) => `${imgUrl(webpRel(f, w))} ${w}w`).join(", ")}" sizes="${sizes}">${img}</picture>`;
+}
 const siteLink = (href) => (href.startsWith("/") && !href.startsWith("//") ? u(href.slice(1)) : href);
 // Links between articles can be written before the target is live. A link to a scheduled post stays plain
 // text until the build after that post's publish time, so a published page never links to a missing page.
@@ -861,7 +880,7 @@ const postLink = (href) => (scheduledTarget(href) ? null : siteLink(href));
 const TOOL_NAME = Object.fromEntries(TOOLS.map((t) => [t.path, nm(t.h1)]));
 // h is the heading level of the card title: h2 on the blog list pages, h3 under a section heading elsewhere.
 function postCard(P, eager = false, h = "h3") {
-  return `<a class="post-card${P.image ? "" : " noimg"}" href="${u(postPath(P))}">${P.image ? `<img src="${imgUrl(P.image)}" alt="${esc(P.imageAlt || P.title)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="630">` : ""}<span class="pc-body"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time><${h} class="pc-t">${esc(P.title)}</${h}><span>${esc(P.description)}</span></span></a>`;
+  return `<a class="post-card${P.image ? "" : " noimg"}" href="${u(postPath(P))}">${P.image ? picture(P.image, `alt="${esc(P.imageAlt || P.title)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="630"`, "(max-width: 700px) calc(100vw - 28px), 540px") : ""}<div class="pc-body"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time><${h} class="pc-t">${esc(P.title)}</${h}><span>${esc(P.description)}</span></div></a>`;
 }
 function latestArticles() {
   if (!BLOG.published.length) return "";
@@ -909,7 +928,7 @@ function blogPages() {
       desc: n === 1 ? "Guides to the lunar calendar, auspicious days and hours, Chinese New Year, the zodiac, Zi Wei Dou Shu, BaZi and the I Ching, in plain English." : listDesc(list, n),
       lead: n === 1 ? "Plain-English guides to the lunar calendar and Chinese astrology, with links to the tools that put them into practice." : "",
       body: (list.length ? `<div class="posts">${list.map((P, i) => postCard(P, i === 0, "h2")).join("")}</div>` : `<p class="card">No articles yet.</p>`) +
-        (pages > 1 ? `<nav class="pager"><span>${n > 1 ? `<a href="${u(n === 2 ? "blog/" : `blog/page/${n - 1}/`)}">← Newer</a>` : ""}</span><span>Page ${n} of ${pages}</span><span>${n < pages ? `<a href="${u(`blog/page/${n + 1}/`)}">Older →</a>` : ""}</span></nav>` : ""),
+        (pages > 1 ? `<nav class="pager" aria-label="Previous and next"><span>${n > 1 ? `<a href="${u(n === 2 ? "blog/" : `blog/page/${n - 1}/`)}">← Newer</a>` : ""}</span><span>Page ${n} of ${pages}</span><span>${n < pages ? `<a href="${u(`blog/page/${n + 1}/`)}">Older →</a>` : ""}</span></nav>` : ""),
       crumbs: n === 1 ? [] : [["blog/", "Articles"]] });
   }
   all.forEach((P, i) => {
@@ -918,13 +937,13 @@ function blogPages() {
     const mins = Math.max(1, Math.round(P.words / 220)), mod = postModified(P), updated = mod !== P.publishedAt;
     const body = `<article class="card prose post">
 <p class="post-meta"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time> · ${mins} min read${updated ? ` · Updated <time datetime="${esc(mod)}">${fmtLong(mod.slice(0, 10))}</time>` : ""}</p>
-${P.image ? `<figure class="post-cover"><img src="${imgUrl(P.image)}" alt="${esc(P.imageAlt)}" width="1200" height="630" fetchpriority="high" decoding="async"></figure>` : ""}
+${P.image ? `<figure class="post-cover">${picture(P.image, `alt="${esc(P.imageAlt)}" width="1200" height="630" fetchpriority="high" decoding="async"`, "(max-width: 900px) 92vw, 840px")}</figure>` : ""}
 ${tocBox(html)}${html}
 <p class="post-method">Dates, lucky days and hours in this article come from the same almanac calculations used across ${esc(NAME)}. <a href="${u("methodology/")}">How we calculate</a></p>
 ${tp != null ? `<aside class="post-cta"><b>Try it yourself</b><a class="btn gold" href="${u(tp)}">Open ${esc(TOOL_NAME[tp] || "the tool")} →</a></aside>` : ""}
 </article>
 ${more.length ? `<section class="latest"><h2>More articles</h2><div class="posts">${more.map((P) => postCard(P)).join("")}</div></section>` : ""}
-<nav class="pager"><span>${older ? `<a href="${u(postPath(older))}">← ${esc(older.title)}</a>` : ""}</span><a href="${u("blog/")}">All articles</a><span>${newer ? `<a href="${u(postPath(newer))}">${esc(newer.title)} →</a>` : ""}</span></nav>`;
+<nav class="pager" aria-label="Previous and next"><span>${older ? `<a href="${u(postPath(older))}">← ${esc(older.title)}</a>` : ""}</span><a href="${u("blog/")}">All articles</a><span>${newer ? `<a href="${u(postPath(newer))}">${esc(newer.title)} →</a>` : ""}</span></nav>`;
     page({ p: postPath(P), map: "blog", lastmod: mod, title: P.title, h1: P.title, desc: P.description, body, crumbs: [["blog/", "Articles"]], ogType: "article",
       ogImage: P.image ? abs(imgFile(P.image)) : "",
       extraHead: `<meta property="article:published_time" content="${esc(P.publishedAt)}">${updated ? `<meta property="article:modified_time" content="${esc(mod)}">` : ""}`,
@@ -1022,6 +1041,8 @@ function redirectRules() {
   r.push(["lich-am/*", "calendar/:splat"], ["tuoi/*", "chinese-zodiac/:splat"]);
   // Short addresses people guess or copy from drafts: /articles/ is the blog, /zi-wei/ the Zi Wei Dou Shu chart.
   r.push(["articles", "blog/"], ["articles/", "blog/"], ["articles/*", "blog/:splat"], ["zi-wei", "zi-wei-dou-shu/"], ["zi-wei/", "zi-wei-dou-shu/"], ["zi-wei/*", "zi-wei-dou-shu/:splat"]);
+  // Folders that hold pages but have no page of their own: send visitors who trim an address to the nearest index.
+  for (const [from, to] of [["chinese-horoscope", horoPath(null)], ["zi-wei-dou-shu/palaces", "zi-wei-dou-shu/guide/"], ["zi-wei-dou-shu/stars", "zi-wei-dou-shu/guide/"], ["blog/page", "blog/"]]) r.push([`${from}/`, to], [from, to]);
   // Compatibility pages use the zodiac order (rat-and-dragon); the reverse order (dragon-and-rat) redirects there.
   // Both with and without the final slash, because Cloudflare matches redirect paths exactly.
   for (let a = 0; a < 12; a++) for (let b = 0; b < a; b++) { const from = `chinese-zodiac-compatibility/${L.ANIMALS[a].slug}-and-${L.ANIMALS[b].slug}`; r.push([`${from}/`, pairPath(a, b)], [from, pairPath(a, b)]); }
@@ -1042,16 +1063,16 @@ function siteFiles() {
     "# Calendar files: served as calendar data (Apple Calendar and Outlook open them), not shown in search results.",
     "/calendar-files/*", "  Content-Type: text/calendar; charset=utf-8", "  X-Robots-Tag: noindex", "",
     "/build.txt", "  X-Robots-Tag: noindex", "  Cache-Control: no-store", "",
-    "# Script and style files are linked with ?v=<content hash>, so a changed file gets a new address: browsers may keep them for a year.",
+    "# Scripts, styles, fonts and article pictures are linked with ?v=<content hash>, so a changed file gets a new address: browsers may keep them for a year.",
     "/assets/app.js", "  Cache-Control: public, max-age=31536000, immutable", "",
     "/assets/cal.js", "  Cache-Control: public, max-age=31536000, immutable", "",
     "/assets/p/*", "  Cache-Control: public, max-age=31536000, immutable", "",
     "/assets/site.css", "  Cache-Control: public, max-age=31536000, immutable", "",
-    "# Fonts, icons and article images keep their names when unchanged; a month or a week, then the browser checks again.",
-    "/assets/fonts/*", "  Cache-Control: public, max-age=2592000", "",
+    "/assets/fonts/*", "  Cache-Control: public, max-age=31536000, immutable", "",
+    "/blog/images/*", "  Cache-Control: public, max-age=31536000, immutable", "",
+    "# Icons keep their names when unchanged; a week, then the browser checks again.",
     "/assets/*.png", "  Cache-Control: public, max-age=604800", "",
     "/assets/*.svg", "  Cache-Control: public, max-age=604800", "",
-    "/blog/images/*", "  Cache-Control: public, max-age=604800", "",
   ].join("\n"));
   const xml = (urls) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((x) => `<url><loc>${esc(x.loc)}</loc>${x.lastmod ? `<lastmod>${esc(x.lastmod)}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
   // A sitemap file's own <lastmod> is the newest <lastmod> inside it (left out when none of its pages has one).
@@ -1086,7 +1107,7 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, "assets"), path.join(OUT, "assets"), { recursive: true });
 fs.copyFileSync(path.join(ROOT, "THIRD-PARTY-LICENSES.md"), path.join(OUT, "THIRD-PARTY-LICENSES.txt"));
 // Copy only the pictures used by published posts, so draft covers never go online.
-for (const f of new Set(BLOG.published.flatMap((p) => p.images))) { const to = path.join(OUT, "blog", "images", f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, "content", "images", f), to); }
+for (const f of new Set(BLOG.published.flatMap((p) => p.images))) for (const rel of [f, ...(hasWebp(f) ? WEBP_W.map((w) => webpRel(f, w)) : [])]) { const to = path.join(OUT, "blog", "images", rel); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(IMG_DIR, rel), to); }
 REDIRECTS.push(...redirectRules());
 toolPages();
 indexPages();

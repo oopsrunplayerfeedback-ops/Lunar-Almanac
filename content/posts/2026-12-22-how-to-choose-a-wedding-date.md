@@ -50,7 +50,6 @@ Following these rules, our almanac rates these days as good for weddings in Janu
 
 | Date | Rating | Clashes with |
 | --- | --- | --- |
-| Tue, January 5 | Good | Tiger |
 | **Wed, January 6** | **Very good** | Rabbit |
 | Fri, January 8 | Good | Snake |
 | Thu, January 14 | Good | Pig |
