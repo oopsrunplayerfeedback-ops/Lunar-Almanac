@@ -66,7 +66,7 @@ March 6, 2027 is a **Black Path day** of the Heavenly Prison, with the Hold offi
 ## Coming up next
 
 - **March 8:** the 2nd lunar month begins with the new moon.
-- **March 9:** Dragon Head Raising Day, the spring haircut festival.
+- **March 9:** [Dragon Head Raising Day](/blog/dragon-head-raising-day-2027/), the spring haircut festival.
 - **March 20–21:** the Vernal Equinox.
 
 All the details are in our [March 2027 lunar calendar](/blog/march-2027-lunar-calendar/). The whole solar year is explained in [The 24 Solar Terms](/blog/the-24-solar-terms/), and the [Awakening of Insects reference page](/solar-terms/awakening-of-insects/) has the date and time for every year.

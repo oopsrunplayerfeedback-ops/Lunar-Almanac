@@ -39,6 +39,8 @@ Each star has its own character and favorite palaces; our guide to [the 14 major
 
 If the Life palace has no major star, it is called "empty". Practitioners then borrow the stars from the opposite palace. That's not a bad sign, just a more flexible personality.
 
+For a full walk-through, see [the Life Palace in Zi Wei Dou Shu](/blog/zi-wei-dou-shu-life-palace/).
+
 ## Zi Wei Dou Shu or BaZi?
 
 | | Zi Wei Dou Shu | BaZi (Four Pillars) |
@@ -53,6 +55,8 @@ Many practitioners use both: BaZi to understand the elemental balance, and Zi We
 ## Luck periods and yearly readings
 
 A chart is not only a portrait. It also moves through 10-year luck periods, each tied to one palace, and every year activates another palace and a new set of the Four Transformations. That is how practitioners talk about "your 2027".
+
+Each year stem also activates four stars; see [the Four Transformations](/blog/zi-wei-dou-shu-four-transformations/).
 
 ## Try it
 

@@ -92,3 +92,5 @@ Numerology isn't a science. Its value, like that of a horoscope, lies in giving 
 - [Numerology calculator](/numerology/): your Life Path, Personal Year, Month and Day
 - [Chinese horoscope 2027](/chinese-horoscope/2027/): the year by zodiac sign
 - [Chinese lucky numbers](/blog/chinese-lucky-numbers/): why 8 is lucky and 4 is avoided
+- [Expression number](/blog/expression-number/): the number of your name
+- [Angel numbers](/blog/angel-numbers/): 111 to 999 in numerology and Chinese

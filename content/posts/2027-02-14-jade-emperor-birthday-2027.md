@@ -61,3 +61,4 @@ If you're planning a proposal or a wedding, our [Lucky Days in February 2027](/b
 - [Chinese New Year 2027](/blog/chinese-new-year-2027/): the fifteen days, day by day
 - [Chinese New Year 2027 dates](/chinese-new-year/2027/)
 - [Lunar calendar today](/)
+- [Guanyin's birthday 2027](/blog/guanyin-birthday-2027/): the next great temple day, March 26

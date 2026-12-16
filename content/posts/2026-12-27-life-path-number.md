@@ -70,6 +70,8 @@ To see what the calendar year itself brings, read [numerology 2027: Universal Ye
 
 Western numerology comes from the Pythagorean tradition, not from Chinese astrology. Chinese culture has its own number lore: 8 sounds like "prosper", 4 sounds like "death", and 9 like "long-lasting". The two systems are separate, so a "lucky 4" in numerology isn't a contradiction.
 
+Your name gives a second key number; see [how to calculate your Expression number](/blog/expression-number/). To compare two Life Paths, see [Life Path number compatibility](/blog/life-path-number-compatibility/).
+
 ## Calculate yours
 
 Enter your birth date, and optionally your full name, in the [numerology calculator](/numerology/). It shows your Life Path, Birthday and Attitude numbers. Add your name and you also get Expression and Soul Urge. Read more about each number, for example [Life Path 1](/numerology/number-1/) or [master number 11](/numerology/number-11/).

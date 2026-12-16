@@ -85,3 +85,5 @@ That's the general method: the primary hexagram describes the situation, the lin
 - [Free I Ching reading](/i-ching/): cast with coins or Plum Blossom numbers, with changing lines highlighted
 - [The 64 hexagrams](/i-ching/hexagrams/) and their meanings
 - [The Chinese almanac's hexagram of the day](/calendar/2027/02/23/)
+- [The eight trigrams](/blog/i-ching-eight-trigrams/): the building blocks of every hexagram
+- [I Ching love reading](/blog/i-ching-love-reading/)
