@@ -1,5 +1,5 @@
-@font-face{font-family:"DM Sans";src:url("fonts/dm-sans.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:"Almanac Serif";src:url("fonts/almanac-serif.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/dm-sans.woff2?v=bd6a6f34") format("woff2"),url("fonts/dm-sans.woff?v=47d367c2") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Almanac Serif";src:url("fonts/almanac-serif.woff2?v=25d74adc") format("woff2"),url("fonts/almanac-serif.woff?v=7311bb04") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
 
 :root{--bg:#f7f2e8;--paper:#fffdf8;--ink:#2a1f1a;--muted:#7a6b5f;--line:#e6dccb;--red:#a8322a;--red2:#c8452f;--gold:#b8892f;--gold-soft:#f4e7c8;--jade:#2f6b5a;--jade-soft:#dcefe6;--bad-soft:#f7dfda;--shadow:0 1px 2px rgba(60,40,20,.06),0 4px 16px rgba(60,40,20,.06);--serif:"Noto Serif","Times New Roman",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:14px}
 [data-theme=dark]{--bg:#15110e;--paper:#201a16;--ink:#efe6d8;--muted:#a8998a;--line:#3a3029;--red:#e06a5a;--red2:#ef7d6a;--gold:#d9ad55;--gold-soft:#3a2f1c;--jade:#6cc3a3;--jade-soft:#1d332b;--bad-soft:#3d2320;--shadow:none}
@@ -175,6 +175,7 @@ a.tdk{text-decoration:none}a.zc{text-decoration:none;color:var(--ink)}a.zc:hover
 @media (max-width:900px){.nav{display:none}.mnav{display:block}.feat{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.wrap{padding:0 14px}.hlist{grid-template-columns:1fr}.cs-c{min-height:48px}.cs-c b{font-size:1rem}.mnav-in{grid-template-columns:1fr 1fr}.site-f{padding-bottom:40px}.tbl{font-size:.88rem}.tbl th,.tbl td{padding:6px 5px}}
 @media print{.site-h,.site-f,.statbar,.pager{display:none}}
+.post-card picture,.post-cover picture{display:block}
 
 /* Theme */
 :root{--bg:#f7f2e8;--paper:#fffdf9;--ink:#1d1a2b;--muted:#6f6577;--line:#e8dfcf;--red:#b3261e;--red2:#d0412f;--gold:#c8a04a;--gold2:#e6c87a;--gold-soft:#f6ecd2;--jade:#266f5c;--jade-soft:#dff0e8;--bad-soft:#f8e1dc;

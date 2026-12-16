@@ -44,8 +44,14 @@ export function dayHref(s, country = calendarCountry()) {
 }
 
 // Dates are always written in US English ("Jan 15, 2027"), whatever language the visitor's device uses.
+// Building a formatter is slow, so one is kept per set of options (a month grid formats dozens of dates).
+const DATE_FMT = new Map();
 export function fmtDate(s, opts = { year: "numeric", month: "short", day: "numeric" }) {
-  try { const { y, m, d } = parseIso(s); return new Intl.DateTimeFormat("en-US", { ...opts, timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d))); } catch { return fmtShort(s); }
+  try {
+    const { y, m, d } = parseIso(s), k = JSON.stringify(opts);
+    if (!DATE_FMT.has(k)) DATE_FMT.set(k, new Intl.DateTimeFormat("en-US", { ...opts, timeZone: "UTC" }));
+    return DATE_FMT.get(k).format(new Date(Date.UTC(y, m - 1, d)));
+  } catch { return fmtShort(s); }
 }
 
 export function profiles() { return store.get("profiles", []); }

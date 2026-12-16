@@ -52,6 +52,7 @@ const MOON0 = cfg.moonFrom, MOON1 = cfg.moonTo;
 const TARGET_Y = new Date().getMonth() >= 9 ? NOW_Y + 1 : NOW_Y;
 const ADS = /^ca-pub-\d{10,20}$/.test(String(cfg.adsenseClient || "").trim()) ? String(cfg.adsenseClient).trim() : "";
 // Microsoft Clarity project id (site.config.json "clarityId"). Left out of preview builds so test visits are not recorded.
+// Its script is fetched 1.5 s after the page has loaded, so it does not compete with the page itself (calls made before that are queued).
 const CLARITY = /^[a-z0-9]{6,20}$/.test(String(cfg.clarityId || "").trim()) ? String(cfg.clarityId).trim() : "";
 const CAL_NAME = { CN: "Chinese calendar (UTC+8)", VN: "Vietnamese calendar (UTC+7)", KR: "Korean calendar (UTC+9)" }[CAL] || "Chinese calendar (UTC+8)";
 const CAL_TZ = { CN: 8, VN: 7, KR: 9 }[CAL] || 8;
@@ -76,6 +77,9 @@ const { fmtLong, fmtShort, ordinal, lunarMonthName, yearInfo, WEEKDAYS, MONTHS, 
 const hash = (f) => crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
 // Required files: say clearly which one is missing instead of failing with a stack trace.
 for (const f of ["assets/site.css", "assets/app.js", "assets/cal.js", "scripts/lib.mjs"]) if (!fs.existsSync(path.join(ROOT, f))) { console.error(`Missing required file: ${f}. Run "node scripts/build.mjs" (needs esbuild) or restore it from the full project.`); process.exit(1); }
+// Both fonts are preloaded: the serif one draws the page title (usually the largest text on screen), DM Sans the body.
+// The ?v= hash matches the one scripts/build.mjs writes into site.css, so the preload is reused.
+const FONT_PRELOAD = ["almanac-serif", "dm-sans"].map((n) => `<link rel="preload" href="${u(`assets/fonts/${n}.woff2`)}?v=${hash(`assets/fonts/${n}.woff2`)}" as="font" type="font/woff2" crossorigin>`).join("");
 const V_CSS = hash("assets/site.css"), V_JS = hash("assets/app.js"), V_CAL = hash("assets/cal.js");
 // Per-page bundles built by scripts/build.mjs (assets/p/<page>.js); a page without one loads the full app.js.
 const PAGE_JS = Object.fromEntries((fs.existsSync(path.join(ROOT, "assets/p")) ? fs.readdirSync(path.join(ROOT, "assets/p")) : []).filter((f) => f.endsWith(".js")).map((f) => [f.slice(0, -3), hash(`assets/p/${f}`)]));
@@ -208,10 +212,10 @@ function render({ p, title, desc, h1, lead = "", body = "", crumbs = [], crumbNa
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${u("assets/favicon.svg")}" type="image/svg+xml"><link rel="apple-touch-icon" href="${u("assets/apple-touch-icon.png")}">
 <link rel="manifest" href="${u("manifest.webmanifest")}"><meta name="theme-color" content="#0e1330">
-${home && cfg.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(cfg.googleSiteVerification)}">\n` : ""}<link rel="preload" href="${u("assets/fonts/dm-sans.woff")}" as="font" type="font/woff" crossorigin>
+${home && cfg.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(cfg.googleSiteVerification)}">\n` : ""}${FONT_PRELOAD}
 <link rel="stylesheet" href="${u("assets/site.css")}?v=${V_CSS}">
 <script>try{var S=localStorage,O="thienco:",N="luckyalmanac:",K=[],i,k;for(i=0;i<S.length;i++){k=S.key(i);if(k&&k.indexOf(O)===0)K.push(k)}for(i=0;i<K.length;i++){k=N+K[i].slice(O.length);if(S.getItem(k)==null)S.setItem(k,S.getItem(K[i]));S.removeItem(K[i])}var t=S.getItem("luckyalmanac:theme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
-${CLARITY && !PREVIEW ? `<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${CLARITY}");</script>\n` : ""}${ADS ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ADS)}" crossorigin="anonymous"></script>\n` : ""}${ld.map(ldJson).join("\n")}
+${CLARITY && !PREVIEW ? `<script>(function(c,l,a,r,i){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};function g(){var t=l.createElement(r),y=l.getElementsByTagName(r)[0];t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y.parentNode.insertBefore(t,y)}function w(){setTimeout(g,1500)}l.readyState==="complete"?w():c.addEventListener("load",w)})(window,document,"clarity","script","${CLARITY}");</script>\n` : ""}${ADS ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ADS)}" crossorigin="anonymous"></script>\n` : ""}${ld.map(ldJson).join("\n")}
 </head><body>
 <a class="skip" href="#page-title">Skip to content</a>
 <header class="site-h"><div class="wrap hb">
@@ -852,7 +856,21 @@ const PER_PAGE = 12;
 const postPath = (P) => `blog/${P.slug}/`;
 const postDate = (P) => fmtLong(P.publishedAt.slice(0, 10));
 const imgFile = (f) => `blog/images/${String(f).replace(/^\/?(blog\/)?images\//, "")}`;
-const imgUrl = (f) => u(imgFile(f));
+const IMG_DIR = path.join(ROOT, "content", "images");
+const imgVer = new Map();
+const imgV = (rel) => { if (!imgVer.has(rel)) imgVer.set(rel, crypto.createHash("sha1").update(fs.readFileSync(path.join(IMG_DIR, rel))).digest("hex").slice(0, 8)); return imgVer.get(rel); };
+// Article pictures are linked with ?v=<content hash>, so a replaced picture gets a new address and they can be cached for a year.
+const imgRel = (f) => String(f).replace(/^\/?(blog\/)?images\//, "");
+const imgUrl = (f) => `${u(imgFile(f))}?v=${imgV(imgRel(f))}`;
+// Smaller WebP copies made by scripts/webp.py (content/images/webp/<name>-<width>.webp); a picture without them stays JPEG only.
+const WEBP_W = [480, 800, 1200];
+const webpRel = (f, w) => `webp/${imgRel(f).replace(/\.[a-z]+$/i, "")}-${w}.webp`;
+const hasWebp = (f) => WEBP_W.every((w) => fs.existsSync(path.join(IMG_DIR, webpRel(f, w))));
+function picture(f, imgAttrs, sizes) {
+  const img = `<img src="${imgUrl(f)}" ${imgAttrs}>`;
+  if (!hasWebp(f)) return img;
+  return `<picture><source type="image/webp" srcset="${WEBP_W.map((w) => `${imgUrl(webpRel(f, w))} ${w}w`).join(", ")}" sizes="${sizes}">${img}</picture>`;
+}
 const siteLink = (href) => (href.startsWith("/") && !href.startsWith("//") ? u(href.slice(1)) : href);
 // Links between articles can be written before the target is live. A link to a scheduled post stays plain
 // text until the build after that post's publish time, so a published page never links to a missing page.
@@ -862,7 +880,7 @@ const postLink = (href) => (scheduledTarget(href) ? null : siteLink(href));
 const TOOL_NAME = Object.fromEntries(TOOLS.map((t) => [t.path, nm(t.h1)]));
 // h is the heading level of the card title: h2 on the blog list pages, h3 under a section heading elsewhere.
 function postCard(P, eager = false, h = "h3") {
-  return `<a class="post-card${P.image ? "" : " noimg"}" href="${u(postPath(P))}">${P.image ? `<img src="${imgUrl(P.image)}" alt="${esc(P.imageAlt || P.title)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="630">` : ""}<div class="pc-body"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time><${h} class="pc-t">${esc(P.title)}</${h}><span>${esc(P.description)}</span></div></a>`;
+  return `<a class="post-card${P.image ? "" : " noimg"}" href="${u(postPath(P))}">${P.image ? picture(P.image, `alt="${esc(P.imageAlt || P.title)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1200" height="630"`, "(max-width: 700px) calc(100vw - 28px), 540px") : ""}<div class="pc-body"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time><${h} class="pc-t">${esc(P.title)}</${h}><span>${esc(P.description)}</span></div></a>`;
 }
 function latestArticles() {
   if (!BLOG.published.length) return "";
@@ -919,7 +937,7 @@ function blogPages() {
     const mins = Math.max(1, Math.round(P.words / 220)), mod = postModified(P), updated = mod !== P.publishedAt;
     const body = `<article class="card prose post">
 <p class="post-meta"><time datetime="${esc(P.publishedAt)}">${postDate(P)}</time> · ${mins} min read${updated ? ` · Updated <time datetime="${esc(mod)}">${fmtLong(mod.slice(0, 10))}</time>` : ""}</p>
-${P.image ? `<figure class="post-cover"><img src="${imgUrl(P.image)}" alt="${esc(P.imageAlt)}" width="1200" height="630" fetchpriority="high" decoding="async"></figure>` : ""}
+${P.image ? `<figure class="post-cover">${picture(P.image, `alt="${esc(P.imageAlt)}" width="1200" height="630" fetchpriority="high" decoding="async"`, "(max-width: 900px) 92vw, 840px")}</figure>` : ""}
 ${tocBox(html)}${html}
 <p class="post-method">Dates, lucky days and hours in this article come from the same almanac calculations used across ${esc(NAME)}. <a href="${u("methodology/")}">How we calculate</a></p>
 ${tp != null ? `<aside class="post-cta"><b>Try it yourself</b><a class="btn gold" href="${u(tp)}">Open ${esc(TOOL_NAME[tp] || "the tool")} →</a></aside>` : ""}
@@ -1045,16 +1063,16 @@ function siteFiles() {
     "# Calendar files: served as calendar data (Apple Calendar and Outlook open them), not shown in search results.",
     "/calendar-files/*", "  Content-Type: text/calendar; charset=utf-8", "  X-Robots-Tag: noindex", "",
     "/build.txt", "  X-Robots-Tag: noindex", "  Cache-Control: no-store", "",
-    "# Script and style files are linked with ?v=<content hash>, so a changed file gets a new address: browsers may keep them for a year.",
+    "# Scripts, styles, fonts and article pictures are linked with ?v=<content hash>, so a changed file gets a new address: browsers may keep them for a year.",
     "/assets/app.js", "  Cache-Control: public, max-age=31536000, immutable", "",
     "/assets/cal.js", "  Cache-Control: public, max-age=31536000, immutable", "",
     "/assets/p/*", "  Cache-Control: public, max-age=31536000, immutable", "",
     "/assets/site.css", "  Cache-Control: public, max-age=31536000, immutable", "",
-    "# Fonts, icons and article images keep their names when unchanged; a month or a week, then the browser checks again.",
-    "/assets/fonts/*", "  Cache-Control: public, max-age=2592000", "",
+    "/assets/fonts/*", "  Cache-Control: public, max-age=31536000, immutable", "",
+    "/blog/images/*", "  Cache-Control: public, max-age=31536000, immutable", "",
+    "# Icons keep their names when unchanged; a week, then the browser checks again.",
     "/assets/*.png", "  Cache-Control: public, max-age=604800", "",
     "/assets/*.svg", "  Cache-Control: public, max-age=604800", "",
-    "/blog/images/*", "  Cache-Control: public, max-age=604800", "",
   ].join("\n"));
   const xml = (urls) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((x) => `<url><loc>${esc(x.loc)}</loc>${x.lastmod ? `<lastmod>${esc(x.lastmod)}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
   // A sitemap file's own <lastmod> is the newest <lastmod> inside it (left out when none of its pages has one).
@@ -1089,7 +1107,7 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, "assets"), path.join(OUT, "assets"), { recursive: true });
 fs.copyFileSync(path.join(ROOT, "THIRD-PARTY-LICENSES.md"), path.join(OUT, "THIRD-PARTY-LICENSES.txt"));
 // Copy only the pictures used by published posts, so draft covers never go online.
-for (const f of new Set(BLOG.published.flatMap((p) => p.images))) { const to = path.join(OUT, "blog", "images", f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, "content", "images", f), to); }
+for (const f of new Set(BLOG.published.flatMap((p) => p.images))) for (const rel of [f, ...(hasWebp(f) ? WEBP_W.map((w) => webpRel(f, w)) : [])]) { const to = path.join(OUT, "blog", "images", rel); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(IMG_DIR, rel), to); }
 REDIRECTS.push(...redirectRules());
 toolPages();
 indexPages();

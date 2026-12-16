@@ -41,3 +41,4 @@ a.tdk{text-decoration:none}a.zc{text-decoration:none;color:var(--ink)}a.zc:hover
 @media (max-width:900px){.nav{display:none}.mnav{display:block}.feat{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.wrap{padding:0 14px}.hlist{grid-template-columns:1fr}.cs-c{min-height:48px}.cs-c b{font-size:1rem}.mnav-in{grid-template-columns:1fr 1fr}.site-f{padding-bottom:40px}.tbl{font-size:.88rem}.tbl th,.tbl td{padding:6px 5px}}
 @media print{.site-h,.site-f,.statbar,.pager{display:none}}
+.post-card picture,.post-cover picture{display:block}
