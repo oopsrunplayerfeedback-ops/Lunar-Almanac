@@ -303,3 +303,5 @@ button.lk.on{border-color:var(--red,#b3261e);box-shadow:0 0 0 2px var(--red,#b32
 .fly-list{list-style:none;padding:0}.fly-list li{position:relative;padding-left:18px;margin:.3em 0}
 .fly-key{position:absolute;left:0;top:.45em;width:10px;height:10px;border-radius:50%}.fly-key.lu{background:var(--fly-lu)}.fly-key.quan{background:var(--fly-quan)}.fly-key.ke{background:var(--fly-ke)}.fly-key.ji{background:var(--fly-ji)}
 @media print{.zr-tip,.zr-step,#zw-print{display:none}.zr-cols{overflow:visible}.card{break-inside:avoid}}
+.zr-ymsg{margin:.2em 0 .6em;color:var(--muted)}.zr-ymsg:empty{display:none}.zr-step .btn:disabled{opacity:.45;cursor:default}
+.zr-before{padding:10px 12px;border:1px dashed var(--line);border-radius:10px}

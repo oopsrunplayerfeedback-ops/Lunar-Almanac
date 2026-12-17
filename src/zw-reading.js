@@ -148,7 +148,8 @@ export function glance(ch, { scores, decade, decScore, yl, yearScore, viewYear, 
     ["Birth-year transformations", natal.length ? natal.map((n) => `${n.t} on ${n.star} (${short(n.P.name)}): ${FLY_VERB[n.t]} ${AREA[n.P.name] || short(n.P.name)}.`).join(" ") : "—"],
   ];
   if (decade) items.push(["This 10-year period", `Ages ${decade.fromAge}–${decade.toAge} (${decade.fromYear}–${decade.toYear}) run through your <b>${short(decade.palace)}</b> palace, so ${AREA[ch.palaces[decade.palaceIndex].name]} set the tone. Overall: <b>${band(decScore.score).word.toLowerCase()}</b> (${fmt(decScore.score)}).`]);
-  items.push([`The year ${viewYear}`, `The year sits in your <b>${short(yl.yearPalace.palace)}</b> palace (${band(yearScore.score).word.toLowerCase()}, ${fmt(yearScore.score)}).${lu?.palace ? ` The year's Hua Lu falls in ${short(lu.palace)}, where doors open more easily;` : ""}${ji?.palace ? ` its Hua Ji falls in ${short(ji.palace)}, the area to watch.` : ""}`]);
+  if (yearScore == null) items.push([`The year ${viewYear}`, `Before birth: this chart starts in lunar year ${ch.lunar.year}. Choose ${ch.lunar.year} or a later year to read a year.`]);
+  else items.push([`The year ${viewYear}`, `The year sits in your <b>${short(yl.yearPalace.palace)}</b> palace (${band(yearScore.score).word.toLowerCase()}, ${fmt(yearScore.score)}).${lu?.palace ? ` The year's Hua Lu falls in ${short(lu.palace)}, where doors open more easily;` : ""}${ji?.palace ? ` its Hua Ji falls in ${short(ji.palace)}, the area to watch.` : ""}`]);
   if (facts) items.push(["Your element", `${facts.lifeEl} life in a ${facts.bureauEl} bureau.`]);
   if (pats.length) items.push(["Named patterns", pats.map((x) => `${x.name} (${short(x.palace)})`).join(", ") + "."]);
   return items;
