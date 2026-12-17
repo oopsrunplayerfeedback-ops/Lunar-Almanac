@@ -58,15 +58,19 @@ export const TOOLS = [
   {
     key: "zi-wei", path: "zi-wei-dou-shu/",
     title: "Free Zi Wei Dou Shu Chart (Purple Star Astrology) Calculator",
-    desc: "Free Zi Wei Dou Shu (Purple Star Astrology) chart: 12 palaces, 14 major stars, Four Transformations, and a reading of every 10-year period, year by year.",
+    desc: "Free Zi Wei Dou Shu (Purple Star Astrology) chart with a plain-English reading: life-area scores, a 10-year timeline, monthly outlook and flying stars.",
     h1: "Zi Wei Dou Shu Chart",
-    lead: "Create a birth profile (date, time, gender and place) and see your full chart. Tap any palace to read its stars, their brightness and the Four Transformations.",
+    lead: "Create a birth profile (date, time, gender and place) and get your full chart with a plain-English reading. Tap any palace to read its stars, its score and where its flying stars land.",
     article: `<h2>What is Zi Wei Dou Shu?</h2>
 <p>Zi Wei Dou Shu, or Purple Star Astrology, is a Chinese system that places more than 100 stars into 12 palaces according to your lunar birth date and birth hour. Each palace stands for an area of life such as career, wealth, marriage or health, and the stars in it describe how that area tends to unfold.</p>
 <h2>Why is the birth time needed?</h2>
 <p>The birth hour decides where the Life palace and the Body palace fall, so a Zi Wei chart cannot be cast without it. If you don't know your birth time, you can still use BaZi with three pillars, the Chinese zodiac and numerology.</p>
 <h2>How are the 10-year periods read?</h2>
 <p>Each 10-year period runs through one palace, which acts as your Life palace for those years. The reading looks at the stars in that palace (or in the opposite palace when it has no major star), the Four Transformations set off by the palace's heavenly stem, and the palaces in three-harmony with it. Inside each period, every year has its own palace, the palace of the year's branch, and its own Hua Lu and Hua Ji from the year's stem.</p>
+<h2>What do the life-area scores mean?</h2>
+<p>Each palace gets a score from −10 to +10, where 0 is a typical palace. It is an open tally of rules from the classic manuals: the brightness of the major stars, the lucky and malefic stars, the Four Transformations and the Xun and Jie voids, read with the palace's "three directions and four corners" (its opposite and trine palaces). Every point is listed on the page, so you can check it. It shows where a chart is well supported and where it asks for care; it is not a forecast.</p>
+<h2>What are flying stars (Fei Xing)?</h2>
+<p>In the Flying Star school (飛星派) every palace has its own heavenly stem, and that stem sends out its own Four Transformations. Where they land shows how one area of life acts on another: Hua Lu from your Career palace landing in Wealth, for example, is read as work that brings money. A transformation that lands back in its own palace is a self-transformation. Switch the chart lines to "Flying stars" to see the arrows.</p>
 <p>Learn the meaning of the <a href="{base}zi-wei-dou-shu/guide/">14 major stars and 12 palaces</a>.</p>`,
   },
   {
