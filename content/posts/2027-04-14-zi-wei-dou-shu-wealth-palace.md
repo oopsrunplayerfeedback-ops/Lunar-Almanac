@@ -72,7 +72,7 @@ Brightness matters: a star in a strong branch handles money better than the same
 - **Hua Lu in the Wealth Palace** is the classic sign of money flowing in. **Hua Ji** there means a recurring concern about money; watch spending and lending.
 - **Fire Star or Bell Star with Greedy Wolf** form a famous pattern of sudden gains, often from unexpected chances.
 - **Earthly Void and Earthly Robber** are the "dispersing" stars. In the Wealth Palace, they're read as money that slips away, so the advice is to save automatically and avoid speculation.
-- **Sword Ram and Spinning Camel**, which always flank Prosperity, add competition and pressure to earning.
+- **Sword Ram and Spinning Top**, which always flank Prosperity, add competition and pressure to earning.
 
 See [the Four Transformations](/blog/zi-wei-dou-shu-four-transformations/) for how Hua Lu and Hua Ji are placed in your birth year and each new year.
 

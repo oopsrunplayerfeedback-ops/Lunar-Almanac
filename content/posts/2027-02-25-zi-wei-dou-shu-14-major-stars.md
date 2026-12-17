@@ -92,3 +92,5 @@ The fourteen major stars are only the start. Six lucky stars (Left and Right Ass
 - [The Life Palace](/blog/zi-wei-dou-shu-life-palace/): how it is found and read
 - [The Wealth Palace](/blog/zi-wei-dou-shu-wealth-palace/)
 - [The Property Palace](/blog/zi-wei-dou-shu-property-palace/)
+- [Lucky and malefic stars](/blog/zi-wei-dou-shu-lucky-and-malefic-stars/)
+- [Zi Wei Dou Shu 10-year luck](/blog/zi-wei-dou-shu-decade-luck/)

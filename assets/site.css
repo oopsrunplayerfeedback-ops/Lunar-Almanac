@@ -616,3 +616,12 @@ button.lk.on{border-color:var(--red,#b3261e);box-shadow:0 0 0 2px var(--red,#b32
 .wg-opts{border:1px solid var(--line);border-radius:12px;padding:8px 14px 10px;margin:0 0 14px}.wg-opts legend{padding:0 6px;font-weight:600}
 .wg-opts label{display:inline-flex;flex-direction:row;align-items:center;gap:8px;margin:6px 18px 0 0;cursor:pointer}.wg-opts input{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--gold)}
 #wg-code{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);resize:vertical}
+/* BaZi Useful God card */
+.ug-lead{font-size:1.08rem;margin:.3em 0 .6em}
+.ug-roles{list-style:none;padding:0;margin:.6em 0 1em;border-top:1px solid var(--line,rgba(0,0,0,.08))}
+.ug-roles li{display:grid;grid-template-columns:minmax(150px,190px) 90px 1fr;gap:4px 12px;align-items:baseline;padding:8px 10px;border-bottom:1px solid var(--line,rgba(0,0,0,.08))}
+.ug-k{font-weight:600}
+.ug-roles li.ug-useful{background:rgba(63,143,90,.10)}
+.ug-roles li.ug-unfavorable{background:rgba(200,69,47,.07)}
+@media (max-width:560px){.ug-roles li{grid-template-columns:1fr auto}.ug-w{grid-column:1/-1}}
+.ug-meter{max-width:520px}

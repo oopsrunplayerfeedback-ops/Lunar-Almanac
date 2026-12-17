@@ -100,3 +100,5 @@ Our [free palm reading](/palm-reading/) asks 11 quick questions about your hand 
 - [Chinese face reading](/face-reading/)
 - [Free birth chart](/birth-chart/)
 - [Five elements in Chinese astrology](/blog/five-elements-chinese-astrology/)
+- [Marriage line in palm reading](/blog/marriage-line-palm-reading/)
+- [Mounts of the hand](/blog/palmistry-mounts/)

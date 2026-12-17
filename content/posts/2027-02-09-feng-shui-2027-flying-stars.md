@@ -75,3 +75,4 @@ Feng shui is a traditional practice, not a science, and different schools disagr
 - [Auspicious days finder](/auspicious-days/): choose a good day for a move or renovation
 - [Best days to move house in 2027](/blog/best-days-to-move-house-2027/)
 - [Best days to start construction in 2027](/blog/best-days-to-start-construction-2027/)
+- [Feng shui bagua map](/blog/feng-shui-bagua-map/)

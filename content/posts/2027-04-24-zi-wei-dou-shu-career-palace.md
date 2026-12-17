@@ -77,7 +77,7 @@ Our guide to [the Four Transformations](/blog/zi-wei-dou-shu-four-transformation
 
 ## Helpful and difficult minor stars
 
-The **Left and Right Assistant** bring helpers and teamwork; **Literary Glory and Literary Melody** favor exams, writing and qualifications. The **Sword Ram, Spinning Camel, Fire Star and Bell Star** add pressure and competition: hard, but often the push behind a fast-rising career.
+The **Left and Right Assistant** bring helpers and teamwork; **Literary Glory and Literary Melody** favor exams, writing and qualifications. The **Sword Ram, Spinning Top, Fire Star and Bell Star** add pressure and competition: hard, but often the push behind a fast-rising career.
 
 ## An empty Career Palace
 

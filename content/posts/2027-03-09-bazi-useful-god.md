@@ -56,7 +56,7 @@ Take the chart of someone born on **July 14, 1990**: Geng Wu year, Gui Wei month
 - **Support:** Earth appears in the Goat and Dragon branches and in hidden stems, and a second Geng sits on the year stem.
 - **Climate:** the chart is hot and dry, with only one Gui Water on the month stem.
 
-Without the birth hour it's impossible to give a final verdict, but a common reading would see this Metal as reasonably supported and note the heat. **Water** would be a strong candidate for the Useful God: it cools the chart and gives the Metal an outlet. A full reading would add the hour pillar and check the luck pillars before deciding.
+Without the birth hour it's impossible to give a final verdict, but a common reading would see this Metal as reasonably supported and note the heat. **Water** would be a strong candidate for the Useful God: it cools the chart and gives the Metal an outlet. A full reading would add the hour pillar and check the luck pillars before deciding; the next section shows what our calculator makes of it.
 
 ## How the Useful God is used
 
@@ -68,9 +68,16 @@ Once it's known, people use the Useful God in practical ways:
 - **Careers:** industries linked to the Useful element are said to suit you.
 - **Names:** Chinese parents sometimes choose a character for a child's name with the radical of the needed element.
 
-## Why calculators rarely give a Useful God
+## How our calculator finds it
 
-Because it depends on judgment, not a fixed formula, two practitioners can name different Useful Gods for the same chart, and both can be defensible. Our [BaZi calculator](/bazi/) shows your elements, Ten Gods, hidden stems and luck pillars so you can follow the reasoning yourself, rather than handing you a single answer. If calculators disagree on the chart itself, see [why BaZi calculators differ](/blog/why-bazi-calculators-differ/).
+Because it depends on judgment, two practitioners can name different Useful Gods for the same chart, and both can be defensible. Most calculators skip it for that reason. Our [BaZi calculator](/bazi/) gives one, but shows every step so you can check the reasoning:
+
+1. **Strength.** It weighs the chart with open weights: stems count 1, each branch 1 and the month branch 2.5, shared among the hidden stems, and every element is scaled by its state in the season. Two of the five elements support you, so an even chart scores 40%, the balance point.
+2. **Method 1 first.** A weak Day Master takes its Resource or Companion element, depending on what weighs on it most; a strong one takes Wealth, Officer or Output, depending on where its strength comes from.
+3. **Method 2 as a check.** For summer and winter births with little Water or Fire, it applies the climate test and says plainly when the two methods disagree.
+4. **Method 4 as a warning.** Very lopsided charts are flagged as possible follow or dominant charts, where the usual advice reverses.
+
+For the example above with a 3 PM birth, it scores the chart at 55% support (strong, mostly from Earth) and names **Wood** as the Useful God, helped by **Water**, with Metal and Earth unfavorable. That matches the reading of the same chart in our guide to [Day Master strength](/blog/day-master-strong-or-weak/). The full rules are on our [methodology page](/methodology/#bazi-useful-god). If calculators disagree on the chart itself, see [why BaZi calculators differ](/blog/why-bazi-calculators-differ/).
 
 ## Where to go next
 

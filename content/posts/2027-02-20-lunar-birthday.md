@@ -85,3 +85,4 @@ If you'd like to pick a good day for a family celebration, check the [auspicious
 - [How to read a lunar calendar](/blog/how-to-read-a-lunar-calendar/)
 - [Chinese calendar for any month](/chinese-calendar/)
 - [Chinese gender calendar 2027](/blog/chinese-gender-calendar-2027/)
+- [Chinese birthday traditions](/blog/chinese-birthday-traditions/)

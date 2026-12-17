@@ -97,3 +97,5 @@ Enter your full birth name and birth date in our [numerology calculator](/numero
 - [Soul Urge number](/blog/soul-urge-number/)
 - [Personality number](/blog/personality-number/)
 - [Maturity number](/blog/maturity-number/)
+- [Karmic Lessons and Hidden Passion](/blog/karmic-lessons-hidden-passion/)
+- [Chaldean vs Pythagorean numerology](/blog/chaldean-vs-pythagorean-numerology/)

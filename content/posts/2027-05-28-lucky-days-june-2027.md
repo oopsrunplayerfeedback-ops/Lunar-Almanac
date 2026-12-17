@@ -9,7 +9,7 @@ tool: "auspicious-days"
 draft: false
 ---
 
-June 2027 is a much better month than May for big plans. The top day is **Wednesday, June 23** (lunar 5/19), rated "Very good" for weddings, moving house and groundbreaking. **Thursday, June 3** scores even higher on paper, but it's a Year Breaker day for 2027, so read the note below before you book it. June is especially generous for moving house and contracts, and its one wedding Saturday is **June 5**, the first day of the 5th lunar month.
+June 2027 is a much better month than May for big plans. The top day is **Wednesday, June 23** (lunar 5/19), rated "Very good" for weddings, moving house and groundbreaking. **Thursday, June 3** scores even higher on paper, but it's a Year Breaker day for 2027, so read the note below before you book it. June is especially generous for moving house and contracts, though no weekend day makes the wedding list.
 
 **A quick guide to the tables:** ratings run from "Good" to "Very good", based on the almanac score for each activity. The final column gives the clashing zodiac animal. If it matches the birth year of whoever the day is for, treat the date as off-limits for them, however high its rating.
 
@@ -78,7 +78,7 @@ Good days: **June 1, 3, 11, 14 and 23.**
 
 ## The star of the month: June 23
 
-June 23, 2027 is a **Gui You** day, a Yellow Path day of the **Bright Hall** (明堂) with the **Balance** officer and the Chariot mansion. It's rated "Very good" for weddings, moving and groundbreaking, and "Good" for openings, contracts and travel. Its one drawback is the clash with the **Rabbit**: if you were born in a Rabbit year, choose June 29 for a move or June 5 or 8 for a wedding. Open the [June 23 day page](/calendar/2027/06/23/) for its lucky hours.
+June 23, 2027 is a **Gui You** day, a Yellow Path day of the **Bright Hall** (明堂) with the **Balance** officer and the Chariot mansion. It's rated "Very good" for weddings, moving and groundbreaking, and "Good" for openings, contracts and travel. Its one drawback is the clash with the **Rabbit**: if you were born in a Rabbit year, choose June 29 for a move or June 8 or 29 for a wedding. Open the [June 23 day page](/calendar/2027/06/23/) for its lucky hours.
 
 ## Days to approach with caution
 

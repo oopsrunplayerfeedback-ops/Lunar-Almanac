@@ -70,3 +70,4 @@ Remember that compatibility describes tendencies, not destiny. Couples with "dif
 - [The Spouse Palace in Zi Wei Dou Shu](/blog/zi-wei-dou-shu-spouse-palace/)
 - [Life Path compatibility](/blog/life-path-number-compatibility/)
 - [Chinese wedding traditions](/blog/chinese-wedding-traditions/)
+- [Five elements compatibility](/blog/five-elements-compatibility/)

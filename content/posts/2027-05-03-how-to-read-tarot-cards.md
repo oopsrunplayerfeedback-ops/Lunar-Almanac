@@ -104,3 +104,4 @@ Our [free tarot reading](/tarot/) shuffles and draws for you, lays out one, thre
 - [Three-card tarot spread](/blog/three-card-tarot-spread/)
 - [Major Arcana meanings](/blog/major-arcana-meanings/)
 - [Tarot timing](/blog/tarot-timing/)
+- [Daily tarot card](/blog/daily-tarot-card/)

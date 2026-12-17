@@ -44,7 +44,7 @@ Finally, look at the other three heavenly stems. In the language of the [Ten God
 - **Supporters:** Friend and Rob Wealth (same element as you), Direct and Indirect Resource (the element that produces you).
 - **Drainers and controllers:** Eating God and Hurting Officer (what you produce), Direct and Indirect Wealth (what you control), Direct Officer and Seven Killings (what controls you).
 
-Count the supporters against the rest, giving the branches' main hidden stems more weight than their minor ones.
+Count the supporters against the rest, giving the branches' main hidden stems more weight than their minor ones. Keep in mind that two of the five elements support you, so a perfectly even chart has about 40% support: that, not 50%, is the balance point.
 
 ## A worked example
 
@@ -61,7 +61,7 @@ The Day Master is **Geng, yang Metal**.
 2. **Roots.** The hour branch **Shen** has Geng as its main hidden stem: a strong root. The day branch **Chen** holds Wu Earth, a Resource. The month branch Wei holds Ji Earth, another Resource.
 3. **Helpers.** The year stem Geng is a **Friend**. Against that, Gui Water (Hurting Officer) and Jia Wood (Indirect Wealth) drain and use the Metal.
 
-Verdict: a **fairly strong Geng Metal**. Such a chart usually welcomes **Water** (to let the Metal express itself), **Wood** (wealth to work on) and some **Fire** (discipline that shapes Metal into a tool), and needs little extra Earth or Metal. A practitioner would refine this with the combinations and clashes between branches, but the basic picture is clear.
+Verdict: a **fairly strong Geng Metal**. Such a chart usually welcomes **Water** (to let the Metal express itself), **Wood** (wealth to work on) and some **Fire** (discipline that shapes Metal into a tool), and needs little extra Earth or Metal. A practitioner would refine this with the combinations and clashes between branches, but the basic picture is clear. Our [BaZi calculator](/bazi/) agrees: it scores this chart at 55% support, strong, and names Wood as the Useful God, helped by Water.
 
 ## What strength changes
 

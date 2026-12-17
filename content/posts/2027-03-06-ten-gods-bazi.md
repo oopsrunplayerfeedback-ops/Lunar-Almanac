@@ -120,3 +120,6 @@ The [BaZi calculator](/bazi/) labels every stem and hidden stem in your chart wi
 - [BaZi career guide](/blog/bazi-career-five-elements/)
 - [The Nobleman star in BaZi](/blog/nobleman-star-bazi/)
 - [BaZi clashes and combinations](/blog/bazi-clashes-and-combinations/)
+- [The Wealth star in BaZi](/blog/bazi-wealth-star/)
+- [Seven Killings in BaZi](/blog/seven-killings-bazi/)
+- [Hurting Officer in BaZi](/blog/hurting-officer-bazi/)
