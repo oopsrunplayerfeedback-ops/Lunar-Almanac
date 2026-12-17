@@ -9,7 +9,9 @@ import { NUMBERS, PERSONAL_YEAR, SIGNS, HOUSES } from "./data/astro.js";
 import { esc, $, $$, store, activeProfile, needProfile, profileBar, mountProfileBar, placeOf, fmtDate, tzOf, fmtTz } from "./ui.js";
 import { castBaZiTz } from "./bazi-tz.js";
 import { shareBtn } from "./share.js";
-import { luckDetail, luckTones, balanceCard, zwDecadeDetail } from "./luck.js";
+import { luckDetail, luckTones, balanceCard, zwDecadeDetail, transformationsOf } from "./luck.js";
+import { palaceScore, decadeScore, yearLayerScore, yearlyStarItems, glance, profileBars, columns, band, fmt, flying, flyingSentence, flyingSvg, LABEL, BR_PTS, TR_PTS, DIR_W } from "./zw-reading.js";
+import { STEMS } from "./data/bazi.js";
 import { natalChart, toUtc, fmtDeg, signOf, todayIso, zoneTimeInfo } from "./core.js";
 
 const rerender = () => window.dispatchEvent(new HashChangeEvent("hashchange"));
@@ -36,6 +38,18 @@ export function pageZiWei() {
   const nameOf = (vi) => { for (const P of ch.palaces) for (const s of P.stars) if (s.nameVi === vi) return s.name; return vi; };
   const facts = chartFacts(ch, nameOf, GENERATES, CONTROLS);
   const byElement = store.get("zwColors", "luck") === "element";
+  const linesMode = store.get("zwLines", "tri") === "fly" ? "fly" : "tri";
+  // Reading layer: the open tally of each palace, the 10-year periods, the year and its months.
+  const scores = ch.palaces.map((_, i) => palaceScore(ch, i));
+  const decTrs = decades.map((d) => transformationsOf(ch, TV, STEMS.indexOf(ch.palaces[d.palaceIndex].stemBranch.split(" ")[0])));
+  const decScores = decades.map((d, k) => decadeScore(ch, d, decTrs[k]));
+  const yStars = yearlyStarItems(yearly);
+  const yearScore = yearLayerScore(ch, yl.yearPalace.index, yl, yStars);
+  const monthScores = yl.months.map((m) => ({ m, sc: yearLayerScore(ch, m.index, yl, yStars) }));
+  let nowMonth = null;
+  try { const t = TV.castZiWei({ date: todayIso(), time: "12:00", gender: "male", lang: "en", timeZone: tz }).lunar; if (t.year === viewYear) nowMonth = t.month; } catch {}
+  const flyAll = ch.palaces.map((_, i) => flying(TV, ch, i));
+  const linesSvg = (i) => linesMode === "fly" ? flyingSvg(i, flyAll[i]) : trianglesSvg(i);
   const elemStyle = (vi) => byElement && STAR_ELEMENT[vi] ? ` style="color:var(--el-${STAR_ELEMENT[vi]})"` : "";
   const starCls = (s) => byElement ? (s.group === "auspicious" ? "star-bold" : "") : s.group === "auspicious" ? "star-lucky" : s.group === "malefic" ? "star-malefic" : s.kind === "year-ring" || s.kind === "scholar" ? "star-ring" : "";
 
@@ -67,8 +81,13 @@ export function pageZiWei() {
       <div class="small">Life Master ${facts.lifeMaster} · Body Master ${facts.bodyMaster}</div>
       <div class="small">${facts.bone ? `Bone weight ${facts.bone.text} · ` : ""}Laiyin palace ${facts.laiyin ? short(facts.laiyin.name) : "—"}</div>
       <div class="muted small">${viewYear}: age ${yl.age} (Chinese count), yearly palace ${short(yl.yearPalace.palace)}</div>
-      <span id="zw-lines">${trianglesSvg(sel)}</span>
+      <span id="zw-lines">${linesSvg(sel)}</span>
     </div>`;
+  const scoreBlock = (i) => {
+    const sc = scores[i], b = band(sc.score), own = sc.by[0].t;
+    return `<div class="zr-score"><span class="zr-big zr-${b.key}">${fmt(sc.score)}</span><div><b>${b.word}</b> <span class="muted small">on the chart's −10 to +10 scale</span>
+      <p class="small">${own.parts.length ? own.parts.map(([l, v]) => `${l} ${fmt(v)}`).join(" · ") : "No scoring stars of its own"}${own.voided ? ` · Xun/Jie softens this palace's own total` : ""}. Around it: ${sc.by.slice(1).map((x) => `${short(ch.palaces[x.k].name)} ${fmt(x.t.sum)}`).join(", ")}.</p></div></div>`;
+  };
   const detail = (i) => {
     const P = ch.palaces[i], d = decByPal[i], info = PALACES[P.name] || {};
     const major = P.stars.filter((s) => s.kind === "major"), minor = P.stars.filter((s) => s.kind === "minor"), pp = pats.filter((x) => x.palaceIndex === i);
@@ -77,24 +96,36 @@ export function pageZiWei() {
       ${d ? `<p class="muted small">10-year period: ages ${d.fromAge}–${d.toAge} (${d.fromYear}–${d.toYear}).</p>` : ""}
       <p class="small">In ${viewYear} this palace acts as the <b>${roles[i].year}</b> palace of the year${roles[i].decade ? ` and the <b>${roles[i].decade}</b> palace of the current 10-year period` : ""}${monthOf[i] ? `, and it governs lunar month ${monthOf[i]}` : ""}. It is read together with its "three directions and four corners", joined by the lines in the center: the trine palaces ${short(ch.palaces[(i + 4) % 12].name)} and ${short(ch.palaces[(i + 8) % 12].name)}, and the opposite palace, ${short(ch.palaces[(i + 6) % 12].name)}.</p>
       ${yearly[i].length ? `<p class="small"><b>Yearly stars here in ${viewYear}:</b> ${yearly[i].map((y) => y.kind === "transf" ? `yearly ${y.name} (on ${y.star})` : y.name).join(", ")}.</p>` : ""}
+      ${scoreBlock(i)}
       ${P.tuan || P.triet ? `<p class="small">This palace holds ${[P.tuan && "Xun Kong (Void)", P.triet && "Jie Kong (Cut-off)"].filter(Boolean).join(" and ")}: the books say it weakens the stars here, softening both good and bad.</p>` : ""}
       ${major.length ? major.map((s) => `<div class="star"><b>${s.name}</b> ${s.brightness ? `<span class="pill">${s.brightness}</span>` : ""}${s.transformation ? ` <span class="pill transf">${s.transformation}</span>` : ""}
         <p>${MAJOR_STARS[s.name]?.text || ""}</p>${s.brightness ? `<p class="muted small">${BRIGHTNESS[s.brightness] || ""}</p>` : ""}${s.transformation ? `<p class="muted small">${TRANSFORMATIONS[s.transformation] || ""}</p>` : ""}</div>`).join("")
         : `<p><b>No major star:</b> the books borrow the major stars of the opposite palace (${ch.palaces[(i + 6) % 12].name}) to read this one.</p>`}
       ${minor.length ? `<h4>Minor stars</h4><ul class="minor-list">${minor.map((s) => `<li><b class="${s.group === "auspicious" ? "star-lucky" : s.group === "malefic" ? "star-malefic" : ""}">${s.name}</b>${s.transformation ? ` (${s.transformation})` : ""}: ${MINOR_STARS[s.name] || "—"}</li>`).join("")}</ul>` : ""}
+      <h4>Flying transformations</h4><p class="small muted">The stem of this palace (${P.stemBranch.split(" ")[0]}) sends out its own Four Transformations (飛化). They show how this area of life acts on the others.</p>
+      <ul class="small fly-list">${flyAll[i].map((f) => `<li><span class="fly-key ${({ "Hua Lu": "lu", "Hua Quan": "quan", "Hua Ke": "ke", "Hua Ji": "ji" })[f.type]}" aria-hidden="true"></span>${flyingSentence(ch, i, f)}</li>`).join("")}</ul>
       ${pp.length ? `<h4>Chart patterns</h4>${pp.map((x) => `<div class="star"><b>${x.name}</b> <span class="muted">${x.nameHan}</span><p>${esc(x.description)}</p><p class="muted small">Condition: ${esc(x.condition)}</p></div>`).join("")}` : ""}`;
   };
   const html = `
     <h1>Zi Wei Dou Shu chart</h1>${profileBar()}
-    <div class="tv-tools"><label>Year to read <input type="number" id="zw-year" value="${viewYear}" min="1901" max="2099"></label>
+    <div class="card zr-glance"><h2>Your chart at a glance</h2><dl>${glance(ch, { scores, decade: yl.decade ? decades[curDec] : null, decScore: decScores[curDec], yl, yearScore, viewYear, pats, facts }).map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>
+      <p class="muted xs">Scores run from −10 to +10, where 0 is a typical palace. They are an open tally of the traditional rules, explained under "How the scores work" below, not a forecast.</p></div>
+    <div class="tv-tools"><div class="zr-step" role="group" aria-label="Year to read"><button type="button" class="btn ghost" id="zw-prev" aria-label="Previous year">‹</button><label>Year <input type="number" id="zw-year" value="${viewYear}" min="1901" max="2099"></label><button type="button" class="btn ghost" id="zw-next" aria-label="Next year">›</button></div>
       <label>Star colors <select id="zw-colors"><option value="luck"${byElement ? "" : " selected"}>Lucky / unlucky</option><option value="element"${byElement ? " selected" : ""}>Five elements</option></select></label>
-      <button class="btn ghost" id="zw-svg">Show the chart drawing</button>${shareBtn(zwCard(ch, yl, viewYear, short))}</div>
+      <label>Lines <select id="zw-linemode"><option value="tri"${linesMode === "tri" ? " selected" : ""}>Three directions</option><option value="fly"${linesMode === "fly" ? " selected" : ""}>Flying stars</option></select></label>
+      <button class="btn ghost" id="zw-svg">Show the chart drawing</button><button class="btn ghost" id="zw-print" type="button">Print the reading</button>${shareBtn(zwCard(ch, yl, viewYear, short))}</div>
     <div class="tv-wrap">
       <p class="tv-hint muted small" aria-hidden="true">Swipe sideways to see the whole chart ↔</p>
       <div class="tv-scroll"><div class="tv-grid">${GRID.map((row, r) => row.map((i, c) => i == null ? (r === 1 && c === 1 ? center : "") : cell(i)).join("")).join("")}</div></div>
       <aside class="card tv-detail" id="zw-detail" aria-live="polite" tabindex="0" aria-label="Palace reading">${detail(sel)}</aside>
     </div>
-    <p class="muted small">Brightness: E Exalted, P Prosperous, F Favorable, N Neutral, W Weak. ${byElement ? `Star colors show each star's element: ${Object.keys(ELEMENTS).map((k) => `<b style="color:var(--el-${k})">${k}</b>`).join(", ")}; bold stars are auspicious.` : "Green stars are auspicious, red stars are malefic; the rings of the Grand Duke and the Scholar are in gray."} "Y." marks the yearly (moving) stars and Four Transformations of ${viewYear}. Under the stars, D· is the palace's role in the current 10-year period and Y· its role in ${viewYear}; +Water, −Earth and so on give the polarity and element of the palace branch, and M1–M12 the lunar month of ${viewYear} that falls in each palace. Gold border: Life palace; shaded: the palace of ${viewYear}; dashed border: the current 10-year period. The number at the bottom right is the age at which each 10-year period begins. The lines in the center join the selected palace with its trine and opposite palaces. Tap a palace to read it.</p>
+    <p class="muted small">Brightness: E Exalted, P Prosperous, F Favorable, N Neutral, W Weak. ${byElement ? `Star colors show each star's element: ${Object.keys(ELEMENTS).map((k) => `<b style="color:var(--el-${k})">${k}</b>`).join(", ")}; bold stars are auspicious.` : "Green stars are auspicious, red stars are malefic; the rings of the Grand Duke and the Scholar are in gray."} "Y." marks the yearly (moving) stars and Four Transformations of ${viewYear}. Under the stars, D· is the palace's role in the current 10-year period and Y· its role in ${viewYear}; +Water, −Earth and so on give the polarity and element of the palace branch, and M1–M12 the lunar month of ${viewYear} that falls in each palace. Gold border: Life palace; shaded: the palace of ${viewYear}; dashed border: the current 10-year period. The number at the bottom right is the age at which each 10-year period begins. ${linesMode === "fly" ? `The arrows in the center show where the selected palace's flying transformations land: ${["lu", "quan", "ke", "ji"].map((k) => `<span class="fly-t"><svg class="tv-fly" width="26" height="8" aria-hidden="true"><path d="M1,4 H25" class="fly ${k}"/></svg>${k === "lu" ? "Lu (solid)" : k === "quan" ? "Quan (dashed)" : k === "ke" ? "Ke (dotted)" : "Ji (dash-dot)"}</span>`).join(", ")}; a ring at the palace means a self-transformation.` : "The lines in the center join the selected palace with its trine and opposite palaces, which are also outlined."} Tap a palace to read it.</p>
+    <div class="card"><h3>Life areas</h3><p class="small muted">Each area of life is scored with its three directions and four corners. Tap a bar to open that palace in the chart.</p>${profileBars(ch, scores, sel)}</div>
+    <div class="card"><h3>Your life timeline</h3><p class="small muted">Each 10-year period, scored from its palace and the period's own Four Transformations. Tap a period to read it below.</p>
+      ${columns(decades.map((d, k) => ({ label: `${d.fromAge}–${d.toAge}`, sub: LABEL[ch.palaces[d.palaceIndex].name], score: decScores[k].score, on: k === curDec && !!yl.decade, data: `data-tdec="${k}"`, tip: `Ages ${d.fromAge}–${d.toAge} · ${d.fromYear}–${d.toYear}\n${short(d.palace)} palace: ${fmt(decScores[k].score)} (${band(decScores[k].score).word})\n${decTrs[k].map((t) => `${t.type}: ${t.star}${t.palace ? ` in ${short(t.palace)}` : ""}`).join("\n")}`, aria: `Ages ${d.fromAge} to ${d.toAge}, ${d.fromYear} to ${d.toYear}, ${short(d.palace)} palace: ${fmt(decScores[k].score)}, ${band(decScores[k].score).word}` })), "zr-dec", "10-year periods")}
+      <h4>${viewYear} month by month</h4><p class="small muted">Lunar months of ${viewYear}: each month's palace, with the year's transformations and yearly stars around it.</p>
+      ${columns(monthScores.map(({ m, sc }) => ({ label: `M${m.month}`, sub: LABEL[ch.palaces[m.index].name], score: sc.score, on: m.month === nowMonth, nowText: "This month", data: `data-pal="${m.index}"`, tip: `Lunar month ${m.month} · ${short(m.palace)} palace: ${fmt(sc.score)} (${band(sc.score).word})${sc.parts.length ? `\n${sc.parts.map(([l, v]) => `${l} ${fmt(v)}`).join("\n")}` : ""}`, aria: `Lunar month ${m.month}, ${short(m.palace)} palace: ${fmt(sc.score)}, ${band(sc.score).word}` })), "zr-mon", `Months of ${viewYear}`)}
+    </div>
     <div class="card"><h3>Chart details</h3><dl class="zw-facts">
       <dt>Life and bureau</dt><dd>Year element (Na Yin) ${facts.lifeEl}, ${ch.bureau.name} bureau. ${relationText(facts)}</dd>
       <dt>Life Master</dt><dd>${facts.lifeMaster}, from the branch of the Life palace (命主). ${facts.lifeMasterByYear !== facts.lifeMaster ? `Many Vietnamese charts take it from the birth-year branch instead, which gives ${facts.lifeMasterByYear}.` : "Counting from the birth-year branch, as many Vietnamese charts do, gives the same star."}</dd>
@@ -112,17 +143,42 @@ export function pageZiWei() {
     <div class="card"><h3>Read a 10-year period</h3><div class="chips" role="group" aria-label="10-year periods">${decades.map((d, i) => `<button type="button" class="chip${i === curDec ? " on" : ""}" data-dec="${i}" aria-pressed="${i === curDec}">${d.fromAge}–${d.toAge}</button>`).join("")}</div>
       <div id="zw-dec" aria-live="polite">${zwDecadeDetail(ch, TV, decades[curDec], viewYear)}</div></div>
     ${pats.length ? `<div class="card"><h3>Patterns in this chart</h3>${pats.map((x) => `<div class="star"><b>${x.name}</b> <span class="muted">${x.nameHan} · ${short(x.palace)}</span><p>${esc(x.description)}</p></div>`).join("")}</div>` : ""}
+    <details class="card zr-how"><summary><b>How the scores work</b></summary>
+      <p class="small">The score is a transparent tally of rules found in the classic manuals, so you can check every point. Each palace earns points on its own:</p>
+      <ul class="small"><li>Major stars by brightness: ${Object.entries(BR_PTS).map(([k, v]) => `${k} ${fmt(v)}`).join(", ")}. A palace with no major star borrows the opposite palace's major stars at half weight.</li>
+        <li>The Four Transformations on its stars: ${Object.entries(TR_PTS).map(([k, v]) => `${k} ${fmt(v)}`).join(", ")}.</li>
+        <li>The six lucky stars, Prosperity and the Celestial Horse +1 each; the six malefic stars −1 each.</li>
+        <li>Xun Kong or Jie Kong in the palace multiplies its own total by 0.6, since the books say they soften both good and bad.</li></ul>
+      <p class="small">A palace is then read with its "three directions and four corners": its own points, plus the opposite palace × ${DIR_W[6]} and each trine palace × ${DIR_W[4]}. For a 10-year period the period's own Four Transformations are added around its palace; for the year and its months, the year's transformations and yearly stars. Totals are centered on the typical palace (0 is the middle of 36,000 palaces from 3,000 sample charts) and scaled to −10…+10. Bands: Strong from +4, Supportive from +1.5, Mixed, Needs care below −1.5, Testing below −4.5; each holds about a fifth of all palaces.</p>
+      <p class="small">What the tally leaves out: star combinations, the meaning of each star in each palace, and the reader's judgment. Read the palace notes for the full picture.</p></details>
     <p class="disclaimer">Zi Wei Dou Shu is a traditional system, not a proven science. Do not use it for health, financial or legal decisions. Stars are placed by the Zi Wei Dou Shu Quan Shu with the common modern conventions; the lunar date follows the birth time zone (${fmtTz(tz)}).</p>`;
   return { html: usSpelling(html), mount(root) {
     mountProfileBar(root, rerender);
-    $$(".tv-cell", root).forEach((b) => b.onclick = () => { $$(".tv-cell.sel", root).forEach((x) => x.classList.remove("sel")); b.classList.add("sel"); $("#zw-lines", root).innerHTML = trianglesSvg(+b.dataset.p); $("#zw-detail", root).innerHTML = usSpelling(detail(+b.dataset.p)); if (innerWidth < 900) $("#zw-detail", root).scrollIntoView({ behavior: "smooth" }); });
-    $(`.tv-cell[data-p="${sel}"]`, root)?.classList.add("sel");
+    const pick = (i, scroll) => {
+      $$(".tv-cell", root).forEach((x) => { const k = +x.dataset.p, d = (((k - i) % 12) + 12) % 12; x.classList.toggle("sel", k === i); x.classList.toggle("f-tri", linesMode === "tri" && (d === 4 || d === 8)); x.classList.toggle("f-opp", linesMode === "tri" && d === 6); });
+      $$(".zr-row", root).forEach((x) => x.classList.toggle("on", +x.dataset.pal === i));
+      $("#zw-lines", root).innerHTML = linesSvg(i); $("#zw-detail", root).innerHTML = usSpelling(detail(i));
+      if (scroll === "grid") $(".tv-wrap", root).scrollIntoView({ behavior: "smooth", block: "start" });
+      else if (scroll && innerWidth < 900) $("#zw-detail", root).scrollIntoView({ behavior: "smooth" });
+    };
+    $$(".tv-cell", root).forEach((b) => b.onclick = () => pick(+b.dataset.p, true));
+    $$(".zr-row, .zr-mon .zr-col", root).forEach((b) => b.onclick = () => pick(+b.dataset.pal, "grid"));
+    pick(sel, false);
+    $$("[data-tdec]", root).forEach((b) => b.onclick = () => { $(`[data-dec="${b.dataset.tdec}"]`, root)?.click(); $("#zw-dec", root).scrollIntoView({ behavior: "smooth", block: "start" }); });
+    const tip = document.createElement("div"); tip.className = "zr-tip"; tip.setAttribute("role", "tooltip"); tip.hidden = true; root.appendChild(tip);
+    const showTip = (el) => { tip.textContent = el.dataset.tip; tip.hidden = false; const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight; let x = r.left + r.width / 2 - w / 2, y = r.top - h - 8; if (y < 8) y = r.bottom + 8; x = Math.max(8, Math.min(innerWidth - w - 8, x)); tip.style.left = x + "px"; tip.style.top = y + "px"; };
+    addEventListener("scroll", () => tip.hidden = true, { passive: true });
+    $$("[data-tip]", root).forEach((el) => { el.addEventListener("pointerenter", () => showTip(el)); el.addEventListener("focus", () => showTip(el)); el.addEventListener("pointerleave", () => tip.hidden = true); el.addEventListener("blur", () => tip.hidden = true); });
+    const setYear = (v) => { if (v >= 1901 && v <= 2099) { store.set("zwYear", v); rerender(); } };
+    $("#zw-prev", root).onclick = () => setYear(viewYear - 1); $("#zw-next", root).onclick = () => setYear(viewYear + 1);
+    $("#zw-linemode", root).onchange = (e) => { store.set("zwLines", e.target.value); rerender(); };
+    $("#zw-print", root).onclick = () => { $$("details.zr-how", root).forEach((d) => d.open = true); print(); };
     $$("[data-dec]", root).forEach((b) => b.onclick = () => {
       $$("[data-dec]", root).forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
       $("#zw-dec", root).innerHTML = usSpelling(zwDecadeDetail(ch, TV, decades[+b.dataset.dec], viewYear));
     });
     $("#zw-colors", root).onchange = (e) => { store.set("zwColors", e.target.value); rerender(); };
-    $("#zw-year", root).onchange = (e) => { const v = +e.target.value; if (v >= 1901 && v <= 2099) { store.set("zwYear", v); rerender(); } };
+    $("#zw-year", root).onchange = (e) => setYear(+e.target.value);
     $("#zw-svg", root).onclick = () => { const dark = document.documentElement.dataset.theme === "dark"; const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog"); m.innerHTML = `<div class="modal-in"><button class="btn ghost modal-x">Close</button><div class="svgbox">${usSpelling(ch.toSvg(dark ? { theme: "dark" } : {}))}</div><p class="muted small">Take a screenshot to keep it.</p></div>`; m.onclick = (e) => { if (e.target === m || e.target.classList.contains("modal-x")) m.remove(); }; document.body.appendChild(m); };
   } };
 }
