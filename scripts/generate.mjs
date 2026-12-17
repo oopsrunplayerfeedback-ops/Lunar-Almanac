@@ -93,7 +93,7 @@ let pageCount = 0;
 // ---------- Page frame ----------
 const NAV = [["chinese-calendar/", "Calendar"], ["auspicious-days/", "Auspicious Days"], ["chinese-zodiac/", "Chinese Zodiac"], ["zi-wei-dou-shu/", "Zi Wei"], ["bazi/", "BaZi"], ["i-ching/", "I Ching"], ["tarot/", "Tarot"], ["blog/", "Blog"]];
 const FOOT = [
-  ["Calendar", [["", "Lunar calendar today"], ["chinese-calendar/", "Monthly calendar"], ["calendar/", "Calendar by year"], ["lunar-date-converter/", "Lunar date converter"], ["auspicious-days/", "Auspicious days finder"], ["lucky-days/", "Lucky days by month"], ["chinese-new-year/", "Chinese New Year dates"], [WHAT_YEAR_PATH, "What year is it in China?"], ["moon-calendar/", "Full moon calendar"], ...FOOT_CALENDAR, ["lunar-age-calculator/", "Lunar age calculator"]]],
+  ["Calendar", [["", "Lunar calendar today"], ["chinese-calendar/", "Monthly calendar"], ["calendar/", "Calendar by year"], ["lunar-date-converter/", "Lunar date converter"], ["auspicious-days/", "Auspicious days finder"], ["lucky-days/", "Lucky days by month"], ["chinese-new-year/", "Chinese New Year dates"], [WHAT_YEAR_PATH, "What year is it in China?"], ["moon-calendar/", "Full moon calendar"], ...FOOT_CALENDAR, ["lunar-age-calculator/", "Lunar age calculator"], ["chinese-calendar-widget/", "Free calendar widget"]]],
   ["Chinese astrology", [[ASTRO_PATH, "Chinese astrology guide"], ["chinese-zodiac/", "Chinese zodiac"], ["chinese-zodiac-compatibility/", "Zodiac compatibility"], ["zi-wei-dou-shu/", "Zi Wei Dou Shu chart"], ["zi-wei-dou-shu/guide/", "Zi Wei stars & palaces"], ["bazi/", "BaZi calculator"], ["chinese-gender-calendar/", "Chinese gender calendar"], ...FOOT_ASTRO]],
   ["Divination", [["i-ching/", "I Ching reading"], ["i-ching/hexagrams/", "64 hexagrams"], ["tarot/", "Tarot reading"], ["tarot/cards/", "78 tarot cards"], ["palm-reading/", "Palm reading"], ["face-reading/", "Face reading"]]],
   ["Astrology & more", [["birth-chart/", "Birth chart"], ["zodiac-signs/", "12 zodiac signs"], ["numerology/", "Numerology"], ["blog/", "Articles"], ["about/", "About"], ["methodology/", "How we calculate"], ["editorial-policy/", "Editorial policy"], ["contact/", "Contact"], ["privacy/", "Privacy"], ["terms/", "Terms"]]],
@@ -1031,6 +1031,80 @@ function page404() {
     body: `${js}<p>This page does not exist or has moved.</p><p><a class="btn" href="${u()}">Home</a> <a class="btn ghost" href="${u("calendar/")}">Chinese calendar</a></p>` }), { noindex: true });
 }
 
+// ---------- Free "Chinese calendar today" widget for other websites ----------
+// /embed/today/ is the page other sites show in an <iframe>: small, self-contained (no site CSS, ads, analytics or
+// cookies), kept out of search results. It carries the days from 3 days ago to 60 days ahead (the site rebuilds
+// daily) and shows the visitor's own local date. /chinese-calendar-widget/ explains it and gives the code to copy.
+const WIDGET_PATH = "chinese-calendar-widget/", EMBED_PATH = "embed/today/";
+function widgetPages() {
+  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  const days = [];
+  for (let i = -3; i <= 60; i++) {
+    const s = L.addDays(today, i), y = +s.slice(0, 4);
+    if (y < Y0 || y > Y1) continue;
+    const D = L.dayDetail(s, CAL), Ln = D.lunar, Y = yearInfo(Ln.year), [yy, mm, dd] = s.split("-").map(Number);
+    days.push({ d: s, ld: Ln.day, lm: cap(lunarMonthName(Ln)), y: `Year of the ${Y.title}`, g: D.spirit.good ? 1 : 0, sp: D.spirit.name, of: D.officer.name, dp: D.dp.label,
+      h: D.hours.filter((h) => h.auspicious).map((h) => `${h.animal} ${range(h)}`), c: D.clash.name, f: D.fest.join(" · "),
+      u: abs(yy >= IX0 && yy <= IX1 ? dayPath(yy, mm, dd) : `chinese-calendar/?d=${s}`) });
+  }
+  const css = `*{box-sizing:border-box}html,body{margin:0;background:transparent}body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d2140}
+.w{--bg:#fffdf7;--ink:#1d2140;--mut:#5b6078;--line:#e6dcc4;--gold:#8a5a00;--good:#1f6f43;--goodbg:#e6f4ea;--bad:#a23a2a;--badbg:#fbeae6;--tag:#f3ecdc;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px 8px;max-width:420px;margin:0 auto}
+.dark .w{--bg:#141a3a;--ink:#f2ecdc;--mut:#b7bad0;--line:#2d3566;--gold:#e9cf8e;--good:#8fdcaa;--goodbg:#173a2b;--bad:#ffab9c;--badbg:#45211c;--tag:#20285a}
+@media (prefers-color-scheme:dark){.auto .w{--bg:#141a3a;--ink:#f2ecdc;--mut:#b7bad0;--line:#2d3566;--gold:#e9cf8e;--good:#8fdcaa;--goodbg:#173a2b;--bad:#ffab9c;--badbg:#45211c;--tag:#20285a}}
+.k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 2px;line-height:1.3}
+.sd{margin:0 0 8px;color:var(--mut);font-size:13px}.top{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.top svg{flex:none}.n{font-size:30px;line-height:1;font-weight:700}.lm{font-size:13px;color:var(--mut)}
+.v{border-radius:8px;padding:5px 9px;margin:0 0 6px;font-size:13px}.v.good{background:var(--goodbg);color:var(--good)}.v.bad{background:var(--badbg);color:var(--bad)}
+.v b{font-weight:700}.row{margin:0 0 4px;font-size:13px}.row span{color:var(--mut)}.f{font-weight:700;color:var(--gold);margin:0 0 6px;font-size:13px}
+.hrs{display:flex;flex-wrap:wrap;gap:3px 4px;margin:2px 0 6px;padding:0;list-style:none}.hrs li{background:var(--tag);border-radius:6px;padding:1px 6px;font-size:12px}
+a{color:inherit}.more{display:inline-block;font-weight:700;font-size:13px;color:var(--gold);margin:0 0 6px}
+.ft{border-top:1px solid var(--line);padding-top:6px;font-size:11px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}.ft a{color:var(--mut)}`;
+  const js = `(function(){var D=${JSON.stringify(days).replace(/</g, "\\u003c")},M=${JSON.stringify(MONTHS)},W=${JSON.stringify(WEEKDAYS)};
+var q=location.search,t=(q.match(/[?&]theme=(dark|light|auto)/)||[])[1]||"light";document.documentElement.className=t;
+var n=new Date(),p=function(x){return(x<10?"0":"")+x},s=n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate()),e=function(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var x=null;for(var i=0;i<D.length;i++)if(D[i].d===s){x=D[i];break}var el=document.getElementById("w");if(!x)return;
+function moon(d){var P=((d-1)/29.53)%1,k=(1-Math.cos(2*Math.PI*P))/2,rx=Math.max(.01,22*Math.abs(1-2*k)),w=P<.5,sl=w?1:0,st=(k>.5)===w?1:0;return'<svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="#1a2148"/><path d="M26 4A22 22 0 0 '+sl+' 26 48A'+rx+' 22 0 0 '+st+' 26 4Z" fill="#f1dca6"/><circle cx="26" cy="26" r="22" fill="none" stroke="rgba(233,207,142,.6)"/></svg>'}
+var dt=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+el.innerHTML='<h1 class="k">Chinese calendar today</h1><p class="sd">'+W[dt.getDay()]+", "+M[dt.getMonth()]+" "+dt.getDate()+", "+dt.getFullYear()+'</p><div class="top">'+moon(x.ld)+'<div><div class="n">'+x.ld+'</div><div class="lm">'+e(x.lm)+" · "+e(x.y)+'</div></div></div>'+(x.f?'<p class="f">'+e(x.f)+"</p>":"")+'<p class="v '+(x.g?"good":"bad")+'"><b>'+(x.g?"Auspicious day":"Inauspicious day")+"</b> · "+(x.g?"Yellow":"Black")+" Path ("+e(x.sp)+')</p><p class="row"><span>Day</span> '+e(x.dp)+' · <span>Officer</span> '+e(x.of)+' · <span>Clashes with</span> '+e(x.c)+'</p><p class="row"><span>Lucky hours</span></p><ul class="hrs">'+x.h.map(function(h){return"<li>"+e(h)+"</li>"}).join("")+'</ul><a class="more" href="'+e(x.u)+'" target="_blank" rel="noopener">Full almanac for today →</a>'+'<div class="ft"><span>Lunar dates: China (UTC+8)</span><a href="${abs("")}" target="_blank" rel="noopener">Lucky Almanac</a></div>'})();`;
+  const fallback = `<h1 class="k">Chinese calendar today</h1><p class="row">See today's lunar date, lucky hours and almanac on <a href="${abs("calendar/")}" target="_blank" rel="noopener">Lucky Almanac</a>.</p>`;
+  write(EMBED_PATH, `<!DOCTYPE html>
+<html lang="en" class="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chinese Calendar Today – ${esc(NAME)} widget</title><meta name="description" content="Today's Chinese lunar date, Yellow or Black Path day and lucky hours: a free widget from ${esc(NAME)}."><meta name="robots" content="noindex,follow"><link rel="canonical" href="${abs(WIDGET_PATH)}">
+<style>${css}</style></head><body><main class="w" id="w">${fallback}</main><script>${js}</script></body></html>`, { noindex: true });
+
+  const code = (theme) => `<iframe src="${abs(EMBED_PATH)}${theme === "light" ? "" : `?theme=${theme}`}" title="Chinese calendar today" width="100%" height="420" style="max-width:420px;border:0" loading="lazy"></iframe>\n<p style="font-size:13px;margin:4px 0 0">Chinese calendar by <a href="${abs("")}">Lucky Almanac</a></p>`;
+  const faq = [
+    ["Is the widget free?", "Yes. It is free for personal blogs, community and temple websites, schools, restaurants and businesses. There is no sign-up and no key."],
+    ["Does it update by itself?", "Yes. Each visitor sees their own local date, and the almanac data is refreshed every day, so you never need to change the code."],
+    ["Does it track my visitors or show ads?", "No. The widget sets no cookies, loads no ads and no analytics, and sends nothing about your visitors anywhere. It is one small page with its own styles."],
+    ["Which lunar calendar does it use?", "The Chinese calendar, calculated for China Standard Time (UTC+8), the standard most Chinese calendars and almanacs follow. Our methodology page explains the rules."],
+    ["Do I have to keep the credit link?", "No, the line under the widget is optional. If you keep it, thank you: it helps other people find the calendar."],
+    ["Can I change the size or colors?", "Change the height and max-width in the code to fit your page. The widget works from about 260 pixels wide; below 320 pixels, raise the height to about 500. Choose light, dark or automatic colors above; automatic follows the visitor's device setting."],
+  ];
+  const body = `
+<div class="two eq">
+<section class="card"><h2>Preview</h2><div id="wg-prev" style="max-width:420px"><iframe src="${u(EMBED_PATH)}" title="Chinese calendar today (preview)" width="100%" height="420" style="border:0;display:block"></iframe></div></section>
+<section class="card"><h2>Get the code</h2>
+<fieldset class="wg-opts"><legend>Colors</legend>${[["light", "Light"], ["dark", "Dark"], ["auto", "Match the visitor's device"]].map(([v, t], i) => `<label><input type="radio" name="wg-theme" value="${v}"${i ? "" : " checked"}> ${t}</label>`).join(" ")}</fieldset>
+<label for="wg-code"><b>Paste this HTML where the widget should appear:</b></label>
+<textarea id="wg-code" readonly rows="7" style="width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;margin:6px 0">${esc(code("light"))}</textarea>
+<p><button class="btn gold" type="button" id="wg-copy">Copy code</button> <span id="wg-msg" class="small muted" role="status"></span></p>
+<p class="small muted">WordPress: add a "Custom HTML" block. Squarespace: a "Code" block. Wix: "Embed code" → "Embed HTML". Blogger: Layout → Add a gadget → "HTML/JavaScript". Shopify and Ghost: an HTML or custom-code section.</p>
+</section></div>
+<section class="card"><h2>What the widget shows</h2>
+<ul><li>Today's <b>lunar date</b> and month, the zodiac year, and the Moon's phase.</li><li>Whether the day is a <b>Yellow Path (auspicious)</b> or <b>Black Path</b> day, with its day spirit.</li><li>The day pillar, the day officer and the zodiac sign the day clashes with.</li><li>The six <b>lucky double hours</b> in local clock time.</li><li>Festivals such as Chinese New Year, the Lantern Festival and the Mid-Autumn Festival on the day itself.</li><li>A link to the <a href="${u("calendar/")}">full almanac page</a> for the day.</li></ul>
+<p>It suits blogs and sites about Chinese culture, feng shui, martial arts, tea, Asian food, community groups and anyone who plans events by the lunar calendar. The calculations follow the methods described in <a href="${u("methodology/")}">How we calculate</a>.</p></section>
+<section class="card"><h2>Questions</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}</section>
+<script>(function(){var C=${JSON.stringify({ light: code("light"), dark: code("dark"), auto: code("auto") }).replace(/</g, "\\u003c")},P=${JSON.stringify(u(EMBED_PATH))},t=document.getElementById("wg-code"),f=document.getElementById("wg-prev").querySelector("iframe"),m=document.getElementById("wg-msg");
+document.querySelectorAll('input[name="wg-theme"]').forEach(function(r){r.addEventListener("change",function(){t.value=C[r.value];f.src=P+(r.value==="light"?"":"?theme="+r.value);m.textContent=""})});
+document.getElementById("wg-copy").addEventListener("click",function(){t.select();var ok=function(){m.textContent="Copied. Paste it into your page's HTML."};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t.value).then(ok,function(){document.execCommand("copy");ok()});else{document.execCommand("copy");ok()}})})();</script>`;
+  page({ p: WIDGET_PATH, title: "Free Chinese Calendar Widget for Your Website", h1: "Free Chinese calendar widget for your website",
+    desc: "Add today's Chinese lunar date, Yellow or Black Path day and lucky hours to your blog or website. Free, no sign-up, no cookies or ads; updates daily. Copy and paste.",
+    lead: "Show your visitors today's lunar date, whether the day is auspicious and its lucky hours. Free, no sign-up, no cookies, and it updates by itself.",
+    crumbs: [["chinese-calendar/", "Calendar"]], body,
+    schema: [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] });
+}
+
 // ---------- Old addresses from the site's first (Vietnamese) version, kept as 301 redirects ----------
 function redirectRules() {
   const r = [];
@@ -1068,6 +1142,8 @@ function siteFiles() {
     "# Calendar files: served as calendar data (Apple Calendar and Outlook open them), not shown in search results.",
     "/calendar-files/*", "  Content-Type: text/calendar; charset=utf-8", "  X-Robots-Tag: noindex", "",
     "/build.txt", "  X-Robots-Tag: noindex", "  Cache-Control: no-store", "",
+    "# The calendar widget other websites show in an iframe: never in search results; browsers re-check it every hour.",
+    "/embed/*", "  X-Robots-Tag: noindex", "  Cache-Control: public, max-age=3600", "",
     "# Scripts, styles, fonts and article pictures are linked with ?v=<content hash>, so a changed file gets a new address: browsers may keep them for a year.",
     "/assets/app.js", "  Cache-Control: public, max-age=31536000, immutable", "",
     "/assets/cal.js", "  Cache-Control: public, max-age=31536000, immutable", "",
@@ -1099,6 +1175,8 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), [
 ].join("\n"));
 fs.writeFileSync(path.join(OUT, "robots.txt"), PREVIEW ? `# Preview build: pages carry "noindex" so only the final domain gets indexed.\nUser-agent: *\nAllow: /\n` : `User-agent: *\nAllow: /\n\nSitemap: ${abs("sitemap.xml")}\n`);
   fs.writeFileSync(path.join(OUT, "manifest.webmanifest"), JSON.stringify({ name: `${NAME} – ${TAGLINE}`, short_name: NAME, lang: "en", start_url: u(), scope: u(), display: "standalone", background_color: "#f7f2e8", theme_color: "#0e1330", icons: [{ src: u("assets/icon-192.png"), sizes: "192x192", type: "image/png" }, { src: u("assets/icon-512.png"), sizes: "512x512", type: "image/png" }] }, null, 2));
+  // IndexNow key file (see scripts/indexnow.mjs): search engines read it to check that a list of changed pages comes from this site.
+  if (!PREVIEW && /^[a-zA-Z0-9-]{8,128}$/.test(String(cfg.indexNowKey || ""))) fs.writeFileSync(path.join(OUT, `${cfg.indexNowKey}.txt`), String(cfg.indexNowKey));
   if (ADS) fs.writeFileSync(path.join(OUT, "ads.txt"), `google.com, ${ADS.replace(/^ca-/, "")}, DIRECT, f08c47fec0942fa0\n`);
   fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
 }
@@ -1117,6 +1195,7 @@ REDIRECTS.push(...redirectRules());
 toolPages();
 indexPages();
 page404();
+widgetPages();
 for (let y = Y0; y <= Y1; y++) { yearPage(y); for (let m = 1; m <= 12; m++) { monthPage(y, m); for (let d = 1; d <= dim(y, m); d++) dayPage(y, m, d); } }
 for (const a of L.ACTIVITIES) for (const [y, m] of monthsLD()) luckyPage(a.id, y, m);
 for (const a of L.ACTIVITIES) for (const y of ldYears()) luckyYearPage(a.id, y);
