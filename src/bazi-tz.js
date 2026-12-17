@@ -127,20 +127,26 @@ export function castBaZiTz(input) {
     const god = lib.tenGod(dayMaster, period.can), stage = lib.lifeStage(dayStem, lib.branchIndex(period.chi)), stageNames = lib.lifeStageNames(stage);
     Object.assign(period, { thapThanCan: god ? god.ten : "", thapThanCanEn: god ? god.tenEn : "", thapThanCanZh: god ? god.tenZh : "", truongSinh: stage, truongSinhEn: stageNames.en, truongSinhZh: stageNames.zh });
   }
-  if (luck.tietMoc && zone !== LIBRARY_ZONE) {
+  if (luck.tietMoc) {
     // Exact days from birth to the solar term (the library rounds the displayed value but not this one).
     const termDay = luck.tietMocNgay;
     const termMs = Date.UTC(termDay.year, termDay.month - 1, termDay.day, luck.tietMocGio, luck.tietMocPhut);
-    const birthMs = Date.UTC(v.y, v.m - 1, v.d, realChart.gio, realChart.phut);
+    const birthMs = Date.UTC(v.y, v.m - 1, v.d, v.h, v.mi);
     const exactDays = Math.abs(termMs - birthMs) / 864e5;
     const termLocal = clockAt(termMs - LIBRARY_ZONE * 3600e3, input.zoneName, zone);
     luck.tietMocNgay = { day: termLocal.d, month: termLocal.m, year: termLocal.y };
     luck.tietMocGio = termLocal.h; luck.tietMocPhut = termLocal.mi;
-    const start = new Date(Date.UTC(y, m - 1, d, hh, mi) + exactDays * 120 * 864e5);
+    luck.soNgay = Math.round(exactDays * 100) / 100;
+    // Three days = one year, so one day = four months and two hours = ten days. The start date adds those calendar
+    // years, months and days to the birth date (as the classical tables and the lunar-javascript library do), rather
+    // than 120 days per day, which drifted up to two months early.
+    const totalMonths = exactDays * 4, years = Math.floor(totalMonths / 12), months = Math.floor(totalMonths % 12), extraDays = Math.floor((totalMonths % 1) * 30);
+    luck.tuoiKhoiNam = years; luck.tuoiKhoiThang = months;
+    const start = new Date(Date.UTC(y + years, m - 1 + months, d + extraDays));
     luck.ngayKhoiVan = { day: start.getUTCDate(), month: start.getUTCMonth() + 1, year: start.getUTCFullYear() };
-    luck.cacVan.forEach((period, i) => { period.namTu = luck.ngayKhoiVan.year + 10 * i; period.namDen = luck.ngayKhoiVan.year + 10 * i + 9; });
+    luck.cacVan.forEach((period, i) => { period.tuoiTu = years + 10 * i; period.namTu = luck.ngayKhoiVan.year + 10 * i; period.namDen = luck.ngayKhoiVan.year + 10 * i + 9; });
     const yang = yearStem % 2 === 0, who = genderValue === FEMALE ? "female" : "male", stem = lib.STEMS[yearStem];
-    const when = `${fmtDay(termLocal)}, ${pad2(termLocal.h)}:${pad2(termLocal.mi)} ${termLocal.named ? `local time, ${offsetLabel(termLocal.offset)}` : offsetLabel(termLocal.offset)}`, days = luck.soNgay.toFixed(2), age = `${luck.tuoiKhoiNam} years ${luck.tuoiKhoiThang} months`;
+    const when = `${fmtDay(termLocal)}, ${pad2(termLocal.h)}:${pad2(termLocal.mi)} ${termLocal.named ? `local time, ${offsetLabel(termLocal.offset)}` : offsetLabel(termLocal.offset)}`, days = luck.soNgay.toFixed(2), age = [luck.tuoiKhoiNam ? `${luck.tuoiKhoiNam} year${luck.tuoiKhoiNam === 1 ? "" : "s"}` : "", luck.tuoiKhoiThang || !luck.tuoiKhoiNam ? `${luck.tuoiKhoiThang} month${luck.tuoiKhoiThang === 1 ? "" : "s"}` : ""].filter(Boolean).join(" ");
     luck.lyDoEn = luck.thuan
       ? `A ${who} born in a ${yang ? "yang" : "yin"} year (stem ${stem}), so the luck pillars run forward from the month pillar. From birth to the next solar term, ${luck.tietMoc} (${when}), is ${days} days; at three days to a year, luck begins at ${age}.`
       : `A ${who} born in a ${yang ? "yang" : "yin"} year (stem ${stem}), so the luck pillars run backward from the month pillar. From the last solar term, ${luck.tietMoc} (${when}), to birth is ${days} days; at three days to a year, luck begins at ${age}.`;
@@ -178,7 +184,7 @@ export function castBaZiTz(input) {
     hasTime
       ? `Birth time is read as local time (${zoneLabel}). The year and month pillars and the luck pillars use the exact moment of birth compared with the solar terms; the day and hour pillars follow the local clock, and the day pillar changes at 23:00 (start of the Zi hour).`
       : `No birth time: the hour pillar is left out and noon local time (${zoneLabel}) is used for the other pillars.`,
-    ...chart.notes.filter((n) => !/Vietnam|UTC\+7|is read as/i.test(n)),
+    ...chart.notes.filter((n) => !/Vietnam|UTC\+7|is read as/i.test(n)).map((n) => n.replace(/(\d{2}:\d{2})-(\d{2}:\d{2})/g, "$1–$2")),
   ];
   return chart;
 }

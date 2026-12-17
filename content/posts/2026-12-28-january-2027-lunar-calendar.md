@@ -4,7 +4,7 @@ slug: "january-2027-lunar-calendar"
 publishedAt: "2026-12-28T09:00:00+09:00"
 description: "January 2027 in the Chinese calendar: the start of the 12th lunar month, Minor and Major Cold, Laba, Little New Year, Yellow Path days and the best dates."
 image: "january-2027-lunar-calendar.jpg"
-imageAlt: "A January night sky with a new moon over a calendar wheel"
+imageAlt: "Title card reading “January 2027 Lunar Calendar: Key Dates and Lucky Days” beside a glowing moon on a starry night sky"
 tool: "chinese-calendar"
 draft: false
 ---

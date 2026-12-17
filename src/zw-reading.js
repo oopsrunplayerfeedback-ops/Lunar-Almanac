@@ -18,7 +18,7 @@ export const DIR_W = { 0: 1, 6: 0.5, 4: 0.25, 8: 0.25 };
 const CENTER = 2.5, SCALE = 0.8;
 
 export const short = (n) => n.replace(" Palace", "").replace("Friends/Subordinates", "Friends").replace("Fortune/Virtue", "Fortune");
-export const AREA = { "Life Palace": "yourself and your direction", Siblings: "siblings and peers", Spouse: "your partner and marriage", Children: "children and creative projects", Wealth: "money", Health: "health and stamina", Travel: "travel and life outside", "Friends/Subordinates": "friends, colleagues and staff", Career: "career", Property: "home and property", "Fortune/Virtue": "inner peace and enjoyment", Parents: "parents, bosses and paperwork" };
+export const AREA = { "Life Palace": "you and your direction", Siblings: "siblings and peers", Spouse: "your partner and marriage", Children: "children and creative projects", Wealth: "money", Health: "health and stamina", Travel: "travel and life outside", "Friends/Subordinates": "friends, colleagues and staff", Career: "career", Property: "home and property", "Fortune/Virtue": "inner peace and enjoyment", Parents: "parents, bosses and paperwork" };
 // Short labels for charts and lists, in everyday words.
 export const LABEL = { "Life Palace": "Self", Siblings: "Siblings", Spouse: "Partner", Children: "Children", Wealth: "Money", Health: "Health", Travel: "Travel", "Friends/Subordinates": "Friends", Career: "Career", Property: "Home", "Fortune/Virtue": "Inner life", Parents: "Parents" };
 const BODY_TEXT = {
@@ -105,7 +105,7 @@ export function flyingSentence(ch, i, f) {
   const from = ch.palaces[i];
   if (f.palaceIndex == null) return `${f.type} goes to ${f.star}, which is not in the chart.`;
   if (f.self) return `${f.type} lands back in this palace (self-transformation, ${f.type === "Hua Ji" ? "自化忌" : f.type === "Hua Lu" ? "自化祿" : f.type === "Hua Quan" ? "自化權" : "自化科"}): ${f.type === "Hua Ji" ? "what it gains here tends to slip away, so it needs steady attention" : "it gives freely of what it has, but the benefit can be short-lived"}.`;
-  return `${f.type} flies to ${f.star} in ${short(f.palace)}: your ${AREA[from.name] || short(from.name)} ${FLY_VERB[f.type]} ${AREA[f.palace] || short(f.palace)}.`;
+  return `${f.type} flies to ${f.star} in ${short(f.palace)}: from ${AREA[from.name] || `the ${short(from.name)} palace`}, it ${FLY_VERB[f.type]} ${AREA[f.palace] || `the ${short(f.palace)} palace`}.`;
 }
 
 /** Arrows from palace i to where its flying transformations land, drawn on the same 100 × 100 frame as the triangle lines. */
@@ -145,12 +145,12 @@ export function glance(ch, { scores, decade, decScore, yl, yearScore, viewYear, 
     ["How you grow", BODY_TEXT[B.name] || `Your Body palace is the ${short(B.name)} palace.`],
     ["Strongest areas", `${top.map((x) => `<b>${nm(x.k)}</b> (${fmt(x.s)})`).join(", ")}. These palaces and the palaces around them gather the most bright stars, helpers and good transformations.`],
     ["Handle with care", `${low.map((x) => `<b>${nm(x.k)}</b> (${fmt(x.s)})`).join(" and ")}. Here the tally leans toward weak stars, malefic stars or Hua Ji: areas that reward patience and planning rather than ones to fear.`],
-    ["Birth-year transformations", natal.length ? natal.map((n) => `${n.t} on ${n.star} (${short(n.P.name)}): ${FLY_VERB[n.t]} ${AREA[n.P.name] || short(n.P.name)}.`).join(" ") : "—"],
+    ["Birth-year transformations", natal.length ? natal.map((n) => `${n.t} on ${n.star} (${short(n.P.name)}) ${FLY_VERB[n.t]} ${AREA[n.P.name] || `the ${short(n.P.name)} palace`}.`).join(" ") : "—"],
   ];
-  if (decade) items.push(["This 10-year period", `Ages ${decade.fromAge}–${decade.toAge} (${decade.fromYear}–${decade.toYear}) run through your <b>${short(decade.palace)}</b> palace, so ${AREA[ch.palaces[decade.palaceIndex].name]} set the tone. Overall: <b>${band(decScore.score).word.toLowerCase()}</b> (${fmt(decScore.score)}).`]);
+  if (decade) items.push(["This 10-year period", `Ages ${decade.fromAge}–${decade.toAge} (${decade.fromYear}–${decade.toYear}) run through your <b>${short(decade.palace)}</b> palace, so the focus is on ${AREA[ch.palaces[decade.palaceIndex].name]}. Overall: <b>${band(decScore.score).word.toLowerCase()}</b> (${fmt(decScore.score)}).`]);
   if (yearScore == null) items.push([`The year ${viewYear}`, `Before birth: this chart starts in lunar year ${ch.lunar.year}. Choose ${ch.lunar.year} or a later year to read a year.`]);
-  else items.push([`The year ${viewYear}`, `The year sits in your <b>${short(yl.yearPalace.palace)}</b> palace (${band(yearScore.score).word.toLowerCase()}, ${fmt(yearScore.score)}).${lu?.palace ? ` The year's Hua Lu falls in ${short(lu.palace)}, where doors open more easily;` : ""}${ji?.palace ? ` its Hua Ji falls in ${short(ji.palace)}, the area to watch.` : ""}`]);
-  if (facts) items.push(["Your element", `${facts.lifeEl} life in a ${facts.bureauEl} bureau.`]);
+  else items.push([`The year ${viewYear}`, `The year sits in your <b>${short(yl.yearPalace.palace)}</b> palace (${band(yearScore.score).word.toLowerCase()}, ${fmt(yearScore.score)}).${lu?.palace && ji?.palace ? ` The year's Hua Lu falls in ${short(lu.palace)}, where doors open more easily; its Hua Ji falls in ${short(ji.palace)}, the area to watch.` : lu?.palace ? ` The year's Hua Lu falls in ${short(lu.palace)}, where doors open more easily.` : ji?.palace ? ` The year's Hua Ji falls in ${short(ji.palace)}, the area to watch.` : ""}`]);
+  if (facts) items.push(["Your element", `${facts.lifeEl} life in ${/^[AEIOU]/.test(facts.bureauEl) ? "an" : "a"} ${facts.bureauEl} bureau.`]);
   if (pats.length) items.push(["Named patterns", pats.map((x) => `${x.name} (${short(x.palace)})`).join(", ") + "."]);
   return items;
 }
@@ -159,9 +159,9 @@ export const fmt = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFix
 /** Diverging bar rows (HTML) for the life-area profile. */
 export function profileBars(ch, scores, sel) {
   const rows = scores.map((s, k) => ({ k, s: s.score })).sort((a, b) => b.s - a.s);
-  return `<div class="zr-bars" role="list">${rows.map(({ k, s }) => {
+  return `<div class="zr-bars" role="group" aria-label="Life areas">${rows.map(({ k, s }) => {
     const P = ch.palaces[k], b = band(s), w = Math.min(50, Math.abs(s) * 5);
-    return `<button type="button" role="listitem" class="zr-row${k === sel ? " on" : ""}" data-pal="${k}" data-tip="${esc2(tipFor(ch, k, scores[k]))}" aria-label="${LABEL[P.name]} (${short(P.name)} palace): ${fmt(s)}, ${b.word}">
+    return `<button type="button" class="zr-row${k === sel ? " on" : ""}" data-pal="${k}" data-tip="${esc2(tipFor(ch, k, scores[k]))}">
       <span class="zr-lab">${LABEL[P.name]}${LABEL[P.name] !== short(P.name) ? `<small>${short(P.name)} palace</small>` : ""}</span>
       <span class="zr-track"><span class="zr-mid"></span><span class="zr-bar ${s >= 0 ? "pos" : "neg"}" style="${s >= 0 ? `left:50%` : `right:50%`};width:${w}%"></span></span>
       <span class="zr-val">${fmt(s)}</span><span class="zr-word zr-${b.key}">${b.word}</span></button>`;
@@ -178,11 +178,11 @@ export function tipFor(ch, k, sc) {
 
 /** Diverging columns (HTML) for a timeline: items {label, sub, score, on, tip, data}. */
 export function columns(items, cls, aria) {
-  return `<div class="zr-cols ${cls}" role="list" aria-label="${aria}">${items.map((it) => {
-    const h = Math.min(40, Math.abs(it.score) * 4), b = band(it.score);
-    return `<button type="button" role="listitem" class="zr-col${it.on ? " on" : ""}" ${it.data || ""} data-tip="${esc2(it.tip)}" aria-label="${esc2(it.aria)}">
+  return `<div class="zr-cols ${cls}" role="group" aria-label="${aria}">${items.map((it) => {
+    const h = Math.min(40, Math.abs(it.score) * 4);
+    return `<button type="button" class="zr-col${it.on ? " on" : ""}" ${it.data || ""} data-tip="${esc2(it.tip)}"><span class="sr-only">${esc2(it.aria)}. </span>
       <span class="zr-ctrack"><span class="zr-cmid"></span><span class="zr-cbar ${it.score >= 0 ? "pos" : "neg"}" style="${it.score >= 0 ? "bottom:50%" : "top:50%"};height:${h}%"></span><span class="zr-cval ${it.score >= 0 ? "up" : "down"}" style="${it.score >= 0 ? `bottom:calc(50% + ${h}% + 2px)` : `top:calc(50% + ${h}% + 2px)`}">${fmt(it.score)}</span></span>
-      <span class="zr-clab">${it.label}</span><span class="zr-csub">${it.sub}</span>${it.on ? `<span class="zr-now">${it.nowText || "Now"}</span>` : ""}<span class="sr-only">${b.word}</span></button>`;
+      <span class="zr-clab">${it.label}</span><span class="zr-csub">${it.sub}</span>${it.on ? `<span class="zr-now">${it.nowText || "Now"}</span>` : ""}</button>`;
   }).join("")}</div>`;
 }
 

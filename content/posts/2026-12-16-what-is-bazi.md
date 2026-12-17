@@ -5,7 +5,7 @@ publishedAt: "2026-12-16T09:00:00+09:00"
 updatedAt: "2026-12-17T08:48:00+09:00"
 description: "BaZi, or Four Pillars of Destiny, turns your birth date and time into eight characters. How the chart is built, what the Day Master is, and how to read it."
 image: "what-is-bazi.jpg"
-imageAlt: "Four glowing pillars of characters under the night sky"
+imageAlt: "Title card reading “What Is BaZi? The Four Pillars of Destiny Explained” beside a glowing moon on a starry night sky"
 tool: "bazi"
 draft: false
 ---

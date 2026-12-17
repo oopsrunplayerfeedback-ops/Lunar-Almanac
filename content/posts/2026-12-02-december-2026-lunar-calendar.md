@@ -4,7 +4,7 @@ slug: "december-2026-lunar-calendar"
 publishedAt: "2026-12-02T09:00:00+09:00"
 description: "December 2026 in the Chinese calendar: lunar month dates, Major Snow, the Winter Solstice, Yellow Path days and the best days for big plans."
 image: "december-2026-lunar-calendar.jpg"
-imageAlt: "A December night sky with a crescent moon over a calendar wheel"
+imageAlt: "Title card reading “December 2026 Lunar Calendar: Key Dates and Lucky Days” beside a glowing moon on a starry night sky"
 tool: "chinese-calendar"
 draft: false
 ---

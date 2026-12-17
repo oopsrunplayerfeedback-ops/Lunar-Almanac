@@ -4,7 +4,7 @@ slug: "chinese-zodiac-animals-in-order"
 publishedAt: "2026-12-04T09:00:00+09:00"
 description: "The 12 Chinese zodiac animals in order, their recent years, and the Great Race legend that explains why the Rat comes first and the Pig last."
 image: "chinese-zodiac-animals-in-order.jpg"
-imageAlt: "A wheel of the twelve zodiac animals under a night sky"
+imageAlt: "Title card reading “The 12 Chinese Zodiac Animals in Order (and the Great Race)” beside a glowing moon on a starry night sky"
 tool: "chinese-zodiac"
 draft: false
 ---

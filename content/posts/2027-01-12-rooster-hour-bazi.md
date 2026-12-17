@@ -4,7 +4,7 @@ slug: "rooster-hour-bazi"
 publishedAt: "2027-01-12T09:00:00+09:00"
 description: "The Rooster hour runs from 5 to 7 PM. Its hour pillar for every Day Master, its Ten God, its Metal element, its clashes and what tradition reads in it."
 image: "rooster-hour-bazi.jpg"
-imageAlt: "Title card reading “Born in the Rooster Hour (5–7 PM)” beside a setting sun and the character you"
+imageAlt: "Title card reading “Born in the Rooster Hour (5–7 PM) in BaZi” beside a setting sun and the character you"
 tool: "bazi"
 draft: false
 ---

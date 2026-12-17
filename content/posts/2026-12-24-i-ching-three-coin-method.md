@@ -4,7 +4,7 @@ slug: "i-ching-three-coin-method"
 publishedAt: "2026-12-24T09:00:00+09:00"
 description: "The three-coin method step by step: how to ask a question, toss the coins, build a hexagram from the bottom up, and read changing lines."
 image: "i-ching-three-coin-method.jpg"
-imageAlt: "Three bronze coins beside six stacked lines of a hexagram"
+imageAlt: "Title card reading “How to Cast an I Ching Reading With Three Coins” beside a glowing moon on a starry night sky"
 tool: "i-ching"
 draft: false
 ---

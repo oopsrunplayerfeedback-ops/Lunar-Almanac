@@ -5,7 +5,7 @@ publishedAt: "2026-12-14T09:00:00+09:00"
 updatedAt: "2026-12-16T09:00:00+09:00"
 description: "The Chinese Year of the Fire Horse ends on February 5, 2027. Why it is not December 31, how BaZi uses February 4, and which sign a January baby gets."
 image: "when-does-the-year-of-the-horse-end.jpg"
-imageAlt: "A galloping horse silhouette fading into a starry sky"
+imageAlt: "Title card reading “When Does the Year of the Horse End? (February 5, 2027)” beside a glowing moon on a starry night sky"
 tool: "chinese-new-year"
 draft: false
 ---

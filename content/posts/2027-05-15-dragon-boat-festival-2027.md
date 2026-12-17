@@ -4,7 +4,7 @@ slug: "dragon-boat-festival-2027"
 publishedAt: "2027-05-15T09:00:00+09:00"
 description: "Dragon Boat Festival 2027 falls on Wednesday, June 9. The story of Qu Yuan, zongzi, dragon boat races, fifth-month customs and dates for other years."
 image: "dragon-boat-festival-2027.jpg"
-imageAlt: "Title card reading “Dragon Boat Festival 2027” beside a dragon boat on the water"
+imageAlt: "Title card reading “Dragon Boat Festival 2027: Date, Zongzi and Traditions” beside a dragon boat on the water"
 tool: "chinese-calendar"
 draft: false
 ---

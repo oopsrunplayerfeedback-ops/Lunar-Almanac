@@ -4,7 +4,7 @@ slug: "fire-goat-babies-2027"
 publishedAt: "2026-12-24T15:00:00+09:00"
 description: "Which babies are Fire Goats? 2027 birth dates, what Ding Wei means, traditional traits, and how a Goat baby fits each parent's sign."
 image: "fire-goat-babies-2027.jpg"
-imageAlt: "Title card reading “Fire Goat Babies Born in 2027” beside a crescent moon and the Chinese character for goat"
+imageAlt: "Title card reading “Fire Goat Babies Born in 2027: Dates, Traits and Family Fit” beside a crescent moon and the Chinese character for goat"
 tool: "chinese-gender-calendar"
 draft: false
 ---

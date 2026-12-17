@@ -4,7 +4,7 @@ slug: "what-are-auspicious-hours"
 publishedAt: "2026-12-03T09:00:00+09:00"
 description: "The Chinese day has 12 double hours, and six of them are lucky Yellow Path hours. Here is how they work and how to use them."
 image: "what-are-auspicious-hours.jpg"
-imageAlt: "A clock face with the twelve zodiac animals"
+imageAlt: "Title card reading “What Are Auspicious Hours?” beside a glowing moon on a starry night sky"
 tool: "today"
 draft: false
 ---

@@ -5,7 +5,7 @@ publishedAt: "2026-12-01T15:00:00+09:00"
 updatedAt: "2026-12-16T09:00:00+09:00"
 description: "Convert a lunar birthday or festival date to the Gregorian calendar step by step, including leap months and dates that do not exist."
 image: "how-to-convert-a-lunar-date.jpg"
-imageAlt: "Two calendar pages linked by arrows"
+imageAlt: "Title card reading “How to Convert a Lunar Date” beside a glowing moon on a starry night sky"
 tool: "lunar-date-converter"
 draft: false
 ---

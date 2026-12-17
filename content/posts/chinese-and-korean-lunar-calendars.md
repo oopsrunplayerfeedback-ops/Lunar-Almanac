@@ -4,7 +4,7 @@ slug: "chinese-and-korean-lunar-calendars"
 publishedAt: "2026-12-08T09:00:00+09:00"
 description: "Korean Seollal 2027 falls a day after Chinese New Year. Learn why Chinese, Korean and Vietnamese lunar dates sometimes differ, with real examples."
 image: "chinese-and-korean-lunar-calendars.jpg"
-imageAlt: "Two moons over a map of East Asia"
+imageAlt: "Title card reading “Chinese and Korean Lunar Calendars: Why Dates Can Differ” beside a glowing moon on a starry night sky"
 tool: "chinese-calendar"
 draft: false
 ---

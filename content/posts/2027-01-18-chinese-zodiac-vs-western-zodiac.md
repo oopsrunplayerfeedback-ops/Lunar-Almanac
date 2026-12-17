@@ -4,7 +4,7 @@ slug: "chinese-zodiac-vs-western-zodiac"
 publishedAt: "2027-01-18T09:00:00+09:00"
 description: "How the Chinese and Western zodiacs differ: years vs months, animals vs signs, five elements vs four, and how Chinese month animals match sun signs."
 image: "chinese-zodiac-vs-western-zodiac.jpg"
-imageAlt: "Title card reading “Chinese Zodiac vs Western Zodiac” beside a ring with the Chinese characters for zodiac and three Western sign symbols"
+imageAlt: "Title card reading “Chinese Zodiac vs Western Zodiac: The Key Differences” beside a ring with the Chinese characters for zodiac and three Western sign symbols"
 tool: "chinese-zodiac"
 draft: false
 ---

@@ -4,7 +4,7 @@ slug: "heavenly-stems-and-earthly-branches"
 publishedAt: "2026-12-10T09:00:00+09:00"
 description: "The 10 heavenly stems and 12 earthly branches explained: their elements, the 60-year cycle, and how to work out the stem and branch of any year."
 image: "heavenly-stems-and-earthly-branches.jpg"
-imageAlt: "Two concentric rings of Chinese characters around a moon"
+imageAlt: "Title card reading “Heavenly Stems and Earthly Branches: A Beginner's Guide” beside a glowing moon on a starry night sky"
 tool: "bazi"
 draft: false
 ---

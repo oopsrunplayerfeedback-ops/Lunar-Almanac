@@ -4,7 +4,7 @@ slug: "the-24-solar-terms"
 publishedAt: "2026-12-06T09:00:00+09:00"
 description: "A simple guide to the 24 solar terms: what they are, why they follow the Sun, their names and dates, and how farmers and astrologers use them."
 image: "the-24-solar-terms.jpg"
-imageAlt: "A golden ring divided into twenty-four segments around the Sun"
+imageAlt: "Title card reading “The 24 Solar Terms of the Chinese Calendar, Explained” beside a glowing moon on a starry night sky"
 tool: "chinese-calendar"
 draft: false
 ---

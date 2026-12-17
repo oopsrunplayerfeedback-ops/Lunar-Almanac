@@ -4,7 +4,7 @@ slug: "five-elements-chinese-astrology"
 publishedAt: "2026-12-12T09:00:00+09:00"
 description: "Wood, Fire, Earth, Metal and Water: how the five elements feed and control each other, what they stand for, and how to find the element of your birth year."
 image: "five-elements-chinese-astrology.jpg"
-imageAlt: "Five glowing symbols arranged in a circle under the stars"
+imageAlt: "Title card reading “The Five Elements in Chinese Astrology (Wu Xing)” beside a glowing moon on a starry night sky"
 tool: "bazi"
 draft: false
 ---

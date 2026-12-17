@@ -4,7 +4,7 @@ slug: "auspicious-day-for-moving-house"
 publishedAt: "2026-12-23T09:00:00+09:00"
 description: "How the Chinese almanac picks a lucky day to move house: Yellow Path days, the day officers, zodiac clashes and a step-by-step method."
 image: "auspicious-day-for-moving-house.jpg"
-imageAlt: "A house under a rising moon"
+imageAlt: "Title card reading “How to Find an Auspicious Day for Moving House” beside a glowing moon on a starry night sky"
 tool: "auspicious-days"
 draft: false
 ---

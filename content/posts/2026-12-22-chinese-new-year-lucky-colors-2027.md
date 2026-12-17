@@ -4,7 +4,7 @@ slug: "chinese-new-year-lucky-colors-2027"
 publishedAt: "2026-12-22T15:00:00+09:00"
 description: "Which colors to wear and decorate with for Chinese New Year 2027, what each color means, and the best colors for your zodiac sign in the Fire Goat year."
 image: "chinese-new-year-lucky-colors-2027.jpg"
-imageAlt: "Title card reading “Lucky Colors for Chinese New Year 2027” beside circles of red, gold, orange and purple on a starry night sky"
+imageAlt: "Title card reading “Lucky Colors for Chinese New Year 2027 (Fire Goat Year)” beside circles of red, gold, orange and purple on a starry night sky"
 tool: "chinese-zodiac"
 draft: false
 ---

@@ -113,7 +113,7 @@ export function relationText(f) {
   const L = f.lifeEl, B = f.bureauEl;
   return {
     same: `Life ${L} and the ${B} bureau share one element: steady, but with little outside push.`,
-    "bureau-produces": `The ${B} bureau produces Life ${L}: the most favorable pairing in the books, support comes easily.`,
+    "bureau-produces": `The ${B} bureau produces Life ${L}, the most favorable pairing in the books: support comes easily.`,
     "life-produces": `Life ${L} produces the ${B} bureau: you give out effort to get results; hard work pays, but it can tire you.`,
     "life-controls": `Life ${L} controls the ${B} bureau: you can master your circumstances with effort; read as favorable.`,
     "bureau-controls": `The ${B} bureau controls Life ${L}: circumstances press on you, so the books advise patience and good helpers.`,

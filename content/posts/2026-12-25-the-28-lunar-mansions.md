@@ -4,7 +4,7 @@ slug: "the-28-lunar-mansions"
 publishedAt: "2026-12-25T09:00:00+09:00"
 description: "What the 28 lunar mansions are, how they are grouped under the four celestial animals, which are lucky in the almanac, and how they mark the days."
 image: "the-28-lunar-mansions.jpg"
-imageAlt: "A ring of constellations around the moon in four colors"
+imageAlt: "Title card reading “The 28 Lunar Mansions: China's Ancient Star Calendar” beside a glowing moon on a starry night sky"
 tool: "chinese-calendar"
 draft: false
 ---
