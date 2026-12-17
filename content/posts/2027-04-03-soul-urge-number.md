@@ -82,3 +82,4 @@ Enter your full birth name and date in our [free numerology calculator](/numerol
 - [Angel numbers](/blog/angel-numbers/)
 - [Chinese lucky numbers](/blog/chinese-lucky-numbers/)
 - [Personality number](/blog/personality-number/)
+- [Karmic Lessons and Hidden Passion](/blog/karmic-lessons-hidden-passion/)

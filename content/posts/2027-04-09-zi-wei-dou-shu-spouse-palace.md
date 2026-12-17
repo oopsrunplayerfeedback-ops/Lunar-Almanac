@@ -76,7 +76,7 @@ Our guide to [the Four Transformations](/blog/zi-wei-dou-shu-four-transformation
 ## Lucky and difficult minor stars
 
 - **Helpful:** Left Assistant and Right Assistant, Literary Glory and Literary Melody bring support, refinement and good communication.
-- **Challenging:** the Sword Ram, Spinning Camel, Fire Star and Bell Star add friction, delays or sudden changes. They don't doom a relationship; they show where effort is needed.
+- **Challenging:** the Sword Ram, Spinning Top, Fire Star and Bell Star add friction, delays or sudden changes. They don't doom a relationship; they show where effort is needed.
 
 ## An empty Spouse Palace
 

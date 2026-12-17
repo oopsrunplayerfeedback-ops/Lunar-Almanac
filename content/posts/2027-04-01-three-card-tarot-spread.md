@@ -80,3 +80,4 @@ If three cards leave you with more questions, try the five-card problem-and-advi
 - [Yes or no tarot](/blog/yes-or-no-tarot/)
 - [Reversed tarot cards](/blog/reversed-tarot-cards/)
 - [Tarot card combinations](/blog/tarot-card-combinations/)
+- [Daily tarot card](/blog/daily-tarot-card/)

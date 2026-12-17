@@ -71,3 +71,5 @@ Color is a small, pleasant nudge, not a cure. Wearing your lucky color won't cha
 - [The Ten Gods in BaZi](/blog/ten-gods-bazi/)
 - [Chinese lucky numbers](/blog/chinese-lucky-numbers/)
 - [BaZi career guide](/blog/bazi-career-five-elements/)
+- [Five elements compatibility](/blog/five-elements-compatibility/)
+- [Feng shui bagua map](/blog/feng-shui-bagua-map/)

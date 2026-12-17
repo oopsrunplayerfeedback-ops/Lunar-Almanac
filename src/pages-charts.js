@@ -9,7 +9,7 @@ import { NUMBERS, PERSONAL_YEAR, SIGNS, HOUSES } from "./data/astro.js";
 import { esc, $, $$, store, activeProfile, needProfile, profileBar, mountProfileBar, placeOf, fmtDate, tzOf, fmtTz, TC } from "./ui.js";
 import { castBaZiTz } from "./bazi-tz.js";
 import { shareBtn } from "./share.js";
-import { luckDetail, luckTones, balanceCard, zwDecadeDetail, transformationsOf } from "./luck.js";
+import { luckDetail, luckTones, balanceCard, elementShares, balance, zwDecadeDetail, transformationsOf } from "./luck.js";
 import { palaceScore, decadeScore, yearLayerScore, yearlyStarItems, glance, profileBars, columns, band, fmt, flying, flyingSentence, flyingSvg, LABEL, BR_PTS, TR_PTS, DIR_W } from "./zw-reading.js";
 import { STEMS } from "./data/bazi.js";
 import { natalChart, toUtc, fmtDeg, signOf, todayIso, zoneTimeInfo, leapMonthOf } from "./core.js";
@@ -225,10 +225,9 @@ export function pageBaZi() {
   const keys = [["hour", "Hour"], ["day", "Day"], ["month", "Month"], ["year", "Year"]];
   const count = { Wood: 0, Fire: 0, Earth: 0, Metal: 0, Water: 0 };
   for (const [k] of keys) { const P = bz.pillars[k]; if (!P) continue; count[P.stemElement]++; count[P.branchElement]++; }
-  const total = Object.values(count).reduce((a, b) => a + b, 0);
   const year = new Date().getFullYear(), ml = BT.minorLuck(bz, year);
   const tgs = new Set(); for (const [k] of keys) { const P = bz.pillars[k]; if (!P) continue; if (P.tenGod && P.tenGod !== "Day Master") tgs.add(P.tenGod); P.hiddenStems.forEach((h) => h.tenGod && tgs.add(h.tenGod)); }
-  const notes = bz.notes, tones = luckTones(bz);
+  const notes = bz.notes, tones = luckTones(bz), shares = elementShares(bz);
   const curLk = Math.max(0, bz.luck.pillars.findIndex((L) => year >= L.fromYear && year <= L.toYear));
   const html = `
     <h1>BaZi (Four Pillars of Destiny)</h1>${profileBar()}
@@ -241,20 +240,20 @@ export function pageBaZi() {
       <tr><td class="lbl">Na Yin</td>${keys.map(([k]) => `<td class="small">${bz.pillars[k]?.naYin || ""}</td>`).join("")}</tr>
       <tr><td class="lbl">Life stage</td>${keys.map(([k]) => `<td class="small">${bz.pillars[k]?.stage || ""}</td>`).join("")}</tr>
       <tr><td class="lbl">Symbolic stars</td>${keys.map(([k]) => `<td class="small">${bz.pillars[k]?.stars?.join(", ") || ""}</td>`).join("")}</tr>
-    </table></div>${!p.time ? `<p class="warn small">No birth time, so only three pillars are shown.</p>` : ""}<p class="gr-btns">${shareBtn(bzCard(bz, keys, count, total))}</p></div>
+    </table></div>${!p.time ? `<p class="warn small">No birth time, so only three pillars are shown.</p>` : ""}<p class="gr-btns">${shareBtn(bzCard(bz, keys, shares))}</p></div>
     <h2 class="sr-only">Your BaZi reading</h2>
     <div class="two">
       <div class="card"><h3>Day Master: ${bz.dayMaster.stem} (${bz.dayMaster.yinYang} ${bz.dayMaster.element})</h3><p>${DAY_MASTER[bz.dayMaster.stem] || ""}</p>
-        <h4>Five elements in the ${p.time ? "8" : "6"} characters</h4>
-        ${Object.entries(count).map(([h, n]) => `<div class="bar"><span>${h}</span><div><i style="width:${(n / total) * 100}%;background:${ELEMENTS[h].color}"></i></div><b>${n}</b></div>`).join("")}
-        <p class="muted small">A simple count of the visible stems and branches; hidden stems and the season of birth are not weighted. An element with 0 is often seen as the one to strengthen.</p></div>
+        <h4>Five elements in your chart</h4>
+        ${Object.entries(shares).map(([h, n]) => `<div class="bar"><span>${h}</span><div><i style="width:${n}%;background:${ELEMENTS[h].color}"></i></div><b>${n}%</b></div>`).join("")}
+        <p class="muted small">Weighted by the season and the hidden stems, as in the Useful God reading below. A plain count of the ${p.time ? "8" : "6"} visible characters: ${Object.entries(count).map(([h, n]) => `${h} ${n}`).join(", ")}.</p></div>
       <div class="card"><h3>Ten Gods in this chart</h3><ul>${[...tgs].map((t) => `<li><b>${t}</b>: ${TEN_GODS[t] || ""}</li>`).join("")}</ul></div>
     </div>
+    <div class="card" id="bz-useful">${balanceCard(bz, year, TC ? TC.base : null)}</div>
     <div class="card"><h3>10-year luck pillars</h3><p class="small">${esc(bz.luck.explanation)} Tap a period to read it.</p>
       <div class="luck" role="group" aria-label="10-year luck pillars">${bz.luck.pillars.map((L, i) => `<button type="button" class="lk ${year >= L.fromYear && year <= L.toYear ? "hl" : ""}${i === curLk ? " on" : ""}" data-lk="${i}" aria-pressed="${i === curLk}"><b>${L.label}</b><small>${L.fromYear ?? ""}–${L.toYear ?? ""}</small><small>${L.fromAge != null ? "from age " + L.fromAge : ""}</small><i class="lk-dot lk-${tones[i].c}" title="${tones[i].t}"></i></button>`).join("")}</div>
       <div id="bz-lk" aria-live="polite">${luckDetail(bz, curLk, year)}</div>
       ${ml ? `<p class="small">Minor luck for ${year}: <b>${ml.label}</b>. Before the first luck pillar starts, the books read the minor luck pillar of each year instead.</p>` : ""}</div>
-    <div class="card">${balanceCard(bz)}</div>
     <p class="disclaimer">The birth time is read as the local clock time at the birthplace. The year pillar changes at Start of Spring (around February 4) and the month pillar at each sectional solar term. ${notes.map(esc).join(" ")} BaZi is a traditional system, for reflection and cultural interest only.</p>`;
   return { html: usSpelling(html), mount(r) {
     mountProfileBar(r, rerender);
@@ -266,14 +265,14 @@ export function pageBaZi() {
 }
 
 const HAN_STEM = "甲乙丙丁戊己庚辛壬癸", HAN_BRANCH = "子丑寅卯辰巳午未申酉戌亥";
-function bzCard(bz, keys, count, total) {
-  const dm = bz.dayMaster, cur = new Date().getFullYear(), L = bz.luck.pillars.find((x) => cur >= x.fromYear && cur <= x.toYear);
+function bzCard(bz, keys, shares) {
+  const dm = bz.dayMaster, cur = new Date().getFullYear(), L = bz.luck.pillars.find((x) => cur >= x.fromYear && cur <= x.toYear), B = balance(bz);
   // Lighten the element colors by a third so they stand out on the dark card.
   const lit = (c) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * 0.65 + 255 * 0.35).toString(16).padStart(2, "0")).join("");
   return { kicker: "BaZi · Four Pillars of Destiny", title: `Day Master ${dm.stem}: ${dm.yinYang} ${dm.element}`, subtitle: (DAY_MASTER[dm.stem] || "").split(/(?<=\.)\s/)[0], file: "bazi", path: "bazi/",
     pillars: keys.map(([k, n]) => { const P = bz.pillars[k]; return P ? { label: n.toUpperCase(), top: HAN_STEM[P.stemIndex], bottom: HAN_BRANCH[P.branchIndex], c1: lit(ELEMENTS[P.stemElement].color), c2: lit(ELEMENTS[P.branchElement].color), sub: P.label, hi: k === "day" } : { label: n.toUpperCase(), top: "?", bottom: "?", sub: "no time" }; }),
-    bars: Object.entries(count).map(([e, n]) => [e, Math.round((n / total) * 100)]),
-    rows: L ? [["Current 10-year luck", `${L.label} · ${L.fromYear}–${L.toYear}`]] : [] };
+    bars: Object.entries(shares),
+    rows: [["Useful God", `${B.useful}, helped by ${B.favorable}`], ...(L ? [["Current 10-year luck", `${L.label} · ${L.fromYear}–${L.toYear}`]] : [])] };
 }
 
 // ---------- Numerology ----------
