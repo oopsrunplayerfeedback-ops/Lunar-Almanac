@@ -2,6 +2,7 @@
 // The rules are the common textbook ones, kept simple and explained on the page: Ten Gods for the theme of a period,
 // a simple day-master strength estimate for its tone, branch interactions with the birth chart for the events,
 // and for Zi Wei the palace a period runs through and the Four Transformations of that palace's stem.
+import { ZW_SCHOOLS } from "./zw-extra.js";
 import { STEMS, STEMS_HAN, BRANCHES, BRANCHES_HAN, STEM_ELEMENT, ELEMENTS, GENERATES, CONTROLS, TEN_GODS, SIX_HARMONY, SIX_HARM, TRINES, PUNISHMENT, ANIMALS } from "./data/bazi.js";
 import { PALACES, MAJOR_STARS, TRANSFORMATIONS } from "./data/ziwei.js";
 import { esc } from "./ui.js";
@@ -128,7 +129,6 @@ export function balanceCard(bz) {
 }
 
 // ---------- Zi Wei Dou Shu ----------
-const VI_STEMS = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
 const TR_KEYS = [["loc", "Hua Lu"], ["quyen", "Hua Quan"], ["khoa", "Hua Ke"], ["ky", "Hua Ji"]];
 const PALACE_AREA = { "Life Palace": "yourself and your direction", Siblings: "siblings and peers", Spouse: "your partner and marriage", Children: "children and creative projects", Wealth: "money", Health: "health and stamina", Travel: "travel and life outside", "Friends/Subordinates": "friends, colleagues and staff", Career: "career", Property: "home and property", "Fortune/Virtue": "inner peace and enjoyment", Parents: "parents, bosses and paperwork" };
 const TR_VERB = { "Hua Lu": "brings opportunity and ease to", "Hua Quan": "brings drive and control to", "Hua Ke": "brings a good name and helpful people to", "Hua Ji": "brings hurdles, worry and your closest attention to" };
@@ -136,7 +136,7 @@ const short = (n) => n.replace(" Palace", "").replace("Friends/Subordinates", "F
 
 /** The Four Transformations of a stem (English stem name), with the natal palace each star sits in. */
 export function transformationsOf(ch, TV, stemIdx) {
-  const t = TV.tuHoaCuaCan(VI_STEMS[stemIdx]); if (!t) return [];
+  const t = TV.tuHoaTheoPhai(stemIdx, ZW_SCHOOLS.transformations); if (!t) return [];
   return TR_KEYS.map(([k, type]) => {
     const vi = t[k]; let star = vi, pal = null;
     for (const P of ch.palaces) { const s = P.stars.find((x) => x.nameVi === vi); if (s) { star = s.name; pal = P; break; } }

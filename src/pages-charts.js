@@ -4,7 +4,7 @@ import * as NS from "@nhatnguyet/than-so-hoc";
 import { PALACES, MAJOR_STARS, BRIGHTNESS, TRANSFORMATIONS, MINOR_STARS } from "./data/ziwei.js";
 import { usSpelling } from "./us-english.js";
 import { DAY_MASTER, TEN_GODS, ELEMENTS, GENERATES, CONTROLS } from "./data/bazi.js";
-import { STAR_ELEMENT, BRANCH_ELEMENT, branchPolarity, overlayRoles, yearlyOverlay, chartFacts, relationText, trianglesSvg } from "./zw-extra.js";
+import { ZW_SCHOOLS, useQuanShuTables, STAR_ELEMENT, BRANCH_ELEMENT, branchPolarity, overlayRoles, yearlyOverlay, chartFacts, relationText, trianglesSvg } from "./zw-extra.js";
 import { NUMBERS, PERSONAL_YEAR, SIGNS, HOUSES } from "./data/astro.js";
 import { esc, $, $$, store, activeProfile, needProfile, profileBar, mountProfileBar, placeOf, fmtDate, tzOf, fmtTz, TC } from "./ui.js";
 import { castBaZiTz } from "./bazi-tz.js";
@@ -15,6 +15,7 @@ import { STEMS } from "./data/bazi.js";
 import { natalChart, toUtc, fmtDeg, signOf, todayIso, zoneTimeInfo } from "./core.js";
 
 const rerender = () => window.dispatchEvent(new HashChangeEvent("hashchange"));
+useQuanShuTables(TV);
 const YEAR_MIN = 1901, YEAR_MAX = 2099;
 let zwFocus = null; // id of the control to focus again after the page re-renders
 const GRID = [[5, 6, 7, 8], [4, null, null, 9], [3, null, null, 10], [2, 1, 0, 11]];
@@ -28,7 +29,7 @@ export function pageZiWei() {
   const p = activeProfile(), tz = tzOf(p);
   const stored = +store.get("zwYear", new Date().getFullYear());
   const viewYear = stored >= YEAR_MIN && stored <= YEAR_MAX ? stored : new Date().getFullYear();
-  const ch = TV.castZiWei({ name: p.name, date: p.date, time: p.time, gender: p.gender, viewYear, lang: "en", timeZone: tz });
+  const ch = TV.castZiWei({ name: p.name, date: p.date, time: p.time, gender: p.gender, viewYear, lang: "en", timeZone: tz, schools: ZW_SCHOOLS });
   const decades = TV.decadeLuck(ch), yl = TV.yearlyLuck(ch), pats = TV.findPatterns(ch);
   const decByPal = Object.fromEntries(decades.map((d) => [d.palaceIndex, d]));
   const sel = ch.lifePalace;
@@ -135,7 +136,7 @@ export function pageZiWei() {
     </div>
     <div class="card"><h3>Chart details</h3><dl class="zw-facts">
       <dt>Life and bureau</dt><dd>Year element (Na Yin) ${facts.lifeEl}, ${ch.bureau.name} bureau. ${relationText(facts)}</dd>
-      <dt>Life Master</dt><dd>${facts.lifeMaster}, from the branch of the Life palace (命主). ${facts.lifeMasterByYear !== facts.lifeMaster ? `Many Vietnamese charts take it from the birth-year branch instead, which gives ${facts.lifeMasterByYear}.` : "Counting from the birth-year branch, as many Vietnamese charts do, gives the same star."}</dd>
+      <dt>Life Master</dt><dd>${facts.lifeMaster}, from the branch of the Life palace (命主). ${facts.lifeMasterByYear !== facts.lifeMaster ? `Some charts take it from the birth-year branch instead, which gives ${facts.lifeMasterByYear}.` : "Counting from the birth-year branch, as some charts do, gives the same star."}</dd>
       <dt>Body Master</dt><dd>${facts.bodyMaster}, from the birth-year branch (身主). The Life Master is read as your nature, the Body Master as how you act later in life.</dd>
       ${facts.bone ? `<dt>Bone weight</dt><dd>${facts.bone.text} (${facts.bone.qian} qian). Yuan Tiangang's folk method adds a weight for the lunar year, month, day and hour of birth; totals run from 2.1 to 7.2 liang, and heavier is traditionally read as more fortunate. It is a separate custom from Zi Wei Dou Shu.</dd>` : ""}
       <dt>Laiyin palace</dt><dd>${facts.laiyin ? `${short(facts.laiyin.name)} (${facts.laiyin.stemBranch}): the palace that carries the birth-year stem, read as the area of life you came into the world to work on.` : "—"}</dd>
@@ -158,7 +159,7 @@ export function pageZiWei() {
         <li>Xun Kong or Jie Kong in the palace multiplies its own total by 0.6, since the books say they soften both good and bad.</li></ul>
       <p class="small">A palace is then read with its "three directions and four corners": its own points, plus the opposite palace × ${DIR_W[6]} and each trine palace × ${DIR_W[4]}. For a 10-year period the period's own Four Transformations are added around its palace; for the year and its months, the year's transformations and yearly stars. Totals are centered on the typical palace (0 is the middle of 36,000 palaces from 3,000 sample charts) and scaled to −10…+10. Bands: Strong from +4, Supportive from +1.5, Mixed, Needs care below −1.5, Testing below −4.5; each holds about a fifth of all palaces.</p>
       <p class="small">What the tally leaves out: star combinations, the meaning of each star in each palace, and the reader's judgment. Read the palace notes for the full picture.</p></details>
-    <p class="disclaimer">Zi Wei Dou Shu is a traditional system, not a proven science. Do not use it for health, financial or legal decisions. Stars are placed by the classical rules of the Quan Shu and the Tan Bian; the lunar date follows the birth time zone (${fmtTz(tz)}). Births from 23:00 to midnight keep the date entered, a leap month counts as the month it repeats, and the Geng year gives Hua Ke to Celestial Blessing and Hua Ji to the Moon. ${TC ? `<a href="${TC.base}methodology/#zi-wei-conventions">Our Zi Wei conventions</a> explain why other charts can differ.` : ""}</p>`;
+    <p class="disclaimer">Zi Wei Dou Shu is a traditional system, not a proven science. Do not use it for health, financial or legal decisions. Stars are placed by the classical rules of the Zi Wei Dou Shu Quan Shu; the lunar date follows the birth time zone (${fmtTz(tz)}). Births from 23:00 to midnight keep the date entered, a leap month counts as the month it repeats, and where schools differ the chart follows the Quan Shu (Geng: Hua Ke on the Moon, Hua Ji on Celestial Blessing; the Fire and Bell stars both count forward). ${TC ? `<a href="${TC.base}methodology/#zi-wei-conventions">Our Zi Wei conventions</a> explain why other charts can differ.` : ""}</p>`;
   return { html: usSpelling(html), mount(root) {
     mountProfileBar(root, rerender);
     const pick = (i, scroll) => {

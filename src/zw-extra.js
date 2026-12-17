@@ -39,6 +39,16 @@ export function overlayRoles(ch, decadeIndex, yearIndex, short) {
   return Array.from({ length: 12 }, (_, i) => ({ decade: role(decadeIndex, i), year: role(yearIndex, i) }));
 }
 
+// Chart conventions for English-speaking readers: the Quan Shu (全書) and Chinese texts where schools differ —
+// the Geng row of the Four Transformations, the Fire and Bell stars, and the Celestial Kitchen of a Gui year.
+export const ZW_SCHOOLS = Object.freeze({ fireBell: "quanshu", transformations: "quanshu", heavenlyKitchen: "chinese" });
+/** The Celestial Leader and Halberd (天魁, 天鉞) follow the Quan Shu verse 甲戊庚牛羊, 六辛逢馬虎: a Geng year puts
+ *  the Leader in Chou and the Halberd in Wei. The library's table follows the Vietnamese 庚辛逢馬虎 (Geng like Xin, in
+ *  Wu and Yin), so its Geng entry is set once here; every chart cast afterwards, yearly stars included, uses it. */
+export function useQuanShuTables(TV) {
+  if (Array.isArray(TV.THIEN_KHOI_VI_TRI) && TV.THIEN_KHOI_VI_TRI[6] !== 1) TV.THIEN_KHOI_VI_TRI[6] = 1;
+}
+
 // Yearly Literary Glory and Literary Melody follow the year stem (流昌, 流曲).
 const Y_CHANG = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3], Y_QU = [9, 8, 6, 5, 6, 5, 3, 2, 0, 11];
 // Stars that the library places from the year stem or branch alone: a chart cast inside the viewing year puts them
@@ -56,7 +66,7 @@ export function yearlyOverlay(TV, ch, year, yl) {
     const vi = { "yearly-taisui": "Thái Tuế", "yearly-lucun": "Lộc Tồn", "yearly-qingyang": "Kình Dương", "yearly-tuoluo": "Đà La", "yearly-tianma": "Thiên Mã" }[s.code];
     out[s.palaceIndex].push({ name: s.name.replace(/^Yearly /, ""), vi, kind: "star", group: s.code === "yearly-lucun" || s.code === "yearly-tianma" ? "auspicious" : s.code === "yearly-taisui" ? "" : "malefic" });
   }
-  const proxy = TV.castZiWei({ date: `${year}-07-01`, time: "12:00", gender: "male", viewYear: year, lang: "en" });
+  const proxy = TV.castZiWei({ date: `${year}-07-01`, time: "12:00", gender: "male", viewYear: year, lang: "en", schools: ZW_SCHOOLS });
   for (const P of proxy.palaces) for (const s of P.stars) if (YEAR_PLACED.includes(s.nameVi)) out[P.index].push({ name: s.name, vi: s.nameVi, kind: "star", group: s.group === "auspicious" ? "auspicious" : s.group === "malefic" ? "malefic" : "" });
   const [st] = yearIdx(year);
   out[Y_CHANG[st]].push({ name: "Literary Glory", vi: "Văn Xương", kind: "star", group: "auspicious" });
