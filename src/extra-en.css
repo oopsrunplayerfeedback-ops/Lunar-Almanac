@@ -246,3 +246,21 @@ button.lk.on{border-color:var(--red,#b3261e);box-shadow:0 0 0 2px var(--red,#b32
 .hero-quick a:hover{border-color:var(--gold2);color:var(--gold2)}.hero-quick i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--serif);color:var(--gold2);background:rgba(14,19,48,.7)}
 @media (min-width:901px){.hero-home .hero-text{grid-column:1;grid-row:1;align-self:end}.hero-home .today{grid-column:2;grid-row:1/3}.hero-home .hero-quick{grid-column:1;grid-row:2;align-self:start;margin-top:-20px}}
 @media (max-width:900px){.hero-quick{display:grid;grid-template-columns:1fr;gap:8px;margin-top:-8px}.hero-quick a{padding:10px 14px 10px 10px}}
+/* Zi Wei chart: palace element and month, yearly stars, decade/year roles, triangle lines, chart details */
+.tv-sub{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin-top:-2px}
+.tv-minor .star-ring{color:var(--muted)}.tv-minor .star-bold{font-weight:700}
+.tv-yearly{display:flex;flex-wrap:wrap;gap:0 6px;font-size:.68rem;line-height:1.35;font-style:italic;border-top:1px dotted var(--line);padding-top:2px}
+.tv-yearly .star-lucky{color:var(--jade);font-weight:600}.tv-yearly .star-malefic{color:var(--red);font-weight:600}
+.tv-yearly .y-tr{font-style:normal;font-weight:700;color:var(--red)}
+.tv-roles{display:flex;justify-content:space-between;gap:4px;font-size:.68rem;font-weight:600;color:var(--jade);margin-top:auto}
+.tv-roles+.tv-f{margin-top:0}
+.tv-center{position:relative;isolation:isolate}.tv-center>div{position:relative;z-index:1}
+.tv-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.tv-cc{white-space:nowrap}
+.tv-lines .tri{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:.4;vector-effect:non-scaling-stroke}
+.tv-lines .opp{stroke:var(--red);stroke-width:1.5;opacity:.3;vector-effect:non-scaling-stroke}
+.zw-facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}.zw-facts dt{font-weight:700}.zw-facts dd{margin:0}
+@media (max-width:600px){.zw-facts{grid-template-columns:1fr}.zw-facts dd{margin-bottom:6px}}
+/* Five-element text colors for the Zi Wei chart, dark enough (light theme) or light enough (dark theme) to read */
+:root{--el-Wood:#2b6a40;--el-Fire:#ad3622;--el-Earth:#7a5a1c;--el-Metal:#5a5f69;--el-Water:#235a8c}
+[data-theme=dark]{--el-Wood:#7fd49a;--el-Fire:#f2907b;--el-Earth:#e3bd6c;--el-Metal:#c3c7cf;--el-Water:#8cbcf0}
