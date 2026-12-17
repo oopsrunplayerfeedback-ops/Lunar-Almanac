@@ -3,7 +3,8 @@ import * as BT from "@nhatnguyet/bat-tu";
 import * as NS from "@nhatnguyet/than-so-hoc";
 import { PALACES, MAJOR_STARS, BRIGHTNESS, TRANSFORMATIONS, MINOR_STARS } from "./data/ziwei.js";
 import { usSpelling } from "./us-english.js";
-import { DAY_MASTER, TEN_GODS, ELEMENTS } from "./data/bazi.js";
+import { DAY_MASTER, TEN_GODS, ELEMENTS, GENERATES, CONTROLS } from "./data/bazi.js";
+import { STAR_ELEMENT, BRANCH_ELEMENT, branchPolarity, overlayRoles, yearlyOverlay, chartFacts, relationText, trianglesSvg } from "./zw-extra.js";
 import { NUMBERS, PERSONAL_YEAR, SIGNS, HOUSES } from "./data/astro.js";
 import { esc, $, $$, store, activeProfile, needProfile, profileBar, mountProfileBar, placeOf, fmtDate, tzOf, fmtTz } from "./ui.js";
 import { castBaZiTz } from "./bazi-tz.js";
@@ -28,15 +29,29 @@ export function pageZiWei() {
   const sel = ch.lifePalace;
   const curDec = Math.max(0, decades.findIndex((d) => viewYear >= d.fromYear && viewYear <= d.toYear));
   const short = (n) => n.replace(" Palace", "").replace("Friends/Subordinates", "Friends").replace("Fortune/Virtue", "Fortune");
+  // Extra layers: yearly stars, decade and year roles of each palace, the month of the year, five-element colors.
+  const decIdx = yl.decade ? decades.find((d) => d.fromAge === yl.decade.fromAge)?.palaceIndex : null;
+  const roles = overlayRoles(ch, decIdx, yl.yearPalace.index, short), yearly = yearlyOverlay(TV, ch, viewYear, yl);
+  const monthOf = Object.fromEntries(yl.months.map((m) => [m.index, m.month]));
+  const nameOf = (vi) => { for (const P of ch.palaces) for (const s of P.stars) if (s.nameVi === vi) return s.name; return vi; };
+  const facts = chartFacts(ch, nameOf, GENERATES, CONTROLS);
+  const byElement = store.get("zwColors", "luck") === "element";
+  const elemStyle = (vi) => byElement && STAR_ELEMENT[vi] ? ` style="color:var(--el-${STAR_ELEMENT[vi]})"` : "";
+  const starCls = (s) => byElement ? (s.group === "auspicious" ? "star-bold" : "") : s.group === "auspicious" ? "star-lucky" : s.group === "malefic" ? "star-malefic" : s.kind === "year-ring" || s.kind === "scholar" ? "star-ring" : "";
 
   const cell = (i) => {
-    const P = ch.palaces[i], d = decByPal[i];
-    const major = P.stars.filter((s) => s.kind === "major"), minor = P.stars.filter((s) => s.kind === "minor"), ring = P.stars.filter((s) => s.kind === "growth");
+    const P = ch.palaces[i], d = decByPal[i], R = roles[i];
+    const major = P.stars.filter((s) => s.kind === "major"), ring = P.stars.filter((s) => s.kind === "growth");
+    const minor = P.stars.filter((s) => s.kind === "minor" || s.kind === "year-ring" || s.kind === "scholar");
     const isYear = yl.yearPalace.index === i, isDec = yl.decade && d && d.fromAge === yl.decade.fromAge;
+    const el = BRANCH_ELEMENT[i];
     return `<button class="tv-cell ${P.isLife ? "life" : ""} ${isYear ? "year" : ""} ${isDec ? "dec" : ""}" data-p="${i}">
-      <div class="tv-h"><span class="tv-name">${short(P.name)}${P.isBody ? " · <i>Body</i>" : ""}</span><span class="tv-cc">${P.stemBranch}</span></div>
-      <div class="tv-major">${major.length ? major.map((s) => `<span class="st-major">${s.name}<sub>${s.brightness ? BR_ABBR[s.brightness] || "" : ""}</sub>${s.transformation ? `<em class="transf">${TR_ABBR(s.transformation)}</em>` : ""}</span>`).join("") : `<span class="muted small">No major star</span>`}</div>
-      <div class="tv-minor">${minor.slice(0, 8).map((s) => `<span class="${s.group === "auspicious" ? "star-lucky" : s.group === "malefic" ? "star-malefic" : ""}">${s.name}${s.transformation ? " · " + TR_ABBR(s.transformation) : ""}</span>`).join("")}${minor.length > 8 ? `<span class="muted">+${minor.length - 8}</span>` : ""}</div>
+      <div class="tv-h"><span class="tv-name"${byElement ? ` style="color:var(--el-${el})"` : ""}>${short(P.name)}${P.isBody ? " · <i>Body</i>" : ""}</span><span class="tv-cc">${P.stemBranch}</span></div>
+      <div class="tv-sub"><span title="Element of the palace branch">${branchPolarity(i)}${el}</span>${monthOf[i] ? `<span title="Lunar month ${monthOf[i]} of ${viewYear} falls here">M${monthOf[i]}</span>` : ""}</div>
+      <div class="tv-major">${major.length ? major.map((s) => `<span class="st-major"${elemStyle(s.nameVi)}>${s.name}<sub>${s.brightness ? BR_ABBR[s.brightness] || "" : ""}</sub>${s.transformation ? `<em class="transf">${TR_ABBR(s.transformation)}</em>` : ""}</span>`).join("") : `<span class="muted small">No major star</span>`}</div>
+      <div class="tv-minor">${minor.map((s) => `<span class="${starCls(s)}"${elemStyle(s.nameVi)}>${s.name}${s.transformation ? " · " + TR_ABBR(s.transformation) : ""}</span>`).join("")}</div>
+      ${yearly[i].length ? `<div class="tv-yearly">${yearly[i].map((y) => y.kind === "transf" ? `<span class="y-tr" title="Yearly ${y.name} on ${y.star}">Y. ${TR_ABBR(y.name)}</span>` : `<span class="${byElement ? "" : y.group === "auspicious" ? "star-lucky" : y.group === "malefic" ? "star-malefic" : ""}"${elemStyle(y.vi)}>Y. ${y.name}</span>`).join("")}</div>` : ""}
+      <div class="tv-roles"><span title="Role in the current 10-year period">${R.decade ? `D·${R.decade}` : ""}</span><span title="Role in ${viewYear}">${R.year ? `Y·${R.year}` : ""}</span></div>
       <div class="tv-f"><span>${ring[0]?.name || ""}</span>${P.tuan ? `<b class="tt" title="Xun Kong (Void)">Xun</b>` : ""}${P.triet ? `<b class="tt" title="Jie Kong (Cut-off)">Jie</b>` : ""}<span>${d ? d.fromAge : ""}</span></div>
     </button>`;
   };
@@ -48,7 +63,11 @@ export function pageZiWei() {
       <div>Lunar ${ch.lunar.year}, month ${ch.lunar.month}${ch.lunar.leap ? " (leap)" : ""}, day ${ch.lunar.day} · ${ch.hour.name} hour</div>
       <div>Year ${ch.yearPillar} · ${ch.naYin}</div>
       <div><b>${ch.bureau.name} bureau</b></div>
+      <div class="small">${facts.lifeEl} life · ${facts.bureauEl} bureau</div>
+      <div class="small">Life Master ${facts.lifeMaster} · Body Master ${facts.bodyMaster}</div>
+      <div class="small">${facts.bone ? `Bone weight ${facts.bone.text} · ` : ""}Laiyin palace ${facts.laiyin ? short(facts.laiyin.name) : "—"}</div>
       <div class="muted small">${viewYear}: age ${yl.age} (Chinese count), yearly palace ${short(yl.yearPalace.palace)}</div>
+      <span id="zw-lines">${trianglesSvg(sel)}</span>
     </div>`;
   const detail = (i) => {
     const P = ch.palaces[i], d = decByPal[i], info = PALACES[P.name] || {};
@@ -56,6 +75,8 @@ export function pageZiWei() {
     return `<h3>${P.name} <span class="muted">(${P.stemBranch})</span></h3>
       <p>${info.text || ""}</p>
       ${d ? `<p class="muted small">10-year period: ages ${d.fromAge}–${d.toAge} (${d.fromYear}–${d.toYear}).</p>` : ""}
+      <p class="small">In ${viewYear} this palace acts as the <b>${roles[i].year}</b> palace of the year${roles[i].decade ? ` and the <b>${roles[i].decade}</b> palace of the current 10-year period` : ""}${monthOf[i] ? `, and it governs lunar month ${monthOf[i]}` : ""}. It is read together with its "three directions and four corners", joined by the lines in the center: the trine palaces ${short(ch.palaces[(i + 4) % 12].name)} and ${short(ch.palaces[(i + 8) % 12].name)}, and the opposite palace, ${short(ch.palaces[(i + 6) % 12].name)}.</p>
+      ${yearly[i].length ? `<p class="small"><b>Yearly stars here in ${viewYear}:</b> ${yearly[i].map((y) => y.kind === "transf" ? `yearly ${y.name} (on ${y.star})` : y.name).join(", ")}.</p>` : ""}
       ${P.tuan || P.triet ? `<p class="small">This palace holds ${[P.tuan && "Xun Kong (Void)", P.triet && "Jie Kong (Cut-off)"].filter(Boolean).join(" and ")}: the books say it weakens the stars here, softening both good and bad.</p>` : ""}
       ${major.length ? major.map((s) => `<div class="star"><b>${s.name}</b> ${s.brightness ? `<span class="pill">${s.brightness}</span>` : ""}${s.transformation ? ` <span class="pill transf">${s.transformation}</span>` : ""}
         <p>${MAJOR_STARS[s.name]?.text || ""}</p>${s.brightness ? `<p class="muted small">${BRIGHTNESS[s.brightness] || ""}</p>` : ""}${s.transformation ? `<p class="muted small">${TRANSFORMATIONS[s.transformation] || ""}</p>` : ""}</div>`).join("")
@@ -66,13 +87,21 @@ export function pageZiWei() {
   const html = `
     <h1>Zi Wei Dou Shu chart</h1>${profileBar()}
     <div class="tv-tools"><label>Year to read <input type="number" id="zw-year" value="${viewYear}" min="1901" max="2099"></label>
+      <label>Star colors <select id="zw-colors"><option value="luck"${byElement ? "" : " selected"}>Lucky / unlucky</option><option value="element"${byElement ? " selected" : ""}>Five elements</option></select></label>
       <button class="btn ghost" id="zw-svg">Show the chart drawing</button>${shareBtn(zwCard(ch, yl, viewYear, short))}</div>
     <div class="tv-wrap">
       <p class="tv-hint muted small" aria-hidden="true">Swipe sideways to see the whole chart ↔</p>
       <div class="tv-scroll"><div class="tv-grid">${GRID.map((row, r) => row.map((i, c) => i == null ? (r === 1 && c === 1 ? center : "") : cell(i)).join("")).join("")}</div></div>
-      <aside class="card tv-detail" id="zw-detail" aria-live="polite">${detail(sel)}</aside>
+      <aside class="card tv-detail" id="zw-detail" aria-live="polite" tabindex="0" aria-label="Palace reading">${detail(sel)}</aside>
     </div>
-    <p class="muted small">Brightness: E Exalted, P Prosperous, F Favorable, N Neutral, W Weak. Green stars are auspicious, red stars are malefic. Gold border: Life palace; shaded: the palace of ${viewYear}; dashed border: the current 10-year period. The number at the bottom right is the age at which each 10-year period begins. Tap a palace to read it.</p>
+    <p class="muted small">Brightness: E Exalted, P Prosperous, F Favorable, N Neutral, W Weak. ${byElement ? `Star colors show each star's element: ${Object.keys(ELEMENTS).map((k) => `<b style="color:var(--el-${k})">${k}</b>`).join(", ")}; bold stars are auspicious.` : "Green stars are auspicious, red stars are malefic; the rings of the Grand Duke and the Scholar are in gray."} "Y." marks the yearly (moving) stars and Four Transformations of ${viewYear}. Under the stars, D· is the palace's role in the current 10-year period and Y· its role in ${viewYear}; +Water, −Earth and so on give the polarity and element of the palace branch, and M1–M12 the lunar month of ${viewYear} that falls in each palace. Gold border: Life palace; shaded: the palace of ${viewYear}; dashed border: the current 10-year period. The number at the bottom right is the age at which each 10-year period begins. The lines in the center join the selected palace with its trine and opposite palaces. Tap a palace to read it.</p>
+    <div class="card"><h3>Chart details</h3><dl class="zw-facts">
+      <dt>Life and bureau</dt><dd>Year element (Na Yin) ${facts.lifeEl}, ${ch.bureau.name} bureau. ${relationText(facts)}</dd>
+      <dt>Life Master</dt><dd>${facts.lifeMaster}, from the branch of the Life palace (命主). ${facts.lifeMasterByYear !== facts.lifeMaster ? `Many Vietnamese charts take it from the birth-year branch instead, which gives ${facts.lifeMasterByYear}.` : "Counting from the birth-year branch, as many Vietnamese charts do, gives the same star."}</dd>
+      <dt>Body Master</dt><dd>${facts.bodyMaster}, from the birth-year branch (身主). The Life Master is read as your nature, the Body Master as how you act later in life.</dd>
+      ${facts.bone ? `<dt>Bone weight</dt><dd>${facts.bone.text} (${facts.bone.qian} qian). Yuan Tiangang's folk method adds a weight for the lunar year, month, day and hour of birth; totals run from 2.1 to 7.2 liang, and heavier is traditionally read as more fortunate. It is a separate custom from Zi Wei Dou Shu.</dd>` : ""}
+      <dt>Laiyin palace</dt><dd>${facts.laiyin ? `${short(facts.laiyin.name)} (${facts.laiyin.stemBranch}): the palace that carries the birth-year stem, read as the area of life you came into the world to work on.` : "—"}</dd>
+    </dl></div>
     <div class="two">
       <div class="card"><h3>10-year periods</h3><div class="tscroll"><table class="tbl"><tr><th>Ages</th><th>Years</th><th>Palace</th><th>Major stars</th></tr>${decades.map((d) => `<tr class="${yl.decade && d.fromAge === yl.decade.fromAge ? "hl" : ""}"><td>${d.fromAge}–${d.toAge}</td><td>${d.fromYear}–${d.toYear}</td><td>${short(d.palace)}</td><td>${d.majorStars.join(", ") || "—"}</td></tr>`).join("")}</table></div></div>
       <div class="card"><h3>The year ${viewYear} (${yl.yearPillar})</h3>
@@ -86,12 +115,13 @@ export function pageZiWei() {
     <p class="disclaimer">Zi Wei Dou Shu is a traditional system, not a proven science. Do not use it for health, financial or legal decisions. Stars are placed by the Zi Wei Dou Shu Quan Shu with the common modern conventions; the lunar date follows the birth time zone (${fmtTz(tz)}).</p>`;
   return { html: usSpelling(html), mount(root) {
     mountProfileBar(root, rerender);
-    $$(".tv-cell", root).forEach((b) => b.onclick = () => { $$(".tv-cell.sel", root).forEach((x) => x.classList.remove("sel")); b.classList.add("sel"); $("#zw-detail", root).innerHTML = usSpelling(detail(+b.dataset.p)); if (innerWidth < 900) $("#zw-detail", root).scrollIntoView({ behavior: "smooth" }); });
+    $$(".tv-cell", root).forEach((b) => b.onclick = () => { $$(".tv-cell.sel", root).forEach((x) => x.classList.remove("sel")); b.classList.add("sel"); $("#zw-lines", root).innerHTML = trianglesSvg(+b.dataset.p); $("#zw-detail", root).innerHTML = usSpelling(detail(+b.dataset.p)); if (innerWidth < 900) $("#zw-detail", root).scrollIntoView({ behavior: "smooth" }); });
     $(`.tv-cell[data-p="${sel}"]`, root)?.classList.add("sel");
     $$("[data-dec]", root).forEach((b) => b.onclick = () => {
       $$("[data-dec]", root).forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
       $("#zw-dec", root).innerHTML = usSpelling(zwDecadeDetail(ch, TV, decades[+b.dataset.dec], viewYear));
     });
+    $("#zw-colors", root).onchange = (e) => { store.set("zwColors", e.target.value); rerender(); };
     $("#zw-year", root).onchange = (e) => { const v = +e.target.value; if (v >= 1901 && v <= 2099) { store.set("zwYear", v); rerender(); } };
     $("#zw-svg", root).onclick = () => { const dark = document.documentElement.dataset.theme === "dark"; const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog"); m.innerHTML = `<div class="modal-in"><button class="btn ghost modal-x">Close</button><div class="svgbox">${usSpelling(ch.toSvg(dark ? { theme: "dark" } : {}))}</div><p class="muted small">Take a screenshot to keep it.</p></div>`; m.onclick = (e) => { if (e.target === m || e.target.classList.contains("modal-x")) m.remove(); }; document.body.appendChild(m); };
   } };
