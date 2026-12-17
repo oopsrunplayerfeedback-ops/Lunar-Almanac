@@ -4,7 +4,7 @@ slug: "capricorn-season"
 publishedAt: "2026-12-19T09:00:00+09:00"
 description: "Capricorn season begins with the Winter Solstice on December 21–22, 2026 and runs to January 20, 2027. Dates, the sea-goat's traits and a Chinese twist."
 image: "capricorn-season.jpg"
-imageAlt: "The Capricorn constellation over a snowy horizon"
+imageAlt: "Title card reading “Capricorn Season 2026–27: Dates, Traits and What to Focus On” beside a glowing moon on a starry night sky"
 tool: "birth-chart"
 draft: false
 ---

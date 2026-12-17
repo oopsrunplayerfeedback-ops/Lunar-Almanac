@@ -5,7 +5,7 @@ publishedAt: "2026-12-01T09:00:00+09:00"
 updatedAt: "2026-12-16T09:00:00+09:00"
 description: "What lunar dates, leap months, solar terms and stem-branch names mean, and how to read them on a Chinese calendar page."
 image: "how-to-read-a-lunar-calendar.jpg"
-imageAlt: "A crescent moon inside a calendar wheel"
+imageAlt: "Title card reading “How to Read a Lunar Calendar” beside a glowing moon on a starry night sky"
 tool: "chinese-calendar"
 draft: false
 ---

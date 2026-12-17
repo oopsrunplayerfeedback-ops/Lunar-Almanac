@@ -4,7 +4,7 @@ slug: "life-path-number"
 publishedAt: "2026-12-27T09:00:00+09:00"
 description: "How to calculate your Life Path number from your birth date, what master numbers 11, 22 and 33 are, and a short meaning for every number from 1 to 9."
 image: "life-path-number.jpg"
-imageAlt: "Glowing numbers arranged in a spiral under the stars"
+imageAlt: "Title card reading “Life Path Number: How to Calculate It and What It Means” beside a glowing moon on a starry night sky"
 tool: "numerology"
 draft: false
 ---

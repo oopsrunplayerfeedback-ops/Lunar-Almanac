@@ -5,7 +5,7 @@ publishedAt: "2026-12-01T20:30:00+09:00"
 updatedAt: "2026-12-15T22:22:00+09:00"
 description: "Why the Chinese calendar adds a 13th month about every three years, how the leap month is chosen, and the leap months from 2023 to 2033."
 image: "what-is-a-leap-month.jpg"
-imageAlt: "Thirteen moons arranged in a circle"
+imageAlt: "Title card reading “What Is a Leap Month?” beside a glowing moon on a starry night sky"
 tool: "lunar-date-converter"
 draft: false
 ---

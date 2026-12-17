@@ -12,7 +12,7 @@ import { shareBtn } from "./share.js";
 import { luckDetail, luckTones, balanceCard, zwDecadeDetail, transformationsOf } from "./luck.js";
 import { palaceScore, decadeScore, yearLayerScore, yearlyStarItems, glance, profileBars, columns, band, fmt, flying, flyingSentence, flyingSvg, LABEL, BR_PTS, TR_PTS, DIR_W } from "./zw-reading.js";
 import { STEMS } from "./data/bazi.js";
-import { natalChart, toUtc, fmtDeg, signOf, todayIso, zoneTimeInfo } from "./core.js";
+import { natalChart, toUtc, fmtDeg, signOf, todayIso, zoneTimeInfo, leapMonthOf } from "./core.js";
 
 const rerender = () => window.dispatchEvent(new HashChangeEvent("hashchange"));
 useQuanShuTables(TV);
@@ -42,6 +42,9 @@ export function pageZiWei() {
   const roles = overlayRoles(ch, before ? null : decIdx, before ? null : yl.yearPalace.index, short);
   const yearly = before ? Array.from({ length: 12 }, () => []) : yearlyOverlay(TV, ch, viewYear, yl);
   const monthOf = before ? {} : Object.fromEntries(yl.months.map((m) => [m.index, m.month]));
+  // A leap month of the year shown is read in the same palace as the month it repeats (as for a birth in a leap month).
+  const leapM = before ? 0 : leapMonthOf(viewYear);
+  const ordM = (n) => n + ([, "st", "nd", "rd"][n] || "th");
   const nameOf = (vi) => { for (const P of ch.palaces) for (const s of P.stars) if (s.nameVi === vi) return s.name; return vi; };
   const facts = chartFacts(ch, nameOf, GENERATES, CONTROLS);
   const byElement = store.get("zwColors", "luck") === "element";
@@ -68,7 +71,7 @@ export function pageZiWei() {
     const el = BRANCH_ELEMENT[i];
     return `<button class="tv-cell ${P.isLife ? "life" : ""} ${isYear ? "year" : ""} ${isDec ? "dec" : ""}" data-p="${i}">
       <div class="tv-h"><span class="tv-name"${byElement ? ` style="color:var(--el-${el})"` : ""}>${short(P.name)}${P.isBody ? " · <i>Body</i>" : ""}</span><span class="tv-cc">${P.stemBranch}</span></div>
-      <div class="tv-sub"><span title="Element of the palace branch">${branchPolarity(i)}${el}</span>${monthOf[i] ? `<span title="Lunar month ${monthOf[i]} of ${viewYear} falls here">M${monthOf[i]}</span>` : ""}</div>
+      <div class="tv-sub"><span title="Element of the palace branch">${branchPolarity(i)}${el}</span>${monthOf[i] ? `<span title="Lunar month ${monthOf[i]}${monthOf[i] === leapM ? ` and the leap ${ordM(leapM)} month` : ""} of ${viewYear} fall${monthOf[i] === leapM ? "" : "s"} here">M${monthOf[i]}${monthOf[i] === leapM ? "+L" : ""}</span>` : ""}</div>
       <div class="tv-major">${major.length ? major.map((s) => `<span class="st-major"${elemStyle(s.nameVi)}>${s.name}<sub>${s.brightness ? BR_ABBR[s.brightness] || "" : ""}</sub>${s.transformation ? `<em class="transf">${TR_ABBR(s.transformation)}</em>` : ""}</span>`).join("") : `<span class="muted small">No major star</span>`}</div>
       <div class="tv-minor">${minor.map((s) => `<span class="${starCls(s)}"${elemStyle(s.nameVi)}>${s.name}${s.transformation ? " · " + TR_ABBR(s.transformation) : ""}</span>`).join("")}</div>
       ${yearly[i].length ? `<div class="tv-yearly">${yearly[i].map((y) => y.kind === "transf" ? `<span class="y-tr" title="Yearly ${y.name} on ${y.star}">Y. ${TR_ABBR(y.name)}</span>` : `<span class="${byElement ? "" : y.group === "auspicious" ? "star-lucky" : y.group === "malefic" ? "star-malefic" : ""}"${elemStyle(y.vi)}>Y. ${y.name}</span>`).join("")}</div>` : ""}
@@ -101,7 +104,7 @@ export function pageZiWei() {
     return `<h3>${P.name} <span class="muted">(${P.stemBranch})</span></h3>
       <p>${info.text || ""}</p>
       ${d ? `<p class="muted small">10-year period: ages ${d.fromAge}–${d.toAge} (${d.fromYear}–${d.toYear}).</p>` : ""}
-      <p class="small">${before ? "" : `In ${viewYear} this palace acts as the <b>${roles[i].year}</b> palace of the year${roles[i].decade ? ` and the <b>${roles[i].decade}</b> palace of the current 10-year period` : ""}${monthOf[i] ? `, and it governs lunar month ${monthOf[i]}` : ""}. `}It is read together with its "three directions and four corners", joined by the lines in the center: the trine palaces ${short(ch.palaces[(i + 4) % 12].name)} and ${short(ch.palaces[(i + 8) % 12].name)}, and the opposite palace, ${short(ch.palaces[(i + 6) % 12].name)}.</p>
+      <p class="small">${before ? "" : `In ${viewYear} this palace acts as the <b>${roles[i].year}</b> palace of the year${roles[i].decade ? ` and the <b>${roles[i].decade}</b> palace of the current 10-year period` : ""}${monthOf[i] ? `, and it governs lunar month ${monthOf[i]}${monthOf[i] === leapM ? ` and the leap ${ordM(leapM)} month that follows it` : ""}` : ""}. `}It is read together with its "three directions and four corners", joined by the lines in the center: the trine palaces ${short(ch.palaces[(i + 4) % 12].name)} and ${short(ch.palaces[(i + 8) % 12].name)}, and the opposite palace, ${short(ch.palaces[(i + 6) % 12].name)}.</p>
       ${yearly[i].length ? `<p class="small"><b>Yearly stars here in ${viewYear}:</b> ${yearly[i].map((y) => y.kind === "transf" ? `yearly ${y.name} (on ${y.star})` : y.name).join(", ")}.</p>` : ""}
       ${scoreBlock(i)}
       ${P.tuan || P.triet ? `<p class="small">This palace holds ${[P.tuan && "Xun Kong (Void)", P.triet && "Jie Kong (Cut-off)"].filter(Boolean).join(" and ")}: the books say it weakens the stars here, softening both good and bad.</p>` : ""}
@@ -131,8 +134,8 @@ export function pageZiWei() {
     <div class="card"><h3>Life areas</h3><p class="small muted">Each area of life is scored with its three directions and four corners. Tap a bar to open that palace in the chart.</p>${profileBars(ch, scores, sel)}</div>
     <div class="card"><h3>Your life timeline</h3><p class="small muted">Each 10-year period, scored from its palace and the period's own Four Transformations. Tap a period to read it below.</p>
       ${columns(decades.map((d, k) => ({ label: `${d.fromAge}–${d.toAge}`, sub: LABEL[ch.palaces[d.palaceIndex].name], score: decScores[k].score, on: k === curDec && !before && !!yl.decade, data: `data-tdec="${k}"`, tip: `Ages ${d.fromAge}–${d.toAge} · ${d.fromYear}–${d.toYear}\n${short(d.palace)} palace: ${fmt(decScores[k].score)} (${band(decScores[k].score).word})\n${decTrs[k].map((t) => `${t.type}: ${t.star}${t.palace ? ` in ${short(t.palace)}` : ""}`).join("\n")}`, aria: `Ages ${d.fromAge} to ${d.toAge}, ${d.fromYear} to ${d.toYear}, ${short(d.palace)} palace: ${fmt(decScores[k].score)}, ${band(decScores[k].score).word}` })), "zr-dec", "10-year periods")}
-      <h4>${viewYear} month by month</h4>${before ? "" : `<p class="small muted">Lunar months of ${viewYear}: each month's palace, with the year's transformations and yearly stars around it.</p>`}
-      ${before ? `<p class="small zr-before">${viewYear} is before birth: this chart starts in lunar year ${ch.lunar.year}. Choose ${ch.lunar.year} or a later year.</p>` : columns(monthScores.map(({ m, sc }) => ({ label: `M${m.month}`, sub: LABEL[ch.palaces[m.index].name], score: sc.score, on: m.month === nowMonth, nowText: "This month", data: `data-pal="${m.index}"`, tip: `Lunar month ${m.month} · ${short(m.palace)} palace: ${fmt(sc.score)} (${band(sc.score).word})${sc.parts.length ? `\n${sc.parts.map(([l, v]) => `${l} ${fmt(v)}`).join("\n")}` : ""}`, aria: `Lunar month ${m.month}, ${short(m.palace)} palace: ${fmt(sc.score)}, ${band(sc.score).word}` })), "zr-mon", `Months of ${viewYear}`)}
+      <h4>${viewYear} month by month</h4>${before ? "" : `<p class="small muted">Lunar months of ${viewYear}: each month's palace, with the year's transformations and yearly stars around it.${leapM ? ` ${viewYear} has a leap ${ordM(leapM)} month; it is read in the same palace as month ${leapM} (M${leapM}+L).` : ""}</p>`}
+      ${before ? `<p class="small zr-before">${viewYear} is before birth: this chart starts in lunar year ${ch.lunar.year}. Choose ${ch.lunar.year} or a later year.</p>` : columns(monthScores.map(({ m, sc }) => ({ label: `M${m.month}${m.month === leapM ? "+L" : ""}`, sub: LABEL[ch.palaces[m.index].name], score: sc.score, on: m.month === nowMonth, nowText: "This month", data: `data-pal="${m.index}"`, tip: `Lunar month ${m.month}${m.month === leapM ? " and leap month " + leapM : ""} · ${short(m.palace)} palace: ${fmt(sc.score)} (${band(sc.score).word})${sc.parts.length ? `\n${sc.parts.map(([l, v]) => `${l} ${fmt(v)}`).join("\n")}` : ""}`, aria: `Lunar month ${m.month}${m.month === leapM ? " and leap month " + leapM : ""}, ${short(m.palace)} palace: ${fmt(sc.score)}, ${band(sc.score).word}` })), "zr-mon", `Months of ${viewYear}`)}
     </div>
     <div class="card"><h3>Chart details</h3><dl class="zw-facts">
       <dt>Life and bureau</dt><dd>Year element (Na Yin) ${facts.lifeEl}, ${ch.bureau.name} bureau. ${relationText(facts)}</dd>
@@ -146,7 +149,7 @@ export function pageZiWei() {
       ${before ? `<div class="card"><h3>The year ${viewYear}</h3>${`<p class="small zr-before">${viewYear} is before birth: this chart starts in lunar year ${ch.lunar.year}. Choose ${ch.lunar.year} or a later year.</p>`}</div>` : `<div class="card"><h3>The year ${viewYear} (${yl.yearPillar})</h3>
         <p>Age ${yl.age} by the Chinese count. The year falls in the <b>${short(yl.yearPalace.palace)}</b> palace, the minor period in <b>${short(yl.minorLimit.palace)}</b> and the 10-year period in <b>${yl.decade ? short(yl.decade.palace) : "—"}</b>.</p>
         <h4>Yearly Four Transformations</h4><ul>${yl.transformations.map((t) => `<li><b>${t.type}</b>: ${t.star} in ${short(t.palace)}. <span class="muted small">${TRANSFORMATIONS[t.type] || ""}</span></li>`).join("")}</ul>
-        <h4>Monthly palaces</h4><div class="months">${yl.months.map((m) => `<span>M${m.month}: ${short(m.palace)}</span>`).join("")}</div></div>`}
+        <h4>Monthly palaces</h4><div class="months">${yl.months.map((m) => `<span>M${m.month}${m.month === leapM ? "+L" : ""}: ${short(m.palace)}</span>`).join("")}</div></div>`}
     </div>
     <div class="card"><h3>Read a 10-year period</h3><div class="chips" role="group" aria-label="10-year periods">${decades.map((d, i) => `<button type="button" class="chip${i === curDec ? " on" : ""}" data-dec="${i}" aria-pressed="${i === curDec}">${d.fromAge}–${d.toAge}</button>`).join("")}</div>
       <div id="zw-dec" aria-live="polite">${zwDecadeDetail(ch, TV, decades[curDec], viewYear)}</div></div>
@@ -239,6 +242,7 @@ export function pageBaZi() {
       <tr><td class="lbl">Life stage</td>${keys.map(([k]) => `<td class="small">${bz.pillars[k]?.stage || ""}</td>`).join("")}</tr>
       <tr><td class="lbl">Symbolic stars</td>${keys.map(([k]) => `<td class="small">${bz.pillars[k]?.stars?.join(", ") || ""}</td>`).join("")}</tr>
     </table></div>${!p.time ? `<p class="warn small">No birth time, so only three pillars are shown.</p>` : ""}<p class="gr-btns">${shareBtn(bzCard(bz, keys, count, total))}</p></div>
+    <h2 class="sr-only">Your BaZi reading</h2>
     <div class="two">
       <div class="card"><h3>Day Master: ${bz.dayMaster.stem} (${bz.dayMaster.yinYang} ${bz.dayMaster.element})</h3><p>${DAY_MASTER[bz.dayMaster.stem] || ""}</p>
         <h4>Five elements in the ${p.time ? "8" : "6"} characters</h4>

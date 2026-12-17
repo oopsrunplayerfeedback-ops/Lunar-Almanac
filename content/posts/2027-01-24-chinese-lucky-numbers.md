@@ -4,7 +4,7 @@ slug: "chinese-lucky-numbers"
 publishedAt: "2027-01-24T09:00:00+09:00"
 description: "Why 8 is lucky and 4 is avoided in Chinese culture, the meaning of every number from 0 to 9, and popular combinations such as 168, 520 and 1314."
 image: "chinese-lucky-numbers.jpg"
-imageAlt: "Title card reading “Chinese Lucky Numbers” beside a large golden number 8"
+imageAlt: "Title card reading “Chinese Lucky Numbers: Why 8 Is Lucky and 4 Is Avoided” beside a large golden number 8"
 tool: "numerology"
 draft: false
 ---

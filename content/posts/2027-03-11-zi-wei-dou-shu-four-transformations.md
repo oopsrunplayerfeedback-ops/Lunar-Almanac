@@ -39,7 +39,7 @@ Each of the ten heavenly stems transforms four specific stars. The stem used for
 | Ren 壬 | Celestial Beam | Purple Star | Left Assistant | Military Song |
 | Gui 癸 | Army Breaker | Giant Gate | Moon | Greedy Wolf |
 
-**Note:** The stems Geng, Xin and Ren are where schools disagree. For **Geng**, our [Zi Wei Dou Shu calculator](/zi-wei-dou-shu/) follows the classic Quan Shu (全书), with Moon as Hua Ke and Celestial Blessing as Hua Ji, as most Chinese and English-language books do; Vietnamese manuals swap the two, and other schools give Celestial Treasury as Hua Ke. If you compare charts from different apps, check which table they use.
+**Note:** Most tables agree on nine of the ten rows. The one that really differs is **Geng**: our [Zi Wei Dou Shu calculator](/zi-wei-dou-shu/) follows the classic Quan Shu (全书), with Moon as Hua Ke and Celestial Blessing as Hua Ji, as most Chinese and English-language books do; Vietnamese manuals swap the two, and Wang Tingzhi's Zhongzhou school gives Hua Ke to the Celestial Treasury instead. A few modern schools also change the **Ren** row, giving Hua Ke to the Celestial Treasury rather than the Left Assistant; we keep the classic Left Assistant. If you compare charts from different apps, check which table they use.
 
 English star names vary from book to book; the ones above are the names our calculator uses. Our guide to [the 14 major stars](/blog/zi-wei-dou-shu-14-major-stars/) describes each one.
 

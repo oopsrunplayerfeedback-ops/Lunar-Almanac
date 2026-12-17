@@ -4,7 +4,7 @@ slug: "chinese-zodiac-born-in-january-or-february"
 publishedAt: "2026-12-18T09:00:00+09:00"
 description: "Born in January or early February? Your Chinese zodiac sign may belong to the previous year. How to check, with New Year dates for common years."
 image: "chinese-zodiac-born-in-january-or-february.jpg"
-imageAlt: "A calendar page for January and February beside two zodiac animals"
+imageAlt: "Title card reading “Born in January or February? How to Find Your Chinese Zodiac” beside a glowing moon on a starry night sky"
 tool: "chinese-zodiac"
 draft: false
 ---

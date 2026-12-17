@@ -5,7 +5,7 @@ publishedAt: "2026-12-05T09:00:00+09:00"
 updatedAt: "2026-12-16T09:00:00+09:00"
 description: "Major Snow (Daxue) begins on December 7, 2026. What this solar term means, its three pentads, and the winter customs that go with it."
 image: "major-snow-solar-term.jpg"
-imageAlt: "Snow falling under a winter moon"
+imageAlt: "Title card reading “Major Snow Solar Term 2026: Dates, Meaning and Customs” beside a glowing moon on a starry night sky"
 tool: "chinese-calendar"
 draft: false
 ---

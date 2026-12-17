@@ -4,7 +4,7 @@ slug: "how-to-choose-a-wedding-date"
 publishedAt: "2026-12-22T09:00:00+09:00"
 description: "A step-by-step guide to picking an auspicious wedding date the traditional way, with the best wedding days in January 2027 and dates families often avoid."
 image: "how-to-choose-a-wedding-date.jpg"
-imageAlt: "Two red double-happiness lanterns under a full moon"
+imageAlt: "Title card reading “How to Choose a Wedding Date With the Chinese Almanac” beside a glowing moon on a starry night sky"
 tool: "auspicious-days"
 draft: false
 ---

@@ -5,7 +5,7 @@ publishedAt: "2026-12-13T09:00:00+09:00"
 updatedAt: "2026-12-16T09:00:00+09:00"
 description: "Establish, Remove, Full, Balance, Stable, Hold, Break, Danger, Success, Receive, Open and Close: what each day officer favors and how almanacs use them."
 image: "the-12-day-officers.jpg"
-imageAlt: "Twelve small lanterns in a ring under a winter moon"
+imageAlt: "Title card reading “The 12 Day Officers (Jian Chu) in the Chinese Almanac” beside a glowing moon on a starry night sky"
 tool: "auspicious-days"
 draft: false
 ---

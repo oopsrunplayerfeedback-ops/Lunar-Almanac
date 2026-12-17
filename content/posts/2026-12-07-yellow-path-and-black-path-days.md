@@ -4,7 +4,7 @@ slug: "yellow-path-and-black-path-days"
 publishedAt: "2026-12-07T09:00:00+09:00"
 description: "What Yellow Path (Huang Dao) and Black Path (Hei Dao) days are, the 12 spirits behind them, and why a Black Path day is not always a bad day."
 image: "yellow-path-and-black-path-days.jpg"
-imageAlt: "A golden path and a dark path crossing under the moon"
+imageAlt: "Title card reading “Yellow Path and Black Path Days: What They Mean” beside a glowing moon on a starry night sky"
 tool: "auspicious-days"
 draft: false
 ---

@@ -34,7 +34,7 @@ const LUCK_THEME = {
   "Indirect Resource": "Unusual learning and inner work. Research, spiritual interests and unconventional skills; sometimes solitude or a change of field.",
   "Direct Resource": "Support and study. Qualifications, mentors, a protective boss or parent, and documents or property in your name. A calmer stretch for learning.",
 };
-const PILLAR_AREA = { year: "family background, elders and your wider circle", month: "career, parents and your working environment", day: "yourself, your partner and home life", hour: "children, plans and later years" };
+const PILLAR_AREA = { year: "family background, elders and your wider circle", month: "career, parents and your working environment", day: "your personal life, partner and home", hour: "children, plans and later years" };
 const PILLAR_NAME = { year: "year", month: "month", day: "day", hour: "hour" };
 const REL_TEXT = {
   same: (p, a) => `repeats your ${p} branch: the themes of ${a} come to the fore.`,
@@ -74,7 +74,7 @@ export function balance(bz) {
   const els = Object.keys(count), lo = Math.min(...els.map((e) => count[e])), hi = Math.max(...els.map((e) => count[e]));
   const good = els.filter((e) => count[e] === lo), bad = els.filter((e) => count[e] === hi && !good.includes(e));
   return { kind: "balanced", ratio: r, good, bad,
-    text: `Your ${dm} Day Master is about balanced (${Math.round(r * 100)}% support). Periods swing less for balanced charts; the scarcest element (${good.join(", ")}) is the one usually worth adding.` };
+    text: `Your ${dm} Day Master is about balanced (${Math.round(r * 100)}% support). Periods swing less for balanced charts; ${good.length > 1 ? `the scarcest elements (${good.join(" and ")}) are the ones` : `the scarcest element (${good[0]}) is the one`} usually worth adding.` };
 }
 const rateEl = (B, el) => (B.good.includes(el) ? 1 : B.bad.includes(el) ? -1 : 0);
 function tone(B, stemEl, branchEl) {
@@ -115,7 +115,7 @@ export function luckDetail(bz, i, now = new Date().getFullYear()) {
     <h4>${cur ? "Now: " : ""}${L.label} <span class="han">${STEMS_HAN[L.stemIndex]}${BRANCHES_HAN[L.branchIndex]}</span> · ages ${L.fromAge}–${L.fromAge + 9}${span ? ` · ${span}` : ""} ${tonePill(t)}</h4>
     <p><b>Theme: ${L.tenGod}.</b> ${LUCK_THEME[L.tenGod] || ""}</p>
     <p><b>Underneath: ${btg}.</b> The branch carries ${elSpan(L.branchElement)}; its main hidden stem is your ${btg.toLowerCase()}, which shapes the second half of the period most. ${esc(TEN_GODS[btg] || "")}</p>
-    <p class="small"><b>Tone:</b> stem ${elSpan(L.stemElement)} is ${rateEl(B, L.stemElement) > 0 ? "helpful" : rateEl(B, L.stemElement) < 0 ? "demanding" : "neutral"} for your chart, branch ${elSpan(L.branchElement)} is ${rateEl(B, L.branchElement) > 0 ? "helpful" : rateEl(B, L.branchElement) < 0 ? "demanding" : "neutral"}. The branch counts for more, as the books read it. Life stage of your Day Master in this branch: ${esc(L.stage || "—")}.</p>
+    <p class="small"><b>Tone:</b> stem ${elSpan(L.stemElement)} is ${rateEl(B, L.stemElement) > 0 ? "helpful" : rateEl(B, L.stemElement) < 0 ? "demanding" : "neutral"} for your chart; branch ${elSpan(L.branchElement)} is ${rateEl(B, L.branchElement) > 0 ? "helpful" : rateEl(B, L.branchElement) < 0 ? "demanding" : "neutral"}. The branch counts for more, as the books read it. Life stage of your Day Master in this branch: ${esc(L.stage || "—")}.</p>
     ${rels.length ? `<h5>With your birth chart</h5><ul class="small">${rels.join("")}</ul>` : `<p class="small muted">The ${L.branch} branch has no clash, combination or harm with your birth branches: a steadier period.</p>`}
     ${L.fromYear != null ? `<h5>Year by year</h5><div class="tscroll" tabindex="0" role="region" aria-label="Years in this luck period"><table class="tbl lk-years"><tr><th>Year</th><th>Pillar</th><th>Theme</th><th>Tone</th><th>Notes</th></tr>${yearRows(bz, B, L.fromYear, L.toYear, now)}</table></div>
     <p class="muted xs">Each BaZi year begins at Start of Spring, around February 4. The theme is the Ten God of the year's stem; the tone uses the year's stem and the main element of its branch.</p>` : ""}
@@ -130,7 +130,7 @@ export function balanceCard(bz) {
 
 // ---------- Zi Wei Dou Shu ----------
 const TR_KEYS = [["loc", "Hua Lu"], ["quyen", "Hua Quan"], ["khoa", "Hua Ke"], ["ky", "Hua Ji"]];
-const PALACE_AREA = { "Life Palace": "yourself and your direction", Siblings: "siblings and peers", Spouse: "your partner and marriage", Children: "children and creative projects", Wealth: "money", Health: "health and stamina", Travel: "travel and life outside", "Friends/Subordinates": "friends, colleagues and staff", Career: "career", Property: "home and property", "Fortune/Virtue": "inner peace and enjoyment", Parents: "parents, bosses and paperwork" };
+const PALACE_AREA = { "Life Palace": "you and your direction", Siblings: "siblings and peers", Spouse: "your partner and marriage", Children: "children and creative projects", Wealth: "money", Health: "health and stamina", Travel: "travel and life outside", "Friends/Subordinates": "friends, colleagues and staff", Career: "career", Property: "home and property", "Fortune/Virtue": "inner peace and enjoyment", Parents: "parents, bosses and paperwork" };
 const TR_VERB = { "Hua Lu": "brings opportunity and ease to", "Hua Quan": "brings drive and control to", "Hua Ke": "brings a good name and helpful people to", "Hua Ji": "brings hurdles, worry and your closest attention to" };
 const short = (n) => n.replace(" Palace", "").replace("Friends/Subordinates", "Friends").replace("Fortune/Virtue", "Fortune");
 
@@ -160,7 +160,7 @@ export function zwDecadeDetail(ch, TV, d, now = new Date().getFullYear()) {
   }
   return `<div class="lk-detail">
     <h4>${cur ? "Now: " : ""}Ages ${d.fromAge}–${d.toAge} · ${d.fromYear}–${d.toYear} · ${short(P.name)} palace <span class="muted">(${P.stemBranch})</span></h4>
-    <p><b>Where this period runs.</b> ${esc(info.text || "")} For ten years this palace acts as your Life palace, so ${PALACE_AREA[P.name] || "its themes"} ${P.name === "Life Palace" ? "set" : "sets"} the tone.</p>
+    <p><b>Where this period runs.</b> ${esc(info.text || "")} For ten years this palace acts as your Life palace, so the focus is on ${PALACE_AREA[P.name] || "its themes"}.</p>
     <p><b>${majors.length ? "Stars here" : `No major star here, so the books read the opposite palace (${short(opp.name)})`}:</b> ${read.length ? read.map((s) => `${s.name}${s.brightness ? ` (${s.brightness.toLowerCase()})` : ""}${s.transformation ? `, natal ${s.transformation}` : ""}: ${esc(firstSentence(MAJOR_STARS[s.name]?.text))}`).join(" ") : "—"}</p>
     <h5>The period's Four Transformations (stem ${STEMS[stem]})</h5>
     <ul class="small">${tr.map((x) => `<li><b>${x.type}</b> on ${x.star}${x.palace ? ` in your ${short(x.palace)} palace ${TR_VERB[x.type]} ${PALACE_AREA[x.palace] || "that palace"}.` : "."} <span class="muted">${esc(TRANSFORMATIONS[x.type] || "")}</span></li>`).join("")}</ul>

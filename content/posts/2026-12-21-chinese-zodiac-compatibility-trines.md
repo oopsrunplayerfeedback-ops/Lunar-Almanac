@@ -4,7 +4,7 @@ slug: "chinese-zodiac-compatibility-trines"
 publishedAt: "2026-12-21T09:00:00+09:00"
 description: "How Chinese zodiac compatibility works: the four trines, the six secret friends, the six clashes and harms, and what they mean for love and friendship."
 image: "chinese-zodiac-compatibility-trines.jpg"
-imageAlt: "Four triangles connecting zodiac animals around a circle"
+imageAlt: "Title card reading “Chinese Zodiac Compatibility: Trines, Harmonies and Clashes” beside a glowing moon on a starry night sky"
 tool: "chinese-zodiac-compatibility"
 draft: false
 ---

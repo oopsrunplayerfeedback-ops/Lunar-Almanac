@@ -4,7 +4,7 @@ slug: "what-is-zi-wei-dou-shu"
 publishedAt: "2026-12-17T09:00:00+09:00"
 description: "A beginner's guide to Zi Wei Dou Shu, or Purple Star Astrology: the 12 palaces, the 14 major stars, what you need to cast a chart and how to read it."
 image: "what-is-zi-wei-dou-shu.jpg"
-imageAlt: "A chart of twelve palaces around a purple star"
+imageAlt: "Title card reading “What Is Zi Wei Dou Shu (Purple Star Astrology)?” beside a glowing moon on a starry night sky"
 tool: "zi-wei-dou-shu"
 draft: false
 ---

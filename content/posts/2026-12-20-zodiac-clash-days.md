@@ -4,7 +4,7 @@ slug: "zodiac-clash-days"
 publishedAt: "2026-12-20T09:00:00+09:00"
 description: "Every day in the Chinese almanac clashes with one zodiac animal. What a clash day is, the six clashing pairs, and how to use them when picking a date."
 image: "zodiac-clash-days.jpg"
-imageAlt: "Two zodiac animals facing each other across a circle"
+imageAlt: "Title card reading “Zodiac Clash Days: Why a Day 'Clashes' With Your Sign” beside a glowing moon on a starry night sky"
 tool: "auspicious-days"
 draft: false
 ---

@@ -4,7 +4,7 @@ slug: "lucky-days-january-2027"
 publishedAt: "2026-12-29T09:00:00+09:00"
 description: "The best days in January 2027 for weddings, moving house, opening a business, signing contracts, travel and construction, with each day's zodiac clash."
 image: "lucky-days-january-2027.jpg"
-imageAlt: "A January calendar with highlighted lucky days under the moon"
+imageAlt: "Title card reading “Lucky Days in January 2027 for Weddings, Moving and Business” beside a glowing moon on a starry night sky"
 tool: "auspicious-days"
 draft: false
 ---

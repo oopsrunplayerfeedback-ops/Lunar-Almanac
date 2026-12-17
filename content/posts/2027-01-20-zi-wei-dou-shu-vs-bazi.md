@@ -4,7 +4,7 @@ slug: "zi-wei-dou-shu-vs-bazi"
 publishedAt: "2027-01-20T09:00:00+09:00"
 description: "Zi Wei Dou Shu or BaZi? How the two systems differ in inputs, method, timing and the questions each answers best, and how to use both together."
 image: "zi-wei-dou-shu-vs-bazi.jpg"
-imageAlt: "Title card reading “Zi Wei Dou Shu vs BaZi” beside overlapping purple and red circles with the characters zi and ba"
+imageAlt: "Title card reading “Zi Wei Dou Shu vs BaZi: Which Chinese Astrology to Use?” beside overlapping purple and red circles with the characters zi and ba"
 tool: "zi-wei-dou-shu"
 draft: false
 ---

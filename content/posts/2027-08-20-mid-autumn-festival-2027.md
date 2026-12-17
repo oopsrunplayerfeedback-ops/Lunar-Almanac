@@ -4,7 +4,7 @@ slug: "mid-autumn-festival-2027"
 publishedAt: "2027-08-20T09:00:00+09:00"
 description: "Mid-Autumn Festival 2027 falls on Wednesday, September 15. The full moon, the legend of Chang'e, mooncakes, lanterns, and how Asia celebrates."
 image: "mid-autumn-festival-2027.jpg"
-imageAlt: "Title card reading “Mid-Autumn Festival 2027” beside a full moon and a mooncake"
+imageAlt: "Title card reading “Mid-Autumn Festival 2027: Date, Mooncakes and Legends” beside a full moon and a mooncake"
 tool: "moon-calendar"
 draft: false
 ---
