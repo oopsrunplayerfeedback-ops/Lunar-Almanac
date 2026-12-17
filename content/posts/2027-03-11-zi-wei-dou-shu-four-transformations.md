@@ -34,12 +34,12 @@ Each of the ten heavenly stems transforms four specific stars. The stem used for
 | **Ding 丁** | **Moon** | **Celestial Blessing** | **Celestial Mechanism** | **Giant Gate** |
 | Wu 戊 | Greedy Wolf | Moon | Right Assistant | Celestial Mechanism |
 | Ji 己 | Military Song | Greedy Wolf | Celestial Beam | Literary Melody |
-| Geng 庚 | Sun | Military Song | Celestial Blessing (see note) | Moon (see note) |
+| Geng 庚 | Sun | Military Song | Moon (see note) | Celestial Blessing (see note) |
 | Xin 辛 | Giant Gate | Sun | Literary Melody | Literary Glory |
 | Ren 壬 | Celestial Beam | Purple Star | Left Assistant | Military Song |
 | Gui 癸 | Army Breaker | Giant Gate | Moon | Greedy Wolf |
 
-**Note:** The stems Geng, Xin and Ren are where schools disagree. For **Geng**, our [Zi Wei Dou Shu calculator](/zi-wei-dou-shu/) uses Celestial Blessing as Hua Ke and Moon as Hua Ji, the version common in Vietnam; the classic Quan Shu (全书) gives Moon as Hua Ke and Celestial Blessing as Hua Ji, and other schools give Celestial Treasury as Hua Ke. If you read Chinese or Taiwanese books, check which table they use.
+**Note:** The stems Geng, Xin and Ren are where schools disagree. For **Geng**, our [Zi Wei Dou Shu calculator](/zi-wei-dou-shu/) follows the classic Quan Shu (全书), with Moon as Hua Ke and Celestial Blessing as Hua Ji, as most Chinese and English-language books do; Vietnamese manuals swap the two, and other schools give Celestial Treasury as Hua Ke. If you compare charts from different apps, check which table they use.
 
 English star names vary from book to book; the ones above are the names our calculator uses. Our guide to [the 14 major stars](/blog/zi-wei-dou-shu-14-major-stars/) describes each one.
 
