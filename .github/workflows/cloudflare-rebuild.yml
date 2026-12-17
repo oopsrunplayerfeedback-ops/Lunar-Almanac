@@ -22,6 +22,10 @@
 # name CF_DEPLOY_HOOK, value = the URL you copied.
 # Until the secret exists this file does nothing.
 # To rebuild right away: GitHub → Actions → Cloudflare rebuild → Run workflow.
+#
+# After a rebuild, the last steps wait for the new build to be online and then tell Bing and the other IndexNow
+# search engines about the pages that are new or changed (scripts/indexnow.mjs). Nothing to set up: the key is
+# "indexNowKey" in site.config.json. If that step cannot reach IndexNow it only prints a warning.
 name: Cloudflare rebuild
 
 on:
@@ -47,7 +51,7 @@ permissions:
 jobs:
   rebuild:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 35
     steps:
       - name: Skip if today's rebuild already happened
         id: check
@@ -67,14 +71,24 @@ jobs:
           fi
 
       - name: Call the Cloudflare deploy hook
+        id: hook
         if: steps.check.outputs.skip != 'true'
         env:
           HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
         run: |
           if [ -z "$HOOK" ]; then echo "::warning title=Website not rebuilt::The CF_DEPLOY_HOOK secret is missing, so Cloudflare was NOT asked to rebuild. Scheduled posts will not appear on their own."; exit 0; fi
+          echo "start=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
           # Retry up to three times if the network is unreliable.
           for n in 1 2 3; do
-            if curl -fsS -X POST "$HOOK" > /dev/null; then echo "Cloudflare has been asked to rebuild. See the build result (success or error) in Cloudflare → Workers & Pages → your project → Deployments."; exit 0; fi
+            if curl -fsS -X POST "$HOOK" > /dev/null; then echo "called=true" >> "$GITHUB_OUTPUT"; echo "Cloudflare has been asked to rebuild. See the build result (success or error) in Cloudflare → Workers & Pages → your project → Deployments."; exit 0; fi
             echo "Attempt $n failed, retrying in 20 seconds..."; sleep 20
           done
           echo "Could not reach the Cloudflare deploy hook."; exit 1
+
+      - name: Get the IndexNow script
+        if: steps.hook.outputs.called == 'true'
+        uses: actions/checkout@v4
+
+      - name: Tell IndexNow (Bing) about new and changed pages
+        if: steps.hook.outputs.called == 'true'
+        run: node scripts/indexnow.mjs recent --after "${{ steps.hook.outputs.start }}"

@@ -305,3 +305,7 @@ button.lk.on{border-color:var(--red,#b3261e);box-shadow:0 0 0 2px var(--red,#b32
 @media print{.zr-tip,.zr-step,#zw-print{display:none}.zr-cols{overflow:visible}.card{break-inside:avoid}}
 .zr-ymsg{margin:.2em 0 .6em;color:var(--muted)}.zr-ymsg:empty{display:none}.zr-step .btn:disabled{opacity:.45;cursor:default}
 .zr-before{padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
+/* Free calendar widget page */
+.wg-opts{border:1px solid var(--line);border-radius:12px;padding:8px 14px 10px;margin:0 0 14px}.wg-opts legend{padding:0 6px;font-weight:600}
+.wg-opts label{display:inline-flex;flex-direction:row;align-items:center;gap:8px;margin:6px 18px 0 0;cursor:pointer}.wg-opts input{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--gold)}
+#wg-code{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);resize:vertical}
